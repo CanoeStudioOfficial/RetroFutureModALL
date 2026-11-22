@@ -69,7 +69,7 @@ public class BlockConduit extends Block implements ITileEntityProvider, RetroWat
 
     @Override
     public EnumBlockRenderType getRenderType(IBlockState state) {
-        return EnumBlockRenderType.MODEL;
+        return EnumBlockRenderType.ENTITYBLOCK_ANIMATED;
     }
 
     @Override
@@ -108,7 +108,7 @@ public class BlockConduit extends Block implements ITileEntityProvider, RetroWat
         this.syncWaterloggedAfterNeighborChanged(worldIn, pos, state);
         TileEntity tileEntity = worldIn.getTileEntity(pos);
         if (tileEntity instanceof TileEntityConduit) {
-            ((TileEntityConduit) tileEntity).update();
+            ((TileEntityConduit) tileEntity).checkFrameBlocks();
             worldIn.addBlockEvent(pos, this, 1, 0);
         }
     }

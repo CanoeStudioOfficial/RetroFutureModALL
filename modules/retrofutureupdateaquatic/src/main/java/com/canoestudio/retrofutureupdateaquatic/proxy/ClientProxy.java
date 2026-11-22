@@ -4,13 +4,17 @@ import com.canoestudio.retrofuturemccore.api.client.model.RetroModelRegistry;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
 import com.canoestudio.retrofutureupdateaquatic.block.ModBlocks;
+import com.canoestudio.retrofutureupdateaquatic.block.BlockBubbleColumn;
 import com.canoestudio.retrofutureupdateaquatic.block.BlockCoralFan;
 import com.canoestudio.retrofutureupdateaquatic.block.BlockCoralPlant;
 import com.canoestudio.retrofutureupdateaquatic.block.BlockConduit;
+import com.canoestudio.retrofutureupdateaquatic.block.TileEntityConduit;
 import com.canoestudio.retrofutureupdateaquatic.client.render.RenderAquaticFish;
 import com.canoestudio.retrofutureupdateaquatic.client.render.RenderDolphin;
 import com.canoestudio.retrofutureupdateaquatic.client.render.RenderDrowned;
 import com.canoestudio.retrofutureupdateaquatic.client.render.RenderPhantom;
+import com.canoestudio.retrofutureupdateaquatic.client.render.RenderConduit;
+import com.canoestudio.retrofutureupdateaquatic.client.render.RenderTrident;
 import com.canoestudio.retrofutureupdateaquatic.client.render.RenderTurtle;
 import com.canoestudio.retrofutureupdateaquatic.entity.AquaticFishType;
 import com.canoestudio.retrofutureupdateaquatic.entity.EntityAquaticFish;
@@ -23,7 +27,6 @@ import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
 import com.canoestudio.retrofutureupdateaquatic.world.biome.AquaticBiomes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.block.BlockLiquid;
-import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
@@ -63,6 +66,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit() {
         super.preInit();
+        RetroModelRegistry.registerTileEntityRenderer(TileEntityConduit.class, new RenderConduit());
         RetroModelRegistry.registerEntityRenderer(EntityAquaticFish.Cod.class,
             manager -> new RenderAquaticFish<EntityAquaticFish.Cod>(manager, AquaticFishType.COD));
         RetroModelRegistry.registerEntityRenderer(EntityAquaticFish.Salmon.class,
@@ -75,9 +79,7 @@ public class ClientProxy extends CommonProxy {
         RetroModelRegistry.registerEntityRenderer(EntityDrowned.class, RenderDrowned::new);
         RetroModelRegistry.registerEntityRenderer(EntityTurtle.class, RenderTurtle::new);
         RetroModelRegistry.registerEntityRenderer(EntityPhantom.class, RenderPhantom::new);
-        RetroModelRegistry.registerEntityRenderer(EntityThrownTrident.class,
-            manager -> new RenderSnowball<EntityThrownTrident>(manager, ModItems.TRIDENT,
-                Minecraft.getMinecraft().getRenderItem()));
+        RetroModelRegistry.registerEntityRenderer(EntityThrownTrident.class, RenderTrident::new);
     }
 
     private static void registerWaterStateMappers() {
@@ -85,6 +87,8 @@ public class ClientProxy extends CommonProxy {
         RetroModelRegistry.ignoreStateProperties(ModBlocks.KELP, BlockLiquid.LEVEL);
         RetroModelRegistry.ignoreStateProperties(ModBlocks.SEA_PICKLE,
             BlockLiquid.LEVEL);
+        RetroModelRegistry.ignoreStateProperties(ModBlocks.BUBBLE_COLUMN,
+            BlockBubbleColumn.DRAG);
         RetroModelRegistry.ignoreStateProperties(ModBlocks.CONDUIT,
             BlockLiquid.LEVEL, BlockConduit.WATERLOGGED);
         for (ModBlocks.CoralSet coral : ModBlocks.corals()) {

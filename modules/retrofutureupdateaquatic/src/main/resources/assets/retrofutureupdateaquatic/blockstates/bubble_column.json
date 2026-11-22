@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "normal": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "drag=true": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "drag=false": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=0": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=1": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=2": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=3": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=4": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=5": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=6": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=7": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=8": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=9": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=10": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=11": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=12": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=13": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=14": { "model": "retrofutureupdateaquatic:bubble_column" },
+    "level=15": { "model": "retrofutureupdateaquatic:bubble_column" }
+  }
+}

@@ -1,6 +1,7 @@
 package com.canoestudio.retrofutureupdateaquatic.block;
 
 import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -21,7 +22,7 @@ public class BlockCoralBlock extends Block {
         super(Material.ROCK, color);
         this.setRegistryName(RetroFutureUpdateAquatic.ID, name);
         this.setTranslationKey(RetroFutureUpdateAquatic.ID + "." + name);
-        this.setSoundType(SoundType.STONE);
+        this.setSoundType(ModSounds.coralBlockSound());
         this.setHardness(1.5F);
         this.setResistance(6.0F);
         this.setTickRandomly(true);

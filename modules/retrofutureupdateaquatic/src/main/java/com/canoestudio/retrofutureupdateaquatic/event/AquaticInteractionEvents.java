@@ -2,7 +2,6 @@ package com.canoestudio.retrofutureupdateaquatic.event;
 
 import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
 import com.canoestudio.retrofutureupdateaquatic.block.ModBlocks;
-import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
 import net.minecraft.block.BlockPumpkin;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
@@ -19,7 +18,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapData;
 import net.minecraft.world.storage.MapDecoration;
-import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -36,17 +34,6 @@ public final class AquaticInteractionEvents {
     public static void onFurnaceFuel(FurnaceFuelBurnTimeEvent event) {
         if (event.getItemStack().getItem() == Item.getItemFromBlock(ModBlocks.DRIED_KELP_BLOCK)) {
             event.setBurnTime(4000);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onItemFished(ItemFishedEvent event) {
-        // 1.13's fishing table gives treasure a 5% roll and the treasure
-        // pool gives the nautilus shell one of six equal entries. Forge's
-        // 1.12 event exposes the final stacks but not the loot-table branch,
-        // so preserve the same aggregate 1/120 chance.
-        if (event.getEntityPlayer().world.rand.nextInt(120) == 0) {
-            event.getDrops().add(new ItemStack(ModItems.NAUTILUS_SHELL));
         }
     }
 

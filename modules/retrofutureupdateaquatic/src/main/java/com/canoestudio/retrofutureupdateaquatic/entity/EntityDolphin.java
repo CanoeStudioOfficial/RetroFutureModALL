@@ -5,6 +5,7 @@ import com.canoestudio.retrofuturemccore.api.entity.RetroEntityAttributes;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
 import com.canoestudio.retrofutureupdateaquatic.potion.ModPotions;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofutureupdateaquatic.world.AquaticStructureData;
 import javax.annotation.Nullable;
 import net.minecraft.entity.EntityAgeable;
@@ -57,7 +58,8 @@ public class EntityDolphin extends EntityWaterMob {
                 if (!player.capabilities.isCreativeMode) {
                     held.shrink(1);
                 }
-                this.world.playSound(null, this.posX, this.posY, this.posZ, SoundEvents.ENTITY_GENERIC_EAT,
+                this.world.playSound(null, this.posX, this.posY, this.posZ,
+                    ModSounds.aquatic("entity.dolphin.eat"),
                     SoundCategory.NEUTRAL, 0.7F, 1.05F + this.rand.nextFloat() * 0.12F);
                 startTreasureSearch(new BlockPos(this));
             }
@@ -170,7 +172,7 @@ public class EntityDolphin extends EntityWaterMob {
         } else {
             item.setItem(stack);
         }
-        this.playSound(SoundEvents.ENTITY_ITEM_PICKUP, 0.7F, 1.25F);
+        this.playSound(ModSounds.aquatic("entity.dolphin.play"), 0.7F, 1.25F);
         this.heldItemTicks = 0;
     }
 
@@ -207,7 +209,7 @@ public class EntityDolphin extends EntityWaterMob {
         item.motionZ = 0.3D * Math.cos(this.rotationYaw * 0.017453292F)
             * Math.cos(this.rotationPitch * 0.017453292F) + Math.sin(dir) * scatter;
         this.world.spawnEntity(item);
-        this.playSound(SoundEvents.ENTITY_ITEM_PICKUP, 0.5F, 0.85F);
+        this.playSound(ModSounds.aquatic("entity.dolphin.play"), 0.5F, 0.85F);
     }
 
     private void updateWaterMovement() {
@@ -252,6 +254,7 @@ public class EntityDolphin extends EntityWaterMob {
             this.motionX += -Math.sin(yawRadians) * 0.55D;
             this.motionY += 0.62D;
             this.motionZ += Math.cos(yawRadians) * 0.55D;
+            this.playSound(ModSounds.aquatic("entity.dolphin.jump"), 1.0F, 1.0F);
             this.jumpCooldown = 100;
         }
         limitMotion(0.26D, 0.22D);
@@ -264,10 +267,10 @@ public class EntityDolphin extends EntityWaterMob {
             this.treasureTicks = 2400;
             this.targetCooldown = 0;
             this.swimTarget = null;
-            this.playSound(SoundEvents.ENTITY_PLAYER_SPLASH, 0.8F, 1.4F);
+            this.playSound(ModSounds.aquatic("entity.dolphin.splash"), 0.8F, 1.4F);
         } else {
             this.treasureTicks = 120;
-            this.playSound(SoundEvents.ENTITY_SQUID_AMBIENT, 0.8F, 1.25F);
+            this.playSound(ModSounds.aquatic("entity.dolphin.ambient_water"), 0.8F, 1.25F);
         }
     }
 
@@ -437,17 +440,23 @@ public class EntityDolphin extends EntityWaterMob {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return net.minecraft.init.SoundEvents.ENTITY_SQUID_AMBIENT;
+        return ModSounds.aquatic(FluidloggedSupport.isEntityInWater(this)
+            ? "entity.dolphin.ambient_water" : "entity.dolphin.ambient");
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return net.minecraft.init.SoundEvents.ENTITY_SQUID_HURT;
+        return ModSounds.aquatic("entity.dolphin.hurt");
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return net.minecraft.init.SoundEvents.ENTITY_SQUID_DEATH;
+        return ModSounds.aquatic("entity.dolphin.death");
+    }
+
+    @Override
+    protected SoundEvent getSwimSound() {
+        return ModSounds.aquatic("entity.dolphin.swim");
     }
 
     @Override

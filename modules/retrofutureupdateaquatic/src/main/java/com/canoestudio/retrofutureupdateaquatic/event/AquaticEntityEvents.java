@@ -4,6 +4,7 @@ import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
 import com.canoestudio.retrofutureupdateaquatic.entity.EntityDrowned;
 import com.canoestudio.retrofutureupdateaquatic.entity.EntityPhantom;
 import com.canoestudio.retrofutureupdateaquatic.potion.ModPotions;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import java.util.List;
 import net.minecraft.entity.EntityLivingBase;
@@ -17,6 +18,7 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
@@ -173,6 +175,9 @@ public final class AquaticEntityEvents {
         copyName(zombie, drowned);
         clearZombieConversion(zombie);
         zombie.world.spawnEntity(drowned);
+        zombie.world.playSound(null, zombie.posX, zombie.posY, zombie.posZ,
+            ModSounds.aquatic("entity.zombie.converted_to_drowned"), SoundCategory.HOSTILE,
+            1.0F, 1.0F);
         zombie.world.playEvent(1040, new BlockPos(zombie), 0);
         zombie.setDead();
     }

@@ -3,6 +3,7 @@ package com.canoestudio.retrofutureupdateaquatic.entity;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import com.canoestudio.retrofutureupdateaquatic.enchantment.ModEnchantments;
 import com.canoestudio.retrofutureupdateaquatic.item.ItemTrident;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -118,7 +119,7 @@ public class EntityThrownTrident extends EntityArrow {
             super.onHit(result);
             this.canReturn = true;
             tryChanneling(result);
-            this.playSound(SoundEvents.ENTITY_ARROW_HIT, 1.0F, 0.8F);
+            this.playSound(ModSounds.aquatic("item.trident.hit_ground"), 1.0F, 0.8F);
             return;
         }
 
@@ -135,7 +136,7 @@ public class EntityThrownTrident extends EntityArrow {
                 ((EntityPlayer)owner).onEnchantmentCritical(target);
             }
             tryChanneling(result);
-            this.playSound(SoundEvents.ENTITY_ARROW_HIT, 1.0F, 0.8F);
+            this.playSound(ModSounds.aquatic("item.trident.hit"), 1.0F, 0.8F);
         }
         this.dealtDamage = true;
         this.canReturn = true;
@@ -223,6 +224,7 @@ public class EntityThrownTrident extends EntityArrow {
             return;
         }
 
+        this.playSound(ModSounds.aquatic("item.trident.return"), 1.0F, 1.0F);
         this.returning = true;
         this.noClip = true;
         this.setNoGravity(true);
@@ -260,6 +262,7 @@ public class EntityThrownTrident extends EntityArrow {
         if (strikePos != null && this.world.canSeeSky(strikePos)) {
             this.world.addWeatherEffect(new EntityLightningBolt(this.world, strikePos.getX() + 0.5D,
                 strikePos.getY(), strikePos.getZ() + 0.5D, false));
+            this.playSound(ModSounds.aquatic("item.trident.thunder"), 5.0F, 1.0F);
         }
     }
 

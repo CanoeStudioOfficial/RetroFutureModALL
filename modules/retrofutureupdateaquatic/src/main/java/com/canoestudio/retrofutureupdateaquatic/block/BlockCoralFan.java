@@ -75,6 +75,9 @@ public class BlockCoralFan extends Block implements RetroWaterloggedBlock {
     }
 
     private static boolean canAttach(World worldIn, BlockPos pos, EnumFacing facing) {
+        if (facing == EnumFacing.DOWN) {
+            return false;
+        }
         BlockPos supportPos = pos.offset(facing.getOpposite());
         IBlockState support = worldIn.getBlockState(supportPos);
         return support.getBlockFaceShape(worldIn, supportPos, facing) == BlockFaceShape.SOLID;

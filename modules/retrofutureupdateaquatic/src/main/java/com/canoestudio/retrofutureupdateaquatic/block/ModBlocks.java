@@ -38,6 +38,7 @@ public final class ModBlocks {
 
     public static final BlockSeagrass SEAGRASS = new BlockSeagrass();
     public static final BlockKelp KELP = new BlockKelp();
+    public static final BlockBubbleColumn BUBBLE_COLUMN = new BlockBubbleColumn();
     public static final BlockSeaPickle SEA_PICKLE = new BlockSeaPickle();
     public static final BlockBlueIce BLUE_ICE = new BlockBlueIce();
     public static final BlockConduit CONDUIT = new BlockConduit();
@@ -95,7 +96,7 @@ public final class ModBlocks {
         Collections.addAll(CORALS, TUBE_CORAL, BRAIN_CORAL, BUBBLE_CORAL, FIRE_CORAL, HORN_CORAL);
         Collections.addAll(WOODS, OAK_WOOD_SET, SPRUCE_WOOD_SET, BIRCH_WOOD_SET, JUNGLE_WOOD_SET,
             ACACIA_WOOD_SET, DARK_OAK_WOOD_SET);
-        Collections.addAll(BLOCKS, SEAGRASS, KELP, SEA_PICKLE, BLUE_ICE, CONDUIT, TURTLE_EGG,
+        Collections.addAll(BLOCKS, SEAGRASS, KELP, BUBBLE_COLUMN, SEA_PICKLE, BLUE_ICE, CONDUIT, TURTLE_EGG,
             CARVED_PUMPKIN,
             DRIED_KELP_BLOCK, PRISMARINE_STAIRS, PRISMARINE_BRICK_STAIRS, DARK_PRISMARINE_STAIRS,
             PRISMARINE_SLAB, DOUBLE_PRISMARINE_SLAB, PRISMARINE_BRICK_SLAB, DOUBLE_PRISMARINE_BRICK_SLAB,
@@ -116,7 +117,8 @@ public final class ModBlocks {
     @SubscribeEvent
     public static void registerItemBlocks(RegistryEvent.Register<Item> event) {
         for (Block block : BLOCKS) {
-            if (block == DOUBLE_PRISMARINE_SLAB || block == DOUBLE_PRISMARINE_BRICK_SLAB
+            if (block == BUBBLE_COLUMN || block == DOUBLE_PRISMARINE_SLAB
+                    || block == DOUBLE_PRISMARINE_BRICK_SLAB
                     || block == DOUBLE_DARK_PRISMARINE_SLAB) {
                 continue;
             }

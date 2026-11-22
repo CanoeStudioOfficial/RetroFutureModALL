@@ -8,6 +8,7 @@ import com.canoestudio.retrofutureupdateaquatic.entity.ai.EntityAITurtleTempt;
 import com.canoestudio.retrofutureupdateaquatic.entity.ai.EntityAITurtleWanderLand;
 import com.canoestudio.retrofutureupdateaquatic.entity.ai.EntityAIWanderUnderwater;
 import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofuturemccore.api.entity.RetroEntityAttributes;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import javax.annotation.Nullable;
@@ -147,6 +148,8 @@ public class EntityTurtle extends EntityAnimal {
                 && this.world.isAirBlock(below.up())) {
             this.world.setBlockState(below.up(), ModBlocks.TURTLE_EGG.getDefaultState()
                 .withProperty(BlockTurtleEgg.EGGS, 1 + this.rand.nextInt(4)), 3);
+            this.playSound(ModSounds.aquatic("entity.turtle.lay_egg"), 0.3F,
+                0.9F + this.rand.nextFloat() * 0.2F);
             this.setHasEgg(false);
             this.layEggCooldown = 600;
         }
@@ -224,18 +227,24 @@ public class EntityTurtle extends EntityAnimal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return FluidloggedSupport.isEntityInWater(this) ? net.minecraft.init.SoundEvents.ENTITY_SQUID_AMBIENT
-            : net.minecraft.init.SoundEvents.ENTITY_CHICKEN_AMBIENT;
+        return ModSounds.aquatic("entity.turtle.ambient_land");
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return net.minecraft.init.SoundEvents.ENTITY_CHICKEN_HURT;
+        return ModSounds.aquatic(this.isChild()
+            ? "entity.turtle.hurt_baby" : "entity.turtle.hurt");
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return net.minecraft.init.SoundEvents.ENTITY_CHICKEN_DEATH;
+        return ModSounds.aquatic(this.isChild()
+            ? "entity.turtle.death_baby" : "entity.turtle.death");
+    }
+
+    @Override
+    protected SoundEvent getSwimSound() {
+        return ModSounds.aquatic("entity.turtle.swim");
     }
 
     @Override

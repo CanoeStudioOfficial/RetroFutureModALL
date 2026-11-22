@@ -1,11 +1,15 @@
 package com.canoestudio.retrofutureupdateaquatic.proxy;
 
 import com.canoestudio.retrofuturemccore.api.world.RetroWorldgenRegistry;
+import com.canoestudio.retrofuturemccore.api.entity.RetroPlayerMovement;
 import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
 import com.canoestudio.retrofutureupdateaquatic.block.TileEntityConduit;
 import com.canoestudio.retrofutureupdateaquatic.block.ModBlocks;
+import com.canoestudio.retrofutureupdateaquatic.event.AquaticFishing;
+import com.canoestudio.retrofutureupdateaquatic.event.AquaticBonemeal;
 import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
 import com.canoestudio.retrofutureupdateaquatic.potion.ModPotions;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofutureupdateaquatic.world.ModAquaticSpawns;
 import com.canoestudio.retrofutureupdateaquatic.world.gen.AquaticWorldGenerator;
 import com.canoestudio.retrofutureupdateaquatic.world.gen.AquaticStructureGenerator;
@@ -36,6 +40,12 @@ public class CommonProxy {
     }
 
     public void init() {
+        RetroPlayerMovement.enableSwimming(ModPotions.DOLPHINS_GRACE);
+        RetroPlayerMovement.setSwimmingSounds(ModSounds.aquatic("entity.player.swim"),
+            ModSounds.aquatic("entity.player.splash"),
+            ModSounds.aquatic("entity.player.splash.high_speed"));
+        AquaticFishing.register();
+        AquaticBonemeal.registerDispenserBehavior();
         ModAquaticSpawns.init();
         registerRecipes();
         registerBrewingRecipes();

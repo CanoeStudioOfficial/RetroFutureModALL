@@ -9,6 +9,7 @@ entity.retrofutureupdateaquatic.drowned.name=溺尸
 
 tile.retrofutureupdateaquatic.seagrass.name=海草
 tile.retrofutureupdateaquatic.kelp.name=海带
+tile.retrofutureupdateaquatic.bubble_column.name=气泡柱
 tile.retrofutureupdateaquatic.sea_pickle.name=海泡菜
 tile.retrofutureupdateaquatic.blue_ice.name=蓝冰
 tile.retrofutureupdateaquatic.conduit.name=潮涌核心
@@ -141,3 +142,4 @@ subtitles.retrofutureupdateaquatic.entity.phantom.death=幻翼死亡
 subtitles.retrofutureupdateaquatic.entity.phantom.flap=幻翼拍动翅膀
 subtitles.retrofutureupdateaquatic.entity.phantom.hurt=幻翼受伤
 subtitles.retrofutureupdateaquatic.entity.phantom.swoop=幻翼俯冲
+subtitles.retrofutureupdateaquatic.item.bone_meal.use=使用骨粉

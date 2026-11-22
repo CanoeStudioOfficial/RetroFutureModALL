@@ -2,6 +2,7 @@ package com.canoestudio.retrofutureupdateaquatic.entity;
 
 import com.canoestudio.retrofutureupdateaquatic.item.ItemFishBucket;
 import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofutureupdateaquatic.entity.ai.EntityAIWanderUnderwater;
 import com.canoestudio.retrofuturemccore.api.entity.RetroEntityAttributes;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
@@ -23,6 +24,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.stats.StatList;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.SoundEvent;
@@ -38,12 +40,14 @@ public class EntityAquaticFish extends EntityAnimal {
 
     private static final DataParameter<Integer> TROPICAL_VARIANT =
         EntityDataManager.createKey(EntityAquaticFish.class, DataSerializers.VARINT);
-    private final AquaticFishType fishType;
+    private AquaticFishType fishType;
     private int flopCooldown;
 
     protected EntityAquaticFish(World worldIn, AquaticFishType fishType) {
         super(worldIn);
         this.fishType = fishType;
+        RetroEntityAttributes.setBaseValue(this, SharedMonsterAttributes.MAX_HEALTH,
+            fishType.getHealth());
         this.setSize(fishType.getWidth(), fishType.getHeight());
         this.moveHelper = new FishMoveHelper(this);
         this.setPathPriority(PathNodeType.WATER, 0.0F);
@@ -72,10 +76,70 @@ public class EntityAquaticFish extends EntityAnimal {
         return this.fishType;
     }
 
+    public void writeToBucket(ItemStack bucket) {
+        if (this.hasCustomName()) {
+            bucket.setStackDisplayName(this.getCustomNameTag());
+        }
+        NBTTagCompound entityTag = bucket.getOrCreateSubCompound("EntityTag");
+        if (this.isAIDisabled()) {
+            entityTag.setBoolean("NoAI", true);
+        }
+        if (this.isSilent()) {
+            entityTag.setBoolean("Silent", true);
+        }
+        if (this.hasNoGravity()) {
+            entityTag.setBoolean("NoGravity", true);
+        }
+        if (this.isGlowing()) {
+            entityTag.setBoolean("Glowing", true);
+        }
+        if (this.getIsInvulnerable()) {
+            entityTag.setBoolean("Invulnerable", true);
+        }
+        if (this.fishType == AquaticFishType.TROPICAL_FISH) {
+            bucket.setTagInfo("BucketVariantTag",
+                new net.minecraft.nbt.NBTTagInt(this.getTropicalFishVariant()));
+        }
+    }
+
+    public void readFromBucket(ItemStack bucket) {
+        if (bucket.hasDisplayName()) {
+            this.setCustomNameTag(bucket.getDisplayName());
+        }
+        if (bucket.hasTagCompound() && bucket.getTagCompound().hasKey("EntityTag", 10)) {
+            NBTTagCompound entityTag = bucket.getTagCompound().getCompoundTag("EntityTag");
+            if (entityTag.hasKey("NoAI", 1)) {
+                this.setNoAI(entityTag.getBoolean("NoAI"));
+            }
+            if (entityTag.hasKey("Silent", 1)) {
+                this.setSilent(entityTag.getBoolean("Silent"));
+            }
+            if (entityTag.hasKey("NoGravity", 1)) {
+                this.setNoGravity(entityTag.getBoolean("NoGravity"));
+            }
+            if (entityTag.hasKey("Glowing", 1)) {
+                this.setGlowing(entityTag.getBoolean("Glowing"));
+            }
+            if (entityTag.hasKey("Invulnerable", 1)) {
+                this.setEntityInvulnerable(entityTag.getBoolean("Invulnerable"));
+            }
+        }
+        if (this.fishType == AquaticFishType.TROPICAL_FISH && bucket.hasTagCompound()) {
+            if (bucket.getTagCompound().hasKey("BucketVariantTag", 99)) {
+                this.setTropicalFishVariant(bucket.getTagCompound().getInteger("BucketVariantTag"));
+            } else if (bucket.getTagCompound().hasKey("EntityTag", 10)
+                    && bucket.getTagCompound().getCompoundTag("EntityTag").hasKey("Variant", 99)) {
+                this.setTropicalFishVariant(bucket.getTagCompound().getCompoundTag("EntityTag")
+                    .getInteger("Variant"));
+            }
+        }
+    }
+
     @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
-        RetroEntityAttributes.setBaseValue(this, SharedMonsterAttributes.MAX_HEALTH, this.fishType.getHealth());
+        RetroEntityAttributes.setBaseValue(this, SharedMonsterAttributes.MAX_HEALTH,
+            this.fishType == null ? 3.0D : this.fishType.getHealth());
         RetroEntityAttributes.setBaseValue(this, SharedMonsterAttributes.MOVEMENT_SPEED, 1.0D);
     }
 
@@ -93,7 +157,7 @@ public class EntityAquaticFish extends EntityAnimal {
         ItemStack held = player.getHeldItem(hand);
         if (held.getItem() == Items.WATER_BUCKET && this.isEntityAlive()) {
             if (!this.world.isRemote) {
-                ItemStack bucket = ItemFishBucket.create(this.fishType);
+                ItemStack bucket = ItemFishBucket.create(this);
                 if (!player.capabilities.isCreativeMode) {
                     held.shrink(1);
                     if (held.isEmpty()) {
@@ -102,7 +166,8 @@ public class EntityAquaticFish extends EntityAnimal {
                         player.dropItem(bucket, false);
                     }
                 }
-                this.playSound(net.minecraft.init.SoundEvents.ITEM_BUCKET_FILL, 1.0F, 1.0F);
+                player.addStat(StatList.getObjectUseStats(Items.WATER_BUCKET));
+                this.playSound(ModSounds.aquatic("item.bucket.fill_fish"), 1.0F, 1.0F);
                 this.setDead();
             }
             return true;
@@ -270,17 +335,38 @@ public class EntityAquaticFish extends EntityAnimal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return null;
+        switch (this.fishType) {
+            case PUFFERFISH:
+                return ModSounds.aquatic("entity.puffer_fish.ambient");
+            case TROPICAL_FISH:
+                return ModSounds.aquatic("entity.tropical_fish.ambient");
+            case COD:
+                return ModSounds.aquatic("entity.cod.ambient");
+            case SALMON:
+            default:
+                return ModSounds.aquatic("entity.salmon.ambient");
+        }
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return net.minecraft.init.SoundEvents.ENTITY_GENERIC_HURT;
+        return ModSounds.aquatic(fishSoundName("hurt"));
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return net.minecraft.init.SoundEvents.ENTITY_GENERIC_DEATH;
+        return ModSounds.aquatic(fishSoundName("death"));
+    }
+
+    @Override
+    protected SoundEvent getSwimSound() {
+        return ModSounds.aquatic("entity.fish.swim");
+    }
+
+    private String fishSoundName(String action) {
+        String type = this.fishType == AquaticFishType.PUFFERFISH ? "puffer_fish"
+            : this.fishType.getId();
+        return "entity." + type + "." + action;
     }
 
     @Override
@@ -367,9 +453,12 @@ public class EntityAquaticFish extends EntityAnimal {
                             this.puffCooldown = 20;
                         }
                         if (this.getPuffState() == 2 && this.ticksExisted % 20 == 0) {
-                            target.attackEntityFrom(DamageSource.causeMobDamage(this), 1.0F);
-                            target.addPotionEffect(new net.minecraft.potion.PotionEffect(
-                                net.minecraft.init.MobEffects.POISON, 60, 0));
+                            if (target.attackEntityFrom(DamageSource.causeMobDamage(this), 1.0F)) {
+                                target.addPotionEffect(new net.minecraft.potion.PotionEffect(
+                                    net.minecraft.init.MobEffects.POISON, 60, 0));
+                                this.playSound(ModSounds.aquatic("entity.puffer_fish.sting"),
+                                    1.0F, 0.9F + this.rand.nextFloat() * 0.2F);
+                            }
                         }
                     }
                 }
@@ -385,7 +474,15 @@ public class EntityAquaticFish extends EntityAnimal {
         }
 
         private void setPuffState(int state) {
-            this.dataManager.set(PUFF_STATE, Math.max(0, Math.min(2, state)));
+            int previous = this.getPuffState();
+            int updated = Math.max(0, Math.min(2, state));
+            this.dataManager.set(PUFF_STATE, updated);
+            if (!this.world.isRemote && previous != updated) {
+                String sound = updated > previous ? "entity.puffer_fish.blow_up"
+                    : "entity.puffer_fish.blow_out";
+                this.playSound(ModSounds.aquatic(sound), 1.0F,
+                    0.9F + this.rand.nextFloat() * 0.2F);
+            }
         }
 
         @Override

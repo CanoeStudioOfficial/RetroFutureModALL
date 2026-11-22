@@ -1,6 +1,7 @@
 package com.canoestudio.retrofutureupdateaquatic.block;
 
 import com.canoestudio.retrofutureupdateaquatic.entity.EntityTurtle;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import java.util.Random;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
@@ -75,7 +76,7 @@ public class BlockTurtleEgg extends Block {
         if (state.getBlock() != this) {
             return;
         }
-        world.playSound(null, pos, net.minecraft.init.SoundEvents.BLOCK_STONE_BREAK, SoundCategory.BLOCKS,
+        world.playSound(null, pos, ModSounds.aquatic("entity.turtle.egg_break"), SoundCategory.BLOCKS,
             0.7F, 0.9F + world.rand.nextFloat() * 0.2F);
         if (world instanceof WorldServer) {
             ((WorldServer)world).spawnParticle(EnumParticleTypes.EXPLOSION_NORMAL,
@@ -104,7 +105,7 @@ public class BlockTurtleEgg extends Block {
     private void crackOrHatch(World world, BlockPos pos, IBlockState state) {
         int hatch = state.getValue(HATCH);
         if (hatch < 2) {
-            world.playSound(null, pos, net.minecraft.init.SoundEvents.BLOCK_STONE_HIT, SoundCategory.BLOCKS,
+            world.playSound(null, pos, ModSounds.aquatic("entity.turtle.egg_crack"), SoundCategory.BLOCKS,
                 0.7F, 0.9F + world.rand.nextFloat() * 0.2F);
             world.setBlockState(pos, state.withProperty(HATCH, hatch + 1), 3);
             return;
@@ -112,6 +113,8 @@ public class BlockTurtleEgg extends Block {
 
         world.playEvent(Constants.WorldEvents.BREAK_BLOCK_EFFECTS, pos, Block.getStateId(state));
         int eggs = state.getValue(EGGS);
+        world.playSound(null, pos, ModSounds.aquatic("entity.turtle.egg_hatch"),
+            SoundCategory.BLOCKS, 0.7F, 0.9F + world.rand.nextFloat() * 0.2F);
         for (int i = 0; i < eggs; i++) {
             EntityTurtle turtle = new EntityTurtle(world);
             turtle.setGrowingAge(-24000);

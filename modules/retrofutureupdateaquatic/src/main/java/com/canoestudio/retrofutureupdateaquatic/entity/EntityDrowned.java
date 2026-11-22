@@ -1,6 +1,7 @@
 package com.canoestudio.retrofutureupdateaquatic.entity;
 
 import com.canoestudio.retrofutureupdateaquatic.item.ModItems;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofuturemccore.api.entity.RetroEntityAttributes;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import net.minecraft.entity.EntityLivingBase;
@@ -107,7 +108,8 @@ public class EntityDrowned extends EntityZombie {
         double horizontal = MathHelper.sqrt(dx * dx + dz * dz);
         trident.shoot(dx, dy + horizontal * 0.2D, dz, 1.6F, 6.0F + this.world.getDifficulty().getId() * 2.0F);
         this.world.spawnEntity(trident);
-        this.world.playSound(null, this.posX, this.posY, this.posZ, SoundEvents.ENTITY_ARROW_SHOOT,
+        this.world.playSound(null, this.posX, this.posY, this.posZ,
+            ModSounds.aquatic("entity.drowned.shoot"),
             SoundCategory.HOSTILE, 1.0F, 0.8F + this.rand.nextFloat() * 0.4F);
         this.tridentAttackCooldown = 60 + this.rand.nextInt(30);
     }
@@ -126,17 +128,25 @@ public class EntityDrowned extends EntityZombie {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return net.minecraft.init.SoundEvents.ENTITY_ZOMBIE_AMBIENT;
+        return ModSounds.aquatic(FluidloggedSupport.isEntityInWater(this)
+            ? "entity.drowned.ambient_water" : "entity.drowned.ambient");
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return net.minecraft.init.SoundEvents.ENTITY_ZOMBIE_HURT;
+        return ModSounds.aquatic(FluidloggedSupport.isEntityInWater(this)
+            ? "entity.drowned.hurt_water" : "entity.drowned.hurt");
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return net.minecraft.init.SoundEvents.ENTITY_ZOMBIE_DEATH;
+        return ModSounds.aquatic(FluidloggedSupport.isEntityInWater(this)
+            ? "entity.drowned.death_water" : "entity.drowned.death");
+    }
+
+    @Override
+    protected SoundEvent getSwimSound() {
+        return ModSounds.aquatic("entity.drowned.swim");
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.canoestudio.retrofutureupdateaquatic.item;
 
 import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,7 +18,8 @@ public class ItemTurtleHelmet extends ItemArmor {
 
     public static final ArmorMaterial TURTLE_MATERIAL = EnumHelper.addArmorMaterial(
         RetroFutureUpdateAquatic.ID + ":turtle", RetroFutureUpdateAquatic.ID + ":turtle",
-        25, new int[] {2, 5, 6, 2}, 9, SoundEvents.ITEM_ARMOR_EQUIP_GENERIC, 0.0F);
+        25, new int[] {2, 5, 6, 2}, 9,
+        ModSounds.aquatic("item.armor.equip_turtle"), 0.0F);
 
     public ItemTurtleHelmet() {
         super(TURTLE_MATERIAL, 0, EntityEquipmentSlot.HEAD);

@@ -2,6 +2,7 @@ package com.canoestudio.retrofutureupdateaquatic.item;
 
 import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
 import com.canoestudio.retrofutureupdateaquatic.enchantment.ModEnchantments;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofutureupdateaquatic.entity.EntityThrownTrident;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
 import net.minecraft.enchantment.Enchantment;
@@ -98,8 +99,10 @@ public class ItemTrident extends Item {
             }
         }
 
-        worldIn.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.ENTITY_ARROW_SHOOT,
-            SoundCategory.PLAYERS, 1.0F, 1.0F);
+        if (riptide <= 0) {
+            worldIn.playSound(null, player.posX, player.posY, player.posZ,
+                ModSounds.aquatic("item.trident.throw"), SoundCategory.PLAYERS, 1.0F, 1.0F);
+        }
         player.addStat(StatList.getObjectUseStats(this));
     }
 
@@ -188,7 +191,11 @@ public class ItemTrident extends Item {
         if (!world.isRemote) {
             stack.damageItem(1, player);
         }
-        world.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.ENTITY_PLAYER_SPLASH,
-            SoundCategory.PLAYERS, 1.0F, 1.0F + level * 0.1F);
+        world.playSound(null, player.posX, player.posY, player.posZ,
+            ModSounds.aquatic("item.trident.riptide_" + level), SoundCategory.PLAYERS,
+            1.0F, 1.0F);
+        world.playSound(null, player.posX, player.posY, player.posZ,
+            ModSounds.aquatic("entity.player.splash.high_speed"), SoundCategory.PLAYERS,
+            1.0F, 1.0F + level * 0.1F);
     }
 }

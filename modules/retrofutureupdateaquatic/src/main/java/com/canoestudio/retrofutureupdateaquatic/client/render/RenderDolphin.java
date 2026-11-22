@@ -14,6 +14,7 @@ public class RenderDolphin extends RenderLiving<EntityDolphin> {
 
     public RenderDolphin(RenderManager renderManager) {
         super(renderManager, new ModelDolphin(), 0.6F);
+        this.addLayer(new LayerDolphinHeldItem(this));
     }
 
     @Override

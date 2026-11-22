@@ -2,6 +2,7 @@ package com.canoestudio.retrofutureupdateaquatic.block;
 
 import java.util.List;
 import com.canoestudio.retrofuturemccore.api.fluid.FluidloggedSupport;
+import com.canoestudio.retrofutureupdateaquatic.sounds.ModSounds;
 import com.canoestudio.retrofutureupdateaquatic.potion.ModPotions;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -12,27 +13,39 @@ import net.minecraft.init.Blocks;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.ITickable;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 
 public class TileEntityConduit extends TileEntity implements ITickable {
 
     private int activeFrameBlocks;
+    private long nextShortSound;
+    private long tickCount;
 
     @Override
     public void update() {
-        if (this.world == null || this.world.isRemote || this.world.getTotalWorldTime() % 40L != 0L) {
+        if (this.world == null) {
+            return;
+        }
+        this.tickCount++;
+        if (this.tickCount % 40L != 0L) {
             return;
         }
 
-        if (!isSubmerged()) {
-            this.activeFrameBlocks = 0;
+        refreshFrameBlocks(!this.world.isRemote);
+        if (this.world.isRemote || this.activeFrameBlocks < 16) {
             return;
         }
 
-        this.activeFrameBlocks = countFrameBlocks();
-        if (this.activeFrameBlocks < 16) {
-            return;
+        long time = this.world.getTotalWorldTime();
+        if (time % 80L == 0L) {
+            playSound("block.conduit.ambient");
+        }
+        if (time > this.nextShortSound) {
+            this.nextShortSound = time + 60L + this.world.rand.nextInt(40);
+            playSound("block.conduit.ambient_short");
         }
 
         int radius = Math.max(16, this.activeFrameBlocks / 7 * 16);
@@ -52,6 +65,49 @@ public class TileEntityConduit extends TileEntity implements ITickable {
 
     public boolean isActive() {
         return this.activeFrameBlocks >= 16;
+    }
+
+    public long getTickCount() {
+        return this.world == null ? this.tickCount : this.world.getTotalWorldTime();
+    }
+
+    public float getActiveRotation(float partialTicks) {
+        float speed = this.isActive() ? 0.02F : 0.01F;
+        return (this.getTickCount() + partialTicks) * speed;
+    }
+
+    public boolean isEyeOpen() {
+        if (!this.isActive() || this.world == null) {
+            return false;
+        }
+        AxisAlignedBB box = new AxisAlignedBB(this.pos).grow(8.0D);
+        for (EntityLivingBase entity : this.world.getEntitiesWithinAABB(EntityLivingBase.class, box)) {
+            if (entity instanceof IMob && entity.isEntityAlive()
+                    && (FluidloggedSupport.isEntityInWater(entity) || entity.isWet())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void checkFrameBlocks() {
+        if (this.world != null) {
+            refreshFrameBlocks(!this.world.isRemote);
+        }
+    }
+
+    private void refreshFrameBlocks(boolean playTransition) {
+        int count = isSubmerged() ? countFrameBlocks() : 0;
+        boolean wasActive = this.isActive();
+        this.activeFrameBlocks = count;
+        boolean active = this.isActive();
+        if (wasActive != active && playTransition) {
+            playSound(active ? "block.conduit.activate" : "block.conduit.deactivate");
+        }
+        if (wasActive != active) {
+            IBlockState state = this.world.getBlockState(this.pos);
+            this.world.notifyBlockUpdate(this.pos, state, state, 3);
+        }
     }
 
     private boolean isSubmerged() {
@@ -120,8 +176,17 @@ public class TileEntityConduit extends TileEntity implements ITickable {
             }
         }
         if (closest != null) {
-            closest.attackEntityFrom(DamageSource.MAGIC, 4.0F);
+            if (closest.attackEntityFrom(DamageSource.MAGIC, 4.0F)) {
+                this.world.playSound(null, closest.posX, closest.posY, closest.posZ,
+                    ModSounds.aquatic("block.conduit.attack_target"), SoundCategory.BLOCKS,
+                    1.0F, 1.0F);
+            }
         }
+    }
+
+    private void playSound(String name) {
+        SoundEvent sound = ModSounds.aquatic(name);
+        this.world.playSound(null, this.pos, sound, SoundCategory.BLOCKS, 1.0F, 1.0F);
     }
 
 }

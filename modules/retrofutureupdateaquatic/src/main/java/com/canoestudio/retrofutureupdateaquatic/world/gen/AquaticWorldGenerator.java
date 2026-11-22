@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import net.minecraft.block.Block;
+import net.minecraft.block.state.BlockFaceShape;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
@@ -65,6 +67,7 @@ public class AquaticWorldGenerator implements IWorldGenerator {
         generateWarmOcean(random, chunkX, chunkZ, world);
         frozenOceanGenerator.generate(random, chunkX, chunkZ, world, chunkGenerator, chunkProvider);
         generateKelpForest(random, chunkX, chunkZ, world);
+        generateUnderwaterMagma(random, chunkX, chunkZ, world);
 
         // Same four WorldGenOceanPatch registrations as OE.
         generatePatch(random, chunkX, chunkZ, world, ModBlocks.SEAGRASS.getDefaultState(),
@@ -175,6 +178,73 @@ public class AquaticWorldGenerator implements IWorldGenerator {
                 }
             }
         }
+    }
+
+    /** Places enclosed seafloor magma pockets that form downward bubble columns. */
+    private void generateUnderwaterMagma(Random random, int chunkX, int chunkZ, World world) {
+        if (!contains(oceanBiomes, biomeAtChunkOrigin(world, chunkX, chunkZ))) {
+            return;
+        }
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int surfaceY = Math.min(255, world.getSeaLevel() + 1);
+        int attempts = 44 + random.nextInt(9);
+        for (int attempt = 0; attempt < attempts; attempt++) {
+            int x = chunkX * 16 + random.nextInt(16);
+            int z = chunkZ * 16 + random.nextInt(16);
+            int y = 1 + random.nextInt(Math.max(1, surfaceY - 2));
+            if (y > surfaceY - 2 || !FluidloggedSupport.isWater(world, new BlockPos(x, y, z))) {
+                continue;
+            }
+
+            int floorY = y;
+            for (int scan = 1; scan < 5
+                    && FluidloggedSupport.isWater(world, new BlockPos(x, floorY, z)); scan++) {
+                floorY--;
+            }
+            if (FluidloggedSupport.isWater(world, new BlockPos(x, floorY, z)) || floorY <= 0) {
+                continue;
+            }
+
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        if (random.nextFloat() >= 0.5F) {
+                            continue;
+                        }
+                        int targetX = x + dx;
+                        int targetY = floorY + dy;
+                        int targetZ = z + dz;
+                        if ((targetX >> 4) != chunkX || (targetZ >> 4) != chunkZ
+                                || targetY <= 0 || targetY >= 255
+                                || !isEnclosedMagmaPlacement(world, targetX, targetY, targetZ)) {
+                            continue;
+                        }
+                        pos.setPos(targetX, targetY, targetZ);
+                        world.setBlockState(pos, Blocks.MAGMA.getDefaultState(), 16 | 2);
+                        com.canoestudio.retrofutureupdateaquatic.block.BlockBubbleColumn
+                            .refreshFromChange(world, pos);
+                    }
+                }
+            }
+        }
+    }
+
+    private boolean isEnclosedMagmaPlacement(World world, int x, int y, int z) {
+        BlockPos target = new BlockPos(x, y, z);
+        IBlockState state = world.getBlockState(target);
+        if (FluidloggedSupport.isWater(world, target) || state.getBlock().isAir(state, world, target)) {
+            return false;
+        }
+        for (EnumFacing face : EnumFacing.HORIZONTALS) {
+            BlockPos neighbor = target.offset(face);
+            if (world.getBlockState(neighbor).getBlockFaceShape(world, neighbor, face.getOpposite())
+                    != BlockFaceShape.SOLID) {
+                return false;
+            }
+        }
+        BlockPos below = target.down();
+        return world.getBlockState(below).getBlockFaceShape(world, below, EnumFacing.UP)
+            == BlockFaceShape.SOLID;
     }
 
     private void growKelpStalk(World world, Random random, BlockPos pos) {

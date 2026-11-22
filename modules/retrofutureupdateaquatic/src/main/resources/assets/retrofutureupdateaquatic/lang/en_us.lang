@@ -9,6 +9,7 @@ entity.retrofutureupdateaquatic.drowned.name=Drowned
 
 tile.retrofutureupdateaquatic.seagrass.name=Seagrass
 tile.retrofutureupdateaquatic.kelp.name=Kelp
+tile.retrofutureupdateaquatic.bubble_column.name=Bubble Column
 tile.retrofutureupdateaquatic.sea_pickle.name=Sea Pickle
 tile.retrofutureupdateaquatic.blue_ice.name=Blue Ice
 tile.retrofutureupdateaquatic.conduit.name=Conduit
@@ -141,3 +142,4 @@ subtitles.retrofutureupdateaquatic.entity.phantom.death=Phantom dies
 subtitles.retrofutureupdateaquatic.entity.phantom.flap=Phantom flaps
 subtitles.retrofutureupdateaquatic.entity.phantom.hurt=Phantom hurts
 subtitles.retrofutureupdateaquatic.entity.phantom.swoop=Phantom swoops
+subtitles.retrofutureupdateaquatic.item.bone_meal.use=Bone meal is used
