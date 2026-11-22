@@ -8,7 +8,10 @@ public final class RetroCorePlugin implements IFMLLoadingPlugin {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[] {RetroPlayerTransformer.class.getName()};
+        return new String[] {
+                RetroPlayerTransformer.class.getName(),
+                RetroWaterloggedTransformer.class.getName()
+        };
     }
 
     @Override

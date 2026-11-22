@@ -4,8 +4,10 @@ import com.canoestudio.retrofuturemccore.internal.component.RetroComponentEventH
 import com.canoestudio.retrofuturemccore.internal.component.RetroEntityComponentsCapability;
 import com.canoestudio.retrofuturemccore.internal.event.RetroEventBridge;
 import com.canoestudio.retrofuturemccore.api.fluid.RetroFluidCompat;
+import com.canoestudio.retrofuturemccore.api.fluid.WaterloggedBlockApi;
 import com.canoestudio.retrofuturemccore.internal.gameevent.GameEventWorldCleanupHandler;
 import com.canoestudio.retrofuturemccore.internal.fluid.WaterloggedPlantFluidFallbackHandler;
+import com.canoestudio.retrofuturemccore.internal.fluid.RetroFluidloggedData;
 import com.canoestudio.retrofuturemccore.internal.item.RetroItemUseEventHandler;
 import com.canoestudio.retrofuturemccore.RetroFutureMCCore;
 import com.canoestudio.retrofuturemccore.network.RetroFutureCoreNetwork;
@@ -19,6 +21,8 @@ public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
         RetroFluidCompat.init();
+        MinecraftForge.EVENT_BUS.register(WaterloggedBlockApi.class);
+        MinecraftForge.EVENT_BUS.register(RetroFluidloggedData.class);
         RetroEntityComponentsCapability.register();
         RetroFutureCoreNetwork.registerMessages();
         MinecraftForge.EVENT_BUS.register(new RetroComponentEventHandler());
@@ -32,6 +36,7 @@ public class CommonProxy {
     }
 
     public void postInit(FMLPostInitializationEvent event) {
+        WaterloggedBlockApi.initializeUniversalStateMappings();
         RetroTagJsonLoader.loadAllActiveModTags();
     }
 

@@ -27,6 +27,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.client.model.pipeline.UnpackedBakedQuad;
 import net.minecraftforge.common.property.IExtendedBlockState;
+import net.minecraftforge.common.property.IUnlistedProperty;
 
 /** Water volume model adapted to RetroFuture's shared water properties. */
 public final class WaterloggedPlantBakedModel implements IBakedModel {
@@ -55,7 +56,7 @@ public final class WaterloggedPlantBakedModel implements IBakedModel {
             }
             return getWaterQuads(state).get(side);
         }
-        if (layer == null || layer == BlockRenderLayer.CUTOUT) {
+        if (layer == null || layer != BlockRenderLayer.TRANSLUCENT) {
             return plantModel.getQuads(state, side, rand);
         }
         return Collections.emptyList();
@@ -129,7 +130,7 @@ public final class WaterloggedPlantBakedModel implements IBakedModel {
     }
 
     private static float getHeight(IBlockState state,
-            net.minecraftforge.common.property.IUnlistedProperty<Float> property, float fallback) {
+            IUnlistedProperty<Float> property, float fallback) {
         if (state instanceof IExtendedBlockState) {
             Float value = ((IExtendedBlockState) state).getValue(property);
             if (value != null) {

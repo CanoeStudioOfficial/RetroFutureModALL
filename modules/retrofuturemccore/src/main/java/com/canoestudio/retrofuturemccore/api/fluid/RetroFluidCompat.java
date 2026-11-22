@@ -2,6 +2,7 @@ package com.canoestudio.retrofuturemccore.api.fluid;
 
 import com.canoestudio.retrofuturemccore.RetroFutureMCCore;
 import java.lang.reflect.Method;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.state.IBlockState;
@@ -12,6 +13,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.Loader;
+import com.canoestudio.retrofuturemccore.internal.fluid.RetroFluidloggedData;
 
 public final class RetroFluidCompat {
 
@@ -86,18 +88,21 @@ public final class RetroFluidCompat {
     }
 
     public static RetroFluidState getFluidState(IBlockAccess world, BlockPos pos, IBlockState state) {
+        Fluid storedFluid = RetroFluidloggedData.get(world, pos);
+        if (storedFluid != null) {
+            return RetroFluidState.ofNative(false, false,
+                    WaterloggedBlockApi.getFluidState(world, pos), null);
+        }
+        if (WaterloggedBlockApi.isWaterlogged(state)
+                || WaterloggedBlockApi.containsWater(state)) {
+            return RetroFluidState.ofWater(Blocks.WATER.getDefaultState());
+        }
         if (isFluidloggedAvailable()) {
             return queryFluidloggedState(world, pos, state);
         }
 
         if (isWaterBlock(state)) {
             return RetroFluidState.ofWater(state);
-        }
-
-        if (state.getBlock() instanceof RetroWaterloggedBlock) {
-            if (((RetroWaterloggedBlock) state.getBlock()).isWaterloggedState(state)) {
-                return RetroFluidState.ofWater(Blocks.WATER.getDefaultState());
-            }
         }
 
         if (state.getMaterial() == Material.WATER) {
@@ -117,14 +122,24 @@ public final class RetroFluidCompat {
             return setFluidloggedState(world, pos, here, fluidState, flags);
         }
 
-        if (fluidState.isEmpty()) {
-            return false;
-        }
-
         IBlockState current = world.getBlockState(pos);
-        IBlockState waterlogged = WaterloggedPlantFluid.withWaterlogged(current, fluidState.isWater());
+        if (fluidState.isEmpty()) {
+            IBlockState dry = WaterloggedPlantFluid.withWaterlogged(current, false);
+            if (dry == null) {
+                return false;
+            }
+            world.setBlockState(pos, dry, flags);
+            RetroFluidloggedData.set(world, pos, null);
+            return true;
+        }
+        IBlockState waterlogged = WaterloggedPlantFluid.withWaterlogged(current, true);
         if (waterlogged != null) {
-            world.setBlockState(pos, waterlogged, flags);
+            if (!world.setBlockState(pos, waterlogged, flags)) {
+                return false;
+            }
+            Fluid contained = WaterloggedBlockApi.getFluidForBlock(fluidState.getState().getBlock());
+            RetroFluidloggedData.set(world, pos,
+                    contained == FluidRegistry.WATER ? null : contained, 0);
             return true;
         }
         return false;
@@ -185,8 +200,9 @@ public final class RetroFluidCompat {
             return;
         }
 
-        world.setBlockState(pos, WaterloggedPlantFluid.isWaterlogged(replacedState)
+        world.setBlockState(pos, WaterloggedBlockApi.isWaterlogged(replacedState)
             ? Blocks.WATER.getDefaultState() : Blocks.AIR.getDefaultState(), flags);
+        RetroFluidloggedData.set(world, pos, null);
     }
 
     public static IBlockState restoredFluidState(IBlockState replacedState, RetroFluidState fluidState) {
@@ -246,7 +262,7 @@ public final class RetroFluidCompat {
         private BlockStateTick() {
         }
 
-        private static void schedule(World world, BlockPos pos, net.minecraft.block.Block block) {
+        private static void schedule(World world, BlockPos pos, Block block) {
             world.scheduleUpdate(pos, block, block.tickRate(world));
         }
     }
