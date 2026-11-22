@@ -38,6 +38,10 @@ public final class RetroFluidloggedData {
     private RetroFluidloggedData() {
     }
 
+    public static World resolveWorld(IBlockAccess access) {
+        return access instanceof World ? (World) access : null;
+    }
+
     @Nullable
     public static Fluid get(IBlockAccess access, BlockPos pos) {
         if (access == null || pos == null) {

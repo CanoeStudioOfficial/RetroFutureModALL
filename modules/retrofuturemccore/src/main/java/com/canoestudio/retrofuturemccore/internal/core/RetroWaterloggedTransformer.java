@@ -1,37 +1,36 @@
 package com.canoestudio.retrofuturemccore.internal.core;
 
 import net.minecraft.launchwrapper.IClassTransformer;
+import com.canoestudio.retrofuturemccore.api.fluid.RetroFluidCompat;
+import com.canoestudio.retrofuturemccore.client.RetroWaterloggedClientHooks;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
-import org.objectweb.asm.tree.AbstractInsnNode;
-import org.objectweb.asm.tree.ClassNode;
-import org.objectweb.asm.tree.FrameNode;
-import org.objectweb.asm.tree.InsnList;
-import org.objectweb.asm.tree.InsnNode;
-import org.objectweb.asm.tree.JumpInsnNode;
-import org.objectweb.asm.tree.LabelNode;
-import org.objectweb.asm.tree.MethodInsnNode;
-import org.objectweb.asm.tree.MethodNode;
-import org.objectweb.asm.tree.VarInsnNode;
+import org.objectweb.asm.tree.*;
 
-/** Injects the original Farmer's Future Delight waterlogging entry points. */
 public final class RetroWaterloggedTransformer implements IClassTransformer {
+    private static final Logger LOGGER = LogManager.getLogger("RetroFuture ASM");
     private static final String BLOCK = "net/minecraft/block/Block";
     private static final String BLOCK_FENCE = "net/minecraft/block/BlockFence";
-    private static final String BLOCK_STATE_CONTAINER = "net/minecraft/block/state/BlockStateContainer";
-    private static final String STATE_MAPPER = "net/minecraft/client/renderer/block/statemap/StateMapperBase";
     private static final String ITEM_BLOCK = "net/minecraft/item/ItemBlock";
-    private static final String LIQUID = "net/minecraft/block/BlockLiquid";
+    private static final String ITEM_SHEARS = "net/minecraft/item/ItemShears";
+    private static final String BLOCK_FARMLAND = "net/minecraft/block/BlockFarmland";
+    private static final String WORLD_SERVER = "net/minecraft/world/WorldServer";
+    private static final String BLOCK_STATE_CONTAINER = "net/minecraft/block/state/BlockStateContainer";
+    private static final String STATE_MAPPER_BASE = "net/minecraft/client/renderer/block/statemap/StateMapperBase";
     private static final String DYNAMIC_LIQUID = "net/minecraft/block/BlockDynamicLiquid";
+    private static final String LIQUID = "net/minecraft/block/BlockLiquid";
     private static final String WORLD = "net/minecraft/world/World";
-    private static final String DISPATCHER = "net/minecraft/client/renderer/BlockRendererDispatcher";
-    private static final String HOOKS = Type.getInternalName(RetroWaterloggedHooks.class);
-    private static final String CLIENT_HOOKS = "com/canoestudio/retrofuturemccore/client/RetroWaterloggedClientHooks";
-    private static final String STATE = "Lnet/minecraft/block/state/IBlockState;";
-    private static final String POS = "Lnet/minecraft/util/math/BlockPos;";
-    private static final String WORLD_DESC = "Lnet/minecraft/world/World;";
+    private static final String BLOCK_RENDERER_DISPATCHER = "net/minecraft/client/renderer/BlockRendererDispatcher";
+    private static final String FORGE_BLOCK_FLUID_BASE = "net/minecraftforge/fluids/BlockFluidBase";
+    private static final String FORGE_BLOCK_FLUID_CLASSIC = "net/minecraftforge/fluids/BlockFluidClassic";
+    private static final String FLUIDLOGGED_FLUID_STATE = "git/jbredwards/fluidlogged_api/api/util/FluidState";
+    private static final String GAMEPLAY_HOOKS = Type.getInternalName(RetroWaterloggedHooks.class);
+    private static final String HOOKS = GAMEPLAY_HOOKS;
+    private static final String CLIENT_HOOKS = Type.getInternalName(RetroWaterloggedClientHooks.class);
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
@@ -39,471 +38,527 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
             return null;
         }
         String target = transformedName == null ? name : transformedName;
-        target = target == null ? null : target.replace('.', '/');
-        if (BLOCK_STATE_CONTAINER.equals(target)) {
-            return transformBlockStateContainer(basicClass);
+        if (target == null) {
+            return basicClass;
         }
-        if (BLOCK.equals(target)) {
-            return transformBlock(basicClass);
-        }
-        if (BLOCK_FENCE.equals(target)) {
-            return transformBlockFence(basicClass);
-        }
-        if (STATE_MAPPER.equals(target)) {
-            return transformStateMapper(basicClass);
-        }
-        if (ITEM_BLOCK.equals(target)) {
-            return transformItemBlock(basicClass);
-        }
-        if (LIQUID.equals(target)) {
-            return transformLiquid(basicClass);
-        }
-        if (DYNAMIC_LIQUID.equals(target)) {
-            return transformDynamicLiquid(basicClass);
-        }
-        if (WORLD.equals(target)) {
-            return transformWorld(basicClass);
-        }
-        if (DISPATCHER.equals(target)) {
-            return transformDispatcher(basicClass);
-        }
+        target = target.replace('.', '/');
+        if (BLOCK.equals(target)) return transformBlock(basicClass);
+        if (BLOCK_FENCE.equals(target)) return transformBlockFence(basicClass);
+        if (ITEM_BLOCK.equals(target)) return transformItemBlock(basicClass);
+        if (ITEM_SHEARS.equals(target)) return transformItemShears(basicClass);
+        if (BLOCK_STATE_CONTAINER.equals(target)) return transformBlockStateContainer(basicClass);
+        if (STATE_MAPPER_BASE.equals(target)) return transformStateMapperBase(basicClass);
+        if (DYNAMIC_LIQUID.equals(target)) return transformDynamicLiquid(basicClass);
+        if (LIQUID.equals(target)) return transformLiquid(basicClass);
+        if (FORGE_BLOCK_FLUID_BASE.equals(target)) return transformForgeBlockFluidBase(basicClass);
+        if (FORGE_BLOCK_FLUID_CLASSIC.equals(target)) return transformForgeBlockFluidClassic(basicClass);
+        if (FLUIDLOGGED_FLUID_STATE.equals(target)) return transformFluidloggedFluidState(basicClass);
+        if (BLOCK_FARMLAND.equals(target)) return transformFarmland(basicClass);
+        if (WORLD.equals(target)) return transformWorld(basicClass);
+        if (WORLD_SERVER.equals(target)) return transformWorldServer(basicClass);
+        if (BLOCK_RENDERER_DISPATCHER.equals(target)) return transformBlockRendererDispatcher(basicClass);
         return basicClass;
     }
 
-    private static byte[] transformBlockStateContainer(byte[] bytes) {
-        ClassNode node = read(bytes);
-        MethodNode constructor = find(node, "<init>",
-                "(Lnet/minecraft/block/Block;[Lnet/minecraft/block/properties/IProperty;"
-                        + "Lcom/google/common/collect/ImmutableMap;)V");
-        if (constructor == null || alreadyHooked(constructor, HOOKS, "appendUniversalWaterloggedProperty")) {
-            return bytes;
-        }
-        InsnList hook = new InsnList();
-        hook.add(new VarInsnNode(Opcodes.ALOAD, 1));
-        hook.add(new VarInsnNode(Opcodes.ALOAD, 2));
-        hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS,
-                "appendUniversalWaterloggedProperty",
-                "(Lnet/minecraft/block/Block;[Lnet/minecraft/block/properties/IProperty;)"
-                        + "[Lnet/minecraft/block/properties/IProperty;", false));
-        hook.add(new VarInsnNode(Opcodes.ASTORE, 2));
-        constructor.instructions.insert(hook);
-        return write(node);
-    }
-
-    private static byte[] transformBlock(byte[] bytes) {
-        ClassNode node = read(bytes);
-        boolean changed = false;
-        MethodNode metadata = find(node, "getMetaFromState",
-                "(Lnet/minecraft/block/state/IBlockState;)I");
-        if (metadata != null && !alreadyHooked(metadata, HOOKS,
-                "hasOnlyUniversalWaterloggedProperty")) {
-            LabelNode original = new LabelNode();
-            metadata.instructions.insert(list(
-                    new VarInsnNode(Opcodes.ALOAD, 1),
-                    call(HOOKS, "hasOnlyUniversalWaterloggedProperty",
-                            "(Lnet/minecraft/block/state/IBlockState;)Z"),
-                    new JumpInsnNode(Opcodes.IFEQ, original),
-                    new InsnNode(Opcodes.ICONST_0),
-                    new InsnNode(Opcodes.IRETURN), original));
-            changed = true;
-        }
-        MethodNode replaceable = find(node, "isReplaceable",
-                "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z");
-        if (replaceable != null && !alreadyHooked(replaceable, HOOKS,
-                "blockReplacementMaterial")) {
-            for (AbstractInsnNode instruction : replaceable.instructions.toArray()) {
+    private static byte[] transformBlockFence(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode connect = findMethod(node, "canConnectTo", "func_176524_e",
+                    "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/util/EnumFacing;)Z");
+            int materials = 0;
+            for (AbstractInsnNode instruction = connect.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
                 if (!(instruction instanceof MethodInsnNode)) {
                     continue;
                 }
                 MethodInsnNode call = (MethodInsnNode) instruction;
                 if ("net/minecraft/block/state/IBlockState".equals(call.owner)
-                        && ("getMaterial".equals(call.name)
-                        || "func_185904_a".equals(call.name))
+                        && ("getMaterial".equals(call.name) || "func_185904_a".equals(call.name))
                         && "()Lnet/minecraft/block/material/Material;".equals(call.desc)) {
                     call.setOpcode(Opcodes.INVOKESTATIC);
-                    call.owner = HOOKS;
+                    call.owner = GAMEPLAY_HOOKS;
                     call.name = "blockReplacementMaterial";
                     call.desc = "(Lnet/minecraft/block/state/IBlockState;)"
                             + "Lnet/minecraft/block/material/Material;";
                     call.itf = false;
-                    changed = true;
+                    materials++;
                 }
             }
+            require(materials == 1, "Expected one fence connection material, patched " + materials);
+            LOGGER.info("Preserved fence connections across waterlogged states");
+            return write(node);
         }
-        MethodNode added = find(node, "onBlockAdded",
-                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/block/state/IBlockState;)V");
-        if (added != null && !alreadyHooked(added, HOOKS,
-                "onUniversalWaterloggedBlockAdded")) {
-            for (AbstractInsnNode instruction : added.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.RETURN) {
-                    added.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 0),
-                            new VarInsnNode(Opcodes.ALOAD, 1),
-                            new VarInsnNode(Opcodes.ALOAD, 2),
-                            call(HOOKS, "onUniversalWaterloggedBlockAdded",
-                                    "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;"
-                                            + "Lnet/minecraft/util/math/BlockPos;)V")));
-                    changed = true;
-                }
-            }
-        }
-        MethodNode tick = find(node, "updateTick",
-                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/block/state/IBlockState;Ljava/util/Random;)V");
-        if (tick != null && !alreadyHooked(tick, HOOKS,
-                "updateUniversalWaterloggedTick")) {
-            for (AbstractInsnNode instruction : tick.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.RETURN) {
-                    tick.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 1),
-                            new VarInsnNode(Opcodes.ALOAD, 2),
-                            new VarInsnNode(Opcodes.ALOAD, 3),
-                            call(HOOKS, "updateUniversalWaterloggedTick",
-                                    "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                                            + "Lnet/minecraft/block/state/IBlockState;)V")));
-                    changed = true;
-                }
-            }
-        }
-        MethodNode stateId = find(node, "getStateId", "(Lnet/minecraft/block/state/IBlockState;)I");
-        if (stateId != null && !alreadyHooked(stateId, HOOKS, "encodeUniversalWaterloggedStateId")) {
-            for (AbstractInsnNode instruction : stateId.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.IRETURN) {
-                    stateId.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 0),
-                            call(HOOKS, "encodeUniversalWaterloggedStateId",
-                                    "(ILnet/minecraft/block/state/IBlockState;)I")));
-                    changed = true;
-                }
-            }
-        }
-        MethodNode stateById = find(node, "getStateById", "(I)Lnet/minecraft/block/state/IBlockState;");
-        if (stateById != null && !alreadyHooked(stateById, HOOKS, "decodeUniversalWaterloggedStateId")) {
-            for (AbstractInsnNode instruction : stateById.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.ARETURN) {
-                    stateById.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ILOAD, 0),
-                            call(HOOKS, "decodeUniversalWaterloggedStateId",
-                                    "(Lnet/minecraft/block/state/IBlockState;I)"
-                                            + "Lnet/minecraft/block/state/IBlockState;")));
-                    changed = true;
-                }
-            }
-        }
-        MethodNode render = find(node, "canRenderInLayer",
-                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/BlockRenderLayer;)Z");
-        if (render != null && !alreadyHooked(render, CLIENT_HOOKS, "canRenderWaterloggedLayer")) {
-            for (AbstractInsnNode instruction : render.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.IRETURN) {
-                    render.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 1), new VarInsnNode(Opcodes.ALOAD, 2),
-                            call(CLIENT_HOOKS, "canRenderWaterloggedLayer",
-                                    "(ZLnet/minecraft/block/state/IBlockState;"
-                                            + "Lnet/minecraft/util/BlockRenderLayer;)Z")));
-                    changed = true;
-                }
-            }
-        }
-        MethodNode removed = find(node, "removedByPlayer",
-                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;"
-                        + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/player/EntityPlayer;Z)Z");
-        if (removed != null && !alreadyHooked(removed, HOOKS, "removeWaterloggedBlockByPlayer")) {
-            LabelNode original = new LabelNode();
-            removed.instructions.insert(list(
-                    new VarInsnNode(Opcodes.ALOAD, 2), new VarInsnNode(Opcodes.ALOAD, 3),
-                    call(HOOKS, "isWaterlogged", "(Lnet/minecraft/world/IBlockAccess;"
-                            + "Lnet/minecraft/util/math/BlockPos;)Z"),
-                    new JumpInsnNode(Opcodes.IFEQ, original),
-                    new VarInsnNode(Opcodes.ALOAD, 2), new VarInsnNode(Opcodes.ALOAD, 3),
+
+    private static byte[] transformBlock(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode metadata = findMethod(node, "getMetaFromState", "func_176201_c",
+                    "(Lnet/minecraft/block/state/IBlockState;)I");
+            LabelNode originalMetadata = new LabelNode();
+            metadata.instructions.insert(list(
                     new VarInsnNode(Opcodes.ALOAD, 1),
-                    call(HOOKS, "removeWaterloggedBlockByPlayer",
-                            "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                                    + "Lnet/minecraft/block/state/IBlockState;)Z"),
-                    new InsnNode(Opcodes.IRETURN), original));
-            changed = true;
-        }
-        MethodNode exploded = find(node, "onBlockExploded",
-                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/world/Explosion;)V");
-        if (exploded != null && !alreadyHooked(exploded, HOOKS, "setBlockToAirAfterExplosion")) {
-            for (AbstractInsnNode instruction : exploded.instructions.toArray()) {
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "hasOnlyUniversalWaterloggedProperty",
+                            "(Lnet/minecraft/block/state/IBlockState;)Z", false),
+                    new JumpInsnNode(Opcodes.IFEQ, originalMetadata),
+                    new InsnNode(Opcodes.ICONST_0),
+                    new InsnNode(Opcodes.IRETURN),
+                    originalMetadata,
+                    new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+            MethodNode replaceable = findMethod(node, "isReplaceable", "func_176200_f",
+                    "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z");
+            int replacementMaterials = 0;
+            boolean externalFluidloggedBlock = RetroFluidCompat.isFluidloggedBlockPluginPresent();
+            if (!externalFluidloggedBlock) {
+                for (AbstractInsnNode instruction = replaceable.instructions.getFirst();
+                        instruction != null; instruction = instruction.getNext()) {
+                    if (!(instruction instanceof MethodInsnNode)) {
+                        continue;
+                    }
+                    MethodInsnNode call = (MethodInsnNode) instruction;
+                    if (("getMaterial".equals(call.name) || "func_185904_a".equals(call.name))
+                            && "()Lnet/minecraft/block/material/Material;".equals(call.desc)) {
+                        call.setOpcode(Opcodes.INVOKESTATIC);
+                        call.owner = GAMEPLAY_HOOKS;
+                        call.name = "blockReplacementMaterial";
+                        call.desc = "(Lnet/minecraft/block/state/IBlockState;)"
+                                + "Lnet/minecraft/block/material/Material;";
+                        call.itf = false;
+                        replacementMaterials++;
+                    }
+                }
+            }
+            if (externalFluidloggedBlock) {
+                LOGGER.info("Preserved Fluidlogged API Block replacement hook");
+            } else {
+                require(replacementMaterials == 1,
+                        "Expected one block replacement material, patched " + replacementMaterials);
+            }
+            MethodNode getStateId = findMethod(node, "getStateId", "func_176210_f",
+                    "(Lnet/minecraft/block/state/IBlockState;)I");
+            int stateIds = 0;
+            for (AbstractInsnNode instruction = getStateId.instructions.getFirst(); instruction != null;
+                    instruction = instruction.getNext()) {
+                if (instruction.getOpcode() == Opcodes.IRETURN) {
+                    getStateId.instructions.insertBefore(instruction, list(
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "encodeUniversalWaterloggedStateId",
+                                    "(ILnet/minecraft/block/state/IBlockState;)I", false)));
+                    stateIds++;
+                }
+            }
+            require(stateIds == 1, "Expected one Block state-id return, patched " + stateIds);
+            MethodNode getStateById = findMethod(node, "getStateById", "func_176220_d",
+                    "(I)Lnet/minecraft/block/state/IBlockState;");
+            int decodedStateIds = 0;
+            for (AbstractInsnNode instruction = getStateById.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (instruction.getOpcode() == Opcodes.ARETURN) {
+                    getStateById.instructions.insertBefore(instruction, list(
+                            new VarInsnNode(Opcodes.ILOAD, 0),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "decodeUniversalWaterloggedStateId",
+                                    "(Lnet/minecraft/block/state/IBlockState;I)"
+                                            + "Lnet/minecraft/block/state/IBlockState;", false)));
+                    decodedStateIds++;
+                }
+            }
+            require(decodedStateIds == 1,
+                    "Expected one Block state-id decode return, patched " + decodedStateIds);
+            LabelNode vanillaStateId = new LabelNode();
+            getStateById.instructions.insert(list(
+                    new InsnNode(Opcodes.ACONST_NULL),
+                    new VarInsnNode(Opcodes.ILOAD, 0),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "decodeUniversalWaterloggedStateId",
+                            "(Lnet/minecraft/block/state/IBlockState;I)"
+                                    + "Lnet/minecraft/block/state/IBlockState;", false),
+                    new InsnNode(Opcodes.DUP),
+                    new JumpInsnNode(Opcodes.IFNULL, vanillaStateId),
+                    new InsnNode(Opcodes.ARETURN),
+                    vanillaStateId,
+                    new FrameNode(Opcodes.F_SAME1, 0, null, 1,
+                            new Object[] {"net/minecraft/block/state/IBlockState"}),
+                    new InsnNode(Opcodes.POP)));
+            MethodNode renderLayer = findMethod(node, "canRenderInLayer", "canRenderInLayer",
+                    "(Lnet/minecraft/block/state/IBlockState;"
+                            + "Lnet/minecraft/util/BlockRenderLayer;)Z");
+            int renderLayers = 0;
+            for (AbstractInsnNode instruction = renderLayer.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (instruction.getOpcode() == Opcodes.IRETURN) {
+                    renderLayer.instructions.insertBefore(instruction, list(
+                            new VarInsnNode(Opcodes.ALOAD, 1),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS,
+                                    "canRenderWaterloggedLayer",
+                                    "(ZLnet/minecraft/block/state/IBlockState;"
+                                            + "Lnet/minecraft/util/BlockRenderLayer;)Z", false)));
+                    renderLayers++;
+                }
+            }
+            require(renderLayers >= 1,
+                    "Expected at least one Block render-layer return, patched " + renderLayers);
+            MethodNode removedByPlayer = findMethod(node, "removedByPlayer", "removedByPlayer",
+                    "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;"
+                            + "Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/entity/player/EntityPlayer;Z)Z");
+            int removals = 0;
+            int harvests = 0;
+            for (AbstractInsnNode instruction = removedByPlayer.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
                 if (!(instruction instanceof MethodInsnNode)) {
                     continue;
                 }
                 MethodInsnNode call = (MethodInsnNode) instruction;
-                if (WORLD.equals(call.owner) && ("setBlockToAir".equals(call.name)
-                        || "func_175698_g".equals(call.name))
+                if (node.name.equals(call.owner)
+                        && ("onBlockHarvested".equals(call.name)
+                                || "func_176208_a".equals(call.name))
+                        && "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                                .concat("Lnet/minecraft/block/state/IBlockState;"
+                                        + "Lnet/minecraft/entity/player/EntityPlayer;)V")
+                                .equals(call.desc)) {
+                    LabelNode originalRemoval = new LabelNode();
+                    removedByPlayer.instructions.insert(call, list(
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new VarInsnNode(Opcodes.ALOAD, 3),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC,
+                                    "com/canoestudio/retrofuturemccore/api/fluid/WaterloggedBlockApi",
+                                    "isWaterlogged", "(Lnet/minecraft/world/IBlockAccess;"
+                                            + "Lnet/minecraft/util/math/BlockPos;)Z", false),
+                            new JumpInsnNode(Opcodes.IFEQ, originalRemoval),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new VarInsnNode(Opcodes.ALOAD, 3),
+                            new VarInsnNode(Opcodes.ALOAD, 1),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "removeWaterloggedBlockByPlayer",
+                                    "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                                            + "Lnet/minecraft/block/state/IBlockState;)Z", false),
+                            new InsnNode(Opcodes.IRETURN),
+                            originalRemoval,
+                            new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+                    harvests++;
+                }
+                if ("net/minecraft/world/World".equals(call.owner)
+                        && ("setBlockState".equals(call.name) || "func_180501_a".equals(call.name))
+                        && "(Lnet/minecraft/util/math/BlockPos;"
+                                .concat("Lnet/minecraft/block/state/IBlockState;I)Z")
+                                .equals(call.desc)) {
+                    removals++;
+                }
+            }
+            require(harvests == 1,
+                    "Expected one Block harvest callback, patched " + harvests);
+            if (!externalFluidloggedBlock) {
+                require(removals == 1,
+                        "Expected one Block removal state change, patched " + removals);
+            }
+            MethodNode exploded = findMethod(node, "onBlockExploded", "onBlockExploded",
+                    "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/world/Explosion;)V");
+            int explosions = 0;
+            for (AbstractInsnNode instruction = exploded.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if ("net/minecraft/world/World".equals(call.owner)
+                        && ("setBlockToAir".equals(call.name) || "func_175698_g".equals(call.name))
                         && "(Lnet/minecraft/util/math/BlockPos;)Z".equals(call.desc)) {
                     call.setOpcode(Opcodes.INVOKESTATIC);
-                    call.owner = HOOKS;
+                    call.owner = GAMEPLAY_HOOKS;
                     call.name = "setBlockToAirAfterExplosion";
-                    call.desc = "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z";
-                    changed = true;
+                    call.desc = "(Lnet/minecraft/world/World;"
+                            + "Lnet/minecraft/util/math/BlockPos;)Z";
+                    call.itf = false;
+                    explosions++;
                 }
             }
-        }
-        MethodNode extended = find(node, "getExtendedState",
-                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;"
-                        + "Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;");
-        if (extended != null && !alreadyHooked(extended, CLIENT_HOOKS, "extendedWaterloggedRenderState")) {
-            for (AbstractInsnNode instruction : extended.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.ARETURN) {
-                    extended.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 2), new VarInsnNode(Opcodes.ALOAD, 3),
-                            call(CLIENT_HOOKS, "extendedWaterloggedRenderState",
-                                    "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;"
-                                            + "Lnet/minecraft/util/math/BlockPos;)"
-                                            + "Lnet/minecraft/block/state/IBlockState;")));
-                    changed = true;
+            require(explosions == 1,
+                    "Expected one Block explosion state change, patched " + explosions);
+            MethodNode method = findMethod(node, "getPlayerRelativeBlockHardness", "func_180647_a",
+                    "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/entity/player/EntityPlayer;"
+                            + "Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)F");
+            int patched = 0;
+            for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                 instruction = instruction.getNext()) {
+                if (instruction.getOpcode() != Opcodes.FRETURN) {
+                    continue;
                 }
+                method.instructions.insertBefore(instruction, list(
+                        new VarInsnNode(Opcodes.ALOAD, 1),
+                        new VarInsnNode(Opcodes.ALOAD, 2),
+                        new VarInsnNode(Opcodes.ALOAD, 3),
+                        new VarInsnNode(Opcodes.ALOAD, 4),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                "adjustInfestedBlockBreakProgress",
+                                "(FLnet/minecraft/block/state/IBlockState;"
+                                        + "Lnet/minecraft/entity/player/EntityPlayer;"
+                                        + "Lnet/minecraft/world/World;"
+                                        + "Lnet/minecraft/util/math/BlockPos;)F",
+                                false)));
+                patched++;
             }
+            require(patched == 1, "Expected one Block break-progress return, patched " + patched);
+            LOGGER.info("Patched universal waterlogged state ids, rendering, removal, and break progress");
+            return write(node);
         }
-        changed |= transformMaterialCallbacks(node);
-        return changed ? write(node) : bytes;
-    }
 
-    private static byte[] transformBlockFence(byte[] bytes) {
-        ClassNode node = read(bytes);
-        MethodNode connect = find(node, "canConnectTo",
-                "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/util/EnumFacing;)Z");
-        if (connect == null || alreadyHooked(connect, HOOKS, "blockReplacementMaterial")) {
-            return bytes;
-        }
-        boolean changed = false;
-        for (AbstractInsnNode instruction : connect.instructions.toArray()) {
-            if (!(instruction instanceof MethodInsnNode)) {
-                continue;
-            }
-            MethodInsnNode call = (MethodInsnNode) instruction;
-            if ("net/minecraft/block/state/IBlockState".equals(call.owner)
-                    && ("getMaterial".equals(call.name)
-                    || "func_185904_a".equals(call.name))
-                    && "()Lnet/minecraft/block/material/Material;".equals(call.desc)) {
-                call.setOpcode(Opcodes.INVOKESTATIC);
-                call.owner = HOOKS;
-                call.name = "blockReplacementMaterial";
-                call.desc = "(Lnet/minecraft/block/state/IBlockState;)"
-                        + "Lnet/minecraft/block/material/Material;";
-                call.itf = false;
-                changed = true;
-            }
-        }
-        return changed ? write(node) : bytes;
-    }
-
-    private static boolean transformMaterialCallbacks(ClassNode node) {
-        boolean changed = false;
-        MethodNode entity = find(node, "isEntityInsideMaterial",
-                "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/entity/Entity;"
-                        + "DLnet/minecraft/block/material/Material;Z)Ljava/lang/Boolean;");
-        if (entity != null && !alreadyHooked(entity, HOOKS, "isEntityInsideWaterloggedMaterial")) {
-            for (AbstractInsnNode instruction : entity.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.ARETURN) {
-                    entity.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 3), new VarInsnNode(Opcodes.ALOAD, 1),
-                            new VarInsnNode(Opcodes.ALOAD, 2), new VarInsnNode(Opcodes.ALOAD, 7),
-                            call(HOOKS, "isEntityInsideWaterloggedMaterial",
-                                    "(Ljava/lang/Boolean;Lnet/minecraft/block/state/IBlockState;"
-                                            + "Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
-                                            + "Lnet/minecraft/block/material/Material;)Ljava/lang/Boolean;")));
-                    changed = true;
-                }
-            }
-        }
-        MethodNode aabb = find(node, "isAABBInsideMaterial",
-                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/util/math/AxisAlignedBB;Lnet/minecraft/block/material/Material;)Ljava/lang/Boolean;");
-        if (aabb != null && !alreadyHooked(aabb, HOOKS, "isAABBInsideFluidloggedMaterial")) {
-            for (AbstractInsnNode instruction : aabb.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.ARETURN) {
-                    aabb.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 1), new VarInsnNode(Opcodes.ALOAD, 2),
-                            new VarInsnNode(Opcodes.ALOAD, 4),
-                            call(HOOKS, "isAABBInsideFluidloggedMaterial",
-                                    "(Ljava/lang/Boolean;Lnet/minecraft/world/World;"
-                                            + "Lnet/minecraft/util/math/BlockPos;"
-                                            + "Lnet/minecraft/block/material/Material;)Ljava/lang/Boolean;")));
-                    changed = true;
-                }
-            }
-        }
-        return changed;
-    }
-
-    private static byte[] transformStateMapper(byte[] bytes) {
-        ClassNode node = read(bytes);
-        MethodNode method = find(node, "getPropertyString", "(Ljava/util/Map;)Ljava/lang/String;");
-        if (method == null || alreadyHooked(method, HOOKS, "withoutUniversalWaterloggedProperty")) {
-            return bytes;
-        }
-        method.instructions.insert(list(new VarInsnNode(Opcodes.ALOAD, 1),
-                call(HOOKS, "withoutUniversalWaterloggedProperty",
-                        "(Ljava/util/Map;)Ljava/util/Map;"), new VarInsnNode(Opcodes.ASTORE, 1)));
-        return write(node);
-    }
-
-    private static byte[] transformItemBlock(byte[] bytes) {
-        ClassNode node = read(bytes);
-        MethodNode method = find(node, "onItemUse",
-                "(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;"
-                        + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumHand;"
-                        + "Lnet/minecraft/util/EnumFacing;FFF)Lnet/minecraft/util/EnumActionResult;");
-        if (method == null || alreadyHooked(method, HOOKS, "waterlogPlacedBlockState")) {
-            return bytes;
-        }
-        int patched = 0;
-        for (AbstractInsnNode instruction : method.instructions.toArray()) {
-            if (instruction instanceof MethodInsnNode) {
+        private static byte[] transformItemShears(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode method = findMethod(node, "onBlockStartBreak", "onBlockStartBreak",
+                    "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/entity/player/EntityPlayer;)Z");
+            int patched = 0;
+            for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                    instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) continue;
                 MethodInsnNode call = (MethodInsnNode) instruction;
-                if (BLOCK.equals(call.owner) && ("getStateForPlacement".equals(call.name)
-                        || "func_180642_a".equals(call.name))) {
-                    method.instructions.insert(instruction, list(new VarInsnNode(Opcodes.ALOAD, 2),
-                            new VarInsnNode(Opcodes.ALOAD, 3), call(HOOKS,
-                                    "waterlogPlacedBlockState",
-                                    "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;"
-                                            + "Lnet/minecraft/util/math/BlockPos;)"
-                                            + "Lnet/minecraft/block/state/IBlockState;")));
+                if ("net/minecraft/world/World".equals(call.owner)
+                        && ("setBlockState".equals(call.name) || "func_180501_a".equals(call.name))
+                        && "(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z"
+                                .equals(call.desc)) {
+                    call.setOpcode(Opcodes.INVOKESTATIC);
+                    call.owner = GAMEPLAY_HOOKS;
+                    call.name = "setBlockStateAfterShearing";
+                    call.desc = "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/block/state/IBlockState;I)Z";
+                    call.itf = false;
                     patched++;
                 }
             }
+            require(patched == 1, "Expected one shears removal hook, patched " + patched);
+            return write(node);
         }
-        return patched == 0 ? bytes : write(node);
-    }
 
-    private static byte[] transformLiquid(byte[] bytes) {
-        ClassNode node = read(bytes);
-        MethodNode depth = find(node, "getDepth", "(Lnet/minecraft/block/state/IBlockState;)I");
-        if (depth == null || alreadyHooked(depth, HOOKS, "liquidDepth")) {
-            return bytes;
-        }
-        LabelNode vanilla = new LabelNode();
-        depth.instructions.insert(list(
-                new VarInsnNode(Opcodes.ALOAD, 1),
-                call(HOOKS, "isWaterloggedStateForLiquid",
-                        "(Lnet/minecraft/block/state/IBlockState;)Z"),
-                new JumpInsnNode(Opcodes.IFEQ, vanilla),
-                new VarInsnNode(Opcodes.ALOAD, 0),
-                call(HOOKS, "waterloggedLiquidDepth",
-                        "(Lnet/minecraft/block/Block;)I"),
-                new InsnNode(Opcodes.IRETURN), vanilla));
-        for (AbstractInsnNode instruction : depth.instructions.toArray()) {
-            if (instruction.getOpcode() == Opcodes.IRETURN) {
-                depth.instructions.insertBefore(instruction, list(
-                        new VarInsnNode(Opcodes.ALOAD, 0), new VarInsnNode(Opcodes.ALOAD, 1),
-                        call(HOOKS, "liquidDepth",
-                                "(ILnet/minecraft/block/Block;Lnet/minecraft/block/state/IBlockState;)I")));
-            }
-        }
-        MethodNode side = find(node, "shouldSideBeRendered",
-                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;"
-                        + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumFacing;)Z");
-        if (side != null && !alreadyHooked(side, CLIENT_HOOKS, "fluidSideVisible")) {
-            for (AbstractInsnNode instruction : side.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.IRETURN) {
-                    side.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 1),
-                            new VarInsnNode(Opcodes.ALOAD, 2),
-                            new VarInsnNode(Opcodes.ALOAD, 3),
-                            new VarInsnNode(Opcodes.ALOAD, 4),
-                            call(CLIENT_HOOKS, "fluidSideVisible",
-                                    "(ZLnet/minecraft/block/state/IBlockState;"
-                                            + "Lnet/minecraft/world/IBlockAccess;"
-                                            + "Lnet/minecraft/util/math/BlockPos;"
-                                            + "Lnet/minecraft/util/EnumFacing;)Z")));
-                }
-            }
-        }
-        return write(node);
-    }
-
-    private static byte[] transformDynamicLiquid(byte[] bytes) {
-        ClassNode node = read(bytes);
-        boolean changed = false;
-        MethodNode blocked = find(node, "isBlocked",
-                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/block/state/IBlockState;)Z");
-        if (blocked != null && !alreadyHooked(blocked, HOOKS, "blocksFlowingWater")) {
-            for (AbstractInsnNode instruction : blocked.instructions.toArray()) {
-                if (instruction.getOpcode() == Opcodes.IRETURN) {
-                    blocked.instructions.insertBefore(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 0), new VarInsnNode(Opcodes.ALOAD, 3),
-                            new VarInsnNode(Opcodes.ALOAD, 1), new VarInsnNode(Opcodes.ALOAD, 2),
-                            call(HOOKS, "blocksFlowingWater",
-                                    "(Lnet/minecraft/block/Block;Lnet/minecraft/block/state/IBlockState;"
-                                            + "Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z"),
-                            new InsnNode(Opcodes.IOR)));
-                    changed = true;
-                }
-            }
-        }
-        for (MethodNode method : node.methods) {
-            for (AbstractInsnNode instruction : method.instructions.toArray()) {
+    private static byte[] transformItemBlock(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode method = findMethod(node, "onItemUse", "func_180614_a",
+                    "(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;"
+                            + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumHand;"
+                            + "Lnet/minecraft/util/EnumFacing;FFF)Lnet/minecraft/util/EnumActionResult;");
+            String placementDescriptor = "(Lnet/minecraft/world/World;"
+                    + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumFacing;"
+                    + "FFFILnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/util/EnumHand;)"
+                    + "Lnet/minecraft/block/state/IBlockState;";
+            int patched = 0;
+            for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                 instruction = instruction.getNext()) {
                 if (!(instruction instanceof MethodInsnNode)) {
                     continue;
                 }
                 MethodInsnNode call = (MethodInsnNode) instruction;
-                if (isPropertyValueCall(call)) {
-                    method.instructions.set(instruction, new MethodInsnNode(
-                            Opcodes.INVOKESTATIC, HOOKS, "getLiquidLevelValue",
-                            "(Lnet/minecraft/block/state/IBlockState;"
-                                    + "Lnet/minecraft/block/properties/IProperty;)"
-                                    + "Ljava/lang/Comparable;", false));
-                    changed = true;
+                if (!"net/minecraft/block/Block".equals(call.owner)
+                        || !("getStateForPlacement".equals(call.name)
+                        || "func_180642_a".equals(call.name))
+                        || !placementDescriptor.equals(call.desc)) {
+                    continue;
                 }
+                method.instructions.insert(instruction, list(
+                        new VarInsnNode(Opcodes.ALOAD, 2),
+                        new VarInsnNode(Opcodes.ALOAD, 3),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                "waterlogPlacedBlockState",
+                                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;"
+                                        + "Lnet/minecraft/util/math/BlockPos;)"
+                                        + "Lnet/minecraft/block/state/IBlockState;", false)));
+                patched++;
+            }
+            require(patched == 1, "Expected one ItemBlock placement-state hook, patched " + patched);
+
+            MethodNode placement = findMethod(node, "placeBlockAt", "placeBlockAt",
+                    "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/player/EntityPlayer;"
+                            + "Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/util/EnumFacing;FFF"
+                            + "Lnet/minecraft/block/state/IBlockState;)Z");
+            int stateLocal = placement.maxLocals++;
+            int flagsLocal = placement.maxLocals++;
+            int stateTagHooks = 0;
+            for (AbstractInsnNode instruction = placement.instructions.getFirst(); instruction != null;
+                 instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if (!"net/minecraft/world/World".equals(call.owner)
+                        || !("setBlockState".equals(call.name) || "func_180501_a".equals(call.name))
+                        || !"(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z"
+                                .equals(call.desc)) {
+                    continue;
+                }
+                placement.instructions.insertBefore(call, list(
+                        new VarInsnNode(Opcodes.ISTORE, flagsLocal),
+                        new VarInsnNode(Opcodes.ASTORE, stateLocal),
+                        new VarInsnNode(Opcodes.ALOAD, 1),
+                        new VarInsnNode(Opcodes.ALOAD, stateLocal),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC,
+                                "com/canoestudio/retrofuturemccore/internal/item/RetroItemBlockStateTag",
+                                "applyItemStateTag",
+                                "(Lnet/minecraft/item/ItemStack;"
+                                        + "Lnet/minecraft/block/state/IBlockState;)"
+                                        + "Lnet/minecraft/block/state/IBlockState;",
+                                false),
+                        new VarInsnNode(Opcodes.ILOAD, flagsLocal)));
+                stateTagHooks++;
+            }
+            require(stateTagHooks == 1,
+                    "Expected one ItemBlock state-tag placement hook, patched " + stateTagHooks);
+            LOGGER.info("Patched ItemBlock waterlogging and item-state placement hooks");
+            return write(node);
+        }
+
+    private static byte[] transformItemShears(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode method = findMethod(node, "onBlockStartBreak", "onBlockStartBreak",
+                "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/util/math/BlockPos;"
+                        + "Lnet/minecraft/entity/player/EntityPlayer;)Z");
+        int patched = 0;
+        for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                instruction = instruction.getNext()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ("net/minecraft/world/World".equals(call.owner)
+                    && ("setBlockState".equals(call.name) || "func_180501_a".equals(call.name))
+                    && "(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;I)Z"
+                            .equals(call.desc)) {
+                call.setOpcode(Opcodes.INVOKESTATIC);
+                call.owner = GAMEPLAY_HOOKS;
+                call.name = "setBlockStateAfterShearing";
+                call.desc = "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                        + "Lnet/minecraft/block/state/IBlockState;I)Z";
+                call.itf = false;
+                patched++;
             }
         }
-        MethodNode adjacent = find(node, "checkAdjacentBlock",
-                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;I)I");
-        if (adjacent != null && !alreadyHooked(adjacent, HOOKS, "waterloggedLiquidDepth")) {
-            for (AbstractInsnNode instruction : adjacent.instructions.toArray()) {
-                if (isDepthCall(instruction)) {
-                    adjacent.instructions.insert(instruction, list(
+        require(patched == 1, "Expected one shears removal hook, patched " + patched);
+        return write(node);
+    }
+
+    private static byte[] transformBlockStateContainer(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode constructor = findMethod(node, "<init>", "<init>",
+                    "(Lnet/minecraft/block/Block;[Lnet/minecraft/block/properties/IProperty;"
+                            + "Lcom/google/common/collect/ImmutableMap;)V");
+            constructor.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "appendUniversalWaterloggedProperty",
+                            "(Lnet/minecraft/block/Block;"
+                                    + "[Lnet/minecraft/block/properties/IProperty;)"
+                                    + "[Lnet/minecraft/block/properties/IProperty;", false),
+                    new VarInsnNode(Opcodes.ASTORE, 2)));
+            LOGGER.info("Patched compatible block state containers for universal waterlogging");
+            return write(node);
+        }
+
+    private static byte[] transformStateMapperBase(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode method = findMethod(node, "getPropertyString", "func_178131_a",
+                    "(Ljava/util/Map;)Ljava/lang/String;");
+            method.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "withoutUniversalWaterloggedProperty",
+                            "(Ljava/util/Map;)Ljava/util/Map;", false),
+                    new VarInsnNode(Opcodes.ASTORE, 1)));
+            LOGGER.info("Patched model-state lookup for universal waterlogging");
+            return write(node);
+        }
+
+    private static byte[] transformDynamicLiquid(byte[] basicClass) {
+        if (RetroFluidCompat.isFluidloggedBlockPluginPresent()) {
+                LOGGER.info("Preserved Fluidlogged API BlockDynamicLiquid flow hook");
+                return basicClass;
+            }
+            ClassNode node = read(basicClass);
+            MethodNode method = findMethod(node, "isBlocked", "func_176372_g",
+                    "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/block/state/IBlockState;)Z");
+            int patched = 0;
+            for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                    instruction = instruction.getNext()) {
+                if (instruction.getOpcode() != Opcodes.IRETURN) {
+                    continue;
+                }
+                method.instructions.insertBefore(instruction, list(
+                        new VarInsnNode(Opcodes.ALOAD, 0),
+                        new VarInsnNode(Opcodes.ALOAD, 3),
+                        new VarInsnNode(Opcodes.ALOAD, 1),
+                        new VarInsnNode(Opcodes.ALOAD, 2),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                "blocksFlowingWater",
+                                "(Lnet/minecraft/block/Block;"
+                                        + "Lnet/minecraft/block/state/IBlockState;"
+                                        + "Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z",
+                                false),
+                        new InsnNode(Opcodes.IOR)));
+                patched++;
+            }
+            require(patched > 0, "Missing BlockDynamicLiquid isBlocked returns");
+            int levelReads = 0;
+            for (MethodNode candidate : node.methods) {
+                for (AbstractInsnNode instruction = candidate.instructions.getFirst(); instruction != null;) {
+                    AbstractInsnNode next = instruction.getNext();
+                    if (instruction instanceof MethodInsnNode) {
+                        MethodInsnNode call = (MethodInsnNode) instruction;
+                        if (("getValue".equals(call.name) || "func_177229_b".equals(call.name))
+                                && "(Lnet/minecraft/block/properties/IProperty;)Ljava/lang/Comparable;"
+                                        .equals(call.desc)) {
+                            candidate.instructions.set(instruction, new MethodInsnNode(
+                                    Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS, "getLiquidLevelValue",
+                                    "(Lnet/minecraft/block/state/IBlockState;"
+                                            + "Lnet/minecraft/block/properties/IProperty;)"
+                                            + "Ljava/lang/Comparable;",
+                                    false));
+                            levelReads++;
+                        }
+                    }
+                    instruction = next;
+                }
+            }
+            require(levelReads > 0, "Missing BlockDynamicLiquid fluid-level reads");
+            MethodNode adjacent = findMethod(node, "checkAdjacentBlock", "func_176371_a",
+                    "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;I)I");
+            int adjacentDepthReads = 0;
+            for (AbstractInsnNode instruction = adjacent.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if (("getDepth".equals(call.name) || "func_189542_i".equals(call.name))
+                        && "(Lnet/minecraft/block/state/IBlockState;)I".equals(call.desc)) {
+                    adjacent.instructions.insert(call, list(
                             new VarInsnNode(Opcodes.ALOAD, 0),
                             new VarInsnNode(Opcodes.ALOAD, 1),
                             new VarInsnNode(Opcodes.ALOAD, 2),
-                            call(HOOKS, "waterloggedLiquidDepth",
-                                    "(ILnet/minecraft/block/Block;Lnet/minecraft/world/IBlockAccess;"
-                                            + "Lnet/minecraft/util/math/BlockPos;)I")));
-                    changed = true;
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "waterloggedLiquidDepth",
+                                    "(ILnet/minecraft/block/Block;"
+                                            + "Lnet/minecraft/world/IBlockAccess;"
+                                            + "Lnet/minecraft/util/math/BlockPos;)I", false)));
+                    adjacentDepthReads++;
                 }
             }
-        }
-        MethodNode tick = find(node, "updateTick",
-                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/block/state/IBlockState;Ljava/util/Random;)V");
-        if (tick != null && !alreadyHooked(tick, HOOKS, "waterloggedDepthAbove")) {
-            for (AbstractInsnNode instruction : tick.instructions.toArray()) {
-                if (isDepthCall(instruction)) {
-                    tick.instructions.insert(instruction, list(
-                            new VarInsnNode(Opcodes.ALOAD, 0),
-                            new VarInsnNode(Opcodes.ALOAD, 1),
-                            new VarInsnNode(Opcodes.ALOAD, 2),
-                            call(HOOKS, "waterloggedDepthAbove",
-                                    "(ILnet/minecraft/block/Block;Lnet/minecraft/world/World;"
-                                            + "Lnet/minecraft/util/math/BlockPos;)I")));
-                    changed = true;
-                }
-            }
-        }
-        String adjacentDescriptor = "(Lnet/minecraft/world/World;"
-                + "Lnet/minecraft/util/math/BlockPos;ILnet/minecraft/util/math/BlockPos;)I";
-        MethodNode shapedAdjacent = find(node, "ffd$checkWaterloggedAdjacent", adjacentDescriptor);
-        if (shapedAdjacent == null && adjacent != null) {
-            shapedAdjacent = new MethodNode(Opcodes.ACC_PUBLIC,
-                    "ffd$checkWaterloggedAdjacent", adjacentDescriptor, null, null);
+            require(adjacentDepthReads == 1,
+                    "Expected one adjacent liquid-depth sample, found " + adjacentDepthReads);
+            String adjacentDescriptor = "(Lnet/minecraft/world/World;"
+                    + "Lnet/minecraft/util/math/BlockPos;ILnet/minecraft/util/math/BlockPos;)I";
+            MethodNode shapedAdjacent = new MethodNode(Opcodes.ACC_PUBLIC,
+                    "retro$checkWaterloggedAdjacent", adjacentDescriptor, null, null);
             LabelNode open = new LabelNode();
             shapedAdjacent.instructions.add(list(
                     new VarInsnNode(Opcodes.ALOAD, 0),
                     new VarInsnNode(Opcodes.ALOAD, 1),
                     new VarInsnNode(Opcodes.ALOAD, 4),
                     new VarInsnNode(Opcodes.ALOAD, 2),
-                    call(HOOKS, "isWaterloggedFlowOccluded",
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "isWaterloggedFlowOccluded",
                             "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;"
                                     + "Lnet/minecraft/util/math/BlockPos;"
-                                    + "Lnet/minecraft/util/math/BlockPos;)Z"),
+                                    + "Lnet/minecraft/util/math/BlockPos;)Z", false),
                     new JumpInsnNode(Opcodes.IFEQ, open),
                     new VarInsnNode(Opcodes.ILOAD, 3),
                     new InsnNode(Opcodes.IRETURN),
@@ -517,215 +572,633 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
                             adjacent.name, adjacent.desc, false),
                     new InsnNode(Opcodes.IRETURN)));
             node.methods.add(shapedAdjacent);
-            changed = true;
-        }
-        if (shapedAdjacent != null && adjacent != null && tick != null) {
-            for (AbstractInsnNode instruction : tick.instructions.toArray()) {
+            MethodNode tick = findMethod(node, "updateTick", "func_180650_b",
+                    "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/block/state/IBlockState;Ljava/util/Random;)V");
+            int neighborReads = 0;
+            int aboveReads = 0;
+            for (AbstractInsnNode instruction = tick.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
                 if (!(instruction instanceof MethodInsnNode)) {
                     continue;
                 }
                 MethodInsnNode call = (MethodInsnNode) instruction;
-                if (adjacent.name.equals(call.name) && adjacent.desc.equals(call.desc)) {
+                if (call.name.equals(adjacent.name) && call.desc.equals(adjacent.desc)) {
                     tick.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 2));
                     call.name = shapedAdjacent.name;
                     call.desc = adjacentDescriptor;
-                    changed = true;
+                    neighborReads++;
+                } else if (("getDepth".equals(call.name) || "func_189542_i".equals(call.name))
+                        && "(Lnet/minecraft/block/state/IBlockState;)I".equals(call.desc)) {
+                    tick.instructions.insert(call, list(
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new VarInsnNode(Opcodes.ALOAD, 1),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "waterloggedDepthAbove",
+                                    "(ILnet/minecraft/block/Block;Lnet/minecraft/world/World;"
+                                            + "Lnet/minecraft/util/math/BlockPos;)I", false)));
+                    aboveReads++;
                 }
             }
+            require(neighborReads == 1 && aboveReads == 1,
+                    "Expected liquid neighbor and above samples, found "
+                            + neighborReads + "/" + aboveReads);
+            LOGGER.info("Patched flowing-water interaction with waterloggable blocks at {} returns",
+                    patched);
+            LOGGER.info("Patched {} BlockDynamicLiquid fluid-level reads for universal waterlogging",
+                    levelReads);
+            return write(node);
         }
-        return changed ? write(node) : bytes;
-    }
 
-    private static byte[] transformWorld(byte[] bytes) {
-        ClassNode node = read(bytes);
-        boolean changed = false;
-        MethodNode neighborChanged = find(node, "neighborChanged",
-                "(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/Block;"
-                        + "Lnet/minecraft/util/math/BlockPos;)V");
-        if (neighborChanged != null
-                && !alreadyHooked(neighborChanged, HOOKS,
-                        "handleUniversalWaterloggedNeighborChanged")) {
-            neighborChanged.instructions.insert(list(
+    private static byte[] transformLiquid(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            // Optional Nether-material hook retained for later RetroFuture integration.
+            // MethodNode mixing = findMethod(node, "checkForMixing", "func_176365_e",
+            //         "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+            //                 + "Lnet/minecraft/block/state/IBlockState;)Z");
+            // LabelNode legacyMixing = new LabelNode();
+            // mixing.instructions.insert(list(
+            //         new VarInsnNode(Opcodes.ALOAD, 1),
+            //         new VarInsnNode(Opcodes.ALOAD, 2),
+            //         new VarInsnNode(Opcodes.ALOAD, 3),
+            //         new MethodInsnNode(Opcodes.INVOKESTATIC,
+            //                 "com/canoestudio/retrofuturemccore/internal/fluid/RetroNetherMaterials",
+            //                 "basalt",
+            //                 "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+            //                         + "Lnet/minecraft/block/state/IBlockState;)Z", false),
+            //         new JumpInsnNode(Opcodes.IFEQ, legacyMixing),
+            //         new InsnNode(Opcodes.ICONST_1),
+            //         new InsnNode(Opcodes.IRETURN),
+            //         legacyMixing,
+            //         new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+            MethodNode method = findMethod(node, "getDepth", "func_189542_i",
+                    "(Lnet/minecraft/block/state/IBlockState;)I");
+            LabelNode vanilla = new LabelNode();
+            method.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "isWaterloggedStateForLiquid",
+                            "(Lnet/minecraft/block/state/IBlockState;)Z", false),
+                    new JumpInsnNode(Opcodes.IFEQ, vanilla),
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "waterloggedLiquidDepth", "(Lnet/minecraft/block/Block;)I", false),
+                    new InsnNode(Opcodes.IRETURN),
+                    vanilla,
+                    new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+            MethodNode side = findMethodOptional(node, "shouldSideBeRendered", "func_176225_a",
+                    "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;"
+                            + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumFacing;)Z");
+            if (side != null) {
+                for (AbstractInsnNode instruction = side.instructions.getFirst();
+                        instruction != null; instruction = instruction.getNext()) {
+                    if (instruction.getOpcode() == Opcodes.IRETURN) {
+                        side.instructions.insertBefore(instruction, list(
+                                new VarInsnNode(Opcodes.ALOAD, 1),
+                                new VarInsnNode(Opcodes.ALOAD, 2),
+                                new VarInsnNode(Opcodes.ALOAD, 3),
+                                new VarInsnNode(Opcodes.ALOAD, 4),
+                                new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS,
+                                        "fluidSideVisible",
+                                        "(ZLnet/minecraft/block/state/IBlockState;"
+                                                + "Lnet/minecraft/world/IBlockAccess;"
+                                                + "Lnet/minecraft/util/math/BlockPos;"
+                                                + "Lnet/minecraft/util/EnumFacing;)Z", false)));
+                    }
+                }
+            }
+            LOGGER.info("Patched liquid depth and internal fluidlogged faces");
+            return write(node);
+        }
+
+    private static byte[] transformForgeBlockFluidBase(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode displace = findMethod(node, "canDisplace", "canDisplace",
+                    "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z");
+            LabelNode regularDisplace = new LabelNode();
+            displace.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS, "protectContainedHost",
+                            "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z", false),
+                    new JumpInsnNode(Opcodes.IFEQ, regularDisplace),
+                    new InsnNode(Opcodes.ICONST_0),
+                    new InsnNode(Opcodes.IRETURN),
+                    regularDisplace,
+                    new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+            MethodNode effective = findMethod(node, "getEffectiveQuanta", "getEffectiveQuanta",
+                    "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)I");
+            LabelNode normal = new LabelNode();
+            effective.instructions.insert(list(
                     new VarInsnNode(Opcodes.ALOAD, 0),
                     new VarInsnNode(Opcodes.ALOAD, 1),
-                    call(HOOKS, "handleUniversalWaterloggedNeighborChanged",
-                            "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)V")));
-            changed = true;
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "isContainedFluidSource",
+                            "(Lnet/minecraft/block/Block;Lnet/minecraft/world/IBlockAccess;"
+                                    + "Lnet/minecraft/util/math/BlockPos;)Z", false),
+                    new JumpInsnNode(Opcodes.IFEQ, normal),
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new FieldInsnNode(Opcodes.GETFIELD, node.name, "quantaPerBlock", "I"),
+                    new InsnNode(Opcodes.IRETURN),
+                    normal,
+                    new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+            MethodNode vertical = findMethod(node, "hasVerticalFlow", "hasVerticalFlow",
+                    "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z");
+            int verticalReturns = 0;
+            for (AbstractInsnNode instruction = vertical.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (instruction.getOpcode() == Opcodes.IRETURN) {
+                    vertical.instructions.insertBefore(instruction, list(
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new VarInsnNode(Opcodes.ALOAD, 1),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new FieldInsnNode(Opcodes.GETFIELD, node.name, "densityDir", "I"),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "hasContainedFluidAlongDensity",
+                                    "(Lnet/minecraft/block/Block;Lnet/minecraft/world/IBlockAccess;"
+                                            + "Lnet/minecraft/util/math/BlockPos;I)Z", false),
+                            new InsnNode(Opcodes.IOR)));
+                    verticalReturns++;
+                }
+            }
+            require(verticalReturns == 1,
+                    "Expected one Forge vertical-fluid return, found " + verticalReturns);
+            LOGGER.info("Patched Forge fluid quanta and vertical source lookup for fluidlogged blocks");
+            return write(node);
         }
-        MethodNode materialAcceleration = find(node, "handleMaterialAcceleration",
-                "(Lnet/minecraft/util/math/AxisAlignedBB;Lnet/minecraft/block/material/Material;"
-                        + "Lnet/minecraft/entity/Entity;)Z");
-        for (MethodNode method : node.methods) {
+
+    private static byte[] transformForgeBlockFluidClassic(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode quanta = findMethod(node, "getQuantaValue", "getQuantaValue",
+                    "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)I");
+            for (AbstractInsnNode instruction = quanta.instructions.getFirst(); instruction != null;
+                    instruction = instruction.getNext()) {
+                if (instruction.getOpcode() == Opcodes.IRETURN) {
+                    quanta.instructions.insertBefore(instruction, list(
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new VarInsnNode(Opcodes.ALOAD, 1),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new FieldInsnNode(Opcodes.GETFIELD, node.name, "quantaPerBlock", "I"),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS, "containedFluidQuanta",
+                                    "(ILnet/minecraft/block/Block;Lnet/minecraft/world/IBlockAccess;"
+                                            + "Lnet/minecraft/util/math/BlockPos;I)I", false)));
+                }
+            }
+            MethodNode source = findMethod(node, "isSourceBlock", "isSourceBlock",
+                    "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z");
+            LabelNode normal = new LabelNode();
+            source.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "isContainedFluidSource",
+                            "(Lnet/minecraft/block/Block;Lnet/minecraft/world/IBlockAccess;"
+                                    + "Lnet/minecraft/util/math/BlockPos;)Z", false),
+                    new JumpInsnNode(Opcodes.IFEQ, normal),
+                    new InsnNode(Opcodes.ICONST_1),
+                    new InsnNode(Opcodes.IRETURN),
+                    normal,
+                    new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+            LOGGER.info("Patched Forge classic-fluid source lookup for fluidlogged blocks");
+            return write(node);
+        }
+
+    private static byte[] transformFluidloggedFluidState(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            String owner = "git/jbredwards/fluidlogged_api/api/util/FluidState";
+            MethodNode ofState = findMethod(node, "of", "of",
+                    "(Lnet/minecraft/block/state/IBlockState;)L" + owner + ";");
+            ofState.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                            "fluidloggedApiFluidState",
+                            "(Lnet/minecraft/block/state/IBlockState;)"
+                                    + "Lnet/minecraft/block/state/IBlockState;", false),
+                    new VarInsnNode(Opcodes.ASTORE, 0)));
+            MethodNode predicate = findMethod(node, "lambda$buildFluidLevelLookup$0",
+                    "lambda$buildFluidLevelLookup$0",
+                    "(Lnet/minecraft/block/state/IBlockState;)Z");
+            int patched = 0;
+            for (AbstractInsnNode instruction = predicate.instructions.getFirst(); instruction != null;
+                    instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if (call.getOpcode() != Opcodes.INVOKEVIRTUAL || !owner.equals(call.owner)
+                        || !"getLevel".equals(call.name) || !"()I".equals(call.desc)) {
+                    continue;
+                }
+                LabelNode nonEmpty = new LabelNode();
+                predicate.instructions.insertBefore(call, list(
+                        new InsnNode(Opcodes.DUP),
+                        new MethodInsnNode(Opcodes.INVOKEVIRTUAL, owner, "isEmpty", "()Z", false),
+                        new JumpInsnNode(Opcodes.IFEQ, nonEmpty),
+                        new InsnNode(Opcodes.POP),
+                        new InsnNode(Opcodes.ICONST_0),
+                        new InsnNode(Opcodes.IRETURN),
+                        nonEmpty,
+                        new FrameNode(Opcodes.F_SAME1, 0, null, 1, new Object[] {owner})));
+                patched++;
+            }
+            require(patched == 1,
+                    "Expected one Fluidlogged API fluid-level predicate call, patched " + patched);
+            LOGGER.info("Patched Fluidlogged API mixed-state fluid lookup");
+            return write(node);
+        }
+
+    private static byte[] transformFarmland(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode added = findMethod(node, "onBlockAdded", "func_176213_c",
+                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                        + "Lnet/minecraft/block/state/IBlockState;)V");
+        int solidChecks = 0;
+        for (MethodNode method : new MethodNode[] {added,
+                findMethod(node, "neighborChanged", "func_189540_a",
+                        "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;"
+                                + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/Block;"
+                                + "Lnet/minecraft/util/math/BlockPos;)V")}) {
             for (AbstractInsnNode instruction : method.instructions.toArray()) {
                 if (!(instruction instanceof MethodInsnNode)) {
                     continue;
                 }
                 MethodInsnNode call = (MethodInsnNode) instruction;
-                if ("net/minecraft/world/chunk/Chunk".equals(call.owner)
-                        && ("setBlockState".equals(call.name) || "func_177436_a".equals(call.name))
-                        && "(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;)"
-                                .concat("Lnet/minecraft/block/state/IBlockState;").equals(call.desc)) {
-                    call.setOpcode(Opcodes.INVOKESTATIC);
-                    call.owner = HOOKS;
-                    call.name = "applyChunkState";
-                    call.desc = "(Lnet/minecraft/world/chunk/Chunk;"
-                            + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;)"
-                            + "Lnet/minecraft/block/state/IBlockState;";
-                    changed = true;
-                } else if (BLOCK.equals(call.owner)
-                        && ("modifyAcceleration".equals(call.name)
-                        || "func_176197_a".equals(call.name))
+                if (call.getOpcode() != Opcodes.INVOKEVIRTUAL
+                        || !"net/minecraft/block/material/Material".equals(call.owner)
+                        || !("isSolid".equals(call.name) || "func_76220_a".equals(call.name))
+                        || !"()Z".equals(call.desc)) {
+                    continue;
+                }
+                InsnList arguments = new InsnList();
+                arguments.add(new VarInsnNode(Opcodes.ALOAD, method == added ? 1 : 2));
+                arguments.add(new VarInsnNode(Opcodes.ALOAD, method == added ? 2 : 3));
+                method.instructions.insertBefore(call, arguments);
+                method.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC,
+                        GAMEPLAY_HOOKS, "farmlandShouldTurnToDirt",
+                        "(Lnet/minecraft/block/material/Material;Lnet/minecraft/world/World;"
+                                + "Lnet/minecraft/util/math/BlockPos;)Z", false));
+                solidChecks++;
+            }
+        }
+        require(solidChecks == 2, "Expected two farmland solid checks, patched " + solidChecks);
+        MethodNode hasCrops = findMethod(node, "hasCrops", "func_176529_d",
+                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z");
+        LabelNode originalCropCheck = new LabelNode();
+        hasCrops.instructions.insert(list(
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new VarInsnNode(Opcodes.ALOAD, 2),
+                new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                        "farmlandHasMaintainingBlock",
+                        "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z", false),
+                new JumpInsnNode(Opcodes.IFEQ, originalCropCheck),
+                new InsnNode(Opcodes.ICONST_1),
+                new InsnNode(Opcodes.IRETURN),
+                originalCropCheck));
+        MethodNode method = findMethod(node, "hasWater", "func_176530_e",
+                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z");
+        int patched = 0;
+        for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                instruction = instruction.getNext()) {
+            if (!(instruction instanceof MethodInsnNode)) {
+                continue;
+            }
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            boolean blockLookup = call.getOpcode() == Opcodes.INVOKEVIRTUAL
+                    && "net/minecraft/world/World".equals(call.owner)
+                    && ("getBlockState".equals(call.name) || "func_180495_p".equals(call.name))
+                    && "(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;"
+                            .equals(call.desc);
+            boolean fluidloggedLookup = call.getOpcode() == Opcodes.INVOKESTATIC
+                    && "git/jbredwards/fluidlogged_api/api/util/FluidloggedUtils".equals(call.owner)
+                    && "getFluidOrReal".equals(call.name)
+                    && "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)"
+                            .concat("Lnet/minecraft/block/state/IBlockState;").equals(call.desc);
+            boolean foamfixLookup = call.getOpcode() == Opcodes.INVOKESTATIC
+                    && "pl/asie/foamfix/ghostbuster/GhostBusterSafeAccessors".equals(call.owner)
+                    && "getBlockState".equals(call.name)
+                    && "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)"
+                            .concat("Lnet/minecraft/block/state/IBlockState;").equals(call.desc);
+            if (blockLookup || fluidloggedLookup || foamfixLookup) {
+                method.instructions.insertBefore(call, new InsnNode(Opcodes.DUP2));
+                method.instructions.insert(call, new MethodInsnNode(Opcodes.INVOKESTATIC,
+                        GAMEPLAY_HOOKS, "farmlandFluidState",
+                        "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
+                                + "Lnet/minecraft/block/state/IBlockState;)"
+                                + "Lnet/minecraft/block/state/IBlockState;", false));
+                patched++;
+            }
+        }
+        require(patched == 1, "Expected one farmland fluid lookup, patched " + patched);
+        LOGGER.info("Patched farmland maintenance and fluid lookup");
+        return writeWithFrames(node);
+    }
+
+    private static byte[] transformWorldServer(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        int waterloggedTicks = 0;
+        for (MethodNode method : node.methods) {
+            for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                    instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if ("net/minecraft/block/Block".equals(call.owner)
+                        && ("updateTick".equals(call.name) || "func_180650_b".equals(call.name))
                         && "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
-                                .concat("Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/Vec3d;)"
-                                        + "Lnet/minecraft/util/math/Vec3d;").equals(call.desc)
-                        && method == materialAcceleration) {
-                    method.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 2));
+                                .concat("Lnet/minecraft/block/state/IBlockState;Ljava/util/Random;)V")
+                                .equals(call.desc)) {
                     call.setOpcode(Opcodes.INVOKESTATIC);
-                    call.owner = HOOKS;
-                    call.name = "modifyWaterloggedAcceleration";
+                    call.owner = GAMEPLAY_HOOKS;
+                    call.name = "updateBlockTickWithWaterlogging";
                     call.desc = "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;"
-                            + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/Entity;"
-                            + "Lnet/minecraft/util/math/Vec3d;Lnet/minecraft/block/material/Material;)"
-                            + "Lnet/minecraft/util/math/Vec3d;";
-                    changed = true;
+                            + "Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/block/state/IBlockState;Ljava/util/Random;)V";
+                    call.itf = false;
+                    waterloggedTicks++;
                 }
             }
         }
-        return changed ? write(node) : bytes;
+        require(waterloggedTicks == 2,
+                "Expected two WorldServer waterlogged tick calls, patched " + waterloggedTicks);
+        return write(node);
     }
 
-    private static byte[] transformDispatcher(byte[] bytes) {
-        ClassNode node = read(bytes);
-        MethodNode render = find(node, "renderBlock",
-                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;"
-                        + "Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/BufferBuilder;)Z");
-        if (render == null) {
-            return bytes;
+        private static byte[] transformWorld(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode mayPlace = findMethod(node, "mayPlace", "func_190527_a",
+                    "(Lnet/minecraft/block/Block;Lnet/minecraft/util/math/BlockPos;Z"
+                            + "Lnet/minecraft/util/EnumFacing;Lnet/minecraft/entity/Entity;)Z");
+            int replacementChecks = 0;
+            for (AbstractInsnNode instruction = mayPlace.instructions.getFirst(); instruction != null;
+                    instruction = instruction.getNext()) {
+                if (instruction.getOpcode() == Opcodes.IRETURN) {
+                    mayPlace.instructions.insertBefore(instruction, list(
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "canReplaceFluidloggedBlock",
+                                    "(ZLnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z",
+                                    false)));
+                    replacementChecks++;
+                }
+            }
+            require(replacementChecks > 0, "Expected World block replacement checks");
+            MethodNode materialAcceleration = findMethod(node, "handleMaterialAcceleration", "func_72918_a",
+                    "(Lnet/minecraft/util/math/AxisAlignedBB;Lnet/minecraft/block/material/Material;"
+                            + "Lnet/minecraft/entity/Entity;)Z");
+            boolean externalFluidloggedLight = RetroFluidCompat.isFluidloggedAvailable();
+            int insideMaterialPatched = 0;
+            int accelerationPatched = 0;
+            if (!externalFluidloggedLight) {
+                for (AbstractInsnNode instruction = materialAcceleration.instructions.getFirst();
+                        instruction != null;) {
+                    AbstractInsnNode next = instruction.getNext();
+                    if (instruction instanceof MethodInsnNode) {
+                        MethodInsnNode call = (MethodInsnNode) instruction;
+                        if ("net/minecraft/block/Block".equals(call.owner)
+                                && "isEntityInsideMaterial".equals(call.name)
+                                && ("(Lnet/minecraft/world/IBlockAccess;"
+                                        + "Lnet/minecraft/util/math/BlockPos;"
+                                        + "Lnet/minecraft/block/state/IBlockState;"
+                                        + "Lnet/minecraft/entity/Entity;D"
+                                        + "Lnet/minecraft/block/material/Material;Z)"
+                                        + "Ljava/lang/Boolean;").equals(call.desc)) {
+                            materialAcceleration.instructions.insert(instruction, list(
+                                    new VarInsnNode(Opcodes.ALOAD, 16),
+                                    new VarInsnNode(Opcodes.ALOAD, 0),
+                                    new VarInsnNode(Opcodes.ALOAD, 12),
+                                    new VarInsnNode(Opcodes.ALOAD, 2),
+                                    new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                            "isEntityInsideWaterloggedMaterial",
+                                            "(Ljava/lang/Boolean;"
+                                                    + "Lnet/minecraft/block/state/IBlockState;"
+                                                    + "Lnet/minecraft/world/World;"
+                                                    + "Lnet/minecraft/util/math/BlockPos;"
+                                                    + "Lnet/minecraft/block/material/Material;)"
+                                                    + "Ljava/lang/Boolean;", false)));
+                            insideMaterialPatched++;
+                        } else if ("net/minecraft/block/Block".equals(call.owner)
+                                && ("modifyAcceleration".equals(call.name)
+                                        || "func_176197_a".equals(call.name))
+                                && ("(Lnet/minecraft/world/World;"
+                                        + "Lnet/minecraft/util/math/BlockPos;"
+                                        + "Lnet/minecraft/entity/Entity;"
+                                        + "Lnet/minecraft/util/math/Vec3d;)"
+                                        + "Lnet/minecraft/util/math/Vec3d;").equals(call.desc)) {
+                            materialAcceleration.instructions.insertBefore(instruction,
+                                    new VarInsnNode(Opcodes.ALOAD, 2));
+                            call.setOpcode(Opcodes.INVOKESTATIC);
+                            call.owner = GAMEPLAY_HOOKS;
+                            call.name = "modifyWaterloggedAcceleration";
+                            call.desc = "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;"
+                                    + "Lnet/minecraft/util/math/BlockPos;"
+                                    + "Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/Vec3d;"
+                                    + "Lnet/minecraft/block/material/Material;)"
+                                    + "Lnet/minecraft/util/math/Vec3d;";
+                            call.itf = false;
+                            accelerationPatched++;
+                        }
+                    }
+                    instruction = next;
+                }
+            }
+            if (externalFluidloggedLight) {
+                LOGGER.info("Preserved Fluidlogged API material-collision hooks");
+            } else {
+                require(insideMaterialPatched == 1,
+                        "Expected one World material-inside hook, patched " + insideMaterialPatched);
+                require(accelerationPatched == 2,
+                        "Expected two World material-acceleration hooks, patched " + accelerationPatched);
+            }
+            MethodNode materialInBox = findMethod(node, "isMaterialInBB", "func_72875_a",
+                    "(Lnet/minecraft/util/math/AxisAlignedBB;"
+                            + "Lnet/minecraft/block/material/Material;)Z");
+            int materialInBoxPatched = 0;
+            if (!externalFluidloggedLight) {
+                for (AbstractInsnNode instruction = materialInBox.instructions.getFirst();
+                        instruction != null; instruction = instruction.getNext()) {
+                    if (!(instruction instanceof MethodInsnNode)) {
+                        continue;
+                    }
+                    MethodInsnNode call = (MethodInsnNode) instruction;
+                    if (!"net/minecraft/block/Block".equals(call.owner)
+                            || !"isAABBInsideMaterial".equals(call.name)
+                            || !("(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                                    + "Lnet/minecraft/util/math/AxisAlignedBB;"
+                                    + "Lnet/minecraft/block/material/Material;)Ljava/lang/Boolean;")
+                                    .equals(call.desc)) {
+                        continue;
+                    }
+                    materialInBox.instructions.insert(instruction, list(
+                            new VarInsnNode(Opcodes.ALOAD, 13),
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new VarInsnNode(Opcodes.ALOAD, 9),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "isAABBInsideFluidloggedMaterial",
+                                    "(Ljava/lang/Boolean;Lnet/minecraft/block/state/IBlockState;"
+                                            + "Lnet/minecraft/world/World;"
+                                            + "Lnet/minecraft/util/math/BlockPos;"
+                                            + "Lnet/minecraft/block/material/Material;)"
+                                            + "Ljava/lang/Boolean;", false)));
+                    materialInBoxPatched++;
+                }
+            }
+            if (!externalFluidloggedLight) {
+                require(materialInBoxPatched == 1,
+                        "Expected one World material-box hook, patched " + materialInBoxPatched);
+            }
+            MethodNode neighborChanged = findMethod(node, "neighborChanged", "func_190524_a",
+                    "(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/Block;"
+                            + "Lnet/minecraft/util/math/BlockPos;)V");
+            int waterloggedNeighborChanges = 0;
+            for (AbstractInsnNode instruction = neighborChanged.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if (("neighborChanged".equals(call.name) || "func_189546_a".equals(call.name))
+                        && "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                                .concat("Lnet/minecraft/block/Block;Lnet/minecraft/util/math/BlockPos;)V")
+                                .equals(call.desc)) {
+                    neighborChanged.instructions.insert(call, list(
+                            new VarInsnNode(Opcodes.ALOAD, 0),
+                            new VarInsnNode(Opcodes.ALOAD, 1),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                                    "handleUniversalWaterloggedNeighborChanged",
+                                    "(Lnet/minecraft/world/World;"
+                                            + "Lnet/minecraft/util/math/BlockPos;)V", false)));
+                    waterloggedNeighborChanges++;
+                }
+            }
+            require(waterloggedNeighborChanges == 1,
+                    "Expected one World waterlogged-neighbor hook, patched "
+                            + waterloggedNeighborChanges);
+            return write(node);
         }
-        boolean changed = false;
-        if (!alreadyHooked(render, CLIENT_HOOKS, "isWaterloggedSpecialRender")) {
+
+    private static byte[] transformBlockRendererDispatcher(byte[] basicClass) {
+            ClassNode node = read(basicClass);
+            MethodNode render = findMethod(node, "renderBlock", "func_175018_a",
+                    "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/world/IBlockAccess;"
+                            + "Lnet/minecraft/client/renderer/BufferBuilder;)Z");
             LabelNode normal = new LabelNode();
             render.instructions.insert(list(
                     new VarInsnNode(Opcodes.ALOAD, 1),
                     new VarInsnNode(Opcodes.ALOAD, 3),
                     new VarInsnNode(Opcodes.ALOAD, 2),
-                    call(CLIENT_HOOKS, "isWaterloggedSpecialRender",
-                            "(Lnet/minecraft/block/state/IBlockState;"
-                                    + "Lnet/minecraft/world/IBlockAccess;"
-                                    + "Lnet/minecraft/util/math/BlockPos;)Z"),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS,
+                            "isWaterloggedSpecialRender", "(Lnet/minecraft/block/state/IBlockState;"
+                                    + "Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z",
+                            false),
                     new JumpInsnNode(Opcodes.IFEQ, normal),
                     new VarInsnNode(Opcodes.ALOAD, 0),
                     new VarInsnNode(Opcodes.ALOAD, 1),
                     new VarInsnNode(Opcodes.ALOAD, 2),
                     new VarInsnNode(Opcodes.ALOAD, 3),
                     new VarInsnNode(Opcodes.ALOAD, 4),
-                    call(CLIENT_HOOKS, "renderWaterloggedSpecial",
+                    new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS,
+                            "renderWaterloggedSpecial",
                             "(Lnet/minecraft/client/renderer/BlockRendererDispatcher;"
                                     + "Lnet/minecraft/block/state/IBlockState;"
                                     + "Lnet/minecraft/util/math/BlockPos;"
                                     + "Lnet/minecraft/world/IBlockAccess;"
-                                    + "Lnet/minecraft/client/renderer/BufferBuilder;)Z"),
-                    new InsnNode(Opcodes.IRETURN), normal,
+                                    + "Lnet/minecraft/client/renderer/BufferBuilder;)Z", false),
+                    new InsnNode(Opcodes.IRETURN),
+                    normal,
                     new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
-            changed = true;
-        }
-        if (alreadyHooked(render, CLIENT_HOOKS, "extendedWaterloggedRenderState")) {
-            return changed ? write(node) : bytes;
-        }
-        for (AbstractInsnNode instruction : render.instructions.toArray()) {
-            if (instruction instanceof MethodInsnNode
-                    && "getExtendedState".equals(((MethodInsnNode) instruction).name)) {
-                render.instructions.insert(instruction, list(new VarInsnNode(Opcodes.ALOAD, 3),
-                        new VarInsnNode(Opcodes.ALOAD, 2), call(CLIENT_HOOKS,
-                                "extendedWaterloggedRenderState",
-                                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;"
+            int extended = 0;
+            for (AbstractInsnNode instruction = render.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if ("getExtendedState".equals(call.name)
+                        && "(Lnet/minecraft/block/state/IBlockState;"
+                                .concat("Lnet/minecraft/world/IBlockAccess;"
                                         + "Lnet/minecraft/util/math/BlockPos;)"
-                                        + "Lnet/minecraft/block/state/IBlockState;")));
-                return write(node);
+                                        + "Lnet/minecraft/block/state/IBlockState;").equals(call.desc)) {
+                    render.instructions.insert(call, list(
+                            new VarInsnNode(Opcodes.ALOAD, 3),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS,
+                                    "extendedWaterloggedRenderState",
+                                    "(Lnet/minecraft/block/state/IBlockState;"
+                                            + "Lnet/minecraft/world/IBlockAccess;"
+                                            + "Lnet/minecraft/util/math/BlockPos;)"
+                                            + "Lnet/minecraft/block/state/IBlockState;", false)));
+                    extended++;
+                }
             }
+            require(extended == 1, "Expected one dispatcher extended-state call, found " + extended);
+            return write(node);
         }
-        return changed ? write(node) : bytes;
-    }
 
     private static ClassNode read(byte[] bytes) {
-        ClassNode node = new ClassNode();
+        ClassNode node = new ClassNode(Opcodes.ASM5);
         new ClassReader(bytes).accept(node, 0);
         return node;
     }
 
     private static byte[] write(ClassNode node) {
-        ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
+        ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         node.accept(writer);
         return writer.toByteArray();
     }
 
-    private static MethodInsnNode call(String owner, String name, String desc) {
-        return new MethodInsnNode(Opcodes.INVOKESTATIC, owner, name, desc, false);
+    private static byte[] writeWithFrames(ClassNode node) {
+        ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
+        node.accept(writer);
+        return writer.toByteArray();
     }
 
-    private static InsnList list(AbstractInsnNode... instructions) {
-        InsnList result = new InsnList();
-        for (AbstractInsnNode instruction : instructions) {
-            result.add(instruction);
+    private static MethodNode findMethod(ClassNode node, String mcpName, String srgName,
+            String desc) {
+        MethodNode method = findMethodOptional(node, mcpName, srgName, desc);
+        if (method != null) {
+            return method;
         }
-        return result;
+        throw new IllegalStateException("Missing method " + node.name + "." + mcpName + desc);
     }
 
-    private static MethodNode find(ClassNode node, String name, String descriptor) {
+    private static MethodNode findMethodOptional(ClassNode node, String mcpName, String srgName,
+            String desc) {
         for (MethodNode method : node.methods) {
-            if ((name.equals(method.name) || method.name.equals(obfuscatedName(name)))
-                    && descriptor.equals(method.desc)) {
+            if (desc.equals(method.desc)
+                    && (mcpName.equals(method.name) || srgName.equals(method.name))) {
                 return method;
             }
         }
         return null;
     }
 
-    private static String obfuscatedName(String name) {
-        if ("getMetaFromState".equals(name)) return "func_176201_c";
-        if ("isReplaceable".equals(name)) return "func_176200_f";
-        if ("getStateId".equals(name)) return "func_176210_f";
-        if ("getStateById".equals(name)) return "func_176220_d";
-        if ("canConnectTo".equals(name)) return "func_176524_e";
-        if ("getDepth".equals(name)) return "func_189542_i";
-        if ("isBlocked".equals(name)) return "func_176372_g";
-        if ("checkAdjacentBlock".equals(name)) return "func_176371_a";
-        if ("updateTick".equals(name)) return "func_180650_b";
-        if ("onBlockAdded".equals(name)) return "func_176213_c";
-        if ("neighborChanged".equals(name)) return "func_190524_a";
-        if ("handleMaterialAcceleration".equals(name)) return "func_72918_a";
-        if ("getPropertyString".equals(name)) return "func_178131_a";
-        if ("onItemUse".equals(name)) return "func_180614_a";
-        if ("renderBlock".equals(name)) return "func_175018_a";
-        return name;
+    private static void replace(MethodNode method, InsnList instructions) {
+        method.instructions.clear();
+        method.tryCatchBlocks.clear();
+        method.localVariables = null;
+        method.instructions.add(instructions);
     }
 
-    private static boolean alreadyHooked(MethodNode method, String owner, String name) {
-        for (AbstractInsnNode instruction : method.instructions.toArray()) {
-            if (instruction instanceof MethodInsnNode && owner.equals(((MethodInsnNode) instruction).owner)
-                    && name.equals(((MethodInsnNode) instruction).name)) {
-                return true;
-            }
+    private static InsnList list(AbstractInsnNode... nodes) {
+        InsnList list = new InsnList();
+        for (AbstractInsnNode node : nodes) {
+            list.add(node);
         }
-        return false;
+        return list;
     }
 
-    private static boolean isPropertyValueCall(AbstractInsnNode instruction) {
-        if (!(instruction instanceof MethodInsnNode)) {
-            return false;
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalStateException(message);
         }
-        MethodInsnNode call = (MethodInsnNode) instruction;
-        return ("getValue".equals(call.name) || "func_177229_b".equals(call.name))
-                && "(Lnet/minecraft/block/properties/IProperty;)Ljava/lang/Comparable;"
-                        .equals(call.desc);
-    }
-
-    private static boolean isDepthCall(AbstractInsnNode instruction) {
-        if (!(instruction instanceof MethodInsnNode)) {
-            return false;
-        }
-        MethodInsnNode call = (MethodInsnNode) instruction;
-        return ("getDepth".equals(call.name) || "func_189542_i".equals(call.name))
-                && "(Lnet/minecraft/block/state/IBlockState;)I".equals(call.desc);
     }
 }

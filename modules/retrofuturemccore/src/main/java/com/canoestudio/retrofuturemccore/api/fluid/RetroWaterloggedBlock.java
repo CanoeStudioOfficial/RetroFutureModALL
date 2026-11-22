@@ -22,6 +22,10 @@ public interface RetroWaterloggedBlock extends RetroFluidloggableBlock {
         return state.withProperty(getWaterloggedProperty(), waterlogged);
     }
 
+    default IBlockState setWaterloggedState(IBlockState state, boolean waterlogged) {
+        return getWaterloggedState(state, waterlogged);
+    }
+
     default void swapWaterProperty(World world, BlockPos pos, IBlockState state) {
         boolean underwater = checkSurroundingUnderwaterPosition(world, pos);
         PropertyBool property = getWaterloggedProperty();

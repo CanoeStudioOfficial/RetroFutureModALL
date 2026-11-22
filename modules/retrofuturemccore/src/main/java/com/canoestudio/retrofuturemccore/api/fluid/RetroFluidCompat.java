@@ -7,6 +7,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
+import net.minecraft.launchwrapper.Launch;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -58,6 +59,30 @@ public final class RetroFluidCompat {
     public static boolean isFluidloggedAvailable() {
         init();
         return fluidloggedAvailable;
+    }
+
+    public static boolean isFluidloggedModPresent() {
+        return Loader.isModLoaded("fluidlogged_api");
+    }
+
+    public static boolean isFluidloggedBlockPluginPresent() {
+        return hasFluidloggedPlugin("git/jbredwards/fluidlogged_api/mod/asm/plugins/vanilla/block/PluginBlock.class");
+    }
+
+    public static boolean isFluidloggedRendererPluginPresent() {
+        return hasFluidloggedPlugin("git/jbredwards/fluidlogged_api/mod/asm/plugins/vanilla/client/PluginBlockFluidRenderer.class");
+    }
+
+    public static boolean isFluidloggedEntityRendererPluginPresent() {
+        return hasFluidloggedPlugin("git/jbredwards/fluidlogged_api/mod/asm/plugins/vanilla/client/PluginEntityRenderer.class");
+    }
+
+    private static boolean hasFluidloggedPlugin(String resource) {
+        try {
+            return Launch.classLoader != null && Launch.classLoader.getResource(resource) != null;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     public static boolean isWater(IBlockAccess world, BlockPos pos) {

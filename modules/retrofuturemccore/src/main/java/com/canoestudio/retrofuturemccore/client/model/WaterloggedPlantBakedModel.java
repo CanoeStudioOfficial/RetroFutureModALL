@@ -48,6 +48,10 @@ public final class WaterloggedPlantBakedModel implements IBakedModel {
         this.plantModel = plantModel;
     }
 
+    public IBakedModel getPlantModel() {
+        return plantModel;
+    }
+
     @Override
     public List<BakedQuad> getQuads(@Nullable IBlockState state, @Nullable EnumFacing side, long rand) {
         BlockRenderLayer layer = MinecraftForgeClient.getRenderLayer();
