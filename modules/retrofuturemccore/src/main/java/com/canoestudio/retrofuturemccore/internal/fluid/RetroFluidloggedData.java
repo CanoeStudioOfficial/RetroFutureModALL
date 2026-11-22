@@ -278,15 +278,24 @@ public final class RetroFluidloggedData {
     private static void removeLocal(World world, BlockPos pos) {
         synchronized (LOCK) {
             Map<Long, Map<Long, String>> worldData = DATA.get(world);
-            if (worldData == null) {
-                return;
-            }
             long key = chunkKey(pos.getX() >> 4, pos.getZ() >> 4);
-            Map<Long, String> chunkData = worldData.get(key);
-            if (chunkData != null) {
-                chunkData.remove(pos.toLong());
-                if (chunkData.isEmpty()) {
-                    worldData.remove(key);
+            if (worldData != null) {
+                Map<Long, String> chunkData = worldData.get(key);
+                if (chunkData != null) {
+                    chunkData.remove(pos.toLong());
+                    if (chunkData.isEmpty()) {
+                        worldData.remove(key);
+                    }
+                }
+            }
+            Map<Long, Map<Long, Integer>> levelWorldData = LEVELS.get(world);
+            if (levelWorldData != null) {
+                Map<Long, Integer> levelChunkData = levelWorldData.get(key);
+                if (levelChunkData != null) {
+                    levelChunkData.remove(pos.toLong());
+                    if (levelChunkData.isEmpty()) {
+                        levelWorldData.remove(key);
+                    }
                 }
             }
         }

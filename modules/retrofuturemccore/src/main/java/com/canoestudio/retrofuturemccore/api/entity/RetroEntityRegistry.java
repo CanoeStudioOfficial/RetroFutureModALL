@@ -1,5 +1,7 @@
 package com.canoestudio.retrofuturemccore.api.entity;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -32,7 +34,7 @@ public final class RetroEntityRegistry {
     }
 
     private static Biome[] toArray(Iterable<Biome> biomes) {
-        java.util.List<Biome> list = new java.util.ArrayList<Biome>();
+        List<Biome> list = new ArrayList<Biome>();
         for (Biome biome : biomes) {
             list.add(biome);
         }

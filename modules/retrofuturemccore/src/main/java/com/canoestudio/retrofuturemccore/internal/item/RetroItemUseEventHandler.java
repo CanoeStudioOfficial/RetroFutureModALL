@@ -6,6 +6,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.EnumActionResult;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -23,7 +24,7 @@ public class RetroItemUseEventHandler {
 
         ActionResult<ItemStack> result = handler.onRightClick(player.world, player, event.getHand(), stack);
         event.setCancellationResult(result.getType());
-        if (result.getType() != net.minecraft.util.EnumActionResult.PASS) {
+        if (result.getType() != EnumActionResult.PASS) {
             event.setCanceled(true);
         }
     }

@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
+import net.minecraft.block.material.Material;
 import net.minecraft.util.math.MathHelper;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -110,7 +111,7 @@ public final class RetroPlayerClientHooks {
         }
         boolean movingForward = player.movementInput.moveForward >= 0.8F;
         boolean canSwim = player.isInWater() && player.isInsideOfMaterial(
-            net.minecraft.block.material.Material.WATER)
+            Material.WATER)
             && !player.capabilities.isFlying && !player.isRiding();
         boolean canSprint = player.getFoodStats().getFoodLevel() > 6
             || player.capabilities.allowFlying;

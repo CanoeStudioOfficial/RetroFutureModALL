@@ -7,6 +7,7 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FrameNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
@@ -18,6 +19,7 @@ import org.objectweb.asm.tree.VarInsnNode;
 /** Injects the original Farmer's Future Delight waterlogging entry points. */
 public final class RetroWaterloggedTransformer implements IClassTransformer {
     private static final String BLOCK = "net/minecraft/block/Block";
+    private static final String BLOCK_FENCE = "net/minecraft/block/BlockFence";
     private static final String BLOCK_STATE_CONTAINER = "net/minecraft/block/state/BlockStateContainer";
     private static final String STATE_MAPPER = "net/minecraft/client/renderer/block/statemap/StateMapperBase";
     private static final String ITEM_BLOCK = "net/minecraft/item/ItemBlock";
@@ -43,6 +45,9 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
         }
         if (BLOCK.equals(target)) {
             return transformBlock(basicClass);
+        }
+        if (BLOCK_FENCE.equals(target)) {
+            return transformBlockFence(basicClass);
         }
         if (STATE_MAPPER.equals(target)) {
             return transformStateMapper(basicClass);
@@ -88,6 +93,43 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
     private static byte[] transformBlock(byte[] bytes) {
         ClassNode node = read(bytes);
         boolean changed = false;
+        MethodNode metadata = find(node, "getMetaFromState",
+                "(Lnet/minecraft/block/state/IBlockState;)I");
+        if (metadata != null && !alreadyHooked(metadata, HOOKS,
+                "hasOnlyUniversalWaterloggedProperty")) {
+            LabelNode original = new LabelNode();
+            metadata.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    call(HOOKS, "hasOnlyUniversalWaterloggedProperty",
+                            "(Lnet/minecraft/block/state/IBlockState;)Z"),
+                    new JumpInsnNode(Opcodes.IFEQ, original),
+                    new InsnNode(Opcodes.ICONST_0),
+                    new InsnNode(Opcodes.IRETURN), original));
+            changed = true;
+        }
+        MethodNode replaceable = find(node, "isReplaceable",
+                "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;)Z");
+        if (replaceable != null && !alreadyHooked(replaceable, HOOKS,
+                "blockReplacementMaterial")) {
+            for (AbstractInsnNode instruction : replaceable.instructions.toArray()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if ("net/minecraft/block/state/IBlockState".equals(call.owner)
+                        && ("getMaterial".equals(call.name)
+                        || "func_185904_a".equals(call.name))
+                        && "()Lnet/minecraft/block/material/Material;".equals(call.desc)) {
+                    call.setOpcode(Opcodes.INVOKESTATIC);
+                    call.owner = HOOKS;
+                    call.name = "blockReplacementMaterial";
+                    call.desc = "(Lnet/minecraft/block/state/IBlockState;)"
+                            + "Lnet/minecraft/block/material/Material;";
+                    call.itf = false;
+                    changed = true;
+                }
+            }
+        }
         MethodNode added = find(node, "onBlockAdded",
                 "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
                         + "Lnet/minecraft/block/state/IBlockState;)V");
@@ -221,6 +263,36 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
         return changed ? write(node) : bytes;
     }
 
+    private static byte[] transformBlockFence(byte[] bytes) {
+        ClassNode node = read(bytes);
+        MethodNode connect = find(node, "canConnectTo",
+                "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
+                        + "Lnet/minecraft/util/EnumFacing;)Z");
+        if (connect == null || alreadyHooked(connect, HOOKS, "blockReplacementMaterial")) {
+            return bytes;
+        }
+        boolean changed = false;
+        for (AbstractInsnNode instruction : connect.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) {
+                continue;
+            }
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ("net/minecraft/block/state/IBlockState".equals(call.owner)
+                    && ("getMaterial".equals(call.name)
+                    || "func_185904_a".equals(call.name))
+                    && "()Lnet/minecraft/block/material/Material;".equals(call.desc)) {
+                call.setOpcode(Opcodes.INVOKESTATIC);
+                call.owner = HOOKS;
+                call.name = "blockReplacementMaterial";
+                call.desc = "(Lnet/minecraft/block/state/IBlockState;)"
+                        + "Lnet/minecraft/block/material/Material;";
+                call.itf = false;
+                changed = true;
+            }
+        }
+        return changed ? write(node) : bytes;
+    }
+
     private static boolean transformMaterialCallbacks(ClassNode node) {
         boolean changed = false;
         MethodNode entity = find(node, "isEntityInsideMaterial",
@@ -325,6 +397,25 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
                                 "(ILnet/minecraft/block/Block;Lnet/minecraft/block/state/IBlockState;)I")));
             }
         }
+        MethodNode side = find(node, "shouldSideBeRendered",
+                "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;"
+                        + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumFacing;)Z");
+        if (side != null && !alreadyHooked(side, CLIENT_HOOKS, "fluidSideVisible")) {
+            for (AbstractInsnNode instruction : side.instructions.toArray()) {
+                if (instruction.getOpcode() == Opcodes.IRETURN) {
+                    side.instructions.insertBefore(instruction, list(
+                            new VarInsnNode(Opcodes.ALOAD, 1),
+                            new VarInsnNode(Opcodes.ALOAD, 2),
+                            new VarInsnNode(Opcodes.ALOAD, 3),
+                            new VarInsnNode(Opcodes.ALOAD, 4),
+                            call(CLIENT_HOOKS, "fluidSideVisible",
+                                    "(ZLnet/minecraft/block/state/IBlockState;"
+                                            + "Lnet/minecraft/world/IBlockAccess;"
+                                            + "Lnet/minecraft/util/math/BlockPos;"
+                                            + "Lnet/minecraft/util/EnumFacing;)Z")));
+                }
+            }
+        }
         return write(node);
     }
 
@@ -397,6 +488,51 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
                 }
             }
         }
+        String adjacentDescriptor = "(Lnet/minecraft/world/World;"
+                + "Lnet/minecraft/util/math/BlockPos;ILnet/minecraft/util/math/BlockPos;)I";
+        MethodNode shapedAdjacent = find(node, "ffd$checkWaterloggedAdjacent", adjacentDescriptor);
+        if (shapedAdjacent == null && adjacent != null) {
+            shapedAdjacent = new MethodNode(Opcodes.ACC_PUBLIC,
+                    "ffd$checkWaterloggedAdjacent", adjacentDescriptor, null, null);
+            LabelNode open = new LabelNode();
+            shapedAdjacent.instructions.add(list(
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 4),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    call(HOOKS, "isWaterloggedFlowOccluded",
+                            "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;"
+                                    + "Lnet/minecraft/util/math/BlockPos;"
+                                    + "Lnet/minecraft/util/math/BlockPos;)Z"),
+                    new JumpInsnNode(Opcodes.IFEQ, open),
+                    new VarInsnNode(Opcodes.ILOAD, 3),
+                    new InsnNode(Opcodes.IRETURN),
+                    open,
+                    new FrameNode(Opcodes.F_SAME, 0, null, 0, null),
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new VarInsnNode(Opcodes.ILOAD, 3),
+                    new MethodInsnNode(Opcodes.INVOKEVIRTUAL, node.name,
+                            adjacent.name, adjacent.desc, false),
+                    new InsnNode(Opcodes.IRETURN)));
+            node.methods.add(shapedAdjacent);
+            changed = true;
+        }
+        if (shapedAdjacent != null && adjacent != null && tick != null) {
+            for (AbstractInsnNode instruction : tick.instructions.toArray()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if (adjacent.name.equals(call.name) && adjacent.desc.equals(call.desc)) {
+                    tick.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 2));
+                    call.name = shapedAdjacent.name;
+                    call.desc = adjacentDescriptor;
+                    changed = true;
+                }
+            }
+        }
         return changed ? write(node) : bytes;
     }
 
@@ -436,7 +572,9 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
                             + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;)"
                             + "Lnet/minecraft/block/state/IBlockState;";
                     changed = true;
-                } else if (BLOCK.equals(call.owner) && "modifyAcceleration".equals(call.name)
+                } else if (BLOCK.equals(call.owner)
+                        && ("modifyAcceleration".equals(call.name)
+                        || "func_176197_a".equals(call.name))
                         && "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
                                 .concat("Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/Vec3d;)"
                                         + "Lnet/minecraft/util/math/Vec3d;").equals(call.desc)
@@ -461,8 +599,38 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
         MethodNode render = find(node, "renderBlock",
                 "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/util/math/BlockPos;"
                         + "Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/client/renderer/BufferBuilder;)Z");
-        if (render == null || alreadyHooked(render, CLIENT_HOOKS, "extendedWaterloggedRenderState")) {
+        if (render == null) {
             return bytes;
+        }
+        boolean changed = false;
+        if (!alreadyHooked(render, CLIENT_HOOKS, "isWaterloggedSpecialRender")) {
+            LabelNode normal = new LabelNode();
+            render.instructions.insert(list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 3),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    call(CLIENT_HOOKS, "isWaterloggedSpecialRender",
+                            "(Lnet/minecraft/block/state/IBlockState;"
+                                    + "Lnet/minecraft/world/IBlockAccess;"
+                                    + "Lnet/minecraft/util/math/BlockPos;)Z"),
+                    new JumpInsnNode(Opcodes.IFEQ, normal),
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new VarInsnNode(Opcodes.ALOAD, 3),
+                    new VarInsnNode(Opcodes.ALOAD, 4),
+                    call(CLIENT_HOOKS, "renderWaterloggedSpecial",
+                            "(Lnet/minecraft/client/renderer/BlockRendererDispatcher;"
+                                    + "Lnet/minecraft/block/state/IBlockState;"
+                                    + "Lnet/minecraft/util/math/BlockPos;"
+                                    + "Lnet/minecraft/world/IBlockAccess;"
+                                    + "Lnet/minecraft/client/renderer/BufferBuilder;)Z"),
+                    new InsnNode(Opcodes.IRETURN), normal,
+                    new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+            changed = true;
+        }
+        if (alreadyHooked(render, CLIENT_HOOKS, "extendedWaterloggedRenderState")) {
+            return changed ? write(node) : bytes;
         }
         for (AbstractInsnNode instruction : render.instructions.toArray()) {
             if (instruction instanceof MethodInsnNode
@@ -476,7 +644,7 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
                 return write(node);
             }
         }
-        return bytes;
+        return changed ? write(node) : bytes;
     }
 
     private static ClassNode read(byte[] bytes) {
@@ -514,10 +682,14 @@ public final class RetroWaterloggedTransformer implements IClassTransformer {
     }
 
     private static String obfuscatedName(String name) {
+        if ("getMetaFromState".equals(name)) return "func_176201_c";
+        if ("isReplaceable".equals(name)) return "func_176200_f";
         if ("getStateId".equals(name)) return "func_176210_f";
         if ("getStateById".equals(name)) return "func_176220_d";
+        if ("canConnectTo".equals(name)) return "func_176524_e";
         if ("getDepth".equals(name)) return "func_189542_i";
         if ("isBlocked".equals(name)) return "func_176372_g";
+        if ("checkAdjacentBlock".equals(name)) return "func_176371_a";
         if ("updateTick".equals(name)) return "func_180650_b";
         if ("onBlockAdded".equals(name)) return "func_176213_c";
         if ("neighborChanged".equals(name)) return "func_190524_a";

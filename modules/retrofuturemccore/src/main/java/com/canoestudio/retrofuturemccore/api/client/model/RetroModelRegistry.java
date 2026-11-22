@@ -5,6 +5,7 @@ import net.minecraft.block.properties.IProperty;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.statemap.StateMap;
+import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.Entity;
@@ -233,7 +234,7 @@ public final class RetroModelRegistry {
         private final Function<E, ResourceLocation> textureResolver;
         private final Consumer<PreRenderContext<E>> preRender;
 
-        private SimpleLivingRenderer(net.minecraft.client.renderer.entity.RenderManager renderManager,
+        private SimpleLivingRenderer(RenderManager renderManager,
                 ModelBase model, Function<E, ResourceLocation> textureResolver, float shadowSize,
                 Consumer<PreRenderContext<E>> preRender) {
             super(renderManager, model, shadowSize);

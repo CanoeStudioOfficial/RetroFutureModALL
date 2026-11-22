@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.canoestudio.retrofuturemccore.Tags;
 import com.canoestudio.retrofuturemccore.internal.fluid.RetroFluidloggedData;
 import com.canoestudio.retrofuturemccore.internal.fluid.WaterloggedStateCarrier;
 import net.minecraft.block.Block;
@@ -51,8 +52,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.fml.common.Mod;
 
 /** Shared waterlogging API migrated from Farmer's Future Delight. */
+@Mod.EventBusSubscriber(modid = Tags.MOD_ID)
 public final class WaterloggedBlockApi {
     public static final PropertyBool UNIVERSAL_WATERLOGGED = new UniversalWaterloggedProperty();
 

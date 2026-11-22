@@ -7,8 +7,11 @@ import net.minecraft.client.renderer.BlockRendererDispatcher;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumBlockRenderType;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
 
 /** Client hooks used by the ASM transformer for universal water rendering. */
 public final class RetroWaterloggedClientHooks {
@@ -25,6 +28,13 @@ public final class RetroWaterloggedClientHooks {
             IBlockAccess world, BlockPos pos) {
         return WaterloggedBlockApi.isWaterlogged(world, pos)
                 ? WaterloggedBlockApi.getExtendedState(state, world, pos) : state;
+    }
+
+    public static boolean fluidSideVisible(boolean original, IBlockState state,
+            IBlockAccess world, BlockPos pos, EnumFacing side) {
+        Fluid fluid = FluidRegistry.lookupFluidForBlock(state.getBlock());
+        return original && !(fluid != null
+                && WaterloggedBlockApi.containsFluid(world, pos.offset(side), fluid));
     }
 
     public static boolean isWaterloggedSpecialRender(IBlockState state,

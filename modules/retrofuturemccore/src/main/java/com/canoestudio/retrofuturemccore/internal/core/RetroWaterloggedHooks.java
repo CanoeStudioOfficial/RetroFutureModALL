@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Random;
 
 import com.canoestudio.retrofuturemccore.api.fluid.WaterloggedBlockApi;
+import com.canoestudio.retrofuturemccore.api.fluid.WaterloggedPlantFluid;
 import com.canoestudio.retrofuturemccore.internal.fluid.RetroFluidloggedData;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSign;
@@ -14,6 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
@@ -191,7 +193,22 @@ public final class RetroWaterloggedHooks {
     }
 
     public static int waterloggedDepthAbove(int depth, Block liquid, World world, BlockPos pos) {
-        return waterloggedLiquidDepth(depth, liquid, world, pos.up());
+        int above = waterloggedLiquidDepth(depth, liquid, world, pos.up());
+        return above >= 0 && isWaterloggedFlowOccluded(liquid, world, pos, pos.up())
+                ? -1 : above;
+    }
+
+    public static boolean isWaterloggedFlowOccluded(Block liquid, World world,
+            BlockPos source, BlockPos neighbor) {
+        Fluid liquidFluid = liquid == null ? null : WaterloggedBlockApi.getFluidForBlock(liquid);
+        if (liquidFluid == null || world == null || source == null || neighbor == null
+                || !WaterloggedBlockApi.isWaterlogged(world, neighbor)
+                || WaterloggedBlockApi.getContainedFluid(world, neighbor) != liquidFluid) {
+            return false;
+        }
+        EnumFacing side = EnumFacing.getFacingFromVector(neighbor.getX() - source.getX(),
+                neighbor.getY() - source.getY(), neighbor.getZ() - source.getZ());
+        return !WaterloggedPlantFluid.canPassThrough(world, source, neighbor, side);
     }
 
     public static boolean canReplaceFluidloggedBlock(boolean allowed, World world, BlockPos pos) {

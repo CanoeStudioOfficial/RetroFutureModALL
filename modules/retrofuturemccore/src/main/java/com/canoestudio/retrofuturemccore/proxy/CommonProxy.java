@@ -21,7 +21,6 @@ public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
         RetroFluidCompat.init();
-        MinecraftForge.EVENT_BUS.register(WaterloggedBlockApi.class);
         MinecraftForge.EVENT_BUS.register(RetroFluidloggedData.class);
         RetroEntityComponentsCapability.register();
         RetroFutureCoreNetwork.registerMessages();

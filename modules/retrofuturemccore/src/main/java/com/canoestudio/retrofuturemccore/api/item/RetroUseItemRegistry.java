@@ -3,8 +3,13 @@ package com.canoestudio.retrofuturemccore.api.item;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.EnumHand;
+import net.minecraft.world.World;
 
 public final class RetroUseItemRegistry {
 
@@ -27,25 +32,25 @@ public final class RetroUseItemRegistry {
             }
 
             @Override
-            public net.minecraft.util.ActionResult<ItemStack> onRightClick(net.minecraft.world.World world,
-                    net.minecraft.entity.player.EntityPlayer player, net.minecraft.util.EnumHand hand, ItemStack stack) {
+            public ActionResult<ItemStack> onRightClick(World world,
+                    EntityPlayer player, EnumHand hand, ItemStack stack) {
                 return handler.onRightClick(world, player, hand, stack);
             }
 
             @Override
-            public void onUseTick(net.minecraft.world.World world, net.minecraft.entity.EntityLivingBase entity,
+            public void onUseTick(World world, EntityLivingBase entity,
                     ItemStack stack, int remainingUseTicks) {
                 handler.onUseTick(world, entity, stack, remainingUseTicks);
             }
 
             @Override
-            public void onUseStop(net.minecraft.world.World world, net.minecraft.entity.EntityLivingBase entity,
+            public void onUseStop(World world, EntityLivingBase entity,
                     ItemStack stack, int remainingUseTicks) {
                 handler.onUseStop(world, entity, stack, remainingUseTicks);
             }
 
             @Override
-            public ItemStack onUseFinish(net.minecraft.world.World world, net.minecraft.entity.EntityLivingBase entity,
+            public ItemStack onUseFinish(World world, EntityLivingBase entity,
                     ItemStack stack, ItemStack result) {
                 return handler.onUseFinish(world, entity, stack, result);
             }
