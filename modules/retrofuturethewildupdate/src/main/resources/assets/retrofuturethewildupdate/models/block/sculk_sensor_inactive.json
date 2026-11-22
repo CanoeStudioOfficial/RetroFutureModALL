@@ -1,6 +1,0 @@
-{
-  "parent": "retrofuturethewildupdate:block/sculk_sensor",
-  "textures": {
-    "tendrils": "retrofuturethewildupdate:blocks/sculk_sensor_tendril_inactive"
-  }
-}

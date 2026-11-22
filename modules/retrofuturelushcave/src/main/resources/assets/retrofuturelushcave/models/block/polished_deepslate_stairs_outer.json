@@ -1,8 +1,0 @@
-{
-  "parent": "block/outer_stairs",
-  "textures": {
-    "bottom": "retrofuturelushcave:blocks/polished_deepslate",
-    "top": "retrofuturelushcave:blocks/polished_deepslate",
-    "side": "retrofuturelushcave:blocks/polished_deepslate"
-  }
-}

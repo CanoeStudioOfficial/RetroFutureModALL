@@ -1,8 +1,0 @@
-{
-  "parent": "block/inner_stairs",
-  "textures": {
-    "bottom": "retrofuturelushcave:blocks/cut_copper",
-    "top": "retrofuturelushcave:blocks/cut_copper",
-    "side": "retrofuturelushcave:blocks/cut_copper"
-  }
-}

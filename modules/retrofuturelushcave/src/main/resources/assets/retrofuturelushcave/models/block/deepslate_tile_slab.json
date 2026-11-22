@@ -1,8 +1,0 @@
-{
-  "parent": "block/half_slab",
-  "textures": {
-    "bottom": "retrofuturelushcave:blocks/deepslate_tiles",
-    "top": "retrofuturelushcave:blocks/deepslate_tiles",
-    "side": "retrofuturelushcave:blocks/deepslate_tiles"
-  }
-}

@@ -1,7 +1,0 @@
-﻿{
-  "parent": "block/cube_column",
-  "textures": {
-    "end": "retrofutureupdateaquatic:blocks/spruce_log",
-    "side": "retrofutureupdateaquatic:blocks/spruce_log"
-  }
-}

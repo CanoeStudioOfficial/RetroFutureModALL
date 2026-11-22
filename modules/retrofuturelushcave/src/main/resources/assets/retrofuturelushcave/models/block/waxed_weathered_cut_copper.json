@@ -1,6 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "retrofuturelushcave:blocks/waxed_weathered_cut_copper"
-  }
-}

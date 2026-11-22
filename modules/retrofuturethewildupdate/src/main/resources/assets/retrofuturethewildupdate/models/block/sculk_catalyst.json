@@ -1,8 +1,0 @@
-{
-  "parent": "block/cube_bottom_top",
-  "textures": {
-    "bottom": "retrofuturethewildupdate:blocks/sculk_catalyst_bottom",
-    "side": "retrofuturethewildupdate:blocks/sculk_catalyst_side",
-    "top": "retrofuturethewildupdate:blocks/sculk_catalyst_top"
-  }
-}

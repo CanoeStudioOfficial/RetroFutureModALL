@@ -1,3 +1,0 @@
-dependencies {
-    compileOnly rfg.deobf('curse.maven:fluidlogged-api-485654:8445863')
-}

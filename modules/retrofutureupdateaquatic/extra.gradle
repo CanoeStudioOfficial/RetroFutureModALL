@@ -1,6 +1,0 @@
-
-
-dependencies {
-    implementation project(':retrofuturemccore')
-    compileOnly rfg.deobf('curse.maven:aqua-acrobatics-321792:5225456')
-}

@@ -1,8 +1,0 @@
-retrofuturecore.migration.denied=Only the single-player owner, an administrator, or the server console can decide.
-retrofuturecore.migration.expired=This migration request has expired.
-retrofuturecore.migration.missing=The host or fluid provider is missing; legacy data was retained.
-retrofuturecore.migration.save_failed=The migration configuration could not be saved; legacy data was retained.
-retrofuturecore.migration.converted=Migration settings saved; loaded chunks will be processed.
-retrofuturecore.migration.discarded=The migration discard decision was saved.
-retrofuturecore.migration.none=No migration decisions are pending.
-retrofuturecore.migration.unparsed=Some chunks contain unrecognized legacy data; it was retained.

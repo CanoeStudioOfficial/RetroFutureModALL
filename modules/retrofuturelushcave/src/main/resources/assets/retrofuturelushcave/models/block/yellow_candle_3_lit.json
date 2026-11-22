@@ -1,6 +1,0 @@
-{
-    "parent":  "retrofuturelushcave:block/candles_3",
-    "textures":  {
-                     "all":  "retrofuturelushcave:blocks/yellow_candle_lit"
-                 }
-}

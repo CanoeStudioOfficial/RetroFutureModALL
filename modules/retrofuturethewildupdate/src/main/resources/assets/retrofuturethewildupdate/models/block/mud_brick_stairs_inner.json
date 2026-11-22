@@ -1,8 +1,0 @@
-﻿{
-  "parent": "block/inner_stairs",
-  "textures": {
-    "bottom": "retrofuturethewildupdate:blocks/mud_bricks",
-    "side": "retrofuturethewildupdate:blocks/mud_bricks",
-    "top": "retrofuturethewildupdate:blocks/mud_bricks"
-  }
-}
