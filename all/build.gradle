@@ -37,7 +37,12 @@ def generatedDir = layout.buildDirectory.dir('generated/all')
 tasks.register('generateMcmodInfo') {
     group = 'build'
     description = 'Combines the metadata of all individual mod projects.'
-    dependsOn modProjects().collect { "${it.path}:processResources" }
+    def modules = modProjects()
+    dependsOn modules.collect { "${it.path}:processResources" }
+    inputs.property('modulePaths', modules.collect { it.path }.join(','))
+    inputs.files(modules.collect {
+        it.layout.buildDirectory.file('resources/main/mcmod.info')
+    })
 
     def outputFile = generatedDir.map { it.file('mcmod.info') }
     outputs.file(outputFile)
@@ -46,7 +51,7 @@ tasks.register('generateMcmodInfo') {
         def entries = []
         def parser = new groovy.json.JsonSlurper()
 
-        modProjects().each { module ->
+        modules.each { module ->
             def source = module.layout.buildDirectory.file('resources/main/mcmod.info').get().asFile
             if (!source.exists()) {
                 throw new GradleException("Missing processed mcmod.info for ${module.path}: ${source}")

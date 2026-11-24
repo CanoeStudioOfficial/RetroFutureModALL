@@ -2,17 +2,25 @@
 
 Multi-module RetroFuturaGradle workspace for Minecraft 1.12.2 Forge mods.
 
-## Included Mods
+## Discovered Modules
 
-- `retrofuturebuzzybees`
-- `retrofuturelushcave`
-- `retrofuturemccore`
-- `retrofuturenetherupdate`
-- `retrofuturethewildupdate`
-- `retrofuturetrailsandtales`
-- `retrofuturetrickytrials`
-- `retrofutureupdateaquatic`
-- `retrofuturevillageandpillage`
+The workspace contains `retrofuturecore` and all 17 planned theme modules:
+
+- 1.13-1.21: `retrofutureupdateaquatic`, `retrofuturevillageandpillage`,
+  `retrofuturebuzzybees`, `retrofuturenetherupdate`, `retrofuturelushcave`,
+  `retrofuturethewildupdate`, `retrofuturetrailsandtales`,
+  `retrofuturetrickytrials`
+- 1.21.2-1.21.11: `retrofuturebundlesofbravery`,
+  `retrofuturethegardenawakens`, `retrofuturespringtolife`,
+  `retrofuturechasetheskies`, `retrofuturethecopperage`,
+  `retrofuturemountsofmayhem`
+- 26.1-26.3: `retrofuturetinytakeover`, `retrofuturechaoscubed`,
+  `retrofuturewildernessbound`
+
+These theme projects are scaffolds with metadata and documentation; gameplay
+code has not yet been migrated. `retrofuturemccore` is retired and must not be
+restored. See [`docs/FARMERS_MIGRATION.md`](docs/FARMERS_MIGRATION.md) for
+source audit and migration status.
 
 ## Build
 
@@ -41,11 +49,10 @@ The `all` project is only an aggregator. It has no mod source of its own; its
 compiled classes and resources into one final archive, just like the reference
 Binnie project.
 
-Build one mod:
+Build one module:
 
 ```powershell
-.\gradlew.bat :retrofuturelushcave:build
-.\gradlew.bat :retrofuturethewildupdate:build
+.\gradlew.bat :retrofuturecore:build
 ```
 
 List discovered modules:
