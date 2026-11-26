@@ -1,0 +1,166 @@
+{
+  "block.bubble_column.upwards_inside": {
+    "sounds": [
+      {
+        "name": "retrofutureupdateaquatic:block/bubble_column/upwards_inside",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.block.bubble_column.upwards_inside"
+  },
+  "block.bubble_column.whirlpool_inside": {
+    "sounds": [
+      {
+        "name": "retrofutureupdateaquatic:block/bubble_column/whirlpool_inside",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.block.bubble_column.whirlpool_inside"
+  },
+  "block.bubble_column.upwards_ambient": {
+    "sounds": [
+      "retrofutureupdateaquatic:block/bubble_column/upwards_ambient1",
+      "retrofutureupdateaquatic:block/bubble_column/upwards_ambient2",
+      "retrofutureupdateaquatic:block/bubble_column/upwards_ambient3",
+      "retrofutureupdateaquatic:block/bubble_column/upwards_ambient4",
+      "retrofutureupdateaquatic:block/bubble_column/upwards_ambient5"
+    ],
+    "subtitle": "subtitles.block.bubble_column.upwards_ambient"
+  },
+  "block.bubble_column.whirlpool_ambient": {
+    "sounds": [
+      "retrofutureupdateaquatic:block/bubble_column/whirlpool_ambient1",
+      "retrofutureupdateaquatic:block/bubble_column/whirlpool_ambient2",
+      "retrofutureupdateaquatic:block/bubble_column/whirlpool_ambient3",
+      "retrofutureupdateaquatic:block/bubble_column/whirlpool_ambient4",
+      "retrofutureupdateaquatic:block/bubble_column/whirlpool_ambient5"
+    ],
+    "subtitle": "subtitles.block.bubble_column.whirlpool_ambient"
+  },
+  "block.wet_grass.break": {
+    "sounds": [
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.wet_grass.step": {
+    "sounds": [
+      "retrofutureupdateaquatic:step/wet_grass1",
+      "retrofutureupdateaquatic:step/wet_grass2",
+      "retrofutureupdateaquatic:step/wet_grass3",
+      "retrofutureupdateaquatic:step/wet_grass4",
+      "retrofutureupdateaquatic:step/wet_grass5",
+      "retrofutureupdateaquatic:step/wet_grass6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.wet_grass.place": {
+    "sounds": [
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofutureupdateaquatic:dig/wet_grass4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.wet_grass.hit": {
+    "sounds": [
+      "retrofutureupdateaquatic:step/wet_grass1",
+      "retrofutureupdateaquatic:step/wet_grass2",
+      "retrofutureupdateaquatic:step/wet_grass3",
+      "retrofutureupdateaquatic:step/wet_grass4",
+      "retrofutureupdateaquatic:step/wet_grass5",
+      "retrofutureupdateaquatic:step/wet_grass6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.wet_grass.fall": {
+    "sounds": [
+      "retrofutureupdateaquatic:step/wet_grass1",
+      "retrofutureupdateaquatic:step/wet_grass2",
+      "retrofutureupdateaquatic:step/wet_grass3",
+      "retrofutureupdateaquatic:step/wet_grass4",
+      "retrofutureupdateaquatic:step/wet_grass5",
+      "retrofutureupdateaquatic:step/wet_grass6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.coral_block.break": {
+    "sounds": [
+      "retrofutureupdateaquatic:dig/coral1",
+      "retrofutureupdateaquatic:dig/coral2",
+      "retrofutureupdateaquatic:dig/coral3",
+      "retrofutureupdateaquatic:dig/coral4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.coral_block.step": {
+    "sounds": [
+      "retrofutureupdateaquatic:step/coral1",
+      "retrofutureupdateaquatic:step/coral2",
+      "retrofutureupdateaquatic:step/coral3",
+      "retrofutureupdateaquatic:step/coral4",
+      "retrofutureupdateaquatic:step/coral5",
+      "retrofutureupdateaquatic:step/coral6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.coral_block.place": {
+    "sounds": [
+      "retrofutureupdateaquatic:dig/coral1",
+      "retrofutureupdateaquatic:dig/coral2",
+      "retrofutureupdateaquatic:dig/coral3",
+      "retrofutureupdateaquatic:dig/coral4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.coral_block.hit": {
+    "sounds": [
+      "retrofutureupdateaquatic:step/coral1",
+      "retrofutureupdateaquatic:step/coral2",
+      "retrofutureupdateaquatic:step/coral3",
+      "retrofutureupdateaquatic:step/coral4",
+      "retrofutureupdateaquatic:step/coral5",
+      "retrofutureupdateaquatic:step/coral6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.coral_block.fall": {
+    "sounds": [
+      "retrofutureupdateaquatic:step/coral1",
+      "retrofutureupdateaquatic:step/coral2",
+      "retrofutureupdateaquatic:step/coral3",
+      "retrofutureupdateaquatic:step/coral4",
+      "retrofutureupdateaquatic:step/coral5",
+      "retrofutureupdateaquatic:step/coral6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  }
+}

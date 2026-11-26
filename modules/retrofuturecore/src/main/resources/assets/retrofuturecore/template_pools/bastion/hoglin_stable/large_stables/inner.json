@@ -1,0 +1,50 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturecore:bastion/hoglin_stable/large_stables/inner_0",
+        "processors": "retrofuturecore:stable_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturecore:bastion/hoglin_stable/large_stables/inner_1",
+        "processors": "retrofuturecore:stable_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturecore:bastion/hoglin_stable/large_stables/inner_2",
+        "processors": "retrofuturecore:stable_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturecore:bastion/hoglin_stable/large_stables/inner_3",
+        "processors": "retrofuturecore:stable_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturecore:bastion/hoglin_stable/large_stables/inner_4",
+        "processors": "retrofuturecore:stable_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

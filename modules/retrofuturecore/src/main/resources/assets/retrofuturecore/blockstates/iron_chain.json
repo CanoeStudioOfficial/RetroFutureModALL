@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "retrofuturecore:iron_chain",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "retrofuturecore:iron_chain"
+    },
+    "axis=z": {
+      "model": "retrofuturecore:iron_chain",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "parent": "block/cross",
+  "textures": { "cross": "retrofuturecore:block/small_amethyst_bud" }
+}

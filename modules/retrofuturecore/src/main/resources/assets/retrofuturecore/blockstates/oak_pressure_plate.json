@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "powered=false": {
+            "model": "retrofuturecore:oak_pressure_plate_up"
+        },
+        "powered=true": {
+            "model": "retrofuturecore:oak_pressure_plate_down"
+        }
+    }
+}

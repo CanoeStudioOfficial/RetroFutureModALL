@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "variant=default": { "model": "retrofuturecore:prismarine_brick" }
+  }
+}

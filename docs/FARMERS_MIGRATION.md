@@ -19,10 +19,11 @@
 ## Workspace baseline
 
 `settings.gradle` discovers `retrofuturecore` and 17 theme module scaffolds.
-The theme directories contain build metadata and documentation but no migrated
-gameplay classes or registrations. `retrofuturemccore` is absent and remains
-retired. Root `README.md` now distinguishes these scaffolds from implemented
-theme content.
+The `retrofuturecore` module now contains the complete migrated runtime: 823
+Java files and 6,326 resource files. The theme directories still contain build
+metadata and documentation without migrated gameplay registrations.
+`retrofuturemccore` is absent and remains retired. Root `README.md`
+distinguishes these scaffolds from the implemented core content.
 
 The source contains 823 Java files and 6,326 resource files. The original
 project has one `@Mod` entry, `FarmerFutureDelight`, with mod ID
@@ -75,22 +76,24 @@ The Farmers standalone `build.gradle` declares:
   advancements, custom entities, waterlogged storage, worldgen hooks, and
   client render/model classes
 
-The current RetroFuture Core has one configured `IFMLLoadingPlugin`, an `@Mod`
-entry, and an empty transformer list. No Farmers transformer or Hook has been
-copied. Target-hit/miss and launch-order validation are not claimed.
+The current RetroFuture Core has one configured `IFMLLoadingPlugin`, the
+`RetrofutureCore` `@Mod` entry, the early and late bootstrap tweakers, and all
+Farmers transformer and hook implementations. The CoreMod manifest points to
+`com.canoestudio.retrofuturecore.core.RFCLoadingPlugin`. Compilation and jar
+content checks pass; runtime target-hit/miss validation is not claimed.
 
 ## Migration and compatibility status
 
 | Surface | Source state | Migration state |
 |---|---|---|
-| Mod ID | `farmers_future_delight` | Retained in source only; no destination theme module yet |
+| Mod ID | `farmers_future_delight` | Runtime migrated under `retrofuturecore`; compatibility migration remains pending |
 | Registry/entity IDs | Registered under the original ID | Not migrated; no namespace rewrite has occurred |
-| Resource namespace | `assets/farmers_future_delight` and related data | Not migrated |
+| Resource namespace | `assets/farmers_future_delight` and related data | Complete resource tree migrated under `assets/retrofuturecore` |
 | Config path and keys | `FFDConfig` and feature-specific configuration | Not yet enumerated |
 | NBT/saved data | World, entity, chunk, fluid, raid, and feature systems | Not yet enumerated |
 | Network channel/messages | `FFDNetwork` | Not yet enumerated |
-| Optional dependencies | JEI, CraftTweaker, Fluidlogged API compatibility | Module dependencies and absent-mod paths need audit |
-| Duplicate registrations | One source entry initializes broad registries | No destination registrations exist to compare |
+| Optional dependencies | JEI, CraftTweaker, Fluidlogged API compatibility | JEI and CraftTweaker compile dependencies added; absent-mod runtime paths need validation |
+| Duplicate registrations | One source entry initializes broad registries | Core registrations migrated; theme split and duplicate-registration validation remain pending |
 
 No old-world migration or missing-mapping handler has been implemented. New
 theme module IDs cannot safely own old registry IDs until a transfer table and
@@ -99,20 +102,22 @@ Forge missing-mapping behavior are designed.
 ## Not present / pending
 
 Theme scaffolds exist for every listed version, but no theme module has
-implemented gameplay yet. Farmers does include 247 resources under
-`worldgen/26_3`; they are a Wilderness Bound candidate and are not classified
-as absent. Their loader and schema must be audited before migration. Exact
-feature origins, source-file-to-module mappings, duplicate registrations,
-resource references, and compatibility behavior remain to be audited before
-moving the 823 Java and 6,326 resource files. The table above is a preliminary
-group map, not a claim of completed file-level classification.
+implemented gameplay yet. The monolithic source is now present in
+`retrofuturecore`, including the 247 resources under `worldgen/26_3`.
+Feature origins, source-file-to-theme ownership, duplicate registrations,
+resource references, old-world compatibility, and optional-mod runtime paths
+still require validation before content is split into theme modules. The table
+above remains a preliminary group map, not a completed file-level ownership
+classification.
 
 ## Verification
 
 - `gradlew listMods --no-daemon`: passed; discovers Core and all 17 theme
   scaffolds.
-- `:retrofuturecore:build --no-daemon --stacktrace`: passed before theme
-  scaffolds were added.
+- `:retrofuturecore:compileJava`: passed after the complete migration.
+- `:retrofuturecore:jar`: passed; the generated jar includes the CoreMod
+  manifest, bootstrap tweakers, all compiled ASM classes, and the migrated
+  resource tree.
 - `buildAllMods --no-daemon --stacktrace`: interrupted during the RFG setup for
   the theme projects. Several projects completed, but the full task did not.
 - `buildAllInOne --no-daemon --stacktrace`: not rerun after adding theme

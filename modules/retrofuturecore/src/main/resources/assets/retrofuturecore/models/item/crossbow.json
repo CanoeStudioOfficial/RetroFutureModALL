@@ -1,0 +1,42 @@
+{
+    "parent": "retrofuturecore:item/crossbow_base",
+    "textures": {
+        "layer0": "retrofuturecore:items/crossbow"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "pulling": 1,
+                "pull": 0.58
+            },
+            "model": "retrofuturecore:item/crossbow_pulling_0"
+        },
+        {
+            "predicate": {
+                "pulling": 1,
+                "pull": 0.75
+            },
+            "model": "retrofuturecore:item/crossbow_pulling_1"
+        },
+        {
+            "predicate": {
+                "pulling": 1,
+                "pull": 0.9
+            },
+            "model": "retrofuturecore:item/crossbow_pulling_2"
+        },
+        {
+            "predicate": {
+                "charged": 1
+            },
+            "model": "retrofuturecore:item/crossbow_arrow"
+        },
+        {
+            "predicate": {
+                "charged": 1,
+                "firework": 1
+            },
+            "model": "retrofuturecore:item/crossbow_firework"
+        }
+    ]
+}

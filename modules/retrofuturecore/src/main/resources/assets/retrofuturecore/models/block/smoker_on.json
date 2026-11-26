@@ -1,0 +1,4 @@
+{
+  "parent": "retrofuturecore:block/smoker",
+  "textures": { "front": "retrofuturecore:blocks/smoker_front_on" }
+}

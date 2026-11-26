@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "retrofuturecore:birch_sign_particle"
+    },
+    "facing=south": {
+      "model": "retrofuturecore:birch_sign_particle"
+    },
+    "facing=east": {
+      "model": "retrofuturecore:birch_sign_particle"
+    },
+    "facing=west": {
+      "model": "retrofuturecore:birch_sign_particle"
+    }
+  }
+}

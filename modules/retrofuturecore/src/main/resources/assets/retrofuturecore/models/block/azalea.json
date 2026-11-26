@@ -1,0 +1,7 @@
+{
+  "parent": "retrofuturecore:block/template_azalea",
+  "textures": {
+    "side": "retrofuturecore:block/azalea_side",
+    "top": "retrofuturecore:block/azalea_top"
+  }
+}

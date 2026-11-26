@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "retrofuturecore:feature_enabled",
+      "feature": "target"
+    }
+  ],
+  "parent": "minecraft:adventure/shoot_arrow",
+  "display": {
+    "description": {
+      "translate": "advancements.adventure.bullseye.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "item": "retrofuturecore:target"
+    },
+    "title": {
+      "translate": "advancements.adventure.bullseye.title"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bullseye": {
+      "trigger": "retrofuturecore:bullseye"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

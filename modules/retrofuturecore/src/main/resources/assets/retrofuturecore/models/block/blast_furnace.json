@@ -1,0 +1,20 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "particle": "retrofuturecore:blocks/blast_furnace_side",
+    "bottom": "retrofuturecore:blocks/blast_furnace_top",
+    "top": "retrofuturecore:blocks/blast_furnace_top",
+    "front": "retrofuturecore:blocks/blast_furnace_front",
+    "side": "retrofuturecore:blocks/blast_furnace_side"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0], "to": [16, 16, 16],
+      "faces": {
+        "down": { "texture": "#bottom" }, "up": { "texture": "#top" },
+        "north": { "texture": "#front" }, "south": { "texture": "#side" },
+        "west": { "texture": "#side" }, "east": { "texture": "#side" }
+      }
+    }
+  ]
+}

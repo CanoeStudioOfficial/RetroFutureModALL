@@ -1,0 +1,23 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturecore:bastion/bridge/walls/wall_base_0",
+        "processors": "retrofuturecore:rampart_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturecore:bastion/bridge/walls/wall_base_1",
+        "processors": "retrofuturecore:rampart_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

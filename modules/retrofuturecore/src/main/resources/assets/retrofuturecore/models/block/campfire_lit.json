@@ -1,0 +1,7 @@
+{
+  "parent": "retrofuturecore:block/campfire_template",
+  "textures": {
+    "fire": "retrofuturecore:blocks/campfire_fire",
+    "lit_log": "retrofuturecore:blocks/campfire_log_lit"
+  }
+}

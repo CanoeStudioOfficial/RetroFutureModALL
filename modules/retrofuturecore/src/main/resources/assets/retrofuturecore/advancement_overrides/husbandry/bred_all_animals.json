@@ -1,0 +1,127 @@
+{
+    "display": {
+        "icon": {
+            "item": "minecraft:golden_carrot"
+        },
+        "title": {
+            "translate": "advancements.husbandry.breed_all_animals.title"
+        },
+        "description": {
+            "translate": "advancements.husbandry.breed_all_animals.description"
+        },
+        "frame": "challenge"
+    },
+    "parent": "husbandry/breed_an_animal",
+    "rewards": {
+        "experience": 100
+    },
+    "criteria": {
+        "bred_horse": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "horse"
+                }
+            }
+        },
+        "bred_sheep": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "sheep"
+                }
+            }
+        },
+        "bred_cow": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "cow"
+                }
+            }
+        },
+        "bred_mooshroom": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "mooshroom"
+                }
+            }
+        },
+        "bred_pig": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "pig"
+                }
+            }
+        },
+        "bred_chicken": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "chicken"
+                }
+            }
+        },
+        "bred_wolf": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "wolf"
+                }
+            }
+        },
+        "bred_ocelot": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "ocelot"
+                }
+            }
+        },
+        "bred_rabbit": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "rabbit"
+                }
+            }
+        },
+        "bred_llama": {
+            "trigger": "bred_animals",
+            "conditions": {
+                "parent": {
+                    "type": "llama"
+                }
+            }
+        },
+        "bred_bee": {
+            "trigger": "retrofuturecore:bred_bee"
+        },
+        "bred_cat": {
+            "trigger": "retrofuturecore:bred_cat"
+        },
+        "bred_fox": {
+            "trigger": "retrofuturecore:bred_fox"
+        },
+        "bred_panda": {
+            "trigger": "retrofuturecore:bred_panda"
+        },
+        "bred_turtle": {
+            "trigger": "retrofuturecore:bred_turtle"
+        },
+        "bred_goat": {
+            "trigger": "retrofuturecore:bred_goat"
+        },
+        "bred_axolotl": {
+            "trigger": "retrofuturecore:bred_axolotl"
+        },
+        "bred_hoglin": {
+            "trigger": "retrofuturecore:bred_hoglin"
+        },
+        "bred_strider": {
+            "trigger": "retrofuturecore:bred_strider"
+        }
+    }
+}

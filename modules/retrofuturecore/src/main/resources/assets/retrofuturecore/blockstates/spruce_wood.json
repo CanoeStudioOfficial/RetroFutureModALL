@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "retrofuturecore:spruce_wood"
+    },
+    "axis=z": {
+      "model": "retrofuturecore:spruce_wood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "retrofuturecore:spruce_wood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "retrofuturecore:feature_enabled",
+      "feature": "bastion"
+    }
+  ],
+  "parent": "retrofuturecore:nether/find_bastion",
+  "display": {
+    "description": {
+      "translate": "advancements.nether.loot_bastion.description"
+    },
+    "icon": {
+      "item": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.nether.loot_bastion.title"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "loot_bastion": {
+      "trigger": "retrofuturecore:loot_bastion"
+    }
+  }
+}

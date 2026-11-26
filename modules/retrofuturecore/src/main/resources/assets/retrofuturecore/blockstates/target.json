@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "retrofuturecore:target"
+    },
+    "power=1": {
+      "model": "retrofuturecore:target"
+    },
+    "power=2": {
+      "model": "retrofuturecore:target"
+    },
+    "power=3": {
+      "model": "retrofuturecore:target"
+    },
+    "power=4": {
+      "model": "retrofuturecore:target"
+    },
+    "power=5": {
+      "model": "retrofuturecore:target"
+    },
+    "power=6": {
+      "model": "retrofuturecore:target"
+    },
+    "power=7": {
+      "model": "retrofuturecore:target"
+    },
+    "power=8": {
+      "model": "retrofuturecore:target"
+    },
+    "power=9": {
+      "model": "retrofuturecore:target"
+    },
+    "power=10": {
+      "model": "retrofuturecore:target"
+    },
+    "power=11": {
+      "model": "retrofuturecore:target"
+    },
+    "power=12": {
+      "model": "retrofuturecore:target"
+    },
+    "power=13": {
+      "model": "retrofuturecore:target"
+    },
+    "power=14": {
+      "model": "retrofuturecore:target"
+    },
+    "power=15": {
+      "model": "retrofuturecore:target"
+    }
+  }
+}

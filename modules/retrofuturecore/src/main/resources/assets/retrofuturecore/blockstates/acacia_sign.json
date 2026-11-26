@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=1": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=2": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=3": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=4": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=5": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=6": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=7": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=8": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=9": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=10": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=11": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=12": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=13": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=14": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    },
+    "rotation=15": {
+      "model": "retrofuturecore:acacia_sign_particle"
+    }
+  }
+}

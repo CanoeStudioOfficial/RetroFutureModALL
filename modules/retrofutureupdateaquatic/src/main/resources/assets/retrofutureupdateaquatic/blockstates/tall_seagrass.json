@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "half=lower": { "model": "retrofutureupdateaquatic:tall_seagrass_bottom" },
+    "half=upper": { "model": "retrofutureupdateaquatic:tall_seagrass_top" }
+  }
+}

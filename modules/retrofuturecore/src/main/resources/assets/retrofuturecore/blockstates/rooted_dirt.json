@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": [
+      { "model": "retrofuturecore:rooted_dirt" },
+      { "model": "retrofuturecore:rooted_dirt", "y": 90 },
+      { "model": "retrofuturecore:rooted_dirt", "y": 180 },
+      { "model": "retrofuturecore:rooted_dirt", "y": 270 }
+    ]
+  }
+}

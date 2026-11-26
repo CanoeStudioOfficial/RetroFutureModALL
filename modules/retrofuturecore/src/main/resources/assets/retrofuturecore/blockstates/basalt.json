@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "retrofuturecore:basalt",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "retrofuturecore:basalt"
+    },
+    "axis=z": {
+      "model": "retrofuturecore:basalt",
+      "x": 90
+    }
+  }
+}

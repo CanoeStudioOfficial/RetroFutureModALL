@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {"type": "retrofuturecore:feature_enabled", "feature": "copper"}
+  ],
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {"item": "minecraft:compass"},
+    "title": {"translate": "advancements.retrofuturecore.adventure.spyglass_at_parrot.title"},
+    "description": {"translate": "advancements.retrofuturecore.adventure.spyglass_at_parrot.description"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "spyglass_at_parrot": {"trigger": "retrofuturecore:spyglass_at_parrot"}
+  }
+}

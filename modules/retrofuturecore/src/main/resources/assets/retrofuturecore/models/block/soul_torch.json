@@ -1,0 +1,6 @@
+{
+  "parent": "retrofuturecore:block/soul_template_torch",
+  "textures": {
+    "torch": "retrofuturecore:blocks/soul_torch"
+  }
+}

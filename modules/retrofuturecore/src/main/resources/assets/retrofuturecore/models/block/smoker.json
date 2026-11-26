@@ -1,0 +1,20 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "particle": "retrofuturecore:blocks/smoker_side",
+    "bottom": "retrofuturecore:blocks/smoker_bottom",
+    "top": "retrofuturecore:blocks/smoker_top",
+    "front": "retrofuturecore:blocks/smoker_front",
+    "side": "retrofuturecore:blocks/smoker_side"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0], "to": [16, 16, 16],
+      "faces": {
+        "down": { "texture": "#bottom" }, "up": { "texture": "#top" },
+        "north": { "texture": "#front" }, "south": { "texture": "#side" },
+        "west": { "texture": "#side" }, "east": { "texture": "#side" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "parent": "retrofuturecore:block/blast_furnace",
+  "textures": { "front": "retrofuturecore:blocks/blast_furnace_front_on" }
+}

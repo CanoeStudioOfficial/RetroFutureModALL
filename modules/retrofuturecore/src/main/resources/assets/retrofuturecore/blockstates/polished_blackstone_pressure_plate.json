@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "retrofuturecore:polished_blackstone_pressure_plate_up"
+    },
+    "powered=true": {
+      "model": "retrofuturecore:polished_blackstone_pressure_plate_down"
+    }
+  }
+}

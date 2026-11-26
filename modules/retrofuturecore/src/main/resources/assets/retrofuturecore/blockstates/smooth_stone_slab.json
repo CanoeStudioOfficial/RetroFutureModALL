@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom,variant=default": {
+      "model": "retrofuturecore:smooth_stone_slab"
+    },
+    "half=top,variant=default": {
+      "model": "retrofuturecore:smooth_stone_slab_top"
+    }
+  }
+}

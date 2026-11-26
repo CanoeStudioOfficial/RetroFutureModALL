@@ -1,0 +1,50 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "retrofuturecore:village/plains/terminators/terminator_01",
+        "processors": "retrofuturecore:street_savanna",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "retrofuturecore:village/plains/terminators/terminator_02",
+        "processors": "retrofuturecore:street_savanna",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "retrofuturecore:village/plains/terminators/terminator_03",
+        "processors": "retrofuturecore:street_savanna",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "retrofuturecore:village/plains/terminators/terminator_04",
+        "processors": "retrofuturecore:street_savanna",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "retrofuturecore:village/savanna/terminators/terminator_05",
+        "processors": "retrofuturecore:street_savanna",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

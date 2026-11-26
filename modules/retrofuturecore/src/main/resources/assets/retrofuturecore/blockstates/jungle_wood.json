@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "retrofuturecore:jungle_wood"
+    },
+    "axis=z": {
+      "model": "retrofuturecore:jungle_wood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "retrofuturecore:jungle_wood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

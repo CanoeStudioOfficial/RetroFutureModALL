@@ -1,0 +1,51 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "bottom": "retrofuturecore:block/beehive_end",
+    "top": "retrofuturecore:block/beehive_end",
+    "front": "retrofuturecore:block/beehive_front_honey",
+    "side": "retrofuturecore:block/beehive_side",
+    "particle": "retrofuturecore:block/beehive_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

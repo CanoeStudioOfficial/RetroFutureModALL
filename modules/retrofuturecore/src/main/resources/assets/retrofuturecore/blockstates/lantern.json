@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "retrofuturecore:lantern"
+    },
+    "hanging=true": {
+      "model": "retrofuturecore:lantern_hanging"
+    }
+  }
+}

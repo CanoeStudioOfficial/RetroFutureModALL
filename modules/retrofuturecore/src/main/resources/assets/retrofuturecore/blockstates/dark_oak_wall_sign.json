@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "retrofuturecore:dark_oak_sign_particle"
+    },
+    "facing=south": {
+      "model": "retrofuturecore:dark_oak_sign_particle"
+    },
+    "facing=east": {
+      "model": "retrofuturecore:dark_oak_sign_particle"
+    },
+    "facing=west": {
+      "model": "retrofuturecore:dark_oak_sign_particle"
+    }
+  }
+}

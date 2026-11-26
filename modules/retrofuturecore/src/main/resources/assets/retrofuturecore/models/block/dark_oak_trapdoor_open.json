@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/trapdoor_open",
+  "textures": {
+    "texture": "retrofuturecore:block/dark_oak_trapdoor"
+  }
+}

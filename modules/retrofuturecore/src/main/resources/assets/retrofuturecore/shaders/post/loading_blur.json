@@ -1,0 +1,11 @@
+{
+  "targets": ["swap"],
+  "passes": [
+    {"name": "retrofuturecore:loading_box_blur", "intarget": "minecraft:main", "outtarget": "swap", "uniforms": [{"name": "BlurDir", "values": [1, 0]}]},
+    {"name": "retrofuturecore:loading_box_blur", "intarget": "swap", "outtarget": "minecraft:main", "uniforms": [{"name": "BlurDir", "values": [0, 1]}]},
+    {"name": "retrofuturecore:loading_box_blur", "intarget": "minecraft:main", "outtarget": "swap", "uniforms": [{"name": "BlurDir", "values": [1, 0]}]},
+    {"name": "retrofuturecore:loading_box_blur", "intarget": "swap", "outtarget": "minecraft:main", "uniforms": [{"name": "BlurDir", "values": [0, 1]}]},
+    {"name": "retrofuturecore:loading_box_blur", "intarget": "minecraft:main", "outtarget": "swap", "uniforms": [{"name": "BlurDir", "values": [1, 0]}]},
+    {"name": "retrofuturecore:loading_box_blur", "intarget": "swap", "outtarget": "minecraft:main", "uniforms": [{"name": "BlurDir", "values": [0, 1]}]}
+  ]
+}
