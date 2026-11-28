@@ -46,16 +46,6 @@ public final class RFCRecipes {
                 }
             }
         }
-        if (RFCItems.isKelpEnabled()) {
-            addSmelting(RFCItems.KELP, RFCItems.DRIED_KELP, 0.1F);
-        }
-        if (RFCItems.isSeaPickleEnabled()) {
-            ItemStack pickle = RFCItems.effectiveStack(RFCItems.SEA_PICKLE);
-            if (!pickle.isEmpty()) {
-                GameRegistry.addSmelting(pickle,
-                        new ItemStack(Items.DYE, 1, EnumDyeColor.LIME.getDyeDamage()), 0.1F);
-            }
-        }
         if (RFCItems.isDeepslateEnabled()) {
             addSmelting(RFCItems.COBBLED_DEEPSLATE, RFCItems.DEEPSLATE, 0.1F);
             addSmelting(RFCItems.DEEPSLATE_BRICKS, RFCItems.CRACKED_DEEPSLATE_BRICKS, 0.1F);

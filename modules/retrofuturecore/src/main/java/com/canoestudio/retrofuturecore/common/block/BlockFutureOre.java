@@ -14,6 +14,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -33,12 +34,21 @@ public class BlockFutureOre extends BlockFutureStone {
     private final Drop drop;
 
     public BlockFutureOre(String name, Drop drop, int harvestLevel) {
-        this(name, drop, harvestLevel, 4.5F, RFCSounds.DEEPSLATE);
+        this(RetrofutureCore.MODID, name, drop, harvestLevel, 4.5F, RFCSounds.DEEPSLATE);
     }
 
     public BlockFutureOre(String name, Drop drop, int harvestLevel, float hardness,
                           SoundType soundType) {
-        super(name, hardness, 3.0F, soundType, harvestLevel);
+        this(RetrofutureCore.MODID, name, drop, harvestLevel, hardness, soundType);
+    }
+
+    public BlockFutureOre(String namespace, String name, Drop drop, int harvestLevel) {
+        this(namespace, name, drop, harvestLevel, 4.5F, RFCSounds.DEEPSLATE);
+    }
+
+    public BlockFutureOre(String namespace, String name, Drop drop, int harvestLevel,
+                          float hardness, SoundType soundType) {
+        super(namespace, name, hardness, 3.0F, soundType, harvestLevel);
         this.drop = drop;
     }
 

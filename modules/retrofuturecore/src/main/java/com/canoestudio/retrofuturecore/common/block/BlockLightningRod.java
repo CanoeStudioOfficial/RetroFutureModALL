@@ -28,6 +28,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
@@ -61,9 +62,9 @@ public class BlockLightningRod extends BlockDirectional
         this.weatherState = weatherState;
         this.waxed = waxed;
         this.waterlogged = waterlogged;
-        setRegistryName(RetrofutureCore.MODID,
+        setRegistryName(LushCavesContentSupport.MODID,
                 waterlogged ? name + "_waterlogged" : name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         if (!waterlogged) {
             setCreativeTab(RFCCreativeTab.INSTANCE);
         }

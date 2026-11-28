@@ -1,6 +1,0 @@
-{
-    "variants": {
-        "powered=false": { "model": "retrofuturecore:crimson_pressure_plate_up" },
-        "powered=true": { "model": "retrofuturecore:crimson_pressure_plate_down" }
-    }
-}

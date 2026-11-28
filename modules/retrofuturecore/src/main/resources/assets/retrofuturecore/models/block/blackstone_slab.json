@@ -1,8 +1,0 @@
-{
-  "parent": "block/half_slab",
-  "textures": {
-    "bottom": "retrofuturecore:block/blackstone_top",
-    "top": "retrofuturecore:block/blackstone_top",
-    "side": "retrofuturecore:block/blackstone"
-  }
-}

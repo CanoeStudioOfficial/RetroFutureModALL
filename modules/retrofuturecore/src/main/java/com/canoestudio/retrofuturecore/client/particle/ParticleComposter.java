@@ -9,7 +9,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public final class ParticleComposter extends Particle {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(RetrofutureCore.MODID, "particle/generic_0");
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "particle/generic_0");
 
     private ParticleComposter(World world, double x, double y, double z,
                               double motionX, double motionY, double motionZ) {

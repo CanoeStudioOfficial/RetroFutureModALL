@@ -40,29 +40,23 @@ import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 public final class RFCEntityLootTables {
     private static final Field ATTACKING_PLAYER =
             ObfuscationReflectionHelper.findField(EntityLivingBase.class, "field_70717_bb");
-    public static final ResourceLocation DROWNED = table("drowned");
-    public static final ResourceLocation COD = table("cod");
-    public static final ResourceLocation SALMON = table("salmon");
-    public static final ResourceLocation PUFFERFISH = table("pufferfish");
-    public static final ResourceLocation TROPICAL_FISH = table("tropical_fish");
-    public static final ResourceLocation DOLPHIN = table("dolphin");
     public static final ResourceLocation PHANTOM = table("phantom");
-    public static final ResourceLocation TURTLE = table("turtle");
     public static final ResourceLocation GLOW_SQUID = table("glow_squid");
-    public static final ResourceLocation PANDA = table("panda");
-    public static final ResourceLocation CAT = table("cat");
-    public static final ResourceLocation PIGLIN = table("piglin");
-    public static final ResourceLocation PIGLIN_BRUTE = table("piglin_brute");
-    public static final ResourceLocation PIGLIN_BARTERING = new ResourceLocation(RetrofutureCore.MODID, "gameplay/piglin_bartering");
-    public static final ResourceLocation STRIDER = table("strider");
-    public static final ResourceLocation HOGLIN = table("hoglin");
-    public static final ResourceLocation ZOGLIN = table("zoglin");
+    public static final ResourceLocation PANDA = villageTable("entities/panda");
+    public static final ResourceLocation CAT = villageTable("entities/cat");
+    public static final ResourceLocation PIGLIN = netherTable("entities/piglin");
+    public static final ResourceLocation PIGLIN_BRUTE = netherTable("entities/piglin_brute");
+    public static final ResourceLocation PIGLIN_BARTERING =
+            netherTable("gameplay/piglin_bartering");
+    public static final ResourceLocation STRIDER = netherTable("entities/strider");
+    public static final ResourceLocation HOGLIN = netherTable("entities/hoglin");
+    public static final ResourceLocation ZOGLIN = netherTable("entities/zoglin");
     public static final ResourceLocation CAT_MORNING_GIFT =
-            new ResourceLocation(RetrofutureCore.MODID, "gameplay/cat_morning_gift");
+            villageTable("gameplay/cat_morning_gift");
     public static final ResourceLocation PANDA_SNEEZE =
-            new ResourceLocation(RetrofutureCore.MODID, "gameplay/panda_sneeze");
+            villageTable("gameplay/panda_sneeze");
     public static final ResourceLocation RAID_CAPTAIN =
-            new ResourceLocation(RetrofutureCore.MODID, "gameplay/raid_captain");
+            villageTable("gameplay/raid_captain");
     public static final ResourceLocation CREEPER_MUSIC_DISCS =
             new ResourceLocation(RetrofutureCore.MODID, "gameplay/creeper_music_discs");
 
@@ -72,36 +66,66 @@ public final class RFCEntityLootTables {
         return new ResourceLocation(RetrofutureCore.MODID, "entities/" + name);
     }
 
+    private static ResourceLocation villageTable(String name) {
+        return new ResourceLocation(
+                com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
+                name);
+    }
+
+    private static ResourceLocation netherTable(String name) {
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, name);
+    }
+
     public static void register() {
-        for (ResourceLocation name : new ResourceLocation[]{DROWNED, COD, SALMON, PUFFERFISH,
-                TROPICAL_FISH, DOLPHIN, PHANTOM, TURTLE, GLOW_SQUID, PANDA, CAT, CAT_MORNING_GIFT,
-                PANDA_SNEEZE, RAID_CAPTAIN, CREEPER_MUSIC_DISCS, table("pillager"), table("ravager"),
-                HOGLIN, ZOGLIN, STRIDER, PIGLIN, PIGLIN_BRUTE, PIGLIN_BARTERING}) {
+        List<ResourceLocation> tables = new ArrayList<>(Arrays.asList(
+                PHANTOM, GLOW_SQUID, CREEPER_MUSIC_DISCS,
+                HOGLIN, ZOGLIN, STRIDER, PIGLIN, PIGLIN_BRUTE, PIGLIN_BARTERING));
+        if (com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.available()) {
+            tables.addAll(Arrays.asList(PANDA, CAT, CAT_MORNING_GIFT, PANDA_SNEEZE,
+                    RAID_CAPTAIN, villageTable("entities/pillager"),
+                    villageTable("entities/ravager")));
+        }
+        for (ResourceLocation name : tables) {
             if (!LootTableList.getAll().contains(name)) LootTableList.register(name);
         }
         LootConditionManager.registerCondition(new DamageType.Serializer());
         LootConditionManager.registerCondition(new PlayerCredit.Serializer());
+        registerLootFunction(
+                new com.canoestudio.retrofuturecore.common.worldgen
+                        .RFCModernStructureItemFunction.Serializer());
+        registerLootFunction(
+                new com.canoestudio.retrofuturecore.common.worldgen
+                        .RFCSuspiciousStewLootFunction.Serializer());
+    }
+
+    private static void registerLootFunction(LootFunction.Serializer<?> serializer) {
+        try {
+            net.minecraft.world.storage.loot.functions.LootFunctionManager
+                    .registerFunction(serializer);
+        } catch (IllegalArgumentException exception) {
+            if (!exception.getMessage().contains("re-register item function name")) {
+                throw exception;
+            }
+        }
+    }
+
+    public static LootCondition playerCredit() {
+        return new PlayerCredit();
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLoad(LootTableLoadEvent event) {
-        if (DROWNED.equals(event.getName())) {
-            addPool(event, "copper_ingot", RFCItems.effectiveStack(RFCItems.COPPER_INGOT),
-                    new LootFunction[0], new LootCondition[]{new PlayerCredit(),
-                            new RandomChanceWithLooting(0.11F, 0.02F)});
-        } else if (PHANTOM.equals(event.getName())) {
+        if (PHANTOM.equals(event.getName())) {
             addPool(event, "phantom_membrane", RFCItems.effectiveStack(RFCItems.PHANTOM_MEMBRANE),
                     counted(0, 1), new LootCondition[]{new PlayerCredit()});
         } else if (GLOW_SQUID.equals(event.getName())) {
             addPool(event, "glow_ink_sac", RFCItems.effectiveStack(RFCItems.GLOW_INK_SAC),
                     counted(1, 3), new LootCondition[0]);
-        } else if (TURTLE.equals(event.getName())) {
-            net.minecraft.item.Item seagrass =
-                    com.canoestudio.retrofuturecore.common.entity.EntityTurtle.getPrimarySeagrassItem();
-            if (seagrass != null) addPool(event, "seagrass", new ItemStack(seagrass),
-                    counted(0, 2), new LootCondition[0]);
         } else if (PANDA.equals(event.getName())) {
-            addPool(event, "bamboo", RFCItems.effectiveStack(RFCItems.BAMBOO),
+            addPool(event, "bamboo", com.canoestudio.retrofuturecore.api.village
+                    .VillageContentSupport.stack("bamboo"),
                     new LootFunction[0], new LootCondition[0]);
         } else if (CAT.equals(event.getName())) {
             addPool(event, "string", new ItemStack(net.minecraft.init.Items.STRING),

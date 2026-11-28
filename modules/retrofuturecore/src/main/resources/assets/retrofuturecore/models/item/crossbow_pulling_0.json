@@ -1,6 +1,0 @@
-{
-    "parent": "retrofuturecore:item/crossbow_base",
-    "textures": {
-        "layer0": "retrofuturecore:items/crossbow_pulling_0"
-    }
-}

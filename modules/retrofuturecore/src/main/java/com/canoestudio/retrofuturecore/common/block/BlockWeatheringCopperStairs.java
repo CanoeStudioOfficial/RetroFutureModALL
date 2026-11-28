@@ -5,6 +5,7 @@ import java.util.Random;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockWeatheringCopperStairs extends BlockFutureStairs implements IWeatheringCopper {
@@ -13,7 +14,7 @@ public class BlockWeatheringCopperStairs extends BlockFutureStairs implements IW
 
     public BlockWeatheringCopperStairs(String name, IBlockState modelState,
                                        CopperWeathering.WeatherState weatherState, boolean waxed) {
-        super(name, modelState, RFCSounds.COPPER);
+        super(LushCavesContentSupport.MODID, name, modelState, RFCSounds.COPPER);
         this.weatherState = weatherState;
         this.waxed = waxed;
         setHardness(3.0F);

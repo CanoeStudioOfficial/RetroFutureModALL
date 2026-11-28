@@ -29,8 +29,8 @@ public class BlockCartographyTable extends BlockContainer {
 
     public BlockCartographyTable() {
         super(Material.WOOD);
-        setRegistryName(RetrofutureCore.MODID, "cartography_table");
-        setTranslationKey(RetrofutureCore.MODID + ".cartography_table");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "cartography_table");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".cartography_table");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.5F);
         setResistance(2.5F);

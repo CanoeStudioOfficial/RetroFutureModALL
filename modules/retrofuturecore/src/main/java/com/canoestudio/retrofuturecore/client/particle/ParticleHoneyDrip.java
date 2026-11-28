@@ -94,7 +94,10 @@ public final class ParticleHoneyDrip extends Particle {
     }
 
     private static ResourceLocation id(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, path);
+        return new ResourceLocation(
+                com.canoestudio.retrofuturecore.api.buzzybees
+                        .BuzzyBeesContentSupport.MODID,
+                path);
     }
 
     private enum Phase {

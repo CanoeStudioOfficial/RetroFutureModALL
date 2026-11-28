@@ -98,23 +98,15 @@ import com.canoestudio.retrofuturecore.common.block.BlockBigDripleaf;
 import com.canoestudio.retrofuturecore.common.block.BlockBigDripleafStem;
 import com.canoestudio.retrofuturecore.common.block.BlockAmethyst;
 import com.canoestudio.retrofuturecore.common.block.BlockCaveVines;
-import com.canoestudio.retrofuturecore.common.block.BlockCoralPlant;
-import com.canoestudio.retrofuturecore.common.block.BlockCoralWallFan;
 import com.canoestudio.retrofuturecore.common.block.CopperWeathering;
 import com.canoestudio.retrofuturecore.common.block.BlockGlowLichen;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
-import com.canoestudio.retrofuturecore.common.block.BlockKelpHead;
 import com.canoestudio.retrofuturecore.common.block.BlockNetherVine;
-import com.canoestudio.retrofuturecore.common.block.BlockSeaPickle;
 import com.canoestudio.retrofuturecore.common.block.BlockSmallDripleaf;
 import com.canoestudio.retrofuturecore.common.block.BlockHangingRoots;
-import com.canoestudio.retrofuturecore.common.block.BlockUnderwaterPlant;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
-import com.canoestudio.retrofuturecore.common.entity.EntityTurtle;
 import com.canoestudio.retrofuturecore.common.entity.EntityAxolotl;
-import com.canoestudio.retrofuturecore.common.entity.EntityDrowned;
-import com.canoestudio.retrofuturecore.common.entity.ai.EntityAITrampleTurtleEgg;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomStrippedWoods;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
@@ -161,17 +153,9 @@ public final class RFCGameplayEvents {
     private static final ResourceLocation DEEPER_DEPTHS_COPPER_ORE =
             new ResourceLocation("deeperdepths", "copper_ore");
 
-    private static final String TURTLE_ZOMBIE_AI_TAG = RetrofutureCore.MODID + ".turtleZombieAi";
     private static final String AXOLOTL_GUARDIAN_AI_TAG =
             RetrofutureCore.MODID + ".axolotlGuardianAi";
-    private static final String DROWNED_SUBMERGED_TICKS_TAG =
-            RetrofutureCore.MODID + ".drownedSubmergedTicks";
-    private static final String DROWNED_CONVERSION_TICKS_TAG =
-            RetrofutureCore.MODID + ".drownedConversionTicks";
-    public static final String DROWNED_CONVERTING_TAG =
-            RetrofutureCore.MODID + ".drownedConverting";
     private static final double SLOW_FALLING_GRAVITY_COMPENSATION = 0.08D - 0.01D;
-    private static Biome.SpawnListEntry dripstoneDrownedSpawn;
 
     private RFCGameplayEvents() {
     }
@@ -207,33 +191,6 @@ public final class RFCGameplayEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onCreeperDropRecord(net.minecraftforge.event.entity.living.LivingDropsEvent event) {
         RFCGameplayHooks.dropCreeperDiscs(event);
-    }
-
-    @SubscribeEvent
-    public static void onPotentialSpawns(WorldEvent.PotentialSpawns event) {
-        if (event.getType() != EnumCreatureType.MONSTER
-                || !RFCEntities.isLocalDrownedEnabled()
-                || RFCConfig.drownedDripstoneCaveSpawnWeight <= 0
-                || RFCVerticalBiomeManager.getBiome(event.getWorld(), event.getPos())
-                != RFCVerticalBiome.DRIPSTONE_CAVES) {
-            return;
-        }
-        java.util.Iterator<Biome.SpawnListEntry> iterator = event.getList().iterator();
-        while (iterator.hasNext()) {
-            if (iterator.next().entityClass == EntityDrowned.class) {
-                iterator.remove();
-            }
-        }
-        event.getList().add(dripstoneDrownedSpawn());
-    }
-
-    private static synchronized Biome.SpawnListEntry dripstoneDrownedSpawn() {
-        if (dripstoneDrownedSpawn == null
-                || dripstoneDrownedSpawn.itemWeight != RFCConfig.drownedDripstoneCaveSpawnWeight) {
-            dripstoneDrownedSpawn = new Biome.SpawnListEntry(EntityDrowned.class,
-                    RFCConfig.drownedDripstoneCaveSpawnWeight, 4, 4);
-        }
-        return dripstoneDrownedSpawn;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -472,33 +429,6 @@ public final class RFCGameplayEvents {
         event.setCancellationResult(EnumActionResult.SUCCESS);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onExternalBambooPotted(PlayerInteractEvent.RightClickBlock event) {
-        if (!RFCItems.isBlockRegistered(RFCBlocks.POTTED_BAMBOO)
-                || event.getItemStack().isEmpty() || event.getItemStack().getItem() == RFCItems.BAMBOO
-                || event.getUseBlock() == Event.Result.DENY || event.getUseItem() == Event.Result.DENY
-                || event.getWorld().getBlockState(event.getPos()).getBlock() != Blocks.FLOWER_POT) {
-            return;
-        }
-        ItemStack bamboo = RFCItems.effectiveStack(RFCItems.BAMBOO);
-        if (bamboo.isEmpty() || !ItemStack.areItemsEqual(bamboo, event.getItemStack())) {
-            return;
-        }
-        TileEntity tile = event.getWorld().getTileEntity(event.getPos());
-        EnumFacing face = event.getFace() == null ? EnumFacing.UP : event.getFace();
-        if (!(tile instanceof net.minecraft.tileentity.TileEntityFlowerPot)
-                || !((net.minecraft.tileentity.TileEntityFlowerPot) tile).getFlowerItemStack().isEmpty()
-                || !event.getEntityPlayer().canPlayerEdit(event.getPos(), face, event.getItemStack())) {
-            return;
-        }
-        if (!event.getWorld().isRemote) {
-            RFCItems.BAMBOO.onItemUse(event.getEntityPlayer(), event.getWorld(), event.getPos(),
-                    event.getHand(), face, 0.5F, 0.5F, 0.5F);
-        }
-        event.setCanceled(true);
-        event.setCancellationResult(EnumActionResult.SUCCESS);
-    }
-
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onVanillaRedstoneOreActivated(PlayerInteractEvent.RightClickBlock event) {
         IBlockState state = event.getWorld().getBlockState(event.getPos());
@@ -542,9 +472,7 @@ public final class RFCGameplayEvents {
         }
         IBlockState state = event.getWorld().getBlockState(event.getPos());
         boolean changed;
-        if (state.getBlock() instanceof BlockKelpHead) {
-            changed = BlockKelpHead.stopGrowth(event.getWorld(), event.getPos(), state);
-        } else if (state.getBlock() instanceof BlockCaveVines) {
+        if (state.getBlock() instanceof BlockCaveVines) {
             changed = BlockCaveVines.stopGrowth(event.getWorld(), event.getPos());
         } else if (state.getBlock() instanceof BlockNetherVine) {
             changed = BlockNetherVine.stopGrowth(event.getWorld(), event.getPos());
@@ -850,77 +778,6 @@ public final class RFCGameplayEvents {
     }
 
     @SubscribeEvent
-    public static void onZombieDrownedConversion(LivingUpdateEvent event) {
-        if (event.getEntityLiving().world.isRemote) {
-            return;
-        }
-        EntityLivingBase source = event.getEntityLiving();
-        if (!source.isEntityAlive()
-                || source instanceof net.minecraft.entity.EntityLiving
-                && ((net.minecraft.entity.EntityLiving) source).isAIDisabled()) {
-            return;
-        }
-        ResourceLocation targetId = RFCConfig.getDrownedTransformationTarget(source);
-        if (targetId == null || RFCEntities.DROWNED_ID.equals(targetId)
-                && !RFCEntities.isLocalDrownedEnabled()) {
-            syncDrownedConverting(source, false);
-            return;
-        }
-        net.minecraft.nbt.NBTTagCompound data = source.getEntityData();
-        if (!source.isInsideOfMaterial(Material.WATER)) {
-            data.setInteger(DROWNED_SUBMERGED_TICKS_TAG, -1);
-            data.removeTag(DROWNED_CONVERSION_TICKS_TAG);
-            syncDrownedConverting(source, false);
-            return;
-        }
-        if (data.hasKey(DROWNED_CONVERSION_TICKS_TAG, 3)) {
-            syncDrownedConverting(source, true);
-            int conversionTicks = data.getInteger(DROWNED_CONVERSION_TICKS_TAG) - 1;
-            if (conversionTicks < 0) {
-                if (EntityDrowned.convertFrom(source, targetId)) {
-                    if (!source.isSilent()) {
-                        source.world.playSound(null, new BlockPos(source),
-                                RFCSounds.ZOMBIE_CONVERTED_TO_DROWNED,
-                                SoundCategory.HOSTILE, 1.0F, 1.0F);
-                    }
-                } else {
-                    data.setInteger(DROWNED_CONVERSION_TICKS_TAG, conversionTicks);
-                }
-            } else {
-                data.setInteger(DROWNED_CONVERSION_TICKS_TAG, conversionTicks);
-            }
-            return;
-        }
-        int submergedTicks = data.getInteger(DROWNED_SUBMERGED_TICKS_TAG) + 1;
-        data.setInteger(DROWNED_SUBMERGED_TICKS_TAG, submergedTicks);
-        if (submergedTicks >= 600) {
-            data.setInteger(DROWNED_CONVERSION_TICKS_TAG, 300);
-            syncDrownedConverting(source, true);
-        } else {
-            syncDrownedConverting(source, false);
-        }
-    }
-
-    private static void syncDrownedConverting(EntityLivingBase entity, boolean converting) {
-        if (entity.getEntityData().getBoolean(DROWNED_CONVERTING_TAG) != converting) {
-            entity.getEntityData().setBoolean(DROWNED_CONVERTING_TAG, converting);
-            com.canoestudio.retrofuturecore.common.network.RFCNetwork
-                    .sendDrownedConverting(entity, converting);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onTrackDrownedConversion(PlayerEvent.StartTracking event) {
-        if (event.getEntityPlayer() instanceof net.minecraft.entity.player.EntityPlayerMP
-                && event.getTarget() instanceof EntityLivingBase) {
-            com.canoestudio.retrofuturecore.common.network.RFCNetwork.sendDrownedConverting(
-                    (net.minecraft.entity.player.EntityPlayerMP) event.getEntityPlayer(),
-                    (EntityLivingBase) event.getTarget(),
-                    event.getTarget().getEntityData().getBoolean(DROWNED_CONVERTING_TAG));
-        }
-    }
-
-    @SubscribeEvent
     public static void onConduitPowerBreakSpeed(PlayerEvent.BreakSpeed event) {
         EntityPlayer player = event.getEntityPlayer();
         int conduitAmplifier = RFCPotions.conduitPowerAmplifier(player);
@@ -967,7 +824,7 @@ public final class RFCGameplayEvents {
         }
         net.minecraft.util.math.BlockPos pos = target.getBlockPos();
         IBlockState state = event.getWorld().getBlockState(pos);
-        if (state.getBlock() instanceof BlockUnderwaterPlant) {
+        if (state.getBlock() instanceof com.canoestudio.retrofuturecore.api.IWaterloggableBlock) {
             event.setCanceled(true);
             return;
         }
@@ -998,11 +855,6 @@ public final class RFCGameplayEvents {
 
         event.getWorld().setBlockState(pos, dryState, 11);
         WaterloggedBlockApi.recordContainedFluid(event.getWorld(), pos, null);
-        if (dryState.getBlock() instanceof BlockCoralPlant) {
-            ((BlockCoralPlant) dryState.getBlock()).scheduleDeath(event.getWorld(), pos);
-        } else if (dryState.getBlock() instanceof BlockCoralWallFan) {
-            ((BlockCoralWallFan) dryState.getBlock()).scheduleDeath(event.getWorld(), pos);
-        }
         player.addStat(StatList.getObjectUseStats(Items.BUCKET));
         player.playSound(fluid.getFillSound(new FluidStack(fluid, Fluid.BUCKET_VOLUME)),
                 1.0F, 1.0F);
@@ -1195,7 +1047,8 @@ public final class RFCGameplayEvents {
         if (event.isCanceled() || event.getEntity().world.isRemote) {
             return;
         }
-        if (RFCItems.isAxolotlEnabled() && event.getEntity() instanceof EntityPotion) {
+        if (com.canoestudio.retrofuturecore.api.RFCThemeAvailability.lushCaves()
+                && RFCItems.isAxolotlEnabled() && event.getEntity() instanceof EntityPotion) {
             EntityPotion potion = (EntityPotion) event.getEntity();
             ItemStack stack = potion.getPotion();
             if (PotionUtils.getPotionFromItem(stack) == PotionTypes.WATER
@@ -1389,21 +1242,26 @@ public final class RFCGameplayEvents {
             return;
         }
 
-        if (com.canoestudio.retrofuturecore.common.registry.RFCEntities.isLocalCatEnabled()
+        if (com.canoestudio.retrofuturecore.api.village.VillageContentSupport.localCatEnabled()
                 && event.getEntity().getClass()
                 == net.minecraft.entity.passive.EntityOcelot.class
                 && ((net.minecraft.entity.passive.EntityOcelot) event.getEntity()).isTamed()) {
             net.minecraft.nbt.NBTTagCompound legacyData = new net.minecraft.nbt.NBTTagCompound();
             event.getEntity().writeToNBT(legacyData);
-            com.canoestudio.retrofuturecore.common.entity.EntityCat cat =
-                    new com.canoestudio.retrofuturecore.common.entity.EntityCat(event.getWorld());
-            cat.readFromNBT(legacyData);
-            event.setCanceled(true);
-            event.getWorld().spawnEntity(cat);
-            return;
+            net.minecraftforge.fml.common.registry.EntityEntry entry =
+                    com.canoestudio.retrofuturecore.api.village.VillageContentSupport
+                            .entity("cat");
+            net.minecraft.entity.Entity cat = entry == null ? null
+                    : entry.newInstance(event.getWorld());
+            if (cat != null) {
+                cat.readFromNBT(legacyData);
+                event.setCanceled(true);
+                event.getWorld().spawnEntity(cat);
+                return;
+            }
         }
 
-        if (com.canoestudio.retrofuturecore.common.registry.RFCEntities.isLocalCatEnabled()
+        if (com.canoestudio.retrofuturecore.api.village.VillageContentSupport.localCatEnabled()
                 && event.getEntity().getClass()
                 == net.minecraft.entity.passive.EntityOcelot.class) {
             net.minecraft.entity.passive.EntityOcelot ocelot =
@@ -1436,15 +1294,8 @@ public final class RFCGameplayEvents {
             }
         }
 
-        if (RFCItems.isTurtleEnabled() && event.getEntity() instanceof EntityCreature
-                && !(event.getEntity() instanceof EntityPigZombie)
-                && (RFCConfig.isConfiguredEntity(RFCConfig.turtleEggDestroyingMobs,
-                        event.getEntity())
-                || RFCConfig.isConfiguredEntity(RFCConfig.turtleBabyPredatorMobs,
-                        event.getEntity()))) {
-            addTurtleTargeting((EntityCreature) event.getEntity());
-        }
-        if (RFCEntities.isLocalAxolotlEnabled()
+        if (com.canoestudio.retrofuturecore.api.RFCThemeAvailability.lushCaves()
+                && RFCEntities.isLocalAxolotlEnabled()
                 && event.getEntity() instanceof EntityGuardian) {
             addAxolotlTargeting((EntityGuardian) event.getEntity());
         }
@@ -1453,7 +1304,8 @@ public final class RFCGameplayEvents {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onOcelotTrustInteraction(EntityInteract event) {
         if (event.isCanceled()
-                || !com.canoestudio.retrofuturecore.common.registry.RFCEntities.isLocalCatEnabled()
+                || !com.canoestudio.retrofuturecore.api.village.VillageContentSupport
+                        .localCatEnabled()
                 || event.getTarget().getClass()
                 != net.minecraft.entity.passive.EntityOcelot.class
                 || event.getItemStack().getItem() != Items.FISH
@@ -1608,31 +1460,6 @@ public final class RFCGameplayEvents {
         }
         event.setCancellationResult(net.minecraft.util.EnumActionResult.SUCCESS);
         event.setCanceled(true);
-    }
-
-    private static void addTurtleTargeting(EntityCreature creature) {
-        if (creature.getEntityData().getBoolean(TURTLE_ZOMBIE_AI_TAG)) {
-            return;
-        }
-        if (RFCConfig.isConfiguredEntity(RFCConfig.turtleEggDestroyingMobs, creature)) {
-            creature.tasks.addTask(4, new EntityAITrampleTurtleEgg(creature));
-        }
-        if (RFCConfig.isConfiguredEntity(RFCConfig.turtleBabyPredatorMobs, creature)) {
-            creature.targetTasks.addTask(5,
-                    new EntityAINearestAttackableTarget<EntityLivingBase>(creature,
-                EntityLivingBase.class, 10, true, false, new Predicate<EntityLivingBase>() {
-                    @Override
-                    public boolean apply(EntityLivingBase turtle) {
-                        return isBabyTurtleTarget(turtle);
-                    }
-                }));
-        }
-        creature.getEntityData().setBoolean(TURTLE_ZOMBIE_AI_TAG, true);
-    }
-
-    private static boolean isBabyTurtleTarget(EntityLivingBase entity) {
-        return RFCConfig.isTurtleEntity(entity) && entity instanceof EntityAgeable
-                && ((EntityAgeable) entity).isChild() && !entity.isInWater();
     }
 
     private static void addAxolotlTargeting(EntityGuardian guardian) {

@@ -35,8 +35,8 @@ public class BlockBambooSapling extends BlockBush implements IGrowable {
 
     public BlockBambooSapling() {
         super(SHOOT_MATERIAL);
-        setRegistryName(RetrofutureCore.MODID, "bamboo_sapling");
-        setTranslationKey(RetrofutureCore.MODID + ".bamboo_sapling");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "bamboo_sapling");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".bamboo_sapling");
         setHardness(1.0F);
         setLightOpacity(0);
         setSoundType(RFCSounds.BAMBOO_SAPLING);

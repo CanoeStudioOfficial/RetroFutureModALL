@@ -71,7 +71,8 @@ public final class RFCRecipeLegacyDyeGate extends IForgeRegistryEntry.Impl<IReci
 
     private boolean isEnabled() {
         return !(delegate instanceof net.minecraft.item.crafting.RecipesBanners.RecipeAddPattern)
-                || !RFCItems.isItemRegistered(RFCItems.LOOM);
+                || com.canoestudio.retrofuturecore.api.village.VillageContentSupport
+                        .item("loom") == null;
     }
 
     private static boolean isSeparatedColor(int metadata) {

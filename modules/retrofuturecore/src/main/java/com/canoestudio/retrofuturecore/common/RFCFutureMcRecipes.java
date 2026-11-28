@@ -35,8 +35,7 @@ public final class RFCFutureMcRecipes {
                     "thedarkcolour.futuremc.recipe.furnace.SmokerRecipes");
             int stonecutterRecipes = registerStonecutterRecipes(stonecutter);
             int blastFurnaceRecipes = registerBlastFurnaceRecipes(blastFurnace);
-            int smokerRecipes = RFCItems.isKelpEnabled()
-                    ? addIfLocalOutput(smoker, RFCItems.KELP, RFCItems.DRIED_KELP, 1) : 0;
+            int smokerRecipes = 0;
             LOGGER.info("Registered {} Future MC stonecutter recipes, {} blast furnace recipes and {} smoker recipes",
                     stonecutterRecipes, blastFurnaceRecipes, smokerRecipes);
         } catch (ReflectiveOperationException | LinkageError | RuntimeException exception) {
@@ -47,17 +46,6 @@ public final class RFCFutureMcRecipes {
     private static int registerStonecutterRecipes(RecipeApi api)
             throws ReflectiveOperationException {
         int added = 0;
-        if (RFCItems.isPrismarineDecorEnabled()) {
-            for (int index = 0; index < RFCItems.PRISMARINE_STAIR_ITEMS.length; index++) {
-                ItemStack input = new ItemStack(Blocks.PRISMARINE, 1, index);
-                if (RFCItems.isItemRegistered(RFCItems.PRISMARINE_STAIR_ITEMS[index])) {
-                    added += api.add(input, new ItemStack(RFCItems.PRISMARINE_STAIR_ITEMS[index]));
-                }
-                if (RFCItems.isItemRegistered(RFCItems.PRISMARINE_SLAB_ITEMS[index])) {
-                    added += api.add(input, new ItemStack(RFCItems.PRISMARINE_SLAB_ITEMS[index], 2));
-                }
-            }
-        }
         if (RFCItems.isDeepslateEnabled()) {
             Item[] blocks = {
                     RFCItems.COBBLED_DEEPSLATE,

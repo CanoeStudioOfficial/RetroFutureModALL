@@ -78,7 +78,9 @@ final class RFCJigsawFeatures {
             IBlockState state;
             if ("patch_berry_bush".equals(name)) {
                 if (world.getBlockState(position.down()).getBlock() != Blocks.GRASS) continue;
-                state = RFCItems.effectiveBlockState(RFCBlocks.SWEET_BERRY_BUSH);
+                Block berry = com.canoestudio.retrofuturecore.api.village
+                        .VillageContentSupport.block("sweet_berry_bush");
+                state = berry == null ? null : berry.getDefaultState();
                 state = property(state, "age", "3");
             } else if ("patch_taiga_grass".equals(name)) {
                 state = Blocks.TALLGRASS.getStateFromMeta(random.nextInt(5) == 0 ? 1 : 2);
@@ -138,7 +140,11 @@ final class RFCJigsawFeatures {
                     state = property(Blocks.HAY_BLOCK.getDefaultState(), "axis", EnumFacing.Axis.values()[random.nextInt(3)].getName());
                     break;
                 case "pile_ice":
-                    state = random.nextInt(6) == 0 ? RFCItems.effectiveBlockState(RFCBlocks.BLUE_ICE) : null;
+                    net.minecraft.block.Block blueIce =
+                            com.canoestudio.retrofuturecore.api.aquatic
+                                    .AquaticContentBridge.block("blue_ice");
+                    state = random.nextInt(6) == 0 && blueIce != null
+                            ? blueIce.getDefaultState() : null;
                     if (state == null) state = Blocks.PACKED_ICE.getDefaultState();
                     break;
                 case "pile_melon": state = Blocks.MELON_BLOCK.getDefaultState(); break;

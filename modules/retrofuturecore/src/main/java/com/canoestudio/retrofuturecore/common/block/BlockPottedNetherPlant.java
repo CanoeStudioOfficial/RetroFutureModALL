@@ -31,10 +31,14 @@ public class BlockPottedNetherPlant extends Block {
     private final Block plant;
 
     public BlockPottedNetherPlant(String name, Block plant) {
+        this(RetrofutureCore.MODID, name, plant);
+    }
+
+    public BlockPottedNetherPlant(String namespace, String name, Block plant) {
         super(Material.CIRCUITS);
         this.plant = plant;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setHardness(0.0F);
         setSoundType(SoundType.STONE);
         setLightOpacity(0);

@@ -62,8 +62,10 @@ public final class RFCVanillaRecipeUpdates {
                 shaped(3, 2, fence, brick, brick, brick, brick, brick, brick),
                 shaped(3, 2, fence, brick, new ItemStack(Items.NETHERBRICK), brick,
                         brick, new ItemStack(Items.NETHERBRICK), brick));
-        if (RFCItems.isLocalCrossbowEnabled()) {
-            event.getRegistry().register(shaped(3, 3, new ItemStack(RFCItems.CROSSBOW),
+        ItemStack crossbow = com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.stack("crossbow");
+        if (!crossbow.isEmpty()) {
+            event.getRegistry().register(shaped(3, 3, crossbow,
                     new ItemStack(Items.STICK), new ItemStack(Item.getItemFromBlock(Blocks.TRIPWIRE_HOOK)),
                     new ItemStack(Items.STICK), new ItemStack(Items.STRING),
                     new ItemStack(Items.IRON_INGOT), new ItemStack(Items.STRING),

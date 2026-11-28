@@ -15,10 +15,10 @@ public final class PotionRaidEffect extends Potion {
 
     public PotionRaidEffect(String name, int color, boolean beneficial) {
         super(false, color);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setPotionName("effect." + RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, name);
+        setPotionName("effect." + com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + "." + name);
         if (beneficial) setBeneficial();
-        icon = new ResourceLocation(RetrofutureCore.MODID, "textures/mob_effect/" + name + ".png");
+        icon = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/mob_effect/" + name + ".png");
     }
 
     @Override

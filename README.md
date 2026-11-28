@@ -17,10 +17,19 @@ The workspace contains `retrofuturecore` and all 17 planned theme modules:
 - 26.1-26.3: `retrofuturetinytakeover`, `retrofuturechaoscubed`,
   `retrofuturewildernessbound`
 
-These theme projects are scaffolds with metadata and documentation; gameplay
-code has not yet been migrated. `retrofuturemccore` is retired and must not be
-restored. See [`docs/FARMERS_MIGRATION.md`](docs/FARMERS_MIGRATION.md) for
-source audit and migration status.
+`retrofutureupdateaquatic` owns the 1.13 Update Aquatic content, and
+`retrofuturelushcave` now owns the combined 1.17/1.18 Caves & Cliffs content,
+resources, and registration. The remaining theme projects are scaffolds with
+metadata and documentation. `retrofuturemccore` is retired and must not be
+restored. See
+[`docs/FARMERS_MIGRATION.md`](docs/FARMERS_MIGRATION.md) for source audit and
+migration status.
+
+Theme modules are independently installable with Core. Core only registers
+content in its own namespace; a missing theme never has its blocks, items,
+entities, sounds, client resources, or theme-specific event subscribers
+activated as a fallback. Cross-theme integrations use the public availability
+bridges and become active only when both participating themes are installed.
 
 ## Build
 

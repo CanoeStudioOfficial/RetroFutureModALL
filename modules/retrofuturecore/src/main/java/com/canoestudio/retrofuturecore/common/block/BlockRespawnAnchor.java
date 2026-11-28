@@ -34,7 +34,9 @@ public final class BlockRespawnAnchor extends BlockFutureStone {
             {-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
 
     public BlockRespawnAnchor() {
-        super("respawn_anchor", 50.0F, 1200.0F, net.minecraft.block.SoundType.STONE, 3);
+        super(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, "respawn_anchor",
+                50.0F, 1200.0F, net.minecraft.block.SoundType.STONE, 3);
         setResistance(2000.0F);
         setMapColor(MapColor.OBSIDIAN);
         setDefaultState(blockState.getBaseState().withProperty(CHARGE, 0));

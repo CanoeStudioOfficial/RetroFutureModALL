@@ -1,6 +1,0 @@
-{
-    "parent": "retrofuturecore:block/coral_fan",
-    "textures": {
-        "fan": "retrofuturecore:block/dead_fire_coral_fan"
-    }
-}

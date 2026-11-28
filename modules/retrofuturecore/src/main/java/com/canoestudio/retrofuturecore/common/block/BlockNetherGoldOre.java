@@ -14,8 +14,8 @@ import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 public final class BlockNetherGoldOre extends BlockOre {
     public BlockNetherGoldOre() {
         super(MapColor.NETHERRACK);
-        setRegistryName(RetrofutureCore.MODID,"nether_gold_ore");
-        setTranslationKey(RetrofutureCore.MODID+".nether_gold_ore");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID,"nether_gold_ore");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID+".nether_gold_ore");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(3);setResistance(5);setHarvestLevel("pickaxe",0);
         setSoundType(com.canoestudio.retrofuturecore.common.registry.RFCSounds.NETHER_GOLD_ORE);

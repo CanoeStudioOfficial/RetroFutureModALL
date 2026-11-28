@@ -29,7 +29,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.netherupdate
+        .NetherUpdateContentSupport.MODID)
 public final class RFCNetherUpdateGameplay {
     private static final java.lang.reflect.Field HOE_MATERIAL =
             net.minecraftforge.fml.relauncher.ReflectionHelper.findField(
@@ -43,7 +44,8 @@ public final class RFCNetherUpdateGameplay {
                 || block == Blocks.SPONGE || block == Blocks.NETHER_WART_BLOCK
                 || effective(block, RFCBlocks.WARPED_WART_BLOCK)
                 || effective(block, RFCBlocks.SHROOMLIGHT)
-                || effective(block, RFCBlocks.DRIED_KELP_BLOCK)
+                || block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("dried_kelp_block")
                 || effective(block, RFCBlocks.TARGET);
     }
 

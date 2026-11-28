@@ -22,33 +22,33 @@ import com.canoestudio.retrofuturecore.common.inventory.ContainerLoom;
 
 public class GuiLoom extends GuiContainer {
     private static final ResourceLocation BACKGROUND =
-            new ResourceLocation(RetrofutureCore.MODID, "textures/gui/container/loom.png");
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/container/loom.png");
     private static final ResourceLocation PATTERN =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/loom/pattern.png");
     private static final ResourceLocation PATTERN_HIGHLIGHTED =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/loom/pattern_highlighted.png");
     private static final ResourceLocation PATTERN_SELECTED =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/loom/pattern_selected.png");
     private static final ResourceLocation SCROLLER =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/loom/scroller.png");
     private static final ResourceLocation SCROLLER_DISABLED =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/loom/scroller_disabled.png");
     private static final ResourceLocation ERROR =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/loom/error.png");
     private static final ResourceLocation PATTERN_SLOT =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/slot/banner_pattern.png");
     private static final ResourceLocation BANNER_SLOT =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/slot/banner.png");
     private static final ResourceLocation DYE_SLOT =
-            new ResourceLocation(RetrofutureCore.MODID,
+            new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "textures/gui/sprites/container/slot/dye.png");
     private static final ResourceLocation[] EMPTY_SLOTS = {BANNER_SLOT, DYE_SLOT, PATTERN_SLOT};
     private static final Map<BannerPattern, ResourceLocation> PATTERN_TEXTURES =

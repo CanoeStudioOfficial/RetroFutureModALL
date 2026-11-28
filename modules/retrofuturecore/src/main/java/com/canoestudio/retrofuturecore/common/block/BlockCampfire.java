@@ -55,8 +55,13 @@ public class BlockCampfire extends BlockContainer implements IWaterloggableBlock
         super(Material.ROCK);
         this.soul = soul;
         String name = soul ? "soul_campfire" : "campfire";
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        String namespace = soul
+                ? com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID
+                : com.canoestudio.retrofuturecore.api.village
+                        .VillageContentSupport.MODID;
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.0F);
         setResistance(2.0F / 3.0F);

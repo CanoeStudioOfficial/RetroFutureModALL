@@ -94,7 +94,9 @@ public final class RenderPiglin<T extends EntityLiving> extends RenderLiving<T> 
             if(!(entity instanceof net.minecraft.entity.EntityLivingBase)||!((net.minecraft.entity.EntityLivingBase)entity).isChild())return super.getArmorResource(entity,stack,slot,overlay);
             String material=RenderModernZombieVillager.babyArmorMaterial(stack);
             if(material.isEmpty())return super.getArmorResource(entity,stack,slot,overlay);
-            return new ResourceLocation(RetrofutureCore.MODID,"textures/entity/equipment/humanoid_baby/"+material+(overlay==null?"":"_"+overlay)+".png");
+            return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "textures/entity/equipment/humanoid_baby/"+material+(overlay==null?"":"_"+overlay)+".png");
         }
     }
 
@@ -107,7 +109,9 @@ public final class RenderPiglin<T extends EntityLiving> extends RenderLiving<T> 
     @Override
     protected ResourceLocation getEntityTexture(T entity) {
         String name=entity instanceof EntityPigZombie?"zombified_piglin":entity instanceof EntityPiglin&&((EntityPiglin)entity).isBrute()?"piglin_brute":"piglin";
-        return new ResourceLocation(RetrofutureCore.MODID,"textures/entity/piglin/"+name+(entity.isChild()?"_baby":"")+".png");
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID,
+                "textures/entity/piglin/"+name+(entity.isChild()?"_baby":"")+".png");
     }
 
     @Override

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "retrofuturevillageandpillage:lantern"
+    },
+    "hanging=true": {
+      "model": "retrofuturevillageandpillage:lantern_hanging"
+    }
+  }
+}

@@ -8,9 +8,13 @@ import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class BlockFutureMetal extends Block {
     public BlockFutureMetal(String name, int harvestLevel) {
+        this(RetrofutureCore.MODID, name, harvestLevel);
+    }
+
+    public BlockFutureMetal(String namespace, String name, int harvestLevel) {
         super(Material.IRON);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(5.0F);
         setResistance(6.0F / 3.0F);

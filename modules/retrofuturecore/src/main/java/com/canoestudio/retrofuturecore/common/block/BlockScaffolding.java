@@ -51,8 +51,8 @@ public class BlockScaffolding extends BlockFalling implements IWaterloggableBloc
 
     public BlockScaffolding() {
         super(Material.CIRCUITS);
-        setRegistryName(RetrofutureCore.MODID, "scaffolding");
-        setTranslationKey(RetrofutureCore.MODID + ".scaffolding");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "scaffolding");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".scaffolding");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0);
         setLightOpacity(0);

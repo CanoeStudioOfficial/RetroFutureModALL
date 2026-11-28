@@ -9,8 +9,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 public final class BlockAncientDebris extends Block {
     public BlockAncientDebris() {
         super(Material.ROCK);
-        setRegistryName(RetrofutureCore.MODID, "ancient_debris");
-        setTranslationKey(RetrofutureCore.MODID + ".ancient_debris");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "ancient_debris");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".ancient_debris");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(30.0F);
         setResistance(1200.0F);

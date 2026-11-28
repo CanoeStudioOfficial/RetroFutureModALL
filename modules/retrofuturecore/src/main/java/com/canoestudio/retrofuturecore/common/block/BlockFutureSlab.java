@@ -50,6 +50,11 @@ public abstract class BlockFutureSlab extends BlockSlab implements IWaterloggabl
     }
 
     protected BlockFutureSlab(String name, SoundType sound, BlockSlab itemSlab) {
+        this(RetrofutureCore.MODID, name, sound, itemSlab);
+    }
+
+    protected BlockFutureSlab(String namespace, String name, SoundType sound,
+                              BlockSlab itemSlab) {
         super(Material.ROCK);
         this.useNeighborBrightness = true;
         this.itemSlab = itemSlab == null ? this : itemSlab;
@@ -59,8 +64,8 @@ public abstract class BlockFutureSlab extends BlockSlab implements IWaterloggabl
                     .withProperty(WATERLOGGED, false);
         }
         setDefaultState(state);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         if (!isDouble()) {
             setCreativeTab(RFCCreativeTab.INSTANCE);
         }
@@ -232,6 +237,10 @@ public abstract class BlockFutureSlab extends BlockSlab implements IWaterloggabl
             super(name, sound, null);
         }
 
+        public Half(String namespace, String name, SoundType sound) {
+            super(namespace, name, sound, null);
+        }
+
         @Override
         public boolean isDouble() {
             return false;
@@ -241,6 +250,10 @@ public abstract class BlockFutureSlab extends BlockSlab implements IWaterloggabl
     public static final class Double extends BlockFutureSlab {
         public Double(String name, SoundType sound, BlockSlab itemSlab) {
             super(name, sound, itemSlab);
+        }
+
+        public Double(String namespace, String name, SoundType sound, BlockSlab itemSlab) {
+            super(namespace, name, sound, itemSlab);
         }
 
         @Override

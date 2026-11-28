@@ -23,13 +23,19 @@ public final class BiomeModernOcean extends BiomeOcean implements ModernWaterBio
 
     public BiomeModernOcean(String registryName, String displayName, Type type,
                             int modernWaterColor, int modernWaterFogColor) {
+        this(RetrofutureCore.MODID, registryName, displayName, type,
+                modernWaterColor, modernWaterFogColor);
+    }
+
+    public BiomeModernOcean(String namespace, String registryName, String displayName, Type type,
+                            int modernWaterColor, int modernWaterFogColor) {
         super(properties(displayName, type));
         this.type = type;
         this.modernWaterColor = modernWaterColor;
         this.modernWaterFogColor = modernWaterFogColor;
         this.topBlock = topState();
         this.fillerBlock = fillerState();
-        setRegistryName(RetrofutureCore.MODID, registryName);
+        setRegistryName(namespace, registryName);
     }
 
     private static Biome.BiomeProperties properties(String name, Type type) {

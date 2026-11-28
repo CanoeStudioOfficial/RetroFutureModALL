@@ -1,6 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "retrofuturecore:block/raw_tungsten_block"
-  }
-}

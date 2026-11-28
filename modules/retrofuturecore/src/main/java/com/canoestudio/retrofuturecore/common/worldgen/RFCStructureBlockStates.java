@@ -1,5 +1,7 @@
 package com.canoestudio.retrofuturecore.common.worldgen;
 
+import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
+
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.block.Block;
@@ -19,6 +21,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.IItemHandlerModifiable;
+import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCStoneDecor;
@@ -30,6 +33,18 @@ final class RFCStructureBlockStates {
     static IBlockState parse(String encoded) {
         int opening = encoded.indexOf('[');
         ResourceLocation id = materialId(new ResourceLocation(opening < 0 ? encoded : encoded.substring(0, opening)));
+        if ("minecraft".equals(id.getNamespace()) && "jigsaw".equals(id.getPath())
+                && !Block.REGISTRY.containsKey(id)) {
+            Block jigsaw = VillageContentSupport.block("jigsaw");
+            if (jigsaw == null) {
+                jigsaw = com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.block("jigsaw");
+            }
+            if (jigsaw == null) {
+                return Blocks.AIR.getDefaultState();
+            }
+            id = jigsaw.getRegistryName();
+        }
         Block local = RFCItems.localBlock(id);
         boolean registered = Block.REGISTRY.containsKey(id);
         Block source = registered ? Block.REGISTRY.getObject(id) : local;
@@ -92,8 +107,19 @@ final class RFCStructureBlockStates {
             case "oak_door": return new ResourceLocation("minecraft:wooden_door");
             case "oak_fence": return new ResourceLocation("minecraft:fence");
             case "magma_block": return new ResourceLocation("minecraft:magma");
+            case "lantern":
+                Block lantern = VillageContentSupport.block("lantern");
+                return lantern == null ? new ResourceLocation("minecraft:torch")
+                        : lantern.getRegistryName();
             default:
-                ResourceLocation local = new ResourceLocation("retrofuturecore", id.getPath());
+                ResourceLocation local = new ResourceLocation(
+                        com.canoestudio.retrofuturecore.api.netherupdate
+                                .NetherUpdateContentSupport.MODID, id.getPath());
+                if (RFCItems.localBlock(local) != null
+                        || Block.REGISTRY.containsKey(local)) {
+                    return local;
+                }
+                local = new ResourceLocation(RetrofutureCore.MODID, id.getPath());
                 return RFCItems.localBlock(local) == null ? id : local;
         }
     }
@@ -176,22 +202,36 @@ final class RFCStructureBlockStates {
             return (doubled ? Blocks.DOUBLE_STONE_SLAB : Blocks.STONE_SLAB).getStateFromMeta(metadata);
         }
         if (RFCStoneDecor.contains(block)) return Blocks.COBBLESTONE_WALL.getDefaultState();
-        if (block == RFCBlocks.BARREL) return Blocks.CHEST.getDefaultState();
-        if (block == RFCBlocks.SMOKER || block == RFCBlocks.BLAST_FURNACE) return Blocks.FURNACE.getDefaultState();
-        if (block == RFCBlocks.LANTERN) return Blocks.GLOWSTONE.getDefaultState();
-        if (block == RFCBlocks.CAMPFIRE) return Blocks.LOG.getDefaultState();
-        if (block == RFCBlocks.BELL) return Blocks.GOLD_BLOCK.getDefaultState();
-        if (block == RFCBlocks.COMPOSTER) return Blocks.CAULDRON.getDefaultState();
-        if (block == RFCBlocks.LECTERN) return Blocks.BOOKSHELF.getDefaultState();
-        if (block == RFCBlocks.GRINDSTONE) return Blocks.ANVIL.getDefaultState();
-        if (block == RFCBlocks.STONECUTTER || block == RFCBlocks.CARTOGRAPHY_TABLE
-                || block == RFCBlocks.FLETCHING_TABLE || block == RFCBlocks.SMITHING_TABLE
-                || block == RFCBlocks.LOOM) return Blocks.CRAFTING_TABLE.getDefaultState();
-        if (block == RFCBlocks.BLUE_ICE) return Blocks.PACKED_ICE.getDefaultState();
+        if (block == VillageContentSupport.block("barrel")) return Blocks.CHEST.getDefaultState();
+        if (block == VillageContentSupport.block("smoker")
+                || block == VillageContentSupport.block("blast_furnace")) return Blocks.FURNACE.getDefaultState();
+        if (block == VillageContentSupport.block("lantern")) return Blocks.GLOWSTONE.getDefaultState();
+        if (block == VillageContentSupport.block("campfire")) return Blocks.LOG.getDefaultState();
+        if (block == VillageContentSupport.block("bell")) return Blocks.GOLD_BLOCK.getDefaultState();
+        if (block == VillageContentSupport.block("composter")) return Blocks.CAULDRON.getDefaultState();
+        if (block == VillageContentSupport.block("lectern")) return Blocks.BOOKSHELF.getDefaultState();
+        if (block == VillageContentSupport.block("grindstone")) return Blocks.ANVIL.getDefaultState();
+        if (block == VillageContentSupport.block("stonecutter")
+                || block == VillageContentSupport.block("cartography_table")
+                || block == VillageContentSupport.block("fletching_table")
+                || block == VillageContentSupport.block("smithing_table")
+                || block == VillageContentSupport.block("loom"))
+            return Blocks.CRAFTING_TABLE.getDefaultState();
+        if (block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("blue_ice")) return Blocks.PACKED_ICE.getDefaultState();
         if (block == RFCBlocks.PUMPKIN) return Blocks.PUMPKIN.getDefaultState();
-        if (block == RFCBlocks.SEA_PICKLE || block == RFCBlocks.SEAGRASS
-                || block == RFCBlocks.TALL_SEAGRASS || block == RFCBlocks.KELP
-                || block == RFCBlocks.KELP_PLANT || block == RFCBlocks.KELP_YOUNG) return Blocks.WATER.getDefaultState();
+        if (block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("sea_pickle")
+                || block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("seagrass")
+                || block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("tall_seagrass")
+                || block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("kelp")
+                || block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("kelp_plant")
+                || block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("kelp_young")) return Blocks.WATER.getDefaultState();
         if (block == RFCBlocks.CORNFLOWER || block == RFCBlocks.LILY_OF_THE_VALLEY
                 || block == RFCBlocks.WITHER_ROSE) return Blocks.RED_FLOWER.getDefaultState();
         for (int index = 0; index < RFCBlocks.WOODS.length; index++) {

@@ -20,7 +20,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
 import com.canoestudio.retrofuturecore.common.entity.EntityRavager;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCRaidCaptains {
     private static final String LEADER_TAG = "retrofuturecore:patrol_leader";
     private static final String SPAWN_REASON_TAG = "retrofuturecore:patrol_spawn_reason";

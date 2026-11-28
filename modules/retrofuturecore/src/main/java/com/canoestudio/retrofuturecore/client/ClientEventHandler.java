@@ -74,7 +74,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.client.model.WaterloggedPlantBakedModel;
 import com.canoestudio.retrofuturecore.client.model.SpyglassBakedModel;
-import com.canoestudio.retrofuturecore.client.model.TridentBakedModel;
 import com.canoestudio.retrofuturecore.client.model.SignParticleBakedModel;
 import com.canoestudio.retrofuturecore.client.render.LayerLeatherHorseArmor;
 import com.canoestudio.retrofuturecore.client.render.LayerIronGolemCracks;
@@ -89,7 +88,7 @@ import com.canoestudio.retrofuturecore.common.RFCSignText;
 import com.canoestudio.retrofuturecore.common.RFCPowderSnowEvents;
 import com.canoestudio.retrofuturecore.common.RFCRiptide;
 import com.canoestudio.retrofuturecore.common.entity.EntityBee;
-import com.canoestudio.retrofuturecore.common.item.ItemCrossbow;
+import com.canoestudio.retrofuturecore.api.village.CrossbowSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomRawOres;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomDeepslateOres;
@@ -258,10 +257,20 @@ public final class ClientEventHandler {
 
     @SubscribeEvent
     public static void stitchParticles(TextureStitchEvent.Pre event) {
-        event.getMap().registerSprite(id("block/powder_snow"));
-        event.getMap().registerSprite(id("particle/glow"));
-        event.getMap().registerSprite(id("particle/soul_fire_flame"));
-        for(int frame=0;frame<11;frame++)event.getMap().registerSprite(id("particle/soul_"+frame));
+        if (com.canoestudio.retrofuturecore.api.RFCThemeAvailability.lushCaves()) {
+            event.getMap().registerSprite(com.canoestudio.retrofuturecore.api.lushcave
+                    .LushCavesContentSupport.id("block/powder_snow"));
+            event.getMap().registerSprite(id("particle/glow"));
+        }
+        if (com.canoestudio.retrofuturecore.api.RFCThemeAvailability.nether()) {
+            event.getMap().registerSprite(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.id("particle/soul_fire_flame"));
+            for (int frame = 0; frame < 11; frame++) {
+                event.getMap().registerSprite(
+                        com.canoestudio.retrofuturecore.api.netherupdate
+                                .NetherUpdateContentSupport.id("particle/soul_" + frame));
+            }
+        }
         event.getMap().registerSprite(id("particle/drip_hang"));
         event.getMap().registerSprite(id("particle/drip_fall"));
         event.getMap().registerSprite(id("particle/age_lock_glint"));
@@ -270,13 +279,14 @@ public final class ClientEventHandler {
         for (int index = 0; index < 12; index++) {
             event.getMap().registerSprite(id("particle/big_smoke_" + index));
         }
-        event.getMap().registerSprite(id("entity/conduit/break_particle"));
         for (int i = 0; i < 8; i++) {
             event.getMap().registerSprite(id("particle/generic_" + i));
         }
-        if (com.canoestudio.retrofuturecore.common.registry.RFCEntities
-                .isLocalGlowItemFrameEnabled()) {
-            event.getMap().registerSprite(id("block/glow_item_frame"));
+        if (com.canoestudio.retrofuturecore.api.RFCThemeAvailability.lushCaves()
+                && com.canoestudio.retrofuturecore.common.registry.RFCEntities
+                        .isLocalGlowItemFrameEnabled()) {
+            event.getMap().registerSprite(com.canoestudio.retrofuturecore.api.lushcave
+                    .LushCavesContentSupport.id("block/glow_item_frame"));
         }
     }
 
@@ -311,21 +321,6 @@ public final class ClientEventHandler {
             if (flat != null && hand != null) {
                 event.getModelRegistry().putObject(flatLocation,
                         new SpyglassBakedModel(flat, hand));
-            }
-        }
-        if (RFCItems.isItemRegistered(RFCItems.TRIDENT)) {
-            ModelResourceLocation flatLocation = new ModelResourceLocation(
-                    RetrofutureCore.MODID + ":trident", "inventory");
-            ModelResourceLocation handLocation = new ModelResourceLocation(
-                    RetrofutureCore.MODID + ":trident_in_hand", "inventory");
-            ModelResourceLocation throwingLocation = new ModelResourceLocation(
-                    RetrofutureCore.MODID + ":trident_throwing", "inventory");
-            IBakedModel flat = event.getModelRegistry().getObject(flatLocation);
-            IBakedModel hand = event.getModelRegistry().getObject(handLocation);
-            IBakedModel throwing = event.getModelRegistry().getObject(throwingLocation);
-            if (flat != null && hand != null && throwing != null) {
-                event.getModelRegistry().putObject(flatLocation,
-                        new TridentBakedModel(flat, hand, throwing));
             }
         }
         String[] woods = {"spruce", "birch", "jungle", "acacia", "dark_oak", "crimson", "warped"};
@@ -571,24 +566,24 @@ public final class ClientEventHandler {
         }
         ItemStack mainHand = minecraft.player.getHeldItemMainhand();
         ItemStack offHand = minecraft.player.getHeldItemOffhand();
-        boolean holdsCrossbow = mainHand.getItem() instanceof ItemCrossbow
-                || offHand.getItem() instanceof ItemCrossbow;
+        boolean holdsCrossbow = CrossbowSupport.isCrossbow(mainHand.getItem())
+                || CrossbowSupport.isCrossbow(offHand.getItem());
         if (!holdsCrossbow) {
             return;
         }
         EnumHand visibleHand = null;
         if (minecraft.player.isHandActive()) {
             ItemStack active = minecraft.player.getActiveItemStack();
-            if (active.getItem() instanceof ItemCrossbow
+            if (CrossbowSupport.isCrossbow(active.getItem())
                     || active.getItem() instanceof net.minecraft.item.ItemBow) {
                 visibleHand = minecraft.player.getActiveHand();
             } else if (minecraft.player.getActiveHand() == EnumHand.MAIN_HAND
-                    && offHand.getItem() instanceof ItemCrossbow
-                    && ItemCrossbow.isCharged(offHand)) {
+                    && CrossbowSupport.isCrossbow(offHand.getItem())
+                    && CrossbowSupport.isCharged(offHand)) {
                 visibleHand = EnumHand.MAIN_HAND;
             }
-        } else if (mainHand.getItem() instanceof ItemCrossbow
-                && ItemCrossbow.isCharged(mainHand)) {
+        } else if (CrossbowSupport.isCrossbow(mainHand.getItem())
+                && CrossbowSupport.isCharged(mainHand)) {
             visibleHand = EnumHand.MAIN_HAND;
         }
         if (visibleHand != null && event.getHand() != visibleHand) {
@@ -596,7 +591,7 @@ public final class ClientEventHandler {
             return;
         }
         ItemStack stack = event.getItemStack();
-        if (!(stack.getItem() instanceof ItemCrossbow)) {
+        if (!CrossbowSupport.isCrossbow(stack.getItem())) {
             return;
         }
         EnumHandSide side = event.getHand() == EnumHand.MAIN_HAND
@@ -604,12 +599,12 @@ public final class ClientEventHandler {
         boolean charging = minecraft.player.isHandActive()
                 && minecraft.player.getItemInUseCount() > 0
                 && minecraft.player.getActiveHand() == event.getHand()
-                && !ItemCrossbow.isCharged(stack);
+                && !CrossbowSupport.isCharged(stack);
         GlStateManager.pushMatrix();
         applyCrossbowTransform(side, event.getEquipProgress(), event.getSwingProgress(),
                 event.getPartialTicks(), event.getHand() == EnumHand.MAIN_HAND,
-                ItemCrossbow.isCharged(stack), charging, stack.getMaxItemUseDuration(),
-                minecraft.player.getItemInUseCount(), ItemCrossbow.getChargeDuration(stack));
+                CrossbowSupport.isCharged(stack), charging, stack.getMaxItemUseDuration(),
+                minecraft.player.getItemInUseCount(), CrossbowSupport.chargeDuration(stack));
         boolean right = side == EnumHandSide.RIGHT;
         minecraft.getItemRenderer().renderItemSide(minecraft.player, stack,
                 right ? ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND
@@ -663,7 +658,8 @@ public final class ClientEventHandler {
         if (minecraft.player == null || stack.isEmpty()) {
             return;
         }
-        if (stack.getItem() == RFCItems.TRIDENT && minecraft.player.isHandActive()
+        if (stack.getItem() == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.item("trident") && minecraft.player.isHandActive()
                 && minecraft.player.getItemInUseCount() > 0
                 && minecraft.player.getActiveHand() == event.getHand()) {
             EnumHandSide side = event.getHand() == EnumHand.MAIN_HAND
@@ -827,7 +823,7 @@ public final class ClientEventHandler {
         EntityLivingBase entity = event.getEntity();
         if (RFCPowderSnowEvents.getFrozenPercent(entity) < 1.0F
                 && !entity.getEntityData().getBoolean(
-                        com.canoestudio.retrofuturecore.common.RFCGameplayEvents.DROWNED_CONVERTING_TAG)) {
+                        "retrofutureupdateaquatic.drownedConverting")) {
             return;
         }
         float[] rotation = {entity.prevRenderYawOffset, entity.renderYawOffset};

@@ -18,6 +18,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -29,7 +30,7 @@ public class EntityGlowSquid extends EntitySquid {
     private static final DataParameter<Integer> DARK_TICKS =
             EntityDataManager.createKey(EntityGlowSquid.class, DataSerializers.VARINT);
     private static final ResourceLocation LOOT_TABLE =
-            new ResourceLocation(RetrofutureCore.MODID, "entities/glow_squid");
+            new ResourceLocation(LushCavesContentSupport.MODID, "entities/glow_squid");
     private int growingAge;
     public EntityGlowSquid(World world) {
         super(world);

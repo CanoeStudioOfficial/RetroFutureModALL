@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {"type": "retrofuturecore:feature_enabled", "feature": "fish"}
+  ],
+  "parent": "retrofutureupdateaquatic:husbandry/fishy_business",
+  "display": {
+    "icon": {"item": "minecraft:water_bucket"},
+    "title": {"translate": "advancements.retrofutureupdateaquatic.husbandry.tactical_fishing.title"},
+    "description": {"translate": "advancements.retrofutureupdateaquatic.husbandry.tactical_fishing.description"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tactical_fishing": {
+      "trigger": "retrofuturecore:tactical_fishing"
+    }
+  }
+}

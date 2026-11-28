@@ -1,0 +1,1983 @@
+{
+  "entity.baby_cat.ambient": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/ambient1",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/ambient2",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/ambient3",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/ambient4",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/ambient5",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/ambient6",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/ambient7",
+        "pitch": 0.75
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.ambient"
+  },
+  "entity.baby_cat.beg_for_food": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.baby_cat.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.beg_for_food"
+  },
+  "entity.baby_cat.death": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/death",
+        "pitch": 0.75
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.death"
+  },
+  "entity.baby_cat.eat": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/eat1",
+        "pitch": 2.0
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/eat2",
+        "pitch": 2.0
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.eat"
+  },
+  "entity.baby_cat.hiss": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hiss1",
+        "pitch": 2.0
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hiss2",
+        "pitch": 2.0
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hiss3",
+        "pitch": 2.0
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.hiss"
+  },
+  "entity.baby_cat.hurt": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/hurt1",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/hurt2",
+        "pitch": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/baby_cat/hurt3",
+        "pitch": 0.75
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.hurt"
+  },
+  "entity.baby_cat.purr": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.cat.purr",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.purr"
+  },
+  "entity.baby_cat.purreow": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.baby_cat.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.ambient"
+  },
+  "entity.baby_cat.stray_ambient": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.baby_cat.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.baby_cat.ambient"
+  },
+  "entity.cat.ambient": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/meow1",
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/meow2",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/meow3",
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/meow4",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.ambient"
+  },
+  "entity.cat.beg_for_food": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/beg1",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/beg2",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/beg3",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.beg_for_food"
+  },
+  "entity.cat.death": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt1",
+        "pitch": 0.9,
+        "volume": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt2",
+        "pitch": 0.9,
+        "volume": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt3",
+        "pitch": 0.9,
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.death"
+  },
+  "entity.cat.eat": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/cat/eat1",
+      "retrofuturevillageandpillage:mob/cat/eat2"
+    ],
+    "subtitle": "subtitles.entity.cat.eat"
+  },
+  "entity.cat.hiss": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hiss1",
+        "volume": 0.4
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hiss2",
+        "volume": 0.4
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hiss3",
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.hiss"
+  },
+  "entity.cat.hurt": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt1",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt2",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt3",
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.hurt"
+  },
+  "entity.cat.purr": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/purr1",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/purr2",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/purr3",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.purr"
+  },
+  "entity.cat.purreow": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/purreow1",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/purreow2",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.ambient"
+  },
+  "entity.cat.stray_ambient": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/stray/idle1",
+        "volume": 0.35
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/stray/idle2",
+        "volume": 0.35
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/stray/idle3",
+        "volume": 0.35
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/stray/idle4",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.ambient"
+  },
+  "entity.ocelot.ambient": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/ocelot/idle1",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/ocelot/idle2",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/ocelot/idle3",
+        "volume": 0.35
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/ocelot/idle4",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.ambient"
+  },
+  "entity.ocelot.death": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/ocelot/death1",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/ocelot/death2",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/ocelot/death3",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.death"
+  },
+  "entity.ocelot.hurt": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt1",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt2",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/hitt3",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.hurt"
+  },
+  "entity.wandering_trader.ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/wandering_trader/idle1",
+      "retrofuturevillageandpillage:mob/wandering_trader/idle2",
+      "retrofuturevillageandpillage:mob/wandering_trader/idle3",
+      "retrofuturevillageandpillage:mob/wandering_trader/idle4",
+      "retrofuturevillageandpillage:mob/wandering_trader/idle5"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.ambient"
+  },
+  "entity.wandering_trader.death": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/wandering_trader/death"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.death"
+  },
+  "entity.wandering_trader.disappeared": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/wandering_trader/disappeared1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/wandering_trader/disappeared2",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.disappeared"
+  },
+  "entity.wandering_trader.drink_milk": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/wandering_trader/drink_milk1",
+      "retrofuturevillageandpillage:mob/wandering_trader/drink_milk2",
+      "retrofuturevillageandpillage:mob/wandering_trader/drink_milk3",
+      "retrofuturevillageandpillage:mob/wandering_trader/drink_milk4",
+      "retrofuturevillageandpillage:mob/wandering_trader/drink_milk5"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.drink_milk"
+  },
+  "entity.wandering_trader.drink_potion": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/wandering_trader/drink_potion",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturevillageandpillage:random/drink",
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.drink_potion"
+  },
+  "entity.wandering_trader.hurt": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/wandering_trader/hurt1",
+      "retrofuturevillageandpillage:mob/wandering_trader/hurt2",
+      "retrofuturevillageandpillage:mob/wandering_trader/hurt3",
+      "retrofuturevillageandpillage:mob/wandering_trader/hurt4"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.hurt"
+  },
+  "entity.wandering_trader.no": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/wandering_trader/no1",
+      "retrofuturevillageandpillage:mob/wandering_trader/no2",
+      "retrofuturevillageandpillage:mob/wandering_trader/no3",
+      "retrofuturevillageandpillage:mob/wandering_trader/no4",
+      "retrofuturevillageandpillage:mob/wandering_trader/no5"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.no"
+  },
+  "entity.wandering_trader.reappeared": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/wandering_trader/reappeared1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/wandering_trader/reappeared2",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.reappeared"
+  },
+  "entity.wandering_trader.trade": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/wandering_trader/haggle1",
+      "retrofuturevillageandpillage:mob/wandering_trader/haggle2",
+      "retrofuturevillageandpillage:mob/wandering_trader/haggle3"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.trade"
+  },
+  "entity.wandering_trader.yes": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/wandering_trader/yes1",
+      "retrofuturevillageandpillage:mob/wandering_trader/yes2",
+      "retrofuturevillageandpillage:mob/wandering_trader/yes3",
+      "retrofuturevillageandpillage:mob/wandering_trader/yes4"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.wandering_trader.yes"
+  },
+  "entity.iron_golem.damage": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/irongolem/damage1",
+      "retrofuturevillageandpillage:mob/irongolem/damage2"
+    ],
+    "subtitle": "subtitles.entity.iron_golem.damage"
+  },
+  "entity.iron_golem.repair": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/irongolem/repair"
+    ],
+    "subtitle": "subtitles.entity.iron_golem.repair"
+  },
+  "block.barrel.open": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/barrel/open1",
+      "retrofuturevillageandpillage:block/barrel/open2"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.barrel.open"
+  },
+  "block.smoker.smoke": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/smoker/smoker1",
+      "retrofuturevillageandpillage:block/smoker/smoker2",
+      "retrofuturevillageandpillage:block/smoker/smoker3",
+      "retrofuturevillageandpillage:block/smoker/smoker4",
+      "retrofuturevillageandpillage:block/smoker/smoker5"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.smoker.smoke"
+  },
+  "block.blastfurnace.fire_crackle": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace1",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace2",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace3",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace4",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace5"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.blastfurnace.fire_crackle"
+  },
+  "block.barrel.close": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/barrel/close"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.barrel.close"
+  },
+  "block.composter.fill": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/composter/fill1",
+        "pitch": 0.8,
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/composter/fill2",
+        "pitch": 0.8,
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/composter/fill3",
+        "pitch": 0.8,
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/composter/fill4",
+        "pitch": 0.8,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.composter.fill"
+  },
+  "block.composter.fill_success": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/composter/fill_success1",
+      "retrofuturevillageandpillage:block/composter/fill_success2",
+      "retrofuturevillageandpillage:block/composter/fill_success3",
+      "retrofuturevillageandpillage:block/composter/fill_success4"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.composter.fill_success"
+  },
+  "block.composter.empty": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/composter/empty1",
+      "retrofuturevillageandpillage:block/composter/empty2",
+      "retrofuturevillageandpillage:block/composter/empty3"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.composter.empty"
+  },
+  "block.composter.ready": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/composter/ready1",
+      "retrofuturevillageandpillage:block/composter/ready2",
+      "retrofuturevillageandpillage:block/composter/ready3",
+      "retrofuturevillageandpillage:block/composter/ready4"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.block.composter.ready"
+  },
+  "block.scaffolding.break": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place1",
+        "pitch": 1.4,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place2",
+        "pitch": 1.4,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place3",
+        "pitch": 1.4,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place4",
+        "pitch": 1.4,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.scaffolding.step": {
+    "sounds": [
+      "retrofuturevillageandpillage:step/scaffold1",
+      "retrofuturevillageandpillage:step/scaffold2",
+      "retrofuturevillageandpillage:step/scaffold3",
+      "retrofuturevillageandpillage:step/scaffold4",
+      "retrofuturevillageandpillage:step/scaffold5",
+      "retrofuturevillageandpillage:step/scaffold6",
+      "retrofuturevillageandpillage:step/scaffold7"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.scaffolding.place": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/scaffold/place4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.scaffolding.hit": {
+    "sounds": [
+      "retrofuturevillageandpillage:step/scaffold1",
+      "retrofuturevillageandpillage:step/scaffold2",
+      "retrofuturevillageandpillage:step/scaffold3",
+      "retrofuturevillageandpillage:step/scaffold4",
+      "retrofuturevillageandpillage:step/scaffold5",
+      "retrofuturevillageandpillage:step/scaffold6",
+      "retrofuturevillageandpillage:step/scaffold7"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.scaffolding.fall": {
+    "sounds": [
+      "retrofuturevillageandpillage:step/scaffold1",
+      "retrofuturevillageandpillage:step/scaffold2",
+      "retrofuturevillageandpillage:step/scaffold3",
+      "retrofuturevillageandpillage:step/scaffold4",
+      "retrofuturevillageandpillage:step/scaffold5",
+      "retrofuturevillageandpillage:step/scaffold6",
+      "retrofuturevillageandpillage:step/scaffold7"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.bamboo.break": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place5",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place6",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo.step": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/bamboo/step1",
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/step2",
+        "pitch": 0.7
+      },
+      "retrofuturevillageandpillage:block/bamboo/step3",
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/step4",
+        "pitch": 0.7
+      },
+      "retrofuturevillageandpillage:block/bamboo/step5",
+      "retrofuturevillageandpillage:block/bamboo/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bamboo.place": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place5",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/place6",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo.hit": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/bamboo/step1",
+      "retrofuturevillageandpillage:block/bamboo/step2",
+      "retrofuturevillageandpillage:block/bamboo/step3",
+      "retrofuturevillageandpillage:block/bamboo/step4",
+      "retrofuturevillageandpillage:block/bamboo/step5",
+      "retrofuturevillageandpillage:block/bamboo/step6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bamboo.fall": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/bamboo/step1",
+      "retrofuturevillageandpillage:block/bamboo/step2",
+      "retrofuturevillageandpillage:block/bamboo/step3",
+      "retrofuturevillageandpillage:block/bamboo/step4",
+      "retrofuturevillageandpillage:block/bamboo/step5",
+      "retrofuturevillageandpillage:block/bamboo/step6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.bamboo_sapling.break": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place4",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place5",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo_sapling.place": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place1",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place2",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place3",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place4",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place5",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_place6",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_sapling.hit": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_hit1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_hit2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_hit3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_hit4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bamboo/sapling_hit5",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "item.dye.use": {
+    "sounds": [
+      "retrofuturevillageandpillage:item/dye/dye",
+      {
+        "name": "retrofuturevillageandpillage:item/dye/dye",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/dye/dye",
+        "pitch": 0.95
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/dye/dye",
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.item.dye.use"
+  },
+  "block.sweet_berry_bush.break": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/break4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.sweet_berry_bush.place": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/place1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/place2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/place3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/place4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/place5",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/sweet_berry_bush/place6",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.sweet_berry_bush.pick_berries": {
+    "sounds": [
+      "retrofuturevillageandpillage:item/sweet_berries/pick_from_bush1",
+      "retrofuturevillageandpillage:item/sweet_berries/pick_from_bush2"
+    ],
+    "subtitle": "subtitles.block.sweet_berry_bush.pick_berries"
+  },
+  "entity.player.hurt_sweet_berry_bush": {
+    "sounds": [
+      "retrofuturevillageandpillage:entity/player/hurt/berrybush_hurt1",
+      "retrofuturevillageandpillage:entity/player/hurt/berrybush_hurt2"
+    ],
+    "subtitle": "subtitles.entity.player.hurt_sweet_berry_bush"
+  },
+  "item.crossbow.loading_start": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_start",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.item.crossbow.charge"
+  },
+  "item.crossbow.loading_middle": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle1",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle1",
+        "pitch": 0.95,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle1",
+        "pitch": 1.2,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle2",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle2",
+        "pitch": 0.9,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle2",
+        "pitch": 1.05,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle3",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle3",
+        "pitch": 0.9,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle3",
+        "pitch": 1.05,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/loading_middle4",
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.item.crossbow.charge"
+  },
+  "item.crossbow.loading_end": {
+    "sounds": [
+      "retrofuturevillageandpillage:item/crossbow/loading_end"
+    ],
+    "subtitle": "subtitles.item.crossbow.load"
+  },
+  "item.crossbow.shoot": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot1",
+        "pitch": 0.9,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot2",
+        "pitch": 0.9,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/shoot3",
+        "pitch": 0.9,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.item.crossbow.shoot"
+  },
+  "item.crossbow.hit": {
+    "sounds": [
+      "retrofuturevillageandpillage:random/bowhit1",
+      "retrofuturevillageandpillage:random/bowhit2",
+      "retrofuturevillageandpillage:random/bowhit3",
+      "retrofuturevillageandpillage:random/bowhit4"
+    ],
+    "subtitle": "subtitles.item.crossbow.hit"
+  },
+  "item.crossbow.quick_charge_1": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick1_1",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick1_1",
+        "pitch": 0.9,
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick1_2",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick1_2",
+        "pitch": 0.95,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick1_3",
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.item.crossbow.charge"
+  },
+  "item.crossbow.quick_charge_2": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_1",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_1",
+        "pitch": 0.95,
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_2",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_2",
+        "pitch": 0.95,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_2",
+        "pitch": 1.05,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_3",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_3",
+        "pitch": 0.9,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick2_3",
+        "pitch": 1.05,
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.item.crossbow.charge"
+  },
+  "item.crossbow.quick_charge_3": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_1",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_1",
+        "pitch": 0.95,
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_2",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_2",
+        "pitch": 0.95,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_2",
+        "pitch": 1.05,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_3",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_3",
+        "pitch": 0.9,
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/crossbow/quick_charge/quick3_3",
+        "pitch": 1.05,
+        "volume": 0.65
+      }
+    ],
+    "subtitle": "subtitles.item.crossbow.charge"
+  },
+  "entity.pillager.ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/pillager/idle1",
+      "retrofuturevillageandpillage:mob/pillager/idle2",
+      "retrofuturevillageandpillage:mob/pillager/idle3",
+      "retrofuturevillageandpillage:mob/pillager/idle4"
+    ],
+    "subtitle": "subtitles.entity.pillager.ambient"
+  },
+  "entity.pillager.death": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/pillager/death1",
+      "retrofuturevillageandpillage:mob/pillager/death2"
+    ],
+    "subtitle": "subtitles.entity.pillager.death"
+  },
+  "entity.pillager.hurt": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/pillager/hurt1",
+      "retrofuturevillageandpillage:mob/pillager/hurt2",
+      "retrofuturevillageandpillage:mob/pillager/hurt3"
+    ],
+    "subtitle": "subtitles.entity.pillager.hurt"
+  },
+  "entity.ravager.ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/ravager/idle1",
+      "retrofuturevillageandpillage:mob/ravager/idle2",
+      "retrofuturevillageandpillage:mob/ravager/idle3",
+      "retrofuturevillageandpillage:mob/ravager/idle4",
+      "retrofuturevillageandpillage:mob/ravager/idle5",
+      "retrofuturevillageandpillage:mob/ravager/idle6",
+      "retrofuturevillageandpillage:mob/ravager/idle7",
+      "retrofuturevillageandpillage:mob/ravager/idle8"
+    ],
+    "subtitle": "subtitles.entity.ravager.ambient"
+  },
+  "entity.ravager.attack": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/ravager/bite1",
+      "retrofuturevillageandpillage:mob/ravager/bite2",
+      "retrofuturevillageandpillage:mob/ravager/bite3"
+    ],
+    "subtitle": "subtitles.entity.ravager.attack"
+  },
+  "entity.ravager.celebrate": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/ravager/celebrate1",
+      "retrofuturevillageandpillage:mob/ravager/celebrate2"
+    ],
+    "subtitle": "subtitles.entity.ravager.celebrate"
+  },
+  "entity.ravager.death": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/ravager/death1",
+      "retrofuturevillageandpillage:mob/ravager/death2",
+      "retrofuturevillageandpillage:mob/ravager/death3"
+    ],
+    "subtitle": "subtitles.entity.ravager.death"
+  },
+  "entity.ravager.hurt": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/ravager/hurt1",
+      "retrofuturevillageandpillage:mob/ravager/hurt2",
+      "retrofuturevillageandpillage:mob/ravager/hurt3",
+      "retrofuturevillageandpillage:mob/ravager/hurt4"
+    ],
+    "subtitle": "subtitles.entity.ravager.hurt"
+  },
+  "entity.ravager.roar": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/ravager/roar1",
+        "attenuation_distance": 35
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/ravager/roar2",
+        "attenuation_distance": 35
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/ravager/roar3",
+        "attenuation_distance": 35
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/ravager/roar4",
+        "attenuation_distance": 35
+      }
+    ],
+    "subtitle": "subtitles.entity.ravager.roar"
+  },
+  "entity.ravager.step": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/ravager/step1",
+      "retrofuturevillageandpillage:mob/ravager/step2",
+      "retrofuturevillageandpillage:mob/ravager/step3",
+      "retrofuturevillageandpillage:mob/ravager/step4",
+      "retrofuturevillageandpillage:mob/ravager/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.ravager.stunned": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/ravager/stun1",
+      "retrofuturevillageandpillage:mob/ravager/stun2",
+      "retrofuturevillageandpillage:mob/ravager/stun3"
+    ],
+    "subtitle": "subtitles.entity.ravager.stunned"
+  },
+  "block.lantern.break": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/lantern/break1",
+      "retrofuturevillageandpillage:block/lantern/break2",
+      "retrofuturevillageandpillage:block/lantern/break3",
+      "retrofuturevillageandpillage:block/lantern/break4",
+      "retrofuturevillageandpillage:block/lantern/break5",
+      "retrofuturevillageandpillage:block/lantern/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.lantern.step": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/lantern/break1",
+      "retrofuturevillageandpillage:block/lantern/break2",
+      "retrofuturevillageandpillage:block/lantern/break3",
+      "retrofuturevillageandpillage:block/lantern/break4",
+      "retrofuturevillageandpillage:block/lantern/break5",
+      "retrofuturevillageandpillage:block/lantern/break6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.lantern.place": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/lantern/place1",
+        "pitch": 1.1
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/lantern/place2",
+        "pitch": 1.1
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/lantern/place3",
+        "pitch": 1.1
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/lantern/place4",
+        "pitch": 1.1
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/lantern/place5",
+        "pitch": 1.1
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/lantern/place6",
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.lantern.hit": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/lantern/place1",
+      "retrofuturevillageandpillage:block/lantern/place2",
+      "retrofuturevillageandpillage:block/lantern/place3",
+      "retrofuturevillageandpillage:block/lantern/place4",
+      "retrofuturevillageandpillage:block/lantern/place5",
+      "retrofuturevillageandpillage:block/lantern/place6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.lantern.fall": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/lantern/break1",
+      "retrofuturevillageandpillage:block/lantern/break2",
+      "retrofuturevillageandpillage:block/lantern/break3",
+      "retrofuturevillageandpillage:block/lantern/break4",
+      "retrofuturevillageandpillage:block/lantern/break5",
+      "retrofuturevillageandpillage:block/lantern/break6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.note_block.iron_xylophone": {
+    "sounds": [
+      "retrofuturevillageandpillage:note/iron_xylophone"
+    ]
+  },
+  "block.note_block.cow_bell": {
+    "sounds": [
+      "retrofuturevillageandpillage:note/cow_bell"
+    ]
+  },
+  "block.note_block.didgeridoo": {
+    "sounds": [
+      "retrofuturevillageandpillage:note/didgeridoo"
+    ]
+  },
+  "block.note_block.bit": {
+    "sounds": [
+      "retrofuturevillageandpillage:note/bit"
+    ]
+  },
+  "block.note_block.banjo": {
+    "sounds": [
+      "retrofuturevillageandpillage:note/banjo"
+    ]
+  },
+  "block.note_block.pling": {
+    "sounds": [
+      "retrofuturevillageandpillage:note/pling"
+    ]
+  },
+  "block.campfire.crackle": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/campfire/crackle1",
+      "retrofuturevillageandpillage:block/campfire/crackle2",
+      "retrofuturevillageandpillage:block/campfire/crackle3",
+      "retrofuturevillageandpillage:block/campfire/crackle4",
+      "retrofuturevillageandpillage:block/campfire/crackle5",
+      "retrofuturevillageandpillage:block/campfire/crackle6"
+    ],
+    "subtitle": "subtitles.block.campfire.crackle"
+  },
+  "ui.stonecutter.take_result": {
+    "sounds": [
+      "retrofuturevillageandpillage:ui/stonecutter/cut1",
+      {
+        "name": "retrofuturevillageandpillage:ui/stonecutter/cut1",
+        "pitch": 0.92
+      },
+      "retrofuturevillageandpillage:ui/stonecutter/cut2",
+      {
+        "name": "retrofuturevillageandpillage:ui/stonecutter/cut2",
+        "pitch": 0.92
+      }
+    ],
+    "subtitle": "subtitles.ui.stonecutter.take_result"
+  },
+  "block.grindstone.use": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/grindstone/grindstone1",
+      "retrofuturevillageandpillage:block/grindstone/grindstone2",
+      "retrofuturevillageandpillage:block/grindstone/grindstone3"
+    ],
+    "subtitle": "subtitles.block.grindstone.use"
+  },
+  "block.smithing_table.use": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/smithing_table/smithing_table1",
+      "retrofuturevillageandpillage:block/smithing_table/smithing_table2",
+      "retrofuturevillageandpillage:block/smithing_table/smithing_table3"
+    ],
+    "subtitle": "subtitles.block.smithing_table.use"
+  },
+  "ui.cartography_table.take_result": {
+    "sounds": [
+      "retrofuturevillageandpillage:ui/cartography_table/drawmap1",
+      "retrofuturevillageandpillage:ui/cartography_table/drawmap2",
+      "retrofuturevillageandpillage:ui/cartography_table/drawmap3"
+    ],
+    "subtitle": "subtitles.ui.cartography_table.take_result"
+  },
+  "block.bell.use": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/bell/bell_use01",
+      "retrofuturevillageandpillage:block/bell/bell_use02"
+    ]
+  },
+  "ui.loom.take_result": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:ui/loom/take_result1",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:ui/loom/take_result2",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.ui.loom.take_result"
+  },
+  "entity.fox.aggro": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.growl",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.aggro"
+  },
+  "entity.fox.ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.panting",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.ambient"
+  },
+  "entity.fox.bite": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.bark",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.bite"
+  },
+  "entity.fox.death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.death",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.death"
+  },
+  "entity.fox.eat": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.eat",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.eat"
+  },
+  "entity.fox.hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.hurt",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.hurt"
+  },
+  "entity.fox.screech": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.growl",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.screech"
+  },
+  "entity.fox.sleep": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.whine",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.sleep"
+  },
+  "entity.fox.sniff": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.panting",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.sniff"
+  },
+  "entity.fox.spit": {
+    "sounds": [
+      {
+        "name": "minecraft:mob.wolf.bark",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.spit"
+  },
+  "entity.villager.work_armorer": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace1",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace2",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace3",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace4",
+      "retrofuturevillageandpillage:block/blastfurnace/blastfurnace5"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_armorer"
+  },
+  "entity.villager.work_butcher": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/smoker/smoker1",
+      "retrofuturevillageandpillage:block/smoker/smoker2",
+      "retrofuturevillageandpillage:block/smoker/smoker3",
+      "retrofuturevillageandpillage:block/smoker/smoker4",
+      "retrofuturevillageandpillage:block/smoker/smoker5"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_butcher"
+  },
+  "entity.villager.work_cartographer": {
+    "sounds": [
+      "retrofuturevillageandpillage:ui/cartography_table/drawmap1",
+      "retrofuturevillageandpillage:ui/cartography_table/drawmap2",
+      "retrofuturevillageandpillage:ui/cartography_table/drawmap3"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_cartographer"
+  },
+  "entity.villager.work_cleric": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/brewing_stand/brew1",
+      "retrofuturevillageandpillage:block/brewing_stand/brew2"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_cleric"
+  },
+  "entity.villager.work_farmer": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/composter/fill_success1",
+      "retrofuturevillageandpillage:block/composter/fill_success2",
+      "retrofuturevillageandpillage:block/composter/fill_success3",
+      "retrofuturevillageandpillage:block/composter/fill_success4"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_farmer"
+  },
+  "entity.villager.work_fisherman": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/barrel/open1",
+      "retrofuturevillageandpillage:block/barrel/open2"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_fisherman"
+  },
+  "entity.villager.work_fletcher": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/fletching_table/fletching_table1",
+      "retrofuturevillageandpillage:block/fletching_table/fletching_table2"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_fletcher"
+  },
+  "entity.villager.work_leatherworker": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/cauldron/dye1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/cauldron/dye2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/cauldron/dye3",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_leatherworker"
+  },
+  "entity.villager.work_librarian": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:item/book/open_flip1",
+        "volume": 2.0
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/book/open_flip2",
+        "volume": 2.0
+      },
+      {
+        "name": "retrofuturevillageandpillage:item/book/open_flip3",
+        "volume": 2.0
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_librarian"
+  },
+  "entity.villager.work_mason": {
+    "sounds": [
+      "retrofuturevillageandpillage:ui/stonecutter/cut1",
+      {
+        "name": "retrofuturevillageandpillage:ui/stonecutter/cut1",
+        "pitch": 0.92
+      },
+      "retrofuturevillageandpillage:ui/stonecutter/cut2",
+      {
+        "name": "retrofuturevillageandpillage:ui/stonecutter/cut2",
+        "pitch": 0.92
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_mason"
+  },
+  "entity.villager.work_shepherd": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:ui/loom/take_result1",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:ui/loom/take_result2",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_shepherd"
+  },
+  "entity.villager.work_toolsmith": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/smithing_table/smithing_table1",
+      "retrofuturevillageandpillage:block/smithing_table/smithing_table2",
+      "retrofuturevillageandpillage:block/smithing_table/smithing_table3"
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_toolsmith"
+  },
+  "entity.villager.work_weaponsmith": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:block/grindstone/grindstone1",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/grindstone/grindstone2",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/grindstone/grindstone3",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.retrofuturevillageandpillage.entity.villager.work_weaponsmith"
+  },
+  "event.mob_effect.bad_omen": {
+    "sounds": [
+      "retrofuturevillageandpillage:event/mob_effects/bad_omen"
+    ],
+    "subtitle": "subtitles.event.mob_effect.bad_omen"
+  },
+  "event.mob_effect.raid_omen": {
+    "sounds": [
+      "retrofuturevillageandpillage:event/mob_effects/raid_omen"
+    ],
+    "subtitle": "subtitles.event.mob_effect.raid_omen"
+  },
+  "event.raid.horn": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:event/raid/raidhorn_01",
+        "volume": 0.01
+      },
+      {
+        "name": "retrofuturevillageandpillage:event/raid/raidhorn_02",
+        "volume": 0.01
+      },
+      {
+        "name": "retrofuturevillageandpillage:event/raid/raidhorn_03",
+        "volume": 0.01
+      },
+      {
+        "name": "retrofuturevillageandpillage:event/raid/raidhorn_04",
+        "volume": 0.01
+      }
+    ],
+    "subtitle": "subtitles.event.raid.horn"
+  },
+  "block.bell.resonate": {
+    "sounds": [
+      "retrofuturevillageandpillage:block/bell/resonate",
+      {
+        "name": "retrofuturevillageandpillage:block/bell/resonate",
+        "pitch": 0.85
+      },
+      {
+        "name": "retrofuturevillageandpillage:block/bell/resonate",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.bell.resonate"
+  },
+  "entity.villager.celebrate": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/villager/yes1",
+      "retrofuturevillageandpillage:mob/villager/yes2",
+      "retrofuturevillageandpillage:mob/villager/yes3"
+    ],
+    "subtitle": "subtitles.entity.villager.celebrate"
+  },
+  "entity.panda.aggressive_ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/aggressive/aggressive1",
+      "retrofuturevillageandpillage:mob/panda/aggressive/aggressive2",
+      "retrofuturevillageandpillage:mob/panda/aggressive/aggressive3",
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/aggressive/aggressive4",
+        "volume": 0.8
+      },
+      "retrofuturevillageandpillage:mob/panda/nosebreath2",
+      "retrofuturevillageandpillage:mob/panda/nosebreath3",
+      "retrofuturevillageandpillage:mob/panda/pant1",
+      "retrofuturevillageandpillage:mob/panda/pant2"
+    ],
+    "subtitle": "subtitles.entity.panda.aggressive_ambient"
+  },
+  "entity.panda.ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/idle1",
+      "retrofuturevillageandpillage:mob/panda/idle2",
+      "retrofuturevillageandpillage:mob/panda/idle3",
+      "retrofuturevillageandpillage:mob/panda/idle4",
+      "retrofuturevillageandpillage:mob/panda/nosebreath1",
+      "retrofuturevillageandpillage:mob/panda/nosebreath2",
+      "retrofuturevillageandpillage:mob/panda/nosebreath3",
+      "retrofuturevillageandpillage:mob/panda/pant1",
+      "retrofuturevillageandpillage:mob/panda/pant2"
+    ],
+    "subtitle": "subtitles.entity.panda.ambient"
+  },
+  "entity.panda.bite": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/bite1",
+      "retrofuturevillageandpillage:mob/panda/bite2",
+      "retrofuturevillageandpillage:mob/panda/bite3"
+    ],
+    "subtitle": "subtitles.entity.panda.bite"
+  },
+  "entity.panda.cant_breed": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/cant_breed1",
+      "retrofuturevillageandpillage:mob/panda/cant_breed2",
+      "retrofuturevillageandpillage:mob/panda/cant_breed3",
+      "retrofuturevillageandpillage:mob/panda/cant_breed4",
+      "retrofuturevillageandpillage:mob/panda/cant_breed5"
+    ],
+    "subtitle": "subtitles.entity.panda.cant_breed"
+  },
+  "entity.panda.death": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/death1",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/death2",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/death3",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/death4",
+        "volume": 0.82
+      }
+    ],
+    "subtitle": "subtitles.entity.panda.death"
+  },
+  "entity.panda.eat": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/eat1",
+      "retrofuturevillageandpillage:mob/panda/eat2",
+      "retrofuturevillageandpillage:mob/panda/eat3",
+      "retrofuturevillageandpillage:mob/panda/eat4",
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/eat5",
+        "volume": 0.85
+      },
+      "retrofuturevillageandpillage:mob/panda/eat6",
+      "retrofuturevillageandpillage:mob/panda/eat7",
+      "retrofuturevillageandpillage:mob/panda/eat8",
+      "retrofuturevillageandpillage:mob/panda/eat9",
+      "retrofuturevillageandpillage:mob/panda/eat10",
+      "retrofuturevillageandpillage:mob/panda/eat11",
+      "retrofuturevillageandpillage:mob/panda/eat12"
+    ],
+    "subtitle": "subtitles.entity.panda.eat"
+  },
+  "entity.panda.hurt": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/hurt1",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/hurt2",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/hurt3",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/hurt4",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/hurt5",
+        "volume": 0.82
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/panda/hurt6",
+        "volume": 0.82
+      }
+    ],
+    "subtitle": "subtitles.entity.panda.hurt"
+  },
+  "entity.panda.pre_sneeze": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/pre_sneeze"
+    ],
+    "subtitle": "subtitles.entity.panda.pre_sneeze"
+  },
+  "entity.panda.sneeze": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/sneeze1",
+      "retrofuturevillageandpillage:mob/panda/sneeze2",
+      "retrofuturevillageandpillage:mob/panda/sneeze3"
+    ],
+    "subtitle": "subtitles.entity.panda.sneeze"
+  },
+  "entity.panda.step": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/step1",
+      "retrofuturevillageandpillage:mob/panda/step2",
+      "retrofuturevillageandpillage:mob/panda/step3",
+      "retrofuturevillageandpillage:mob/panda/step4",
+      "retrofuturevillageandpillage:mob/panda/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.panda.worried_ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/panda/pant2",
+      "retrofuturevillageandpillage:mob/panda/worried/worried2",
+      "retrofuturevillageandpillage:mob/panda/worried/worried3",
+      "retrofuturevillageandpillage:mob/panda/worried/worried4",
+      "retrofuturevillageandpillage:mob/panda/worried/worried5",
+      "retrofuturevillageandpillage:mob/panda/worried/worried6"
+    ],
+    "subtitle": "subtitles.entity.panda.worried_ambient"
+  },
+  "particle.soul_escape": {
+    "sounds": [
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed1",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed2",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed3",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed4",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed5",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed6",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed7",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed8",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed9",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed10",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed11",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed12",
+        "volume": 0.25
+      },
+      {
+        "attenuation_distance": 12,
+        "name": "retrofuturevillageandpillage:enchant/soulspeed/soulspeed13",
+        "volume": 0.25
+      }
+    ],
+    "subtitle": "subtitles.particle.soul_escape"
+  },
+  "entity.cat_royal.ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/cat/royal/ambient1",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient2",
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/royal/ambient3",
+        "weight": 3
+      },
+      "retrofuturevillageandpillage:mob/cat/royal/ambient4",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient5",
+      {
+        "name": "retrofuturevillageandpillage:mob/cat/royal/ambient6",
+        "weight": 3
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.ambient"
+  },
+  "entity.cat_royal.beg_for_food": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.cat.beg_for_food",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.beg_for_food"
+  },
+  "entity.cat_royal.death": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/cat/royal/death"
+    ],
+    "subtitle": "subtitles.entity.cat.death"
+  },
+  "entity.cat_royal.eat": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.cat.eat",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.eat"
+  },
+  "entity.cat_royal.hiss": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.cat.hiss",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.hiss"
+  },
+  "entity.cat_royal.hurt": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/cat/royal/hurt1",
+      "retrofuturevillageandpillage:mob/cat/royal/hurt2",
+      "retrofuturevillageandpillage:mob/cat/royal/hurt3"
+    ],
+    "subtitle": "subtitles.entity.cat.hurt"
+  },
+  "entity.cat_royal.purr": {
+    "sounds": [
+      {
+        "name": "retrofuturevillageandpillage:entity.cat.purr",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.cat.purr"
+  },
+  "entity.cat_royal.purreow": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/cat/royal/ambient1",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient4",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient5"
+    ],
+    "subtitle": "subtitles.entity.cat.ambient"
+  },
+  "entity.cat_royal.stray_ambient": {
+    "sounds": [
+      "retrofuturevillageandpillage:mob/cat/royal/ambient1",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient2",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient3",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient4",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient5",
+      "retrofuturevillageandpillage:mob/cat/royal/ambient6"
+    ],
+    "subtitle": "subtitles.entity.cat.ambient"
+  }
+}

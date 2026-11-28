@@ -39,7 +39,11 @@ public final class RFCWorkstationDefaults {
     }
 
     public static void configure(File configDirectory) {
-        configurationDirectory = new File(new File(configDirectory, RetrofutureCore.MODID), "workstations");
+        if (!com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.available()) {
+            return;
+        }
+        configurationDirectory = new File(new File(configDirectory, com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID), "workstations");
         try {
             Files.createDirectories(configurationDirectory.toPath());
             RFCProfessionWorkstations.configure(configurationDirectory);
@@ -61,6 +65,10 @@ public final class RFCWorkstationDefaults {
             return;
         }
         loaded = true;
+        if (!com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.available()) {
+            return;
+        }
         int cooking = 0;
         for (JsonElement element : read("cooking_stonecutting.json")) {
             JsonObject entry = element.getAsJsonObject();
@@ -255,7 +263,7 @@ public final class RFCWorkstationDefaults {
     private static void copyExample(String name) throws IOException {
         File file = new File(configurationDirectory, name);
         if (file.exists()) return;
-        String path = "/assets/" + RetrofutureCore.MODID + "/workstations/" + name;
+        String path = "/assets/" + com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + "/workstations/" + name;
         try (InputStream input = RFCWorkstationDefaults.class.getResourceAsStream(path)) {
             if (input == null) throw new IOException("Missing workstation example " + path);
             try (FileOutputStream output = new FileOutputStream(file)) {
@@ -322,10 +330,11 @@ public final class RFCWorkstationDefaults {
     }
 
     private static JsonArray read(String name) {
-        String path = "/assets/" + RetrofutureCore.MODID + "/workstations/" + name;
+        String path = "/assets/" + com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + "/workstations/" + name;
         InputStream stream = RFCWorkstationDefaults.class.getResourceAsStream(path);
         if (stream == null) {
-            throw new IllegalStateException("Missing workstation defaults: " + path);
+            LOGGER.debug("Skipping absent theme workstation defaults {}", path);
+            return new JsonArray();
         }
         try (Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
             return new JsonParser().parse(reader).getAsJsonArray();

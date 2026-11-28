@@ -81,7 +81,13 @@ final class NetherFossils {
     private static List<List<Bone>> templates() {
         List<List<Bone>> result = new ArrayList<>();
         for (int index = 1; index <= 14; index++) {
-            String path = "/assets/retrofuturecore/worldgen/26_3/nether/structure/fossil_" + index + ".nbt";
+            String namespace = com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.available()
+                            ? com.canoestudio.retrofuturecore.api.netherupdate
+                                    .NetherUpdateContentSupport.MODID
+                            : com.canoestudio.retrofuturecore.RetrofutureCore.MODID;
+            String path = "/assets/" + namespace
+                    + "/worldgen/26_3/nether/structure/fossil_" + index + ".nbt";
             try (InputStream stream = NetherFossils.class.getResourceAsStream(path)) {
                 if (stream == null) throw new IllegalStateException("Missing Nether fossil: " + path);
                 NBTTagCompound template = CompressedStreamTools.readCompressed(stream);

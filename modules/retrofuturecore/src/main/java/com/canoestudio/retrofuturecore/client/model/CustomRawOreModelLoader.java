@@ -20,6 +20,7 @@ import net.minecraftforge.client.model.ICustomModelLoader;
 import net.minecraftforge.client.model.IModel;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomRawOres;
 
 public final class CustomRawOreModelLoader implements ICustomModelLoader {
@@ -39,7 +40,7 @@ public final class CustomRawOreModelLoader implements ICustomModelLoader {
 
     @Override
     public boolean accepts(ResourceLocation modelLocation) {
-        if (!RetrofutureCore.MODID.equals(modelLocation.getNamespace())) {
+        if (!LushCavesContentSupport.MODID.equals(modelLocation.getNamespace())) {
             return false;
         }
         String path = modelLocation.getPath();
@@ -55,7 +56,7 @@ public final class CustomRawOreModelLoader implements ICustomModelLoader {
         if (entry == null) {
             throw new IOException("Unknown custom raw ore model " + modelLocation);
         }
-        ResourceLocation base = new ResourceLocation(RetrofutureCore.MODID,
+        ResourceLocation base = new ResourceLocation(LushCavesContentSupport.MODID,
                 block ? "block/custom_raw_ore_block_base" : "item/custom_raw_ore_base");
         IModel model = ModelLoaderRegistry.getModel(base);
         ResourceLocation texture = texture(entry, block);
@@ -84,16 +85,16 @@ public final class CustomRawOreModelLoader implements ICustomModelLoader {
 
     private ResourceLocation texture(RFCCustomRawOres.Entry entry, boolean block) {
         if (hasSpecificTexture(entry, block)) {
-            return new ResourceLocation(RetrofutureCore.MODID,
+            return new ResourceLocation(LushCavesContentSupport.MODID,
                     (block ? "block/custom_raw_ore_blocks/" : "item/custom_raw_ores/")
                             + entry.material());
         }
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(LushCavesContentSupport.MODID,
                 block ? "block/custom_raw_ore_block_base" : "item/custom_raw_ore_base");
     }
 
     private ResourceLocation textureFile(RFCCustomRawOres.Entry entry, boolean block) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(LushCavesContentSupport.MODID,
                 (block ? "textures/block/custom_raw_ore_blocks/"
                         : "textures/item/custom_raw_ores/") + entry.material() + ".png");
     }

@@ -8,10 +8,11 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 
 public final class ParticlePowderSnow extends ParticleDigging {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(RetrofutureCore.MODID, "block/powder_snow");
+            new ResourceLocation(LushCavesContentSupport.MODID, "block/powder_snow");
 
     private ParticlePowderSnow(World world, double x, double y, double z,
                                double motionX, double motionY, double motionZ,

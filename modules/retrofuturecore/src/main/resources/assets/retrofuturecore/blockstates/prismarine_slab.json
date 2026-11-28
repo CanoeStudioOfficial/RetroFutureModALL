@@ -1,6 +1,0 @@
-{
-  "variants": {
-    "half=bottom,variant=default": { "model": "retrofuturecore:prismarine_slab" },
-    "half=top,variant=default": { "model": "retrofuturecore:prismarine_slab_top" }
-  }
-}

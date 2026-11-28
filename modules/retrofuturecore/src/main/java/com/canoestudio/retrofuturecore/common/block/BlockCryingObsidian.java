@@ -18,7 +18,9 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public final class BlockCryingObsidian extends BlockFutureStone {
     public BlockCryingObsidian() {
-        super("crying_obsidian", 50.0F, 1200.0F, SoundType.STONE, 3);
+        super(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, "crying_obsidian",
+                50.0F, 1200.0F, SoundType.STONE, 3);
         setResistance(2000.0F);
         setMapColor(MapColor.OBSIDIAN);
         setLightLevel(10.0F / 15.0F);

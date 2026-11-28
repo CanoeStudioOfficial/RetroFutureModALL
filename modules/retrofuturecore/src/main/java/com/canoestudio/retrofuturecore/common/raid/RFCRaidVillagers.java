@@ -25,7 +25,7 @@ import com.canoestudio.retrofuturecore.common.registry.RFCVillagerBedIndex;
 import com.canoestudio.retrofuturecore.common.registry.RFCVillagerHomes;
 import com.canoestudio.retrofuturecore.common.registry.RFCVillagerRestocking;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCRaidVillagers {
     private static final String HEARD_BELL_TAG = "retrofuturecore:heard_bell_time";
 
@@ -87,7 +87,7 @@ public final class RFCRaidVillagers {
             profession = RFCModernVillagerTrades.getModernProfession(villager);
         }
         String name = villager.isChild() ? "baby" : profession == null ? "unemployed" : profession;
-        ResourceLocation table = new ResourceLocation(RetrofutureCore.MODID,
+        ResourceLocation table = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                 "gameplay/hero_of_the_village/" + name + "_gift");
         WorldServer world = (WorldServer) villager.world;
         LootContext context = new LootContext.Builder(world).withLootedEntity(villager)

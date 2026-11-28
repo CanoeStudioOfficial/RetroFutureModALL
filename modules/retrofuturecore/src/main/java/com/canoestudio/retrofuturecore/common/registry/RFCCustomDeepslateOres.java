@@ -298,8 +298,8 @@ public final class RFCCustomDeepslateOres {
                 "文件名以下划线开头时只作为示例，不会加载。复制或重命名为不以下划线开头的 .json 文件后才会生效；每份文件定义一种自定义深层矿石，修改后必须重启游戏。",
                 "Files whose names begin with an underscore are examples and are never loaded. Copy or rename this to a .json file without a leading underscore to enable it. Each file defines one custom deepslate ore, and changes require a game restart."));
         guide.add("material", bilingualGuide(
-                "填写材质内部名，只能使用小写字母、数字和下划线，且不能使用 coal、iron、copper、gold、redstone、lapis、diamond 或 emerald。它决定注册名 retrofuturecore:deepslate_compat_<material>_ore；相同材质始终合并为一个深层矿石对象。",
-                "Enter the internal material name using lowercase letters, digits, and underscores. It cannot be coal, iron, copper, gold, redstone, lapis, diamond, or emerald. It determines the registry name retrofuturecore:deepslate_compat_<material>_ore, and equal materials always merge into one deepslate ore object."));
+                "填写材质内部名，只能使用小写字母、数字和下划线，且不能使用 coal、iron、copper、gold、redstone、lapis、diamond 或 emerald。它决定注册名 retrofuturelushcave:deepslate_compat_<material>_ore；相同材质始终合并为一个深层矿石对象。",
+                "Enter the internal material name using lowercase letters, digits, and underscores. It cannot be coal, iron, copper, gold, redstone, lapis, diamond, or emerald. It determines the registry name retrofuturelushcave:deepslate_compat_<material>_ore, and equal materials always merge into one deepslate ore object."));
         guide.add("ore", bilingualGuide(
                 "填写所映射的普通矿石。推荐使用 block:模组ID:方块注册名@metadata；也支持 item:模组ID:物品注册名@metadata 和 oredict:矿物词典名。只有在方块注册阶段能够解析到至少一个普通矿石方块时才会注册对应深层矿石；精确 block 选择器最可靠。",
                 "Enter the mapped normal ore. The recommended form is block:modid:block_registry_name@metadata. item:modid:item_registry_name@metadata and oredict:oreDictionaryName are also accepted. The deepslate ore registers only when at least one normal ore block can be resolved during block registration; an exact block selector is the most reliable."));

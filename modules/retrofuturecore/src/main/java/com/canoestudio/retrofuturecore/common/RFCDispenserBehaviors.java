@@ -19,9 +19,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.block.BlockPowderSnow;
 import com.canoestudio.retrofuturecore.common.block.BlockBeehive;
-import com.canoestudio.retrofuturecore.common.block.BlockCampfire;
+import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 import com.canoestudio.retrofuturecore.common.item.ItemAxolotlBucket;
-import com.canoestudio.retrofuturecore.common.item.ItemFishBucket;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBeehive;
 
 public final class RFCDispenserBehaviors {
@@ -37,12 +36,6 @@ public final class RFCDispenserBehaviors {
         registerFireworks();
         registerCampfireIgnition();
         registerRespawnAnchorCharge();
-        for (Item item : new Item[] {RFCItems.COD_BUCKET, RFCItems.SALMON_BUCKET,
-                RFCItems.PUFFERFISH_BUCKET, RFCItems.TROPICAL_FISH_BUCKET}) {
-            if (RFCItems.isItemRegistered(item)) {
-                registerFishBucket((ItemFishBucket) item);
-            }
-        }
         if (RFCItems.isBlockRegistered(RFCBlocks.BEE_NEST)
                 || RFCItems.isBlockRegistered(RFCBlocks.BEEHIVE)) {
             registerBeehiveHarvest(Items.SHEARS, true);
@@ -140,9 +133,19 @@ public final class RFCDispenserBehaviors {
             BlockPos target = source.getBlockPos().offset(facing);
             World world = source.getWorld();
             net.minecraft.block.state.IBlockState state = world.getBlockState(target);
-            if (!(state.getBlock() instanceof BlockCampfire) || state.getValue(BlockCampfire.LIT)
-                    || BlockCampfire.hasContainedFluid(world, target)) return previous.dispense(source, stack);
-            world.setBlockState(target, state.withProperty(BlockCampfire.LIT, true), 11);
+            net.minecraft.block.properties.IProperty lit = null;
+            for (net.minecraft.block.properties.IProperty property
+                    : state.getProperties().keySet()) {
+                if ("lit".equals(property.getName())) {
+                    lit = property;
+                    break;
+                }
+            }
+            if (!VillageContentSupport.isLitCampfire(state.getBlock(), state)
+                    || lit == null || Boolean.TRUE.equals(state.getValue(lit))) {
+                return previous.dispense(source, stack);
+            }
+            world.setBlockState(target, state.withProperty(lit, true), 11);
             if (stack.attemptDamageItem(1, world.rand, null)) stack.setCount(0);
             world.playEvent(1000, source.getBlockPos(), 0);
             world.playEvent(2000, source.getBlockPos(), particleData(facing));
@@ -287,7 +290,9 @@ public final class RFCDispenserBehaviors {
             EnumFacing facing = source.getBlockState().getValue(BlockDispenser.FACING);
             BlockPos target = source.getBlockPos().offset(facing);
             World world = source.getWorld();
-            if (stack.getMetadata() != 15 || !RFCUnderwaterBonemeal.grow(stack, world, target, null)) {
+            if (stack.getMetadata() != 15
+                    || !com.canoestudio.retrofuturecore.api.aquatic
+                    .AquaticBonemealBridge.grow(stack, world, target, null)) {
                 return previous.dispense(source, stack);
             }
             world.playEvent(2005, target, 0);
@@ -297,26 +302,6 @@ public final class RFCDispenserBehaviors {
             world.playEvent(2000, source.getBlockPos(), particleData(facing));
             return stack;
         });
-    }
-
-    private static void registerFishBucket(final ItemFishBucket bucket) {
-        BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.putObject(bucket,
-                new BehaviorDefaultDispenseItem() {
-                    @Override
-                    protected ItemStack dispenseStack(IBlockSource source, ItemStack stack) {
-                        EnumFacing facing = source.getBlockState().getValue(BlockDispenser.FACING);
-                        BlockPos target = source.getBlockPos().offset(facing);
-                        World world = source.getWorld();
-                        ItemStack entityData = stack.copy();
-                        if (!bucket.tryPlaceContainedLiquid(null, world, target)) {
-                            return super.dispenseStack(source, stack);
-                        }
-                        if (!world.isRemote) {
-                            bucket.spawnFish(world, target, entityData);
-                        }
-                        return consumeWithRemainder(source, stack, new ItemStack(Items.BUCKET));
-                    }
-                });
     }
 
     private static void registerBeehiveHarvest(Item item, final boolean shears) {

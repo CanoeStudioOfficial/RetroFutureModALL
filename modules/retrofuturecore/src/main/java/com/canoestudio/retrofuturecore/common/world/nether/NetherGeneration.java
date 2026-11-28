@@ -27,7 +27,9 @@ public final class NetherGeneration {
     private NetherGeneration() { }
 
     public static IChunkGenerator create(World world, boolean structures, long seed) {
-        if (RFCConfig.modernNetherGenerationMode == RFCConfig.FeatureMode.DISABLED
+        if (!com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.available()
+                || RFCConfig.modernNetherGenerationMode == RFCConfig.FeatureMode.DISABLED
                 || world.provider.getClass() != WorldProviderHell.class
                 || RFCConfig.modernNetherGenerationMode == RFCConfig.FeatureMode.AUTO
                 && net.minecraftforge.fml.common.Loader.isModLoaded("nether_api")) {

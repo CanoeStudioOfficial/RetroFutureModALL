@@ -43,6 +43,7 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.fluid.RFCStoredFluidStates;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
@@ -75,8 +76,8 @@ public class BlockGlowLichen extends Block implements IGrowable, IWaterloggableB
     public BlockGlowLichen(String registryName, int variantIndex) {
         super(Material.VINE);
         this.variantIndex = variantIndex;
-        setRegistryName(RetrofutureCore.MODID, registryName);
-        setTranslationKey(RetrofutureCore.MODID + ".glow_lichen");
+        setRegistryName(LushCavesContentSupport.MODID, registryName);
+        setTranslationKey(LushCavesContentSupport.MODID + ".glow_lichen");
         setHardness(0.2F);
         setSoundType(SoundType.PLANT);
         setLightOpacity(0);

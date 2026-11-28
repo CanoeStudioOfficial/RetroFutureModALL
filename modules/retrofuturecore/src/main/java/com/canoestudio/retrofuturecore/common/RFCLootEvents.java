@@ -15,7 +15,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCModernLootTable;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCNetherStructures;
-import com.canoestudio.retrofuturecore.common.worldgen.RFCOceanStructures;
 
 @Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
 public final class RFCLootEvents {
@@ -53,13 +52,9 @@ public final class RFCLootEvents {
         if (RFCItems.isNetheriteEnabled() && NETHER_BRIDGE_LOOT.equals(event.getName())) {
             addNetheriteTemplate(event);
         }
-        if ((RFCOceanStructures.isOceanLootTable(event.getName()) || RFCNetherStructures.isLootTable(event.getName()))
+        if (RFCNetherStructures.isLootTable(event.getName())
                 && !(event.getTable() instanceof RFCModernLootTable)) {
             event.setTable(new RFCModernLootTable(event.getTable()));
-        }
-        if (!RFCItems.effectiveStack(RFCItems.SUSPICIOUS_STEW).isEmpty()
-                && RFCOceanStructures.SHIPWRECK_SUPPLY_LOOT.equals(event.getName())) {
-            addSuspiciousStew(event);
         }
         if (LootTableList.GAMEPLAY_FISHING_TREASURE.equals(event.getName())) {
             addNautilusShell(event);
@@ -93,7 +88,8 @@ public final class RFCLootEvents {
 
     private static void addNautilusShell(LootTableLoadEvent event) {
         LootPool pool = event.getTable().getPool("main");
-        ItemStack shell = RFCItems.effectiveStack(RFCItems.NAUTILUS_SHELL);
+        ItemStack shell = new ItemStack(com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.item("nautilus_shell"));
         if (pool == null || shell.isEmpty() || pool.getEntry(NAUTILUS_SHELL_ENTRY) != null) {
             return;
         }

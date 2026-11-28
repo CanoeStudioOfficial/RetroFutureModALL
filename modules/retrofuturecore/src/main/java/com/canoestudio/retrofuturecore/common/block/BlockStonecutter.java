@@ -33,8 +33,8 @@ public class BlockStonecutter extends BlockContainer {
 
     public BlockStonecutter() {
         super(Material.ROCK);
-        setRegistryName(RetrofutureCore.MODID, "stonecutter");
-        setTranslationKey(RetrofutureCore.MODID + ".stonecutter");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "stonecutter");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".stonecutter");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(3.5F);
         setResistance(3.5F / 3.0F);

@@ -8,6 +8,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public final class ParticleDripstone extends Particle {

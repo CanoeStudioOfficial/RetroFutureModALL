@@ -216,10 +216,13 @@ public final class RaiderSpawnConfiguration {
         ResourceLocation id = new ResourceLocation(name);
         EntityEntry entry;
         if (id.equals(new ResourceLocation("minecraft:pillager"))) {
-            if (RFCEntities.isLocalPillagerEnabled()) entry = ForgeRegistries.ENTITIES.getValue(RFCEntities.PILLAGER_ID);
-            else if (!patrolMember && RFCConfig.pillagerMode == RFCConfig.FeatureMode.AUTO) {
+            entry = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(
+                    com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
+                    "pillager"));
+            if (entry == null && !patrolMember
+                    && RFCConfig.pillagerMode == RFCConfig.FeatureMode.AUTO) {
                 entry = RFCCompat.getExternalEntityEntry(RFCCompat.Feature.PILLAGER, "pillager");
-            } else return null;
+            }
         } else entry = ForgeRegistries.ENTITIES.getValue(id);
         Class<? extends Entity> type = entry == null ? null : entry.getEntityClass();
         if (type == null || !EntityLiving.class.isAssignableFrom(type)) {

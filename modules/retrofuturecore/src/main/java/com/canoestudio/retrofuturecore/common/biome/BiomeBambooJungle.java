@@ -10,6 +10,6 @@ public final class BiomeBambooJungle extends BiomeJungle {
                 .setTemperature(0.95F)
                 .setRainfall(0.9F)
                 .setWaterColor(0x3F76E4));
-        setRegistryName(RetrofutureCore.MODID, "bamboo_jungle");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "bamboo_jungle");
     }
 }

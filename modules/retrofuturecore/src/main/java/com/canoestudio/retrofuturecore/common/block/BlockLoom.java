@@ -26,8 +26,8 @@ public class BlockLoom extends Block {
 
     public BlockLoom() {
         super(Material.WOOD);
-        setRegistryName(RetrofutureCore.MODID, "loom");
-        setTranslationKey(RetrofutureCore.MODID + ".loom");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "loom");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".loom");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.5F);
         setResistance(2.5F);

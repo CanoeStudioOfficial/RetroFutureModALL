@@ -1,8 +1,0 @@
-{
-  "parent": "block/upper_slab",
-  "textures": {
-    "bottom": "retrofuturecore:block/polished_blackstone",
-    "top": "retrofuturecore:block/polished_blackstone",
-    "side": "retrofuturecore:block/polished_blackstone"
-  }
-}

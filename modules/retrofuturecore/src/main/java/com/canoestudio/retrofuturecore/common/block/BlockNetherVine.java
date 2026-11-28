@@ -53,8 +53,8 @@ public class BlockNetherVine extends Block implements IGrowable, IShearable {
         super(Material.VINE);
         this.growsUpward = growsUpward;
         this.warped = warped;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.0F);
         setSoundType(growsUpward ? RFCSounds.TWISTING_VINES : RFCSounds.WEEPING_VINES);

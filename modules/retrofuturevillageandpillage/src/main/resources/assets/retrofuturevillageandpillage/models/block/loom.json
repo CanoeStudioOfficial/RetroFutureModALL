@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "retrofuturevillageandpillage:blocks/loom_side",
+    "down": "retrofuturevillageandpillage:blocks/loom_bottom",
+    "up": "retrofuturevillageandpillage:blocks/loom_top",
+    "north": "retrofuturevillageandpillage:blocks/loom_front",
+    "south": "retrofuturevillageandpillage:blocks/loom_side",
+    "east": "retrofuturevillageandpillage:blocks/loom_side",
+    "west": "retrofuturevillageandpillage:blocks/loom_side"
+  }
+}

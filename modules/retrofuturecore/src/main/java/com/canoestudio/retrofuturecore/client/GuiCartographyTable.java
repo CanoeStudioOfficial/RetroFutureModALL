@@ -13,7 +13,7 @@ import com.canoestudio.retrofuturecore.common.tile.TileEntityCartographyTable;
 
 public class GuiCartographyTable extends GuiContainer {
     private static final ResourceLocation BACKGROUND = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/gui/container/cartography_table.png");
+            com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/container/cartography_table.png");
     private static final ResourceLocation ERROR = sprite("cartography_table/error");
     private static final ResourceLocation SCALED_MAP = sprite("cartography_table/scaled_map");
     private static final ResourceLocation DUPLICATED_MAP = sprite("cartography_table/duplicated_map");
@@ -99,7 +99,7 @@ public class GuiCartographyTable extends GuiContainer {
     }
 
     private static ResourceLocation sprite(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                 "textures/gui/sprites/container/" + path + ".png");
     }
 }

@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.state.IBlockState;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.util.EnumFacing;
@@ -19,7 +20,7 @@ import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockBuddingAmethyst extends BlockAmethyst {
     public BlockBuddingAmethyst() {
-        super("budding_amethyst", RFCSounds.AMETHYST);
+        super(LushCavesContentSupport.MODID, "budding_amethyst", RFCSounds.AMETHYST);
         setTickRandomly(true);
     }
 

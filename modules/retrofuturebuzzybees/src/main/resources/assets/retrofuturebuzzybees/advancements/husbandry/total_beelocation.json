@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {"type": "retrofuturecore:feature_enabled", "feature": "honey"}
+  ],
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {"item": "retrofuturebuzzybees:bee_nest"},
+    "title": {"translate": "advancements.retrofuturebuzzybees.husbandry.total_beelocation.title"},
+    "description": {"translate": "advancements.retrofuturebuzzybees.husbandry.total_beelocation.description"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "total_beelocation": {
+      "trigger": "retrofuturecore:total_beelocation"
+    }
+  }
+}

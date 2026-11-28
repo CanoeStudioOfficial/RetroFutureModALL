@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=1": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=2": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=3": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=4": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=5": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=6": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=7": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=8": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=9": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=10": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=11": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=12": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=13": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=14": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    },
+    "rotation=15": {
+      "model": "retrofuturenetherupdate:warped_sign_particle"
+    }
+  }
+}

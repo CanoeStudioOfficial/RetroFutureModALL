@@ -1,8 +1,0 @@
-{
-  "parent": "block/upper_slab",
-  "textures": {
-    "bottom": "retrofuturecore:block/deepslate_tiles",
-    "top": "retrofuturecore:block/deepslate_tiles",
-    "side": "retrofuturecore:block/deepslate_tiles"
-  }
-}

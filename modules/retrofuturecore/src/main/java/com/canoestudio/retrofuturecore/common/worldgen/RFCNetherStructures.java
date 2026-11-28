@@ -25,7 +25,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
 import com.canoestudio.retrofuturecore.common.world.nether.NetherGeneration;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.netherupdate
+        .NetherUpdateContentSupport.MODID)
 public final class RFCNetherStructures {
     private static final int SPACING = 27;
     private static final int SEPARATION = 4;
@@ -38,7 +39,10 @@ public final class RFCNetherStructures {
 
     public static void init() {
         for (String name : new String[] {"bastion_bridge", "bastion_hoglin_stable", "bastion_other", "bastion_treasure", "ruined_portal"}) {
-            LOOT_TABLES.add(LootTableList.register(new ResourceLocation(RetrofutureCore.MODID, "chests/" + name)));
+            LOOT_TABLES.add(LootTableList.register(new ResourceLocation(
+                    com.canoestudio.retrofuturecore.api.netherupdate
+                            .NetherUpdateContentSupport.MODID,
+                    "chests/" + name)));
         }
     }
 
@@ -124,7 +128,9 @@ public final class RFCNetherStructures {
         }
         @Override protected StructureStart getStructureStart(int chunkX, int chunkZ) {
             return new RFCJigsawStructureStart((WorldServer) world, rand, chunkX, chunkZ,
-                    new ResourceLocation(RetrofutureCore.MODID, "bastion/starts"), 6, getStructureName(), 33, 80);
+                    new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                            .NetherUpdateContentSupport.MODID, "bastion/starts"),
+                    6, getStructureName(), 33, 80);
         }
         @Override public BlockPos getNearestStructurePos(World level, BlockPos pos, boolean unexplored) {
             world = level;

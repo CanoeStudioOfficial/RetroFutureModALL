@@ -1,8 +1,0 @@
-{
-  "parent": "block/stairs",
-  "textures": {
-    "bottom": "retrofuturecore:block/exposed_cut_copper",
-    "top": "retrofuturecore:block/exposed_cut_copper",
-    "side": "retrofuturecore:block/exposed_cut_copper"
-  }
-}

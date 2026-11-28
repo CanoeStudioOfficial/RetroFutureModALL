@@ -38,7 +38,8 @@ public class CommonProxy {
                                     net.minecraft.nbt.NBTTagCompound state) {
     }
 
-    public void handleMerchantState(com.canoestudio.retrofuturecore.common.network.PacketMerchantState state) {
+    public void handleMerchantState(
+            com.canoestudio.retrofuturecore.common.network.PacketMerchantState state) {
     }
 
     public Object getWorkstationGui(int id, net.minecraft.entity.player.EntityPlayer player,

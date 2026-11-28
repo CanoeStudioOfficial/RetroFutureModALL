@@ -47,8 +47,8 @@ public class BlockBamboo extends Block implements IGrowable {
 
     public BlockBamboo() {
         super(Material.WOOD, MapColor.FOLIAGE);
-        setRegistryName(RetrofutureCore.MODID, "bamboo");
-        setTranslationKey(RetrofutureCore.MODID + ".bamboo");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "bamboo");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".bamboo");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(1.0F);
         setLightOpacity(0);

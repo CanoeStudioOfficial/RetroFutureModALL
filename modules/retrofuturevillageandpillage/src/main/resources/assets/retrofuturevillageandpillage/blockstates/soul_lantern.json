@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "retrofuturevillageandpillage:soul_lantern"
+    },
+    "hanging=true": {
+      "model": "retrofuturevillageandpillage:soul_lantern_hanging"
+    }
+  }
+}

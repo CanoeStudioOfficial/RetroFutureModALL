@@ -337,7 +337,7 @@ public class TileEntityCookingFurnace extends TileEntityLockable implements ISid
 
     @Override
     public String getGuiID() {
-        return RetrofutureCore.MODID + ":cooking_furnace";
+        return com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ":cooking_furnace";
     }
 
     @Override

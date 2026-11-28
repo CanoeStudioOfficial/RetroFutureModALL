@@ -112,21 +112,27 @@ public final class GenLayerModernOcean extends GenLayer {
 
     private static int biomeId(int temperature, boolean deep) {
         if (temperature == WARM) {
-            return Biome.getIdForBiome(RFCBiomes.WARM_OCEAN);
+            return aquaticBiomeId("warm_ocean", Biomes.OCEAN);
         }
         if (temperature == LUKEWARM) {
-            return Biome.getIdForBiome(deep
-                    ? RFCBiomes.DEEP_LUKEWARM_OCEAN : RFCBiomes.LUKEWARM_OCEAN);
+            return aquaticBiomeId(deep ? "deep_lukewarm_ocean" : "lukewarm_ocean",
+                    deep ? Biomes.DEEP_OCEAN : Biomes.OCEAN);
         }
         if (temperature == COLD) {
-            return Biome.getIdForBiome(deep
-                    ? RFCBiomes.DEEP_COLD_OCEAN : RFCBiomes.COLD_OCEAN);
+            return aquaticBiomeId(deep ? "deep_cold_ocean" : "cold_ocean",
+                    deep ? Biomes.DEEP_OCEAN : Biomes.OCEAN);
         }
         if (temperature == FROZEN) {
-            return Biome.getIdForBiome(deep
-                    ? RFCBiomes.DEEP_FROZEN_OCEAN : RFCBiomes.FROZEN_OCEAN);
+            return aquaticBiomeId(deep ? "deep_frozen_ocean" : "frozen_ocean",
+                    Biomes.FROZEN_OCEAN);
         }
         return Biome.getIdForBiome(deep ? Biomes.DEEP_OCEAN : Biomes.OCEAN);
+    }
+
+    private static int aquaticBiomeId(String path, Biome fallback) {
+        Biome biome = com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.biome(path);
+        return Biome.getIdForBiome(biome == null ? fallback : biome);
     }
 
     private static boolean hasNearbyLand(int[] biomes, int width, int height,

@@ -8,6 +8,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.client.model.ModelGoat;
 import com.canoestudio.retrofuturecore.client.model.ModelGoatBaby;
 import com.canoestudio.retrofuturecore.common.entity.EntityGoat;
@@ -15,9 +16,9 @@ import com.canoestudio.retrofuturecore.common.entity.EntityGoat;
 @SideOnly(Side.CLIENT)
 public class RenderGoat extends RenderLiving<EntityGoat> {
     private static final ResourceLocation ADULT_TEXTURE = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/entity/goat/goat.png");
+            LushCavesContentSupport.MODID, "textures/entity/goat/goat.png");
     private static final ResourceLocation BABY_TEXTURE = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/entity/goat/goat_baby.png");
+            LushCavesContentSupport.MODID, "textures/entity/goat/goat_baby.png");
 
     private final ModelBase adultModel;
     private final ModelBase babyModel;

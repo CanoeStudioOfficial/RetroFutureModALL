@@ -12,6 +12,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -24,8 +25,8 @@ public class BlockDeepslate extends BlockRotatedPillar {
 
     protected BlockDeepslate(String name) {
         super(Material.ROCK);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(LushCavesContentSupport.MODID, name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(3.0F);
         setResistance(6.0F / 3.0F);

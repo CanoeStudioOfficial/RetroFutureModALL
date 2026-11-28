@@ -52,8 +52,9 @@ public class RenderSign extends TileEntitySpecialRenderer<TileEntitySign> {
             GlStateManager.matrixMode(5888);
         } else {
             bindTexture(block instanceof IBlockWoodSign
-                    ? new ResourceLocation(RetrofutureCore.MODID, "textures/entity/signs/"
-                            + ((IBlockWoodSign) block).getWoodName() + ".png")
+                    ? new ResourceLocation(block.getRegistryName().getNamespace(),
+                            "textures/entity/signs/"
+                                    + ((IBlockWoodSign) block).getWoodName() + ".png")
                     : SIGN_TEXTURE);
         }
 

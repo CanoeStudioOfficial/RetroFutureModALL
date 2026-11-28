@@ -41,8 +41,8 @@ public class BlockIronChain extends Block implements IWaterloggableBlock {
 
     public BlockIronChain() {
         super(Material.IRON);
-        setRegistryName(RetrofutureCore.MODID, "iron_chain");
-        setTranslationKey(RetrofutureCore.MODID + ".iron_chain");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "iron_chain");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".iron_chain");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setDefaultState(blockState.getBaseState().withProperty(AXIS, EnumFacing.Axis.Y)
                 .withProperty(WATERLOGGED, false));

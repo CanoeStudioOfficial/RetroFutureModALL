@@ -21,7 +21,8 @@ public final class ParticleSoulFlame extends Particle {
         flameScale = particleScale;
         particleMaxAge = (int) (8.0D / (rand.nextDouble() * 0.8D + 0.2D)) + 4;
         setParticleTexture(Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite(
-                "retrofuturecore:particle/soul_fire_flame"));
+                com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID + ":particle/soul_fire_flame"));
     }
 
     public static ParticleSoulFlame create(World world, double x, double y, double z) {

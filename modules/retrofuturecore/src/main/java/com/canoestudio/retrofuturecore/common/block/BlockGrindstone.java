@@ -34,8 +34,8 @@ public class BlockGrindstone extends BlockContainer {
 
     public BlockGrindstone() {
         super(Material.ROCK);
-        setRegistryName(RetrofutureCore.MODID, "grindstone");
-        setTranslationKey(RetrofutureCore.MODID + ".grindstone");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "grindstone");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".grindstone");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.0F);
         setResistance(2.0F);

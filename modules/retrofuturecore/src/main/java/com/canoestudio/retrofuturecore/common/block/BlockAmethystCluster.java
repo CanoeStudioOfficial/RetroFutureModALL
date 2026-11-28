@@ -34,6 +34,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
 public class BlockAmethystCluster extends BlockAmethyst implements IWaterloggableBlock {
@@ -45,7 +46,12 @@ public class BlockAmethystCluster extends BlockAmethyst implements IWaterloggabl
 
     public BlockAmethystCluster(String name, float height, float width, int lightValue,
                                 SoundType soundType, boolean mature) {
-        super(name, soundType);
+        this(LushCavesContentSupport.MODID, name, height, width, lightValue, soundType, mature);
+    }
+
+    public BlockAmethystCluster(String namespace, String name, float height, float width,
+                                int lightValue, SoundType soundType, boolean mature) {
+        super(namespace, name, soundType);
         this.mature = mature;
         setLightLevel(lightValue / 15.0F);
         setLightOpacity(0);

@@ -9,7 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.SoundCategory;
-import com.canoestudio.retrofuturecore.common.entity.EntityCat;
+import com.canoestudio.retrofuturecore.api.village.ICollarDyeable;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class ItemModernDye extends Item {
@@ -33,13 +33,13 @@ public class ItemModernDye extends Item {
             }
             return true;
         }
-        if (target instanceof EntityCat) {
-            EntityCat cat = (EntityCat) target;
-            if (!cat.isTamed() || !cat.isOwner(player) || cat.getCollarColor() == color) {
+        if (target instanceof ICollarDyeable) {
+            ICollarDyeable cat = (ICollarDyeable) target;
+            if (!cat.rfcCanDye(player) || cat.rfcGetCollarColor() == color) {
                 return false;
             }
             if (!target.world.isRemote) {
-                cat.setCollarColor(color);
+                cat.rfcSetCollarColor(color);
                 consume(stack, player);
             }
             return true;

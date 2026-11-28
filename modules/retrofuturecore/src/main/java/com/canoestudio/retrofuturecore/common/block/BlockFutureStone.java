@@ -24,14 +24,24 @@ public class BlockFutureStone extends Block {
     }
 
     public BlockFutureStone(String name, float hardness, float resistance, SoundType soundType) {
-        this(name, hardness, resistance, soundType, 0);
+        this(RetrofutureCore.MODID, name, hardness, resistance, soundType, 0);
     }
 
     public BlockFutureStone(String name, float hardness, float resistance, SoundType soundType,
                             int harvestLevel) {
+        this(RetrofutureCore.MODID, name, hardness, resistance, soundType, harvestLevel);
+    }
+
+    public BlockFutureStone(String namespace, String name, float hardness, float resistance,
+                            SoundType soundType) {
+        this(namespace, name, hardness, resistance, soundType, 0);
+    }
+
+    public BlockFutureStone(String namespace, String name, float hardness, float resistance,
+                            SoundType soundType, int harvestLevel) {
         super(Material.ROCK);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(hardness);
         setResistance(resistance / 3.0F);

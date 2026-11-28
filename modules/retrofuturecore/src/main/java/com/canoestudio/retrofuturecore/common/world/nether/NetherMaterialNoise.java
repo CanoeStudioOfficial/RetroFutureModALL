@@ -61,7 +61,12 @@ public strictfp final class NetherMaterialNoise {
     }
 
     static JsonObject resource(String name) {
-        String path = "/assets/retrofuturecore/worldgen/26_3/nether/" + name + ".json";
+        String namespace = com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.available()
+                        ? com.canoestudio.retrofuturecore.api.netherupdate
+                                .NetherUpdateContentSupport.MODID
+                        : com.canoestudio.retrofuturecore.RetrofutureCore.MODID;
+        String path = "/assets/" + namespace + "/worldgen/26_3/nether/" + name + ".json";
         InputStream input = NetherMaterialNoise.class.getResourceAsStream(path);
         if (input == null) throw new IllegalStateException("Missing Nether generation resource: " + path);
         try (InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {

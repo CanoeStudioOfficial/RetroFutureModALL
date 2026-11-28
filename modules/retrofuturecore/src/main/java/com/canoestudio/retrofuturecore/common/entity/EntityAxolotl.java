@@ -495,7 +495,11 @@ public class EntityAxolotl extends EntityAnimal {
         if (stack.isEmpty() || stack.getItem().getRegistryName() == null) {
             return false;
         }
-        ItemStack effective = RFCItems.effectiveStack(RFCItems.TROPICAL_FISH_BUCKET);
+        net.minecraft.item.Item tropicalFishBucket =
+                com.canoestudio.retrofuturecore.api.aquatic
+                        .AquaticContentBridge.item("tropical_fish_bucket");
+        ItemStack effective = tropicalFishBucket == null
+                ? ItemStack.EMPTY : new ItemStack(tropicalFishBucket);
         if (!effective.isEmpty() && stack.getItem() == effective.getItem()
                 && stack.getMetadata() == effective.getMetadata()) {
             if (effective.getItem() instanceof ItemMonsterPlacer) {
@@ -625,7 +629,9 @@ public class EntityAxolotl extends EntityAnimal {
     }
 
     private static boolean isAlwaysHostile(EntityLivingBase target) {
-        if (target instanceof EntityGuardian || target instanceof EntityDrowned) {
+        if (target instanceof EntityGuardian
+                || com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.isEntity(target, "drowned")) {
             return true;
         }
         ResourceLocation id = entityId(target);
@@ -635,7 +641,7 @@ public class EntityAxolotl extends EntityAnimal {
     }
 
     private static boolean isHuntTarget(EntityLivingBase target) {
-        if (target instanceof EntityAbstractFish || target instanceof EntitySquid
+        if (isAquaticFish(target) || target instanceof EntitySquid
                 || target instanceof EntityGlowSquid) {
             return true;
         }
@@ -650,6 +656,16 @@ public class EntityAxolotl extends EntityAnimal {
     }
 
     @Nullable
+    private static boolean isAquaticFish(EntityLivingBase target) {
+        ResourceLocation id = entityId(target);
+        if (id == null || !"retrofutureupdateaquatic".equals(id.getNamespace())) {
+            return false;
+        }
+        String path = id.getPath();
+        return "cod".equals(path) || "salmon".equals(path)
+                || "pufferfish".equals(path) || "tropical_fish".equals(path);
+    }
+
     private static ResourceLocation entityId(Entity entity) {
         ResourceLocation id = net.minecraft.entity.EntityList.getKey(entity);
         return id == null ? null : new ResourceLocation(

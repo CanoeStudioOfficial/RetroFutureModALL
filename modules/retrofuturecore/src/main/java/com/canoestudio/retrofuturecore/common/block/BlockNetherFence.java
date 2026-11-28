@@ -28,8 +28,8 @@ public class BlockNetherFence extends BlockFence implements IWaterloggableBlock 
 
     public BlockNetherFence(String name) {
         super(Material.WOOD, Material.WOOD.getMaterialMapColor());
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.0F);
         setResistance(3.0F);

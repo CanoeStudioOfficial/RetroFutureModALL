@@ -20,6 +20,7 @@ import net.minecraftforge.registries.IForgeRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.block.BlockCompatDeepslateOre;
@@ -253,7 +254,7 @@ public final class RFCDeepslateOreCompat {
 
     public static Block legacyBlock(ResourceLocation key) {
         prepare();
-        if (key == null || !RetrofutureCore.MODID.equals(key.getNamespace())) {
+        if (key == null || !LushCavesContentSupport.MODID.equals(key.getNamespace())) {
             return null;
         }
         for (Definition definition : DEFINITIONS) {
@@ -266,7 +267,7 @@ public final class RFCDeepslateOreCompat {
 
     public static Item legacyItem(ResourceLocation key) {
         prepare();
-        if (key == null || !RetrofutureCore.MODID.equals(key.getNamespace())) {
+        if (key == null || !LushCavesContentSupport.MODID.equals(key.getNamespace())) {
             return null;
         }
         for (Definition definition : DEFINITIONS) {
@@ -319,7 +320,7 @@ public final class RFCDeepslateOreCompat {
         }
         String legacyPath = "deepslate_compat_" + modid + "_" + sourceMaterial + "_ore";
         String path = "deepslate_compat_" + rawMaterial + "_ore";
-        ResourceLocation targetKey = new ResourceLocation(RetrofutureCore.MODID, path);
+        ResourceLocation targetKey = new ResourceLocation(LushCavesContentSupport.MODID, path);
         ItemStack sourceStack = new ItemStack(source, 1, metadata);
         Definition existing = findByMaterial(rawMaterial);
         if (existing != null) {
@@ -372,7 +373,8 @@ public final class RFCDeepslateOreCompat {
                         existing.block, sourceKey, entry.generation()));
                 continue;
             }
-            ResourceLocation targetKey = new ResourceLocation(RetrofutureCore.MODID, path);
+            ResourceLocation targetKey = new ResourceLocation(
+                    LushCavesContentSupport.MODID, path);
             if (ForgeRegistries.BLOCKS.containsKey(targetKey)) {
                 continue;
             }

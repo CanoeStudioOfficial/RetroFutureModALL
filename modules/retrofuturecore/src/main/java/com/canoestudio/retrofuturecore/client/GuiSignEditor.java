@@ -105,7 +105,8 @@ public final class GuiSignEditor extends GuiScreen {
         drawCenteredString(fontRenderer, I18n.format("gui.retrofuturecore.sign.edit"), width / 2, 40, 0xFFFFFF);
         String wood = sign.getBlockType() instanceof IBlockWoodSign
                 ? ((IBlockWoodSign) sign.getBlockType()).getWoodName() : "oak";
-        mc.getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+        mc.getTextureManager().bindTexture(new ResourceLocation(
+                sign.getBlockType().getRegistryName().getNamespace(),
                 "textures/gui/signs/" + wood + ".png"));
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.pushMatrix();

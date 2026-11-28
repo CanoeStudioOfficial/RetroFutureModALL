@@ -423,7 +423,9 @@ public class EntityHoglin extends EntityAnimal implements IMob {
     @Nullable
     @Override
     protected ResourceLocation getLootTable() {
-        return new ResourceLocation(RetrofutureCore.MODID, "entities/" + (isZoglin() ? "zoglin" : "hoglin"));
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID,
+                "entities/" + (isZoglin() ? "zoglin" : "hoglin"));
     }
 
     @Override

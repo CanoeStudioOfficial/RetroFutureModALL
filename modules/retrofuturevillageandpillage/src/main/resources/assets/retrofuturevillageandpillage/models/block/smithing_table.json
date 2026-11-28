@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "retrofuturevillageandpillage:blocks/smithing_table_bottom",
+    "east": "retrofuturevillageandpillage:blocks/smithing_table_side",
+    "north": "retrofuturevillageandpillage:blocks/smithing_table_front",
+    "particle": "retrofuturevillageandpillage:blocks/smithing_table_front",
+    "south": "retrofuturevillageandpillage:blocks/smithing_table_front",
+    "up": "retrofuturevillageandpillage:blocks/smithing_table_top",
+    "west": "retrofuturevillageandpillage:blocks/smithing_table_side"
+  }
+}

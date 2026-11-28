@@ -29,11 +29,11 @@ import com.canoestudio.retrofuturecore.common.inventory.ContainerCookingFurnace;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityCookingFurnace;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCCookingRecipeBook {
     public static final List<WorkstationRecipes.Type> COOKING_TYPES = Collections.unmodifiableList(
             Arrays.asList(WorkstationRecipes.Type.SMOKING, WorkstationRecipes.Type.BLASTING));
-    private static final String DATA = RetrofutureCore.MODID + ":cooking_recipe_book";
+    private static final String DATA = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ":cooking_recipe_book";
     private static final Map<EntityPlayerMP, State> STATES = new WeakHashMap<>();
 
     private RFCCookingRecipeBook() {

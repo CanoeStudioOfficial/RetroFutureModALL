@@ -1,8 +1,0 @@
-{
-  "parent": "block/upper_slab",
-  "textures": {
-    "bottom": "retrofuturecore:block/prismarine",
-    "top": "retrofuturecore:block/prismarine",
-    "side": "retrofuturecore:block/prismarine"
-  }
-}

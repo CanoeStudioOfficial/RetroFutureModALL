@@ -40,9 +40,9 @@ public class BlockNetherTrapDoor extends BlockTrapDoor implements IWaterloggable
         super(Material.WOOD);
         this.crimson = name.startsWith("crimson_");
         this.waterlogged = waterlogged;
-        setRegistryName(RetrofutureCore.MODID,
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID,
                 waterlogged ? name + "_waterlogged" : name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         if (!waterlogged) {
             setCreativeTab(RFCCreativeTab.INSTANCE);
         }

@@ -20,11 +20,12 @@ import net.minecraft.util.SoundEvent;
 import net.minecraft.init.Biomes;
 import net.minecraft.world.World;
 import net.minecraft.world.DifficultyInstance;
+import com.canoestudio.retrofuturecore.api.village.ICollarDyeable;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAICatRelaxOnOwner;
 
-public class EntityCat extends EntityOcelot {
+public class EntityCat extends EntityOcelot implements ICollarDyeable {
     private static final DataParameter<Integer> COLLAR_COLOR = EntityDataManager.createKey(
             EntityCat.class, DataSerializers.VARINT);
     private static final DataParameter<Boolean> LYING_WITH_OWNER = EntityDataManager.createKey(
@@ -95,6 +96,21 @@ public class EntityCat extends EntityOcelot {
 
     public void setCollarColor(EnumDyeColor color) {
         dataManager.set(COLLAR_COLOR, color.getDyeDamage());
+    }
+
+    @Override
+    public EnumDyeColor rfcGetCollarColor() {
+        return getCollarColor();
+    }
+
+    @Override
+    public void rfcSetCollarColor(EnumDyeColor color) {
+        setCollarColor(color);
+    }
+
+    @Override
+    public boolean rfcCanDye(EntityPlayer player) {
+        return isTamed() && isOwner(player);
     }
 
     public boolean isLyingWithOwner() {

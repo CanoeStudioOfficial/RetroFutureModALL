@@ -1,8 +1,0 @@
-{
-    "variants": {
-        "facing=east": { "model": "retrofuturecore:tube_coral_wall_fan", "y": 90 },
-        "facing=south": { "model": "retrofuturecore:tube_coral_wall_fan", "y": 180 },
-        "facing=west": { "model": "retrofuturecore:tube_coral_wall_fan", "y": 270 },
-        "facing=north": { "model": "retrofuturecore:tube_coral_wall_fan", "y": 0 }
-    }
-}

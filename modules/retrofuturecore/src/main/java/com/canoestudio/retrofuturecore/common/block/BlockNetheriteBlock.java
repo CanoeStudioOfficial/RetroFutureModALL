@@ -10,8 +10,8 @@ import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 public final class BlockNetheriteBlock extends Block {
     public BlockNetheriteBlock() {
         super(Material.IRON);
-        setRegistryName(RetrofutureCore.MODID, "netherite_block");
-        setTranslationKey(RetrofutureCore.MODID + ".netherite_block");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "netherite_block");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".netherite_block");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(50.0F);
         setResistance(1200.0F);

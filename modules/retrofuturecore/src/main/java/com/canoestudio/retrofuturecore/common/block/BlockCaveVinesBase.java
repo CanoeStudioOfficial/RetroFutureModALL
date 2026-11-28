@@ -27,6 +27,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -38,8 +39,8 @@ public abstract class BlockCaveVinesBase extends Block implements IGrowable {
 
     protected BlockCaveVinesBase(String name) {
         super(Material.VINE);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(LushCavesContentSupport.MODID, name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         setHardness(0.0F);
         setSoundType(RFCSounds.CAVE_VINES);
         setLightOpacity(0);

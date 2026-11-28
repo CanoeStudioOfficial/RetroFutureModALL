@@ -1,0 +1,14 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "retrofuturenetherupdate:bastion/bridge/bridge_pieces/bridge",
+        "processors": "retrofuturenetherupdate:bridge",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

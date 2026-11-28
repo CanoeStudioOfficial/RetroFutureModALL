@@ -55,7 +55,6 @@ public final class RFCStoneDecor {
         family("cut_red_sandstone", Blocks.RED_SANDSTONE, 2, 0.8F, 0.8F, false);
         slabFamily("smooth_stone_slab", SMOOTH_STONE, 2.0F, 6.0F);
         wall("brick", Blocks.BRICK_BLOCK, 0, 2.0F, 6.0F);
-        wall("prismarine", Blocks.PRISMARINE, 0, 1.5F, 6.0F);
         wall("red_sandstone", Blocks.RED_SANDSTONE, 0, 0.8F, 0.8F);
         wall("mossy_stone_brick", Blocks.STONEBRICK, 1, 1.5F, 6.0F);
         wall("granite", Blocks.STONE, 1, 1.5F, 6.0F);

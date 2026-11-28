@@ -20,7 +20,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraftforge.fml.common.eventhandler.Event;
-import com.canoestudio.retrofuturecore.common.entity.EntityDrowned;
 import com.canoestudio.retrofuturecore.common.entity.EntityPillager;
 import com.canoestudio.retrofuturecore.common.entity.EntityRavager;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
@@ -61,7 +60,10 @@ public final class RFCVillagerGolems {
         if (entity instanceof EntityRavager || entity instanceof EntityEvoker
                 || entity instanceof EntityIllusionIllager) return 12.0F;
         if (entity instanceof EntityVindicator) return 10.0F;
-        if (entity instanceof EntityZombie || entity instanceof EntityDrowned || entity instanceof EntityVex) return 8.0F;
+        if (entity instanceof EntityZombie
+                || entity.getClass().getName().equals(
+                "com.canoestudio.retrofuturecore.common.entity.EntityDrowned")
+                || entity instanceof EntityVex) return 8.0F;
         return 0.0F;
     }
 
@@ -147,7 +149,8 @@ public final class RFCVillagerGolems {
                 || block == Blocks.GLASS_PANE || block == Blocks.GLASS || block == Blocks.ICE
                 || block == Blocks.FROSTED_ICE || block == Blocks.TNT || block == Blocks.GLOWSTONE
                 || block == Blocks.BEACON || block == Blocks.SEA_LANTERN
-                || block instanceof com.canoestudio.retrofuturecore.common.block.BlockConduit) return false;
+                || block == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("conduit")) return false;
         return state.getMaterial().isSolid()
                 || block instanceof com.canoestudio.retrofuturecore.common.block.BlockPowderSnow;
     }

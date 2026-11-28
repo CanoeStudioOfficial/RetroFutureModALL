@@ -1,0 +1,6 @@
+{
+  "parent": "retrofuturenetherupdate:block/template_chain",
+  "textures": {
+    "texture": "retrofuturenetherupdate:blocks/iron_chain"
+  }
+}

@@ -35,8 +35,8 @@ public class BlockNetherPlant extends BlockBush {
         this.shape = new AxisAlignedBB(inset, 0.0D, inset,
                 1.0D - inset, height / 16.0D, 1.0D - inset);
         this.supportsMycelium = supportsMycelium;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.0F);
         setSoundType(name.endsWith("_fungus") ? RFCSounds.FUNGUS

@@ -33,8 +33,8 @@ public class BlockBarrel extends BlockContainer {
 
     public BlockBarrel() {
         super(Material.WOOD);
-        setRegistryName(RetrofutureCore.MODID, "barrel");
-        setTranslationKey(RetrofutureCore.MODID + ".barrel");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "barrel");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".barrel");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.5F);
         setResistance(2.5F / 3.0F);

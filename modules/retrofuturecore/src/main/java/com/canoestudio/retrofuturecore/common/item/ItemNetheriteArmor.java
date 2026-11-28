@@ -26,7 +26,8 @@ public final class ItemNetheriteArmor extends ItemArmor implements INetheriteIte
     public String getArmorTexture(ItemStack stack, Entity entity, EntityEquipmentSlot slot,
                                   String type) {
         int layer = slot == EntityEquipmentSlot.LEGS ? 2 : 1;
-        return RetrofutureCore.MODID + ":textures/models/armor/netherite_layer_"
+        return com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID + ":textures/models/armor/netherite_layer_"
                 + layer + ".png";
     }
 

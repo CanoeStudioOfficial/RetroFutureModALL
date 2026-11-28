@@ -19,7 +19,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.entity.EntityCat;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCCatSpawner {
     private static final int SPAWN_INTERVAL_TICKS = 1200;
     private static final int VILLAGE_RADIUS = 48;

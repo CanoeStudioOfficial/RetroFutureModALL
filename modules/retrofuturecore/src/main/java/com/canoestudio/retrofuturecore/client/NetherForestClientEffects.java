@@ -35,7 +35,8 @@ import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeManager;
 import com.canoestudio.retrofuturecore.common.world.nether.NetherGeneration;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.netherupdate
+        .NetherUpdateContentSupport.MODID, value = Side.CLIENT)
 public final class NetherForestClientEffects {
     private static final int[] FOG_SAMPLE_OFFSETS = {-8, -4, 0, 4, 8};
     private static final int PARTICLE_SAMPLES = 667;

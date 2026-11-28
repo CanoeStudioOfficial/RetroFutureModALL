@@ -28,7 +28,7 @@ import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCWorkstationIndex implements IWorldEventListener {
     private static final Map<WorldServer, RFCWorkstationIndex> WORLDS = new WeakHashMap<>();
     private static final Field PALETTE = ObfuscationReflectionHelper.findField(

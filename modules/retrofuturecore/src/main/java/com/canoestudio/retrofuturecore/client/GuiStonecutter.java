@@ -21,7 +21,7 @@ public class GuiStonecutter extends GuiContainer {
     private final InventoryPlayer playerInventory;
     private final TileEntityStonecutter stonecutter;
     private final ResourceLocation background = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/gui/container/stonecutter.png");
+            com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/container/stonecutter.png");
     private static final ResourceLocation RECIPE = sprite("recipe");
     private static final ResourceLocation RECIPE_HIGHLIGHTED = sprite("recipe_highlighted");
     private static final ResourceLocation RECIPE_SELECTED = sprite("recipe_selected");
@@ -165,7 +165,7 @@ public class GuiStonecutter extends GuiContainer {
     }
 
     private static ResourceLocation sprite(String name) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                 "textures/gui/sprites/container/stonecutter/" + name + ".png");
     }
 

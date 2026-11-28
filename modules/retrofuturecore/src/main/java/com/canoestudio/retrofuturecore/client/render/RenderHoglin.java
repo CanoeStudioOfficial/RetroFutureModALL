@@ -26,7 +26,8 @@ public final class RenderHoglin<T extends EntityHoglin> extends RenderLiving<T> 
 
     @Override
     protected ResourceLocation getEntityTexture(T hoglin) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/hoglin/"
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, "textures/entity/hoglin/"
                 + (hoglin.isZoglin() ? "zoglin" : "hoglin") + (hoglin.isChild() ? "_baby" : "") + ".png");
     }
 

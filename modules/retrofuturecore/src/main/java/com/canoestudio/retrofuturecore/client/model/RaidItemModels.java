@@ -9,7 +9,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCRaidContent;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, value = Side.CLIENT)
 public final class RaidItemModels {
     private RaidItemModels() {
     }

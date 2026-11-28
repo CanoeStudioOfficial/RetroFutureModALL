@@ -25,7 +25,6 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.registry.EntityEntry;
 
 import com.canoestudio.retrofuturecore.common.entity.EntityAxolotl;
-import com.canoestudio.retrofuturecore.common.entity.EntityTropicalFish;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.worldgen.MapGenLushCaves;
@@ -283,19 +282,25 @@ public final class RFCAxolotlSpawner {
     }
 
     private static boolean hasTropicalFishEntity() {
-        return RFCEntities.isLocalTropicalFishEnabled()
+        return tropicalFishEntry() != null
                 || RFCCompat.getExternalEntityEntry(RFCCompat.Feature.FISH,
                         "tropical_fish") != null;
     }
 
     private static EntityLiving createTropicalFish(WorldServer world) {
-        if (RFCEntities.isLocalTropicalFishEnabled()) {
-            return new EntityTropicalFish(world);
+        EntityEntry entry = tropicalFishEntry();
+        if (entry == null) {
+            entry = RFCCompat.getExternalEntityEntry(
+                    RFCCompat.Feature.FISH, "tropical_fish");
         }
-        EntityEntry entry = RFCCompat.getExternalEntityEntry(
-                RFCCompat.Feature.FISH, "tropical_fish");
         Entity entity = entry == null ? null : entry.newInstance(world);
         return entity instanceof EntityLiving ? (EntityLiving) entity : null;
+    }
+
+    private static EntityEntry tropicalFishEntry() {
+        return net.minecraftforge.fml.common.registry.ForgeRegistries.ENTITIES.getValue(
+                new net.minecraft.util.ResourceLocation(
+                        "retrofutureupdateaquatic", "tropical_fish"));
     }
 
     private static BlockPos nearbySpawnWater(WorldServer world, BlockPos origin) {

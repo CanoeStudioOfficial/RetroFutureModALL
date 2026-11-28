@@ -24,10 +24,11 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.core.RFCCrossbowArrowHooks;
+import com.canoestudio.retrofuturecore.api.village.ICrossbowItem;
 import com.canoestudio.retrofuturecore.common.registry.RFCEnchantments;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
-public class ItemCrossbow extends Item {
+public class ItemCrossbow extends Item implements ICrossbowItem {
     private static final String CHARGED_PROJECTILES = "ChargedProjectiles";
     private static final String INTANGIBLE_PROJECTILE = "IntangibleProjectile";
 
@@ -446,6 +447,27 @@ public class ItemCrossbow extends Item {
 
     public static int getChargeDuration(ItemStack stack) {
         return Math.max(1, 25 - 5 * RFCEnchantments.getQuickCharge(stack));
+    }
+
+    @Override
+    public boolean rfcIsCharged(ItemStack stack) {
+        return isCharged(stack);
+    }
+
+    @Override
+    public int rfcChargeDuration(ItemStack stack) {
+        return getChargeDuration(stack);
+    }
+
+    @Override
+    public void rfcLoadProjectileForMob(ItemStack crossbow, ItemStack projectile) {
+        loadProjectileForMob(crossbow, projectile);
+    }
+
+    @Override
+    public void rfcFireLoadedProjectiles(World world, EntityLivingBase shooter,
+            ItemStack crossbow, float power) {
+        fireLoadedProjectiles(world, shooter, crossbow, power);
     }
 
     private static NBTTagCompound getOrCreateTag(ItemStack stack) {

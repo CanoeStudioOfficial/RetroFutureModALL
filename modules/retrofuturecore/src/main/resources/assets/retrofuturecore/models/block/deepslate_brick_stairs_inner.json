@@ -1,8 +1,0 @@
-{
-  "parent": "block/inner_stairs",
-  "textures": {
-    "bottom": "retrofuturecore:block/deepslate_bricks",
-    "top": "retrofuturecore:block/deepslate_bricks",
-    "side": "retrofuturecore:block/deepslate_bricks"
-  }
-}

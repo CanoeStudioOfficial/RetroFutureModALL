@@ -1,8 +1,0 @@
-{
-  "parent": "block/outer_stairs",
-  "textures": {
-    "bottom": "retrofuturecore:block/crimson_planks",
-    "top": "retrofuturecore:block/crimson_planks",
-    "side": "retrofuturecore:block/crimson_planks"
-  }
-}

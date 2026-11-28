@@ -1,7 +1,0 @@
-{
-  "parent": "block/door_bottom_rh",
-  "textures": {
-    "bottom": "retrofuturecore:block/warped_door_bottom",
-    "top": "retrofuturecore:block/warped_door_top"
-  }
-}

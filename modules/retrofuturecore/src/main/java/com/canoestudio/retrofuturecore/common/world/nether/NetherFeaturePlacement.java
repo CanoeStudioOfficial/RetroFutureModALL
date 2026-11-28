@@ -20,6 +20,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
 
@@ -347,7 +348,12 @@ final class NetherFeaturePlacement {
         if ("nether_bricks".equals(path)) id = new ResourceLocation("nether_brick");
         if ("nether_quartz_ore".equals(path)) id = new ResourceLocation("quartz_ore");
         if ("spawner".equals(path)) id = new ResourceLocation("mob_spawner");
-        Block block = Block.REGISTRY.containsKey(id) ? Block.REGISTRY.getObject(id) : RFCItems.localBlock(new ResourceLocation("retrofuturecore", path));
+        Block block = Block.REGISTRY.containsKey(id) ? Block.REGISTRY.getObject(id)
+                : com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.block(path);
+        if (block == null) {
+            block = RFCItems.localBlock(new ResourceLocation(RetrofutureCore.MODID, path));
+        }
         IBlockState state = block == null ? null : RFCItems.effectiveBlockState(block);
         if (state == null || definition.isJsonPrimitive()) return state;
         JsonObject object = definition.getAsJsonObject();

@@ -5,8 +5,11 @@ the shared runtime, APIs, registrations, world generation, client hooks, and
 ASM transformations used by the RetroFuture content. It must not depend on a
 topic module.
 
-The complete RetroFutureCore source project has been migrated into this
-module, including all CoreMod ASM implementations and bootstrap tweakers.
+The complete RetroFutureCore source project was initially migrated into this
+module. Minecraft 1.13 Update Aquatic content has since been split into the
+`retrofutureupdateaquatic` theme module; Core retains all CoreMod ASM
+implementations, bootstrap tweakers, shared fluid infrastructure, and narrow
+lookup bridges.
 
 ## Included runtime
 
@@ -17,11 +20,11 @@ module, including all CoreMod ASM implementations and bootstrap tweakers.
   command permissions, vanilla advancements, tree generation, nuclear height,
   Nether update, age lock, horse and ocelot sound, and related delegated
   transformers
-- Shared APIs, gameplay systems, entities, registries, commands, networking,
-  biome/world generation, fluid logging, client rendering, and data resources
+- Shared APIs, gameplay systems, registries, commands, networking, biome/world
+  generation infrastructure, fluid logging, client hooks, and data resources
 - Optional integration dependencies: CraftTweaker and JEI (compile-only)
 
-The migrated tree contains 823 Java source files and 6,326 resource files.
+The current Core tree contains 741 Java source files and 5,588 resource files.
 
 ## Source record
 
@@ -31,8 +34,8 @@ The migrated tree contains 823 Java source files and 6,326 resource files.
 - Source directory: `源码/Farmers-Future-Delight-main`
 - Upstream URL: not supplied by the source build or metadata
 - Migration date: 2026-11-23
-- Migrated files: all `api`, `bootstrap`, `client`, `common`, `compat`, `core`,
-  and `proxy` sources plus the complete resource tree
+- Migrated files: all `api`, `bootstrap`, `client`, `compat`, `core`, and
+  `proxy` sources plus shared `common` systems and resources
 - Original CoreMod entry: `xy177.farmersfuturedelight.core.FFDLoadingPlugin`
 - Original tweakers: `xy177.farmersfuturedelight.bootstrap.FFDEarlyTweaker`,
   `xy177.farmersfuturedelight.bootstrap.FFDLateTweaker`

@@ -8,8 +8,12 @@ import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 public final class ItemMusicDisc extends ItemRecord {
     public ItemMusicDisc(String name, SoundEvent sound) {
         super(name, sound);
-        setRegistryName(RetrofutureCore.MODID, "music_disc_" + name);
-        setTranslationKey(RetrofutureCore.MODID + ".music_disc_" + name);
+        String namespace = "pigstep".equals(name)
+                ? com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID
+                : RetrofutureCore.MODID;
+        setRegistryName(namespace, "music_disc_" + name);
+        setTranslationKey(namespace + ".music_disc_" + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
     }
 }

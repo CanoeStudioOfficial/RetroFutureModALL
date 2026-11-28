@@ -42,7 +42,7 @@ public final class AquaAcrobaticsWaterCompat {
             String[] configured = (String[]) field.get(null);
             List<String> colors = new ArrayList<>(configured == null
                     ? java.util.Collections.emptyList() : Arrays.asList(configured));
-            for (Biome biome : RFCBiomes.MODERN_WATER_BIOMES) {
+            for (Biome biome : modernWaterBiomes()) {
                 ResourceLocation registryName = biome.getRegistryName();
                 if (registryName == null || contains(colors, registryName.toString())) {
                     continue;
@@ -64,6 +64,16 @@ public final class AquaAcrobaticsWaterCompat {
             }
         }
         return false;
+    }
+
+    private static List<Biome> modernWaterBiomes() {
+        List<Biome> biomes = new ArrayList<>(Arrays.asList(RFCBiomes.MODERN_WATER_BIOMES));
+        for (Biome biome : net.minecraftforge.fml.common.registry.ForgeRegistries.BIOMES) {
+            if (biome instanceof ModernWaterBiome && !biomes.contains(biome)) {
+                biomes.add(biome);
+            }
+        }
+        return biomes;
     }
 
     private static boolean resolve() {

@@ -213,7 +213,8 @@ public final class RFCGameplayHooks {
 
     public static boolean holdClimbingPosition(boolean sneaking, EntityLivingBase entity) {
         return sneaking && entity.world.getBlockState(new BlockPos(entity.posX, entity.posY, entity.posZ))
-                .getBlock() != RFCBlocks.SCAFFOLDING;
+                .getBlock() != com.canoestudio.retrofuturecore.api.village
+                        .VillageContentSupport.block("scaffolding");
     }
 
     public static float explosionDropChance(float original, Entity source, World world) {
@@ -365,7 +366,8 @@ public final class RFCGameplayHooks {
 
     public static boolean cannotBePickedUpByBoat(Entity entity) {
         return entity instanceof net.minecraft.entity.passive.EntityWaterMob
-                || entity instanceof com.canoestudio.retrofuturecore.common.entity.EntityDolphin;
+                || com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.isEntity(entity, "dolphin");
     }
 
     public static int biomeCreatureTypeSwitch(int[] switchTable, int ordinal) {
@@ -919,7 +921,9 @@ public final class RFCGameplayHooks {
 
     private static boolean isInBubbleColumn(EntityLivingBase entity) {
         return entity.world.getBlockState(new BlockPos(entity.posX,
-                entity.posY + entity.getEyeHeight(), entity.posZ)).getBlock() == RFCBlocks.BUBBLE_COLUMN;
+                entity.posY + entity.getEyeHeight(), entity.posZ)).getBlock()
+                == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.block("bubble_column");
     }
 
     public static int recoverAirSupply(int original, EntityLivingBase entity) {

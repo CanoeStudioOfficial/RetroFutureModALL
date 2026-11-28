@@ -44,7 +44,8 @@ import com.canoestudio.retrofuturecore.common.world.nether.NetherGeneration;
 import com.canoestudio.retrofuturecore.common.world.nether.NetherNoise;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.netherupdate
+        .NetherUpdateContentSupport.MODID)
 public final class MapGenRFCRuinedPortal extends MapGenStructure {
     private static final String NAME = "RFCRuinedPortal";
     private static final int SPACING = 40;
@@ -61,7 +62,9 @@ public final class MapGenRFCRuinedPortal extends MapGenStructure {
     }
 
     private static boolean enabled(World world) {
-        return RFCConfig.ruinedPortalMode != RFCConfig.FeatureMode.DISABLED
+        return net.minecraftforge.fml.common.Loader.isModLoaded(
+                        "retrofuturenetherupdate")
+                && RFCConfig.ruinedPortalMode != RFCConfig.FeatureMode.DISABLED
                 && world instanceof WorldServer && world.getWorldInfo().isMapFeaturesEnabled()
                 && (NetherGeneration.isModern(world) || RFCModernStructures.supported(world));
     }
@@ -436,7 +439,9 @@ public final class MapGenRFCRuinedPortal extends MapGenStructure {
     }
 
     private static Template load(TemplateManager manager, String name) {
-        return RFCJigsawPlacement.readTemplate(manager, new ResourceLocation(RetrofutureCore.MODID, "ruined_portal/" + name));
+        return RFCJigsawPlacement.readTemplate(manager,
+                new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID, "ruined_portal/" + name));
     }
 
     private static StructureBoundingBox templateBounds(BlockPos origin, BlockPos size, Rotation rotation, Mirror mirror) {

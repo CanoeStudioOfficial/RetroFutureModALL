@@ -366,7 +366,10 @@ public final class EntityStrider extends EntityAnimal implements net.minecraftfo
     @Override protected SoundEvent getHurtSound(DamageSource source) { return RFCSounds.STRIDER_HURT; }
     @Override protected SoundEvent getDeathSound() { return RFCSounds.STRIDER_DEATH; }
     @Override protected void playStepSound(BlockPos pos, Block block) { playSound(isInLava() ? RFCSounds.STRIDER_STEP_LAVA : RFCSounds.STRIDER_STEP, 1.0F, 1.0F); }
-    @Override protected ResourceLocation getLootTable() { return new ResourceLocation(RetrofutureCore.MODID, "entities/strider"); }
+    @Override protected ResourceLocation getLootTable() {
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, "entities/strider");
+    }
 
     @Override
     public void writeEntityToNBT(NBTTagCompound compound) {

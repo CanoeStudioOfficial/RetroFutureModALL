@@ -29,10 +29,10 @@ import com.canoestudio.retrofuturecore.common.registry.RFCRawOreOreDictionaryCom
 import com.canoestudio.retrofuturecore.common.registry.RFCTileEntities;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
+import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.common.world.RFCWorldTypes;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeManager;
 import com.canoestudio.retrofuturecore.common.fluid.RFCFluidloggedData;
-import com.canoestudio.retrofuturecore.common.worldgen.RFCOceanStructures;
 import com.canoestudio.retrofuturecore.common.command.CommandLocateBiome;
 import com.canoestudio.retrofuturecore.common.command.CommandTeamMsg;
 import com.canoestudio.retrofuturecore.common.command.CommandSpectate;
@@ -72,10 +72,14 @@ public class RetrofutureCore {
                 event.getSuggestedConfigurationFile().getParentFile());
         com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration.configure(
                 event.getSuggestedConfigurationFile().getParentFile());
-        RFCCustomRawOres.load(event.getSuggestedConfigurationFile().getParentFile());
-        RFCCustomDeepslateOres.load(event.getSuggestedConfigurationFile().getParentFile());
+        if (RFCThemeAvailability.lushCaves()) {
+            RFCCustomRawOres.load(event.getSuggestedConfigurationFile().getParentFile());
+            RFCCustomDeepslateOres.load(event.getSuggestedConfigurationFile().getParentFile());
+        }
         RFCCustomStrippedWoods.load(event.getSuggestedConfigurationFile().getParentFile());
-        FMLCommonHandler.instance().bus().register(RFCAxolotlSpawner.class);
+        if (RFCThemeAvailability.lushCaves()) {
+            FMLCommonHandler.instance().bus().register(RFCAxolotlSpawner.class);
+        }
         RFCGameplayHooks.applyModernBlockProperties();
         RFCNetwork.init();
         com.canoestudio.retrofuturecore.common.registry.RFCStats.init();
@@ -85,7 +89,6 @@ public class RetrofutureCore {
         RFCAdvancements.init();
         com.canoestudio.retrofuturecore.common.advancement.RFCCookingRecipeAdvancements.init();
         RFCTileEntities.register();
-        RFCOceanStructures.init();
         com.canoestudio.retrofuturecore.common.RFCEntityLootTables.register();
         MinecraftForge.EVENT_BUS.register(RFCVerticalBiomeManager.class);
         MinecraftForge.EVENT_BUS.register(RFCFluidloggedData.class);
@@ -119,18 +122,26 @@ public class RetrofutureCore {
 
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent event) {
-        com.canoestudio.retrofuturecore.common.RFCNetherUpdateGameplay.updateEndermanBlocks();
+        if (RFCThemeAvailability.nether()) {
+            com.canoestudio.retrofuturecore.common.RFCNetherUpdateGameplay
+                    .updateEndermanBlocks();
+        }
         com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration.load();
         MinecraftForge.EVENT_BUS.post(
                 new com.canoestudio.retrofuturecore.api.biome.VerticalBiomeRegistrationEvent());
         com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome.freeze();
         com.canoestudio.retrofuturecore.common.registry.RFCWorkstationDefaults.finishLoading();
-        com.canoestudio.retrofuturecore.common.raid.RaidEventConfiguration.finishLoading(
-                com.canoestudio.retrofuturecore.common.raid.RFCRaidManager.defaultDefinitions());
-        RFCRawOreOreDictionaryCompat.register();
-        RFCDeepslateOreCompat.registerOreDictionary();
-        RFCDeepslateOreCompat.registerRecipes();
-        RFCRawOreCompat.register();
+        if (RFCThemeAvailability.village()) {
+            com.canoestudio.retrofuturecore.common.raid.RaidEventConfiguration.finishLoading(
+                    com.canoestudio.retrofuturecore.common.raid.RFCRaidManager
+                            .defaultDefinitions());
+        }
+        if (RFCThemeAvailability.lushCaves()) {
+            RFCRawOreOreDictionaryCompat.register();
+            RFCDeepslateOreCompat.registerOreDictionary();
+            RFCDeepslateOreCompat.registerRecipes();
+            RFCRawOreCompat.register();
+        }
     }
 
     @Mod.EventHandler

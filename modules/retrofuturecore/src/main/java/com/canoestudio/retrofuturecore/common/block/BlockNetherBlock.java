@@ -10,8 +10,8 @@ import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 public class BlockNetherBlock extends Block {
     public BlockNetherBlock(String name, Material material, SoundType sound, float hardness) {
         super(material);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(hardness);
         setSoundType(sound);

@@ -15,8 +15,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 public class BlockNetherButton extends BlockButtonWood {
     public BlockNetherButton(String name) {
         super();
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.5F);
         setSoundType(RFCSounds.NETHER_WOOD);

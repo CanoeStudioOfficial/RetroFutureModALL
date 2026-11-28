@@ -29,10 +29,15 @@ public class BlockFutureStairs extends BlockStairs implements IWaterloggableBloc
     public static final PropertyBool WATERLOGGED = PropertyBool.create("waterlogged");
 
     public BlockFutureStairs(String name, IBlockState modelState, SoundType sound) {
+        this(RetrofutureCore.MODID, name, modelState, sound);
+    }
+
+    public BlockFutureStairs(String namespace, String name, IBlockState modelState,
+                             SoundType sound) {
         super(modelState);
         this.useNeighborBrightness = true;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(3.5F);
         setResistance(6.0F / 3.0F);

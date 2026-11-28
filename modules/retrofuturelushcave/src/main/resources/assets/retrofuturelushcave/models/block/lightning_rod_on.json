@@ -1,0 +1,6 @@
+{
+  "parent": "retrofuturelushcave:block/template_lightning_rod",
+  "textures": {
+    "texture": "retrofuturelushcave:block/lightning_rod_on"
+  }
+}

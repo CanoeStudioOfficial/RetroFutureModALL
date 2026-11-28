@@ -24,7 +24,6 @@ import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCBiomes;
 import com.canoestudio.retrofuturecore.common.registry.RFCVillagerTypes;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCModernBiomeProvider;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 
 public final class RFCModernVillageGenerator extends MapGenVillage {
@@ -46,6 +45,10 @@ public final class RFCModernVillageGenerator extends MapGenVillage {
 
     @Override
     protected boolean canSpawnStructureAtCoords(int chunkX, int chunkZ) {
+        if (!com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.available()) {
+            return false;
+        }
         int spacing = spacing();
         int originalX = chunkX;
         int originalZ = chunkZ;
@@ -95,6 +98,10 @@ public final class RFCModernVillageGenerator extends MapGenVillage {
 
     @Override
     protected StructureStart getStructureStart(int chunkX, int chunkZ) {
+        if (!com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.available()) {
+            return new MapGenVillage.Start(world, rand, chunkX, chunkZ, 0);
+        }
         if (world instanceof WorldServer) {
             java.util.function.IntBinaryOperator heights = RFCStructureTerrain.heights((WorldServer) world);
             if (heights != null) {
@@ -103,7 +110,9 @@ public final class RFCModernVillageGenerator extends MapGenVillage {
                 if ("snow".equals(type)) type = "snowy";
                 if (!"desert".equals(type) && !"savanna".equals(type) && !"taiga".equals(type) && !"snowy".equals(type)) type = "plains";
                 return new RFCJigsawStructureStart((WorldServer) world, rand, chunkX, chunkZ,
-                        new ResourceLocation(RetrofutureCore.MODID, "village/" + type + "/town_centers"),
+                        new ResourceLocation(com.canoestudio.retrofuturecore.api.village
+                                .VillageContentSupport.MODID,
+                                "village/" + type + "/town_centers"),
                         6, getStructureName(), heights, true);
             }
         }

@@ -25,28 +25,22 @@ import net.minecraft.world.gen.NoiseGeneratorPerlin;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.fml.common.IWorldGenerator;
 import com.canoestudio.retrofuturecore.common.block.BlockBeehive;
-import com.canoestudio.retrofuturecore.common.block.BlockKelpHead;
-import com.canoestudio.retrofuturecore.common.block.BlockSeaPickle;
-import com.canoestudio.retrofuturecore.common.block.BlockSweetBerryBush;
+import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 import com.canoestudio.retrofuturecore.common.block.WaterloggedPlantFluid;
 import com.canoestudio.retrofuturecore.common.biome.BiomeModernOcean;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBeehive;
-import com.canoestudio.retrofuturecore.common.worldgen.WorldGenCoralReefs;
 import com.canoestudio.retrofuturecore.common.worldgen.WorldGenModernIcebergs;
 import com.canoestudio.retrofuturecore.common.worldgen.WorldGenModernFlowers;
 import com.canoestudio.retrofuturecore.common.worldgen.WorldGenLegacyAmethystGeodes;
 import com.canoestudio.retrofuturecore.common.worldgen.WorldGenAncientDebris;
 import com.canoestudio.retrofuturecore.common.worldgen.WorldGenBlackstoneOre;
-import com.canoestudio.retrofuturecore.common.worldgen.RFCOceanStructures;
 import com.canoestudio.retrofuturecore.common.worldgen.BeeNestLeaves;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 
 public class RFCWorldGenerator implements IWorldGenerator {
     private static final int WORLDGEN_FLAGS = 2 | 16;
-    private static final NoiseGeneratorPerlin KELP_NOISE =
-            new NoiseGeneratorPerlin(new Random(2345L), 1);
     private final WorldGenLegacyAmethystGeodes legacyGeodes = new WorldGenLegacyAmethystGeodes();
     private final WorldGenAncientDebris ancientDebris = new WorldGenAncientDebris();
     private final WorldGenBlackstoneOre blackstoneOre = new WorldGenBlackstoneOre();
@@ -75,14 +69,13 @@ public class RFCWorldGenerator implements IWorldGenerator {
                     ^ ((long) chunkX * 341873128712L) ^ ((long) chunkZ * 132897987541L));
             WorldGenModernFlowers.generate(flowerRandom, chunkX, chunkZ, world,
                     world.getBiome(chunkOrigin.add(8, 0, 8)));
-            RFCOceanStructures.generate(world, chunkX, chunkZ);
             com.canoestudio.retrofuturecore.common.worldgen.MapGenRFCRuinedPortal.generate(world, chunkX, chunkZ);
             com.canoestudio.retrofuturecore.common.worldgen.RFCModernStructures.generate(world, chunkX, chunkZ);
             if (!RFCHeightHooks.isExtended(world)) {
                 new WorldGenModernIcebergs(world.getSeed()).generate(world, chunkX, chunkZ);
                 legacyGeodes.generate(world, chunkX, chunkZ);
             }
-            if (RFCItems.isBlockRegistered(RFCBlocks.SWEET_BERRY_BUSH)
+            if (VillageContentSupport.block("sweet_berry_bush") != null
                     && BiomeDictionary.hasType(biome, BiomeDictionary.Type.CONIFEROUS)) {
                 int rarity = BiomeDictionary.hasType(biome, BiomeDictionary.Type.SNOWY)
                         ? RFCConfig.sweetBerryRareRarity : RFCConfig.sweetBerryCommonRarity;
@@ -92,37 +85,6 @@ public class RFCWorldGenerator implements IWorldGenerator {
                 }
             }
 
-            Biome aquaticBiome = world.getBiome(new BlockPos(chunkX * 16 + 8, 0, chunkZ * 16 + 8));
-            WorldGenCoralReefs.generate(random, chunkX, chunkZ, world);
-            if (RFCItems.isBlockRegistered(RFCBlocks.KELP)
-                    && BiomeDictionary.hasType(aquaticBiome, BiomeDictionary.Type.OCEAN)
-                    && !isFrozenOcean(aquaticBiome) && !isWarmOceanOnly(aquaticBiome)) {
-                generateKelp(random, chunkX, chunkZ, world, aquaticBiome);
-            }
-
-            SeagrassSettings seagrass = getSeagrassSettings(aquaticBiome);
-            if (RFCItems.isBlockRegistered(RFCBlocks.SEAGRASS)
-                    && seagrass != null && !isFrozenOcean(aquaticBiome)) {
-                generateSeagrass(random, chunkX, chunkZ, world, seagrass);
-            }
-
-            if (RFCItems.isBlockRegistered(RFCBlocks.SEA_PICKLE)
-                    && WorldGenCoralReefs.isWarmOceanClimate(world,
-                    chunkX * 16 + 8, chunkZ * 16 + 8)
-                    && random.nextInt(RFCConfig.seaPickleRarity) == 0) {
-                generateSeaPickles(random, chunkX, chunkZ, world);
-            }
-
-            if (seagrass != null) {
-                for (int x = chunkX - 1; x <= chunkX + 1; x++) {
-                    for (int z = chunkZ - 1; z <= chunkZ + 1; z++) {
-                        net.minecraft.world.chunk.Chunk chunk = chunkProvider.getLoadedChunk(x, z);
-                        if (chunk != null) {
-                            chunk.setLightPopulated(false);
-                        }
-                    }
-                }
-            }
         }
     }
 
@@ -143,8 +105,10 @@ public class RFCWorldGenerator implements IWorldGenerator {
                     baseZ + triangleOffset(random, RFCConfig.sweetBerryHorizontalOffset));
             if (isInChunk(pos, chunkX, chunkZ) && world.isAirBlock(pos)
                     && world.getBlockState(pos.down()).getBlock() == Blocks.GRASS) {
-                world.setBlockState(pos, RFCBlocks.SWEET_BERRY_BUSH.getDefaultState()
-                        .withProperty(BlockSweetBerryBush.AGE, 3), WORLDGEN_FLAGS);
+                world.setBlockState(pos,
+                        VillageContentSupport.block("sweet_berry_bush")
+                                .getStateFromMeta(3),
+                        WORLDGEN_FLAGS);
             }
         }
     }
@@ -339,190 +303,6 @@ public class RFCWorldGenerator implements IWorldGenerator {
                 trunkBase.getX() >> 4, trunkBase.getZ() >> 4);
     }
 
-    private void generateKelp(Random random, int chunkX, int chunkZ, World world, Biome biome) {
-        int ratio = isWarmOcean(biome) ? RFCConfig.kelpWarmNoiseRatio : RFCConfig.kelpColdNoiseRatio;
-        double noise = KELP_NOISE.getValue(chunkX * 16.0D / RFCConfig.kelpNoiseScale,
-                chunkZ * 16.0D / RFCConfig.kelpNoiseScale);
-        int attempts = (int) Math.ceil(noise * ratio);
-        for (int attempt = 0; attempt < attempts; attempt++) {
-            int x = chunkX * 16 + random.nextInt(16);
-            int z = chunkZ * 16 + random.nextInt(16);
-            Biome candidateBiome = world.getBiome(new BlockPos(x, 0, z));
-            if (!BiomeDictionary.hasType(candidateBiome, BiomeDictionary.Type.OCEAN)
-                    || isFrozenOcean(candidateBiome)
-                    || isWarmOcean(candidateBiome) != isWarmOcean(biome)) {
-                continue;
-            }
-            BlockPos pos = findWaterPlantBase(world, x, z);
-            if (pos == null) {
-                continue;
-            }
-            if (pos.getY() <= RFCHeightHooks.minY(world)
-                    || !isSourceWater(world, pos) || !isSourceWater(world, pos.up())
-                    || !RFCBlocks.KELP.canPlaceBlockAt(world, pos)) {
-                continue;
-            }
-
-            int requestedBodyHeight = RFCConfig.kelpWorldgenMaxBodyHeight <= 0 ? 0
-                    : 1 + random.nextInt(RFCConfig.kelpWorldgenMaxBodyHeight);
-            int waterCells = 0;
-            BlockPos cursor = pos;
-            while (waterCells < requestedBodyHeight + 1
-                    && isSourceWater(world, cursor) && isSourceWater(world, cursor.up())) {
-                waterCells++;
-                cursor = cursor.up();
-            }
-            int bodyHeight = Math.min(requestedBodyHeight, waterCells - 1);
-            if (bodyHeight < 0) {
-                continue;
-            }
-            for (int i = 0; i < bodyHeight; i++) {
-                world.setBlockState(pos.up(i), RFCBlocks.KELP_PLANT.getDefaultState(), WORLDGEN_FLAGS);
-            }
-            world.setBlockState(pos.up(bodyHeight),
-                    BlockKelpHead.stateForAgeValue(random.nextInt(23)), WORLDGEN_FLAGS);
-        }
-    }
-
-    private static boolean isSourceWater(World world, BlockPos pos) {
-        IBlockState state = world.getBlockState(pos);
-        return (state.getBlock() == Blocks.WATER || state.getBlock() == Blocks.FLOWING_WATER)
-                && state.getValue(BlockLiquid.LEVEL) == 0;
-    }
-
-    private static BlockPos findWaterPlantBase(World world, int x, int z) {
-        BlockPos cursor = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
-        int minY = RFCHeightHooks.minY(world);
-        while (cursor.getY() > minY && !isSourceWater(world, cursor)) {
-            if (world.getBlockState(cursor).getMaterial() != Material.WATER) {
-                return null;
-            }
-            cursor = cursor.down();
-        }
-        if (!isSourceWater(world, cursor)) {
-            return null;
-        }
-        while (cursor.getY() > minY && isSourceWater(world, cursor.down())) {
-            cursor = cursor.down();
-        }
-        return cursor;
-    }
-
-    private static boolean isWarmOcean(Biome biome) {
-        if (biome instanceof BiomeModernOcean) {
-            BiomeModernOcean.Type type = ((BiomeModernOcean) biome).getType();
-            return type == BiomeModernOcean.Type.WARM
-                    || type == BiomeModernOcean.Type.LUKEWARM
-                    || type == BiomeModernOcean.Type.DEEP_LUKEWARM;
-        }
-        return biome.getDefaultTemperature() > 0.5F;
-    }
-
-    private static boolean isWarmOceanOnly(Biome biome) {
-        return biome instanceof BiomeModernOcean
-                && ((BiomeModernOcean) biome).getType() == BiomeModernOcean.Type.WARM;
-    }
-
-    private void generateSeagrass(Random random, int chunkX, int chunkZ, World world,
-                                  SeagrassSettings settings) {
-        int baseX = chunkX * 16 + random.nextInt(16);
-        int baseZ = chunkZ * 16 + random.nextInt(16);
-        for (int attempt = 0; attempt < settings.attempts; attempt++) {
-            int x = baseX + triangleOffset(random, 7);
-            int z = baseZ + triangleOffset(random, 7);
-            if (!isInChunk(x, z, chunkX, chunkZ)) {
-                continue;
-            }
-            Biome candidateBiome = world.getBiome(new BlockPos(x, 0, z));
-            SeagrassSettings candidateSettings = getSeagrassSettings(candidateBiome);
-            if (candidateSettings == null || isFrozenOcean(candidateBiome)
-                    || candidateSettings.type != settings.type) {
-                continue;
-            }
-            BlockPos pos = findWaterPlantBase(world, x, z);
-            if (pos == null) {
-                continue;
-            }
-            if (!isSourceWater(world, pos) || !RFCBlocks.SEAGRASS.canPlaceBlockAt(world, pos)) {
-                continue;
-            }
-            if (random.nextInt(100) < settings.tallPercent) {
-                if (RFCBlocks.TALL_SEAGRASS.canPlaceBlockAt(world, pos)) {
-                    RFCBlocks.TALL_SEAGRASS.placeAt(world, pos, WORLDGEN_FLAGS);
-                }
-            } else {
-                world.setBlockState(pos, RFCBlocks.SEAGRASS.getDefaultState(), WORLDGEN_FLAGS);
-            }
-        }
-    }
-
-    private static SeagrassSettings getSeagrassSettings(Biome biome) {
-        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.RIVER)) {
-            return new SeagrassSettings(SeagrassType.RIVER, RFCConfig.seagrassRiverAttempts,
-                    RFCConfig.seagrassRiverTallPercent);
-        }
-        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.SWAMP)) {
-            return new SeagrassSettings(SeagrassType.SWAMP, RFCConfig.seagrassSwampAttempts,
-                    RFCConfig.seagrassSwampTallPercent);
-        }
-        if (!BiomeDictionary.hasType(biome, BiomeDictionary.Type.OCEAN)) {
-            return null;
-        }
-
-        boolean deep = biome.getRegistryName() != null
-                && biome.getRegistryName().getPath().contains("deep");
-        boolean cold = biome.getDefaultTemperature() < 0.5F
-                || biome.getRegistryName() != null
-                && biome.getRegistryName().getPath().contains("cold");
-        boolean warm = isWarmOcean(biome);
-        if (deep && warm) {
-            return new SeagrassSettings(SeagrassType.DEEP_WARM, RFCConfig.seagrassDeepWarmAttempts,
-                    RFCConfig.seagrassDeepWarmTallPercent);
-        }
-        if (deep && cold) {
-            return new SeagrassSettings(SeagrassType.DEEP_COLD, RFCConfig.seagrassDeepColdAttempts,
-                    RFCConfig.seagrassDeepColdTallPercent);
-        }
-        if (deep) {
-            return new SeagrassSettings(SeagrassType.DEEP, RFCConfig.seagrassDeepAttempts,
-                    RFCConfig.seagrassDeepTallPercent);
-        }
-        if (warm) {
-            return new SeagrassSettings(SeagrassType.WARM, RFCConfig.seagrassWarmAttempts,
-                    RFCConfig.seagrassWarmTallPercent);
-        }
-        if (cold) {
-            return new SeagrassSettings(SeagrassType.COLD, RFCConfig.seagrassColdAttempts,
-                    RFCConfig.seagrassColdTallPercent);
-        }
-        return new SeagrassSettings(SeagrassType.NORMAL, RFCConfig.seagrassNormalAttempts,
-                RFCConfig.seagrassNormalTallPercent);
-    }
-
-    private void generateSeaPickles(Random random, int chunkX, int chunkZ, World world) {
-        int baseX = chunkX * 16 + random.nextInt(16);
-        int baseZ = chunkZ * 16 + random.nextInt(16);
-        for (int attempt = 0; attempt < RFCConfig.seaPickleWorldgenAttempts; attempt++) {
-            int x = baseX + triangleOffset(random, RFCConfig.seaPickleWorldgenOffsetRadius);
-            int z = baseZ + triangleOffset(random, RFCConfig.seaPickleWorldgenOffsetRadius);
-            if (!isInChunk(x, z, chunkX, chunkZ)) {
-                continue;
-            }
-            BlockPos pos = findWaterPlantBase(world, x, z);
-            if (pos == null) {
-                continue;
-            }
-            if (!isSourceWater(world, pos)
-                    || !BlockSeaPickle.isSeaPickleBiome(world.getBiome(pos))
-                    || !RFCBlocks.SEA_PICKLE.canPlaceBlockAt(world, pos)) {
-                continue;
-            }
-            world.setBlockState(pos, RFCBlocks.SEA_PICKLE.getDefaultState()
-                    .withProperty(BlockSeaPickle.PICKLES, random.nextInt(4) + 1)
-                    .withProperty(BlockSeaPickle.WATERLOGGED, true), WORLDGEN_FLAGS);
-        }
-    }
-
     private static boolean isInChunk(BlockPos pos, int chunkX, int chunkZ) {
         return isInChunk(pos.getX(), pos.getZ(), chunkX, chunkZ);
     }
@@ -533,35 +313,5 @@ public class RFCWorldGenerator implements IWorldGenerator {
 
     private static int triangleOffset(Random random, int radius) {
         return radius == 0 ? 0 : random.nextInt(radius + 1) - random.nextInt(radius + 1);
-    }
-
-    private static boolean isFrozenOcean(Biome biome) {
-        if (biome.getRegistryName() == null) {
-            return false;
-        }
-        return biome.getRegistryName().getPath().contains("frozen");
-    }
-
-    private static final class SeagrassSettings {
-        private final SeagrassType type;
-        private final int attempts;
-        private final int tallPercent;
-
-        private SeagrassSettings(SeagrassType type, int attempts, int tallPercent) {
-            this.type = type;
-            this.attempts = attempts;
-            this.tallPercent = tallPercent;
-        }
-    }
-
-    private enum SeagrassType {
-        WARM,
-        NORMAL,
-        COLD,
-        RIVER,
-        SWAMP,
-        DEEP_WARM,
-        DEEP,
-        DEEP_COLD
     }
 }

@@ -13,7 +13,8 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.entity.EntityPiglin;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
-@Mod.EventBusSubscriber(modid=RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid=com.canoestudio.retrofuturecore.api.netherupdate
+        .NetherUpdateContentSupport.MODID)
 public final class RFCPiglinEvents {
     private RFCPiglinEvents() { }
 

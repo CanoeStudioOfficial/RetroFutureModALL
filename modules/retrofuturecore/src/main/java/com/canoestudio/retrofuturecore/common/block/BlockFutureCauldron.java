@@ -18,6 +18,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -33,8 +34,8 @@ public class BlockFutureCauldron extends BlockCauldron {
 
     public BlockFutureCauldron(String name, Content content) {
         this.content = content;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(LushCavesContentSupport.MODID, name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         setHardness(2.0F);
         setResistance(2.0F);
         setDefaultState(blockState.getBaseState().withProperty(LEVEL,

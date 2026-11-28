@@ -13,8 +13,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 public class BlockNetherPressurePlate extends BlockPressurePlate {
     public BlockNetherPressurePlate(String name) {
         super(Material.WOOD, Sensitivity.EVERYTHING);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.5F);
         setSoundType(RFCSounds.NETHER_WOOD);

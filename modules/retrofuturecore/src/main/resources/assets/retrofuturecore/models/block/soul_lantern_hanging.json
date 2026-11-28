@@ -1,6 +1,0 @@
-{
-  "parent": "retrofuturecore:block/template_hanging_lantern",
-  "textures": {
-    "lantern": "retrofuturecore:blocks/soul_lantern"
-  }
-}

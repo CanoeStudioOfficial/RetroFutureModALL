@@ -12,7 +12,6 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureStart;
 import net.minecraftforge.common.BiomeDictionary;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCBiomes;
 
 public final class MapGenRFCPillagerOutpost extends MapGenStructure {
@@ -27,6 +26,10 @@ public final class MapGenRFCPillagerOutpost extends MapGenStructure {
 
     @Override
     protected boolean canSpawnStructureAtCoords(int chunkX, int chunkZ) {
+        if (!com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.available()) {
+            return false;
+        }
         int regionX = Math.floorDiv(chunkX, SPACING);
         int regionZ = Math.floorDiv(chunkZ, SPACING);
         Random placement = new Random((long) regionX * 341873128712L + (long) regionZ * 132897987541L + world.getSeed() + SALT);
@@ -53,7 +56,8 @@ public final class MapGenRFCPillagerOutpost extends MapGenStructure {
         IntBinaryOperator heights = RFCStructureTerrain.heights(server);
         if (heights == null) throw new IllegalArgumentException("Unsupported outpost terrain generator");
         return new RFCJigsawStructureStart(server, rand, chunkX, chunkZ,
-                new ResourceLocation(RetrofutureCore.MODID, "pillager_outpost/base_plates"),
+                new ResourceLocation(com.canoestudio.retrofuturecore.api.village
+                        .VillageContentSupport.MODID, "pillager_outpost/base_plates"),
                 7, getStructureName(), heights, false);
     }
 

@@ -14,7 +14,9 @@ public final class ParticleSoul extends Particle {
     }
     private void setFrame() {
         int frame=Math.min(10,particleAge*11/particleMaxAge);
-        setParticleTexture(Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite("retrofuturecore:particle/soul_"+frame));
+        setParticleTexture(Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite(
+                com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID + ":particle/soul_"+frame));
     }
     @Override public int getFXLayer() {return 1;}
     @Override public int getBrightnessForRender(float partialTicks) {return 240;}

@@ -11,10 +11,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
-import com.canoestudio.retrofuturecore.common.block.BlockBamboo;
+import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCBiomes;
-import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
+import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 import com.canoestudio.retrofuturecore.common.world.noise.RFCSimplexNoise;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCModernBiomeProvider;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
@@ -28,10 +27,10 @@ public final class WorldGenModernBamboo {
 
     public static void generate(World world, int chunkX, int chunkZ) {
         if (!(world.getBiomeProvider() instanceof RFCModernBiomeProvider)
-                || !RFCItems.isBambooEnabled()) {
+                || RFCConfig.bambooMode == RFCConfig.FeatureMode.DISABLED) {
             return;
         }
-        Block bamboo = RFCItems.effectiveBlock(RFCBlocks.BAMBOO);
+        Block bamboo = VillageContentSupport.block("bamboo");
         if (bamboo == null) {
             return;
         }
@@ -63,7 +62,8 @@ public final class WorldGenModernBamboo {
         for (int y = surfaceY; y >= minimumY; y--) {
             BlockPos base = new BlockPos(x, y, z);
             if (world.isAirBlock(base)
-                    && BlockBamboo.supportsBamboo(world.getBlockState(base.down()))) {
+                    && VillageContentSupport.supportsBamboo(
+                            world.getBlockState(base.down()))) {
                 return base;
             }
         }

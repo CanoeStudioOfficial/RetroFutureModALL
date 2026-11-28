@@ -57,6 +57,9 @@ public class RenderBee extends RenderLiving<EntityBee> {
     }
 
     private static ResourceLocation texture(String name) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/bee/" + name);
+        return new ResourceLocation(
+                com.canoestudio.retrofuturecore.api.buzzybees
+                        .BuzzyBeesContentSupport.MODID,
+                "textures/entity/bee/" + name);
     }
 }

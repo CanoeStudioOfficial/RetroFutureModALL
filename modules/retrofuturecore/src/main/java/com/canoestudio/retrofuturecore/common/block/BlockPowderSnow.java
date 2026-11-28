@@ -33,6 +33,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -46,8 +47,8 @@ public class BlockPowderSnow extends Block {
 
     public BlockPowderSnow() {
         super(Material.SNOW, MapColor.SNOW);
-        setRegistryName(RetrofutureCore.MODID, "powder_snow");
-        setTranslationKey(RetrofutureCore.MODID + ".powder_snow");
+        setRegistryName(LushCavesContentSupport.MODID, "powder_snow");
+        setTranslationKey(LushCavesContentSupport.MODID + ".powder_snow");
         setHardness(0.25F);
         setSoundType(RFCSounds.POWDER_SNOW);
         setLightOpacity(0);

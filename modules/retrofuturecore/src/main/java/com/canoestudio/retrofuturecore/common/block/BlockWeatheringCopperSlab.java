@@ -6,6 +6,7 @@ import net.minecraft.block.BlockSlab;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public abstract class BlockWeatheringCopperSlab extends BlockFutureSlab
@@ -16,7 +17,7 @@ public abstract class BlockWeatheringCopperSlab extends BlockFutureSlab
     protected BlockWeatheringCopperSlab(String name, BlockSlab itemSlab,
                                         CopperWeathering.WeatherState weatherState,
                                         boolean waxed) {
-        super(name, RFCSounds.COPPER, itemSlab);
+        super(LushCavesContentSupport.MODID, name, RFCSounds.COPPER, itemSlab);
         this.weatherState = weatherState;
         this.waxed = waxed;
         setHardness(3.0F);

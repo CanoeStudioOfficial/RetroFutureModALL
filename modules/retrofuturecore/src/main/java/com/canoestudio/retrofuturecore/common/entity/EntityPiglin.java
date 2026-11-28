@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
@@ -50,8 +51,8 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraftforge.oredict.OreDictionary;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.block.BlockCampfire;
-import com.canoestudio.retrofuturecore.common.item.ItemCrossbow;
+import com.canoestudio.retrofuturecore.api.village.CrossbowSupport;
+import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -271,8 +272,9 @@ public class EntityPiglin extends EntityMob {
         for (BlockPos.MutableBlockPos pos : BlockPos.getAllInBoxMutable(new BlockPos(center.getX()-8,center.getY()-4,center.getZ()-8),new BlockPos(center.getX()+8,center.getY()+4,center.getZ()+8))) {
             if (!world.isBlockLoaded(pos)) continue;
             ResourceLocation id = world.getBlockState(pos).getBlock().getRegistryName();
-            boolean litCampfire = world.getBlockState(pos).getBlock() == com.canoestudio.retrofuturecore.common.registry.RFCBlocks.SOUL_CAMPFIRE
-                    && world.getBlockState(pos).getValue(BlockCampfire.LIT);
+            IBlockState state = world.getBlockState(pos);
+            boolean litCampfire = VillageContentSupport.isLitCampfire(
+                    state.getBlock(), state);
             if (id != null && ("soul_fire".equals(id.getPath()) || "soul_torch".equals(id.getPath())
                     || "soul_lantern".equals(id.getPath()) || litCampfire)) {
                 if (repellent == null || pos.distanceSq(center) < repellent.distanceSq(center)) repellent = pos.toImmutable();
@@ -370,7 +372,9 @@ public class EntityPiglin extends EntityMob {
         if (!isChild() && admired.getItem() == Items.GOLD_INGOT) {
             if (barter && world instanceof WorldServer) {
                 List<ItemStack> gifts = ((WorldServer) world).getLootTableManager().getLootTableFromLocation(
-                        new ResourceLocation(RetrofutureCore.MODID,"gameplay/piglin_bartering"))
+                        new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                                .NetherUpdateContentSupport.MODID,
+                                "gameplay/piglin_bartering"))
                         .generateLootForPools(rand,new LootContext.Builder((WorldServer)world).withLootedEntity(this).build());
                 EntityPlayer player = world.getClosestPlayerToEntity(this,16);
                 Vec3d target = player == null ? getPositionVector().add(rand.nextInt(9)-4,1,rand.nextInt(9)-4) : player.getPositionVector();
@@ -447,7 +451,9 @@ public class EntityPiglin extends EntityMob {
         IEntityLivingData result=super.onInitialSpawn(difficulty,data);
         if(!isBrute())setBaby(rand.nextFloat()<.2F);
         if(!isChild()) {
-            ItemStack weapon=isBrute()?new ItemStack(Items.GOLDEN_AXE):rand.nextBoolean()?RFCItems.effectiveStack(RFCItems.CROSSBOW):new ItemStack(Items.GOLDEN_SWORD);
+            ItemStack weapon=isBrute()?new ItemStack(Items.GOLDEN_AXE)
+                    :rand.nextBoolean()?VillageContentSupport.stack("crossbow")
+                    :new ItemStack(Items.GOLDEN_SWORD);
             if(weapon.isEmpty())weapon=new ItemStack(Items.GOLDEN_SWORD);
             setHeldItem(EnumHand.MAIN_HAND,weapon);
             if(!isBrute())for(EntityEquipmentSlot slot:new EntityEquipmentSlot[]{EntityEquipmentSlot.HEAD,EntityEquipmentSlot.CHEST,EntityEquipmentSlot.LEGS,EntityEquipmentSlot.FEET}) {
@@ -465,7 +471,11 @@ public class EntityPiglin extends EntityMob {
     }
 
     @Override protected boolean isValidLightLevel() {return world.getLightFor(net.minecraft.world.EnumSkyBlock.BLOCK,getPosition())<=11;}
-    @Override protected ResourceLocation getLootTable() {return new ResourceLocation(RetrofutureCore.MODID,"entities/"+(isBrute()?"piglin_brute":"piglin"));}
+    @Override protected ResourceLocation getLootTable() {
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID,
+                "entities/" + (isBrute() ? "piglin_brute" : "piglin"));
+    }
     @Override protected SoundEvent getAmbientSound() {return isBrute()?(getAttackTarget()==null?RFCSounds.PIGLIN_BRUTE_AMBIENT:RFCSounds.PIGLIN_BRUTE_ANGRY):isAdmiring()?RFCSounds.PIGLIN_ADMIRING_ITEM:retreatTicks>0?RFCSounds.PIGLIN_RETREAT:getAttackTarget()==null?RFCSounds.PIGLIN_AMBIENT:RFCSounds.PIGLIN_ANGRY;}
     @Override protected SoundEvent getHurtSound(DamageSource source) {return isBrute()?RFCSounds.PIGLIN_BRUTE_HURT:RFCSounds.PIGLIN_HURT;}
     @Override protected SoundEvent getDeathSound() {return isBrute()?RFCSounds.PIGLIN_BRUTE_DEATH:RFCSounds.PIGLIN_DEATH;}
@@ -557,12 +567,12 @@ public class EntityPiglin extends EntityMob {
             if(!visible||distance>256)return;
             ItemStack weapon=getHeldItemMainhand();
             if(!isChargingCrossbow()) {setActiveHand(EnumHand.MAIN_HAND);dataManager.set(CHARGING,true);chargingTicks=0;}
-            int duration=Math.max(5,ItemCrossbow.getChargeDuration(weapon));
+            int duration=Math.max(5,CrossbowSupport.chargeDuration(weapon));
             if(++chargingTicks<duration)return;
             dataManager.set(CHARGING,false);resetActiveHand();cooldown=20+rand.nextInt(20);
-            if(weapon.getItem() instanceof ItemCrossbow) {
-                ItemCrossbow.loadProjectileForMob(weapon,new ItemStack(Items.ARROW));
-                ((ItemCrossbow)weapon.getItem()).fireLoadedProjectiles(world,EntityPiglin.this,weapon,1.6F);
+            if(CrossbowSupport.isCrossbow(weapon.getItem())) {
+                CrossbowSupport.loadProjectileForMob(weapon,new ItemStack(Items.ARROW));
+                CrossbowSupport.fireLoadedProjectiles(world,EntityPiglin.this,weapon,1.6F);
             } else {
                 net.minecraft.entity.projectile.EntityTippedArrow arrow=new net.minecraft.entity.projectile.EntityTippedArrow(world,EntityPiglin.this);
                 double directionX=target.posX-posX;double directionZ=target.posZ-posZ;

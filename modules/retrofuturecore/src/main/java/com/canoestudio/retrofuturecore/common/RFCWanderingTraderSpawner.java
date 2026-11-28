@@ -28,7 +28,7 @@ import com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBell;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCWanderingTraderSpawner {
     private static final String RULE = com.canoestudio.retrofuturecore.common.raid.RaidGameRules.TRADERS;
     private static final String DATA_NAME = "retrofuturecore_wandering_trader";

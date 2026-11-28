@@ -1,8 +1,0 @@
-{
-  "parent": "block/outer_stairs",
-  "textures": {
-    "bottom": "retrofuturecore:block/cobbled_deepslate",
-    "top": "retrofuturecore:block/cobbled_deepslate",
-    "side": "retrofuturecore:block/cobbled_deepslate"
-  }
-}

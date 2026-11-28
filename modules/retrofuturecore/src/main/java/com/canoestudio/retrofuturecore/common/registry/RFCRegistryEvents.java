@@ -29,6 +29,9 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
+import com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
@@ -53,24 +56,15 @@ public final class RFCRegistryEvents {
                     RFCBlocks.POTTED_CORNFLOWER, RFCBlocks.POTTED_LILY_OF_THE_VALLEY, RFCBlocks.POTTED_WITHER_ROSE,
                     RFCBlocks.GOLDEN_DANDELION, RFCBlocks.POTTED_GOLDEN_DANDELION);
         }
-        if (RFCItems.isBambooEnabled()) {
-            Collections.addAll(blocks, RFCBlocks.BAMBOO, RFCBlocks.BAMBOO_SAPLING, RFCBlocks.POTTED_BAMBOO);
-        }
-        if (RFCItems.isScaffoldingEnabled()) {
-            blocks.add(RFCBlocks.SCAFFOLDING);
-        }
-        if (RFCItems.isSweetBerryEnabled()) {
-            blocks.add(RFCBlocks.SWEET_BERRY_BUSH);
-        }
-        if (RFCItems.isMossEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isMossEnabled()) {
             blocks.add(RFCBlocks.MOSS_BLOCK);
             blocks.add(RFCBlocks.MOSS_CARPET);
         }
-        if (RFCItems.isGlowBerryEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isGlowBerryEnabled()) {
             blocks.add(RFCBlocks.CAVE_VINES);
             blocks.add(RFCBlocks.CAVE_VINES_PLANT);
         }
-        if (RFCItems.isAzaleaEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isAzaleaEnabled()) {
             blocks.add(RFCBlocks.AZALEA);
             blocks.add(RFCBlocks.FLOWERING_AZALEA);
             blocks.add(RFCBlocks.POTTED_AZALEA_BUSH);
@@ -78,27 +72,27 @@ public final class RFCRegistryEvents {
             blocks.add(RFCBlocks.AZALEA_LEAVES);
             blocks.add(RFCBlocks.FLOWERING_AZALEA_LEAVES);
         }
-        if (RFCItems.isDripleafEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isDripleafEnabled()) {
             blocks.add(RFCBlocks.SMALL_DRIPLEAF);
             blocks.add(RFCBlocks.BIG_DRIPLEAF_STEM);
             blocks.add(RFCBlocks.BIG_DRIPLEAF);
             blocks.add(RFCBlocks.BIG_DRIPLEAF_WATERLOGGED);
         }
-        if (RFCItems.isRootedDirtEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isRootedDirtEnabled()) {
             blocks.add(RFCBlocks.ROOTED_DIRT);
         }
-        if (RFCItems.isHangingRootsEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isHangingRootsEnabled()) {
             blocks.add(RFCBlocks.HANGING_ROOTS);
         }
-        if (RFCItems.isSporeBlossomEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isSporeBlossomEnabled()) {
             blocks.add(RFCBlocks.SPORE_BLOSSOM);
         }
-        if (RFCItems.isGlowLichenEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isGlowLichenEnabled()) {
             for (net.minecraft.block.Block block : RFCBlocks.GLOW_LICHEN_VARIANTS) {
                 blocks.add(block);
             }
         }
-        if (RFCItems.isAmethystEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isAmethystEnabled()) {
             blocks.add(RFCBlocks.AMETHYST_BLOCK);
             blocks.add(RFCBlocks.BUDDING_AMETHYST);
             blocks.add(RFCBlocks.SMALL_AMETHYST_BUD);
@@ -106,44 +100,42 @@ public final class RFCRegistryEvents {
             blocks.add(RFCBlocks.LARGE_AMETHYST_BUD);
             blocks.add(RFCBlocks.AMETHYST_CLUSTER);
             blocks.add(RFCBlocks.CALCITE);
-            blocks.add(RFCBlocks.SMOOTH_BASALT);
             blocks.add(RFCBlocks.TINTED_GLASS);
         }
-        if (RFCItems.isNetheriteEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isNetheriteEnabled()) {
             blocks.add(RFCBlocks.ANCIENT_DEBRIS);
             blocks.add(RFCBlocks.NETHERITE_BLOCK);
         }
-        if (RFCItems.isDripstoneEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isDripstoneEnabled()) {
             blocks.add(RFCBlocks.DRIPSTONE_BLOCK);
             blocks.add(RFCBlocks.POINTED_DRIPSTONE);
         }
-        if (RFCItems.isIronChainEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isIronChainEnabled()) {
             blocks.add(RFCBlocks.IRON_CHAIN);
         }
-        if (RFCItems.isLanternEnabled()) {
-            blocks.add(RFCBlocks.LANTERN);
-        }
-        if (RFCItems.isLightEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isLightEnabled()) {
             blocks.add(RFCBlocks.LIGHT);
         }
-        if (RFCItems.isCandleEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isCandleEnabled()) {
             Collections.addAll(blocks, RFCBlocks.CANDLES);
             Collections.addAll(blocks, RFCBlocks.CANDLE_CAKES);
         }
-        if (RFCItems.isPowderSnowEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isPowderSnowEnabled()) {
             blocks.add(RFCBlocks.POWDER_SNOW);
         }
-        blocks.add(RFCBlocks.LAVA_CAULDRON);
-        blocks.add(RFCBlocks.POWDER_SNOW_CAULDRON);
-        if (RFCItems.isDeepslateEnabled()) {
+        if (!LushCavesContentSupport.available()) {
+            blocks.add(RFCBlocks.LAVA_CAULDRON);
+            blocks.add(RFCBlocks.POWDER_SNOW_CAULDRON);
+        }
+        if (!LushCavesContentSupport.available() && RFCItems.isDeepslateEnabled()) {
             addDeepslateBlocks(blocks);
             RFCDeepslateOreCompat.prepare(event.getRegistry());
             blocks.addAll(RFCDeepslateOreCompat.blocks());
         }
-        if (RFCItems.isRawOreEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isRawOreEnabled()) {
             addRawOreBlocks(blocks, false);
         }
-        if (RFCItems.isCopperEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isCopperEnabled()) {
             blocks.add(RFCBlocks.COPPER_ORE);
             addRawOreBlocks(blocks, true);
             Collections.addAll(blocks, RFCBlocks.COPPER_BLOCKS);
@@ -163,38 +155,6 @@ public final class RFCRegistryEvents {
             if (RFCItems.isDeepslateEnabled()) {
                 blocks.add(RFCBlocks.DEEPSLATE_COPPER_ORE);
             }
-        }
-        if (RFCItems.isKelpEnabled()) {
-            blocks.add(RFCBlocks.KELP_YOUNG);
-            blocks.add(RFCBlocks.KELP);
-            blocks.add(RFCBlocks.KELP_PLANT);
-            blocks.add(RFCBlocks.DRIED_KELP_BLOCK);
-        }
-        if (RFCItems.isSeagrassEnabled()) {
-            blocks.add(RFCBlocks.SEAGRASS);
-            blocks.add(RFCBlocks.TALL_SEAGRASS);
-        }
-        if (RFCItems.isSeaPickleEnabled()) {
-            blocks.add(RFCBlocks.SEA_PICKLE);
-        }
-        if (RFCItems.isCoralEnabled()) {
-            Collections.addAll(blocks, RFCBlocks.CORAL_BLOCKS);
-            Collections.addAll(blocks, RFCBlocks.DEAD_CORAL_BLOCKS);
-            Collections.addAll(blocks, RFCBlocks.CORALS);
-            Collections.addAll(blocks, RFCBlocks.DEAD_CORALS);
-            Collections.addAll(blocks, RFCBlocks.CORAL_FANS);
-            Collections.addAll(blocks, RFCBlocks.DEAD_CORAL_FANS);
-            Collections.addAll(blocks, RFCBlocks.CORAL_WALL_FANS);
-            Collections.addAll(blocks, RFCBlocks.DEAD_CORAL_WALL_FANS);
-        }
-        if (RFCItems.isBlueIceEnabled()) {
-            blocks.add(RFCBlocks.BLUE_ICE);
-        }
-        if (RFCItems.isConduitEnabled()) {
-            blocks.add(RFCBlocks.CONDUIT);
-        }
-        if (RFCItems.isBubbleColumnEnabled()) {
-            blocks.add(RFCBlocks.BUBBLE_COLUMN);
         }
         if (RFCItems.isStrippedWoodEnabled()) {
             RFCCustomStrippedWoods.prepare(event.getRegistry());
@@ -224,21 +184,7 @@ public final class RFCRegistryEvents {
         if (RFCItems.isPumpkinEnabled()) {
             blocks.add(RFCBlocks.PUMPKIN);
         }
-        if (RFCItems.isPrismarineDecorEnabled()) {
-            Collections.addAll(blocks, RFCBlocks.PRISMARINE_STAIRS);
-            Collections.addAll(blocks, RFCBlocks.PRISMARINE_SLABS);
-            Collections.addAll(blocks, RFCBlocks.PRISMARINE_DOUBLE_SLABS);
-        }
-        if (RFCItems.isTurtleEnabled()) {
-            blocks.add(RFCBlocks.TURTLE_EGG);
-        }
-        if (RFCItems.isHoneyEnabled()) {
-            blocks.add(RFCBlocks.HONEY_BLOCK);
-            blocks.add(RFCBlocks.HONEYCOMB_BLOCK);
-            blocks.add(RFCBlocks.BEE_NEST);
-            blocks.add(RFCBlocks.BEEHIVE);
-        }
-        if (RFCItems.isCrimsonEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isCrimsonEnabled()) {
             blocks.add(RFCBlocks.CRIMSON_NYLIUM);
             blocks.add(RFCBlocks.CRIMSON_FUNGUS);
             blocks.add(RFCBlocks.CRIMSON_ROOTS);
@@ -247,7 +193,7 @@ public final class RFCRegistryEvents {
             blocks.add(RFCBlocks.WEEPING_VINES);
             blocks.add(RFCBlocks.WEEPING_VINES_PLANT);
         }
-        if (RFCItems.isWarpedEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isWarpedEnabled()) {
             blocks.add(RFCBlocks.WARPED_NYLIUM);
             blocks.add(RFCBlocks.WARPED_FUNGUS);
             blocks.add(RFCBlocks.WARPED_ROOTS);
@@ -257,7 +203,7 @@ public final class RFCRegistryEvents {
             blocks.add(RFCBlocks.TWISTING_VINES);
             blocks.add(RFCBlocks.TWISTING_VINES_PLANT);
         }
-        if (RFCItems.isCrimsonWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isCrimsonWoodEnabled()) {
             blocks.add(RFCBlocks.CRIMSON_STEM);
             blocks.add(RFCBlocks.STRIPPED_CRIMSON_STEM);
             blocks.add(RFCBlocks.CRIMSON_HYPHAE);
@@ -276,7 +222,7 @@ public final class RFCRegistryEvents {
             blocks.add(RFCBlocks.CRIMSON_SIGN);
             blocks.add(RFCBlocks.CRIMSON_WALL_SIGN);
         }
-        if (RFCItems.isWarpedWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isWarpedWoodEnabled()) {
             blocks.add(RFCBlocks.WARPED_STEM);
             blocks.add(RFCBlocks.STRIPPED_WARPED_STEM);
             blocks.add(RFCBlocks.WARPED_HYPHAE);
@@ -296,7 +242,8 @@ public final class RFCRegistryEvents {
             blocks.add(RFCBlocks.WARPED_SIGN);
             blocks.add(RFCBlocks.WARPED_WALL_SIGN);
         }
-        if (RFCItems.isCrimsonWoodEnabled() || RFCItems.isWarpedWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available()
+                && (RFCItems.isCrimsonWoodEnabled() || RFCItems.isWarpedWoodEnabled())) {
             blocks.add(RFCBlocks.SHROOMLIGHT);
         }
         for (RFCCustomRawOres.Entry entry : RFCCustomRawOres.entries()) {
@@ -304,36 +251,29 @@ public final class RFCRegistryEvents {
                 blocks.add(entry.block());
             }
         }
-        blocks.add(RFCBlocks.BARREL);
-        blocks.add(RFCBlocks.CAMPFIRE);
-        Collections.addAll(blocks, RFCBlocks.SOUL_SOIL, RFCBlocks.SOUL_FIRE,
-                RFCBlocks.SOUL_TORCH, RFCBlocks.SOUL_LANTERN, RFCBlocks.SOUL_CAMPFIRE);
-        blocks.add(RFCBlocks.SMOKER);
-        blocks.add(RFCBlocks.BLAST_FURNACE);
-        blocks.add(RFCBlocks.COMPOSTER);
-        blocks.add(RFCBlocks.STONECUTTER);
-        blocks.add(RFCBlocks.GRINDSTONE);
-        blocks.add(RFCBlocks.CARTOGRAPHY_TABLE);
-        blocks.add(RFCBlocks.LOOM);
-        blocks.add(RFCBlocks.LECTERN);
-        blocks.add(RFCBlocks.FLETCHING_TABLE);
-        blocks.add(RFCBlocks.SMITHING_TABLE);
-        blocks.add(RFCBlocks.BELL);
-        blocks.add(RFCBlocks.JIGSAW);
+        if (!NetherUpdateContentSupport.available()) {
+            Collections.addAll(blocks, RFCBlocks.SOUL_SOIL, RFCBlocks.SOUL_FIRE,
+                    RFCBlocks.SOUL_TORCH);
+        }
         blocks.addAll(RFCStoneDecor.blocks());
-        if (RFCItems.isBlackstoneEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isBlackstoneEnabled()) {
             Collections.addAll(blocks, RFCBlocks.BLACKSTONE, RFCBlocks.POLISHED_BLACKSTONE, RFCBlocks.POLISHED_BLACKSTONE_BRICKS, RFCBlocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, RFCBlocks.CHISELED_POLISHED_BLACKSTONE, RFCBlocks.GILDED_BLACKSTONE, RFCBlocks.BLACKSTONE_STAIRS, RFCBlocks.POLISHED_BLACKSTONE_STAIRS, RFCBlocks.POLISHED_BLACKSTONE_BRICK_STAIRS, RFCBlocks.BLACKSTONE_WALL, RFCBlocks.POLISHED_BLACKSTONE_WALL, RFCBlocks.POLISHED_BLACKSTONE_BRICK_WALL, RFCBlocks.POLISHED_BLACKSTONE_BUTTON, RFCBlocks.POLISHED_BLACKSTONE_PRESSURE_PLATE, RFCBlocks.BLACKSTONE_SLAB, RFCBlocks.POLISHED_BLACKSTONE_SLAB, RFCBlocks.POLISHED_BLACKSTONE_BRICK_SLAB, RFCBlocks.BLACKSTONE_DOUBLE_SLAB, RFCBlocks.POLISHED_BLACKSTONE_DOUBLE_SLAB, RFCBlocks.POLISHED_BLACKSTONE_BRICK_DOUBLE_SLAB);
         }
-        if (RFCItems.isQuartzBricksEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isQuartzBricksEnabled()) {
             blocks.add(RFCBlocks.QUARTZ_BRICKS);
         }
-        if (RFCItems.isCryingObsidianEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isCryingObsidianEnabled()) {
             blocks.add(RFCBlocks.CRYING_OBSIDIAN);
         }
-        Collections.addAll(blocks, RFCBlocks.CHISELED_NETHER_BRICKS, RFCBlocks.CRACKED_NETHER_BRICKS);
-        Collections.addAll(blocks, RFCBlocks.TARGET, RFCBlocks.LODESTONE, RFCBlocks.RESPAWN_ANCHOR);
-        Collections.addAll(blocks,RFCBlocks.BASALT,RFCBlocks.POLISHED_BASALT,RFCBlocks.NETHER_GOLD_ORE);
-        blocks.removeIf(block -> !RFCItems.shouldRegisterBlock(block));
+        if (!NetherUpdateContentSupport.available()) {
+            Collections.addAll(blocks, RFCBlocks.CHISELED_NETHER_BRICKS,
+                    RFCBlocks.CRACKED_NETHER_BRICKS);
+            Collections.addAll(blocks, RFCBlocks.TARGET, RFCBlocks.LODESTONE,
+                    RFCBlocks.RESPAWN_ANCHOR);
+            Collections.addAll(blocks, RFCBlocks.BASALT, RFCBlocks.POLISHED_BASALT,
+                    RFCBlocks.NETHER_GOLD_ORE, RFCBlocks.SMOOTH_BASALT);
+        }
+        blocks.removeIf(block -> !RFCItems.shouldCoreRegisterBlock(block));
         event.getRegistry().registerAll(blocks.toArray(new net.minecraft.block.Block[0]));
         WaterloggedBlockApi.prepareUniversalStateCarriers(event.getRegistry());
         CopperWeathering.rebuildEffectiveMappings();
@@ -437,7 +377,7 @@ public final class RFCRegistryEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void registerEntities(RegistryEvent.Register<EntityEntry> event) {
         List<EntityEntry> entities = new ArrayList<>();
-        if (RFCEntities.isLocalGlowSquidEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCEntities.isLocalGlowSquidEnabled()) {
             entities.add(entity(RFCEntities.GLOW_SQUID_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityGlowSquid.class,
                     "glow_squid", 0, 64, 1, 0x095B71, 0x85F1FF));
@@ -445,15 +385,7 @@ public final class RFCRegistryEvents {
                     com.canoestudio.retrofuturecore.common.entity.EntityGlowSquid.class,
                     net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
         }
-        if (RFCEntities.isLocalTurtleEnabled()) {
-            entities.add(entity(RFCEntities.TURTLE_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityTurtle.class,
-                    "turtle", 1, 80, 3, 0x3B6C55, 0xA6E8AD));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityTurtle.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalAxolotlEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCEntities.isLocalAxolotlEnabled()) {
             entities.add(entity(RFCEntities.AXOLOTL_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityAxolotl.class,
                     "axolotl", 5, 80, 3, 0xFBC1E3, 0xA62D74));
@@ -461,7 +393,7 @@ public final class RFCRegistryEvents {
                     com.canoestudio.retrofuturecore.common.entity.EntityAxolotl.class,
                     net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
         }
-        if (RFCEntities.isLocalGoatEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCEntities.isLocalGoatEnabled()) {
             entities.add(entity(RFCEntities.GOAT_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityGoat.class,
                     "goat", 6, 80, 3, 0xAFAFAD, 0x876C57));
@@ -469,137 +401,29 @@ public final class RFCRegistryEvents {
                     com.canoestudio.retrofuturecore.common.entity.EntityGoat.class,
                     net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
         }
-        if (RFCEntities.isLocalBeeEnabled()) {
-            entities.add(entity(RFCEntities.BEE_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityBee.class,
-                    "bee", 2, 64, 3, 0xE5D5A0, 0xA45E32));
-        }
         if (RFCEntities.isLocalPhantomEnabled()) {
             entities.add(entity(RFCEntities.PHANTOM_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityPhantom.class,
                     "phantom", 3, 80, 1, 0x43518A, 0x88FF00));
         }
-        if (RFCEntities.isLocalGlowItemFrameEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCEntities.isLocalGlowItemFrameEnabled()) {
             entities.add(entity(RFCEntities.GLOW_ITEM_FRAME_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityGlowItemFrame.class,
                     "glow_item_frame", 4, 64, 1));
         }
-        if (RFCEntities.isLocalCodEnabled()) {
-            entities.add(entity(RFCEntities.COD_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityCod.class,
-                    "cod", 7, 64, 3, 0xC1A76A, 0xE5D5EB));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityCod.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
-        }
-        if (RFCEntities.isLocalSalmonEnabled()) {
-            entities.add(entity(RFCEntities.SALMON_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntitySalmon.class,
-                    "salmon", 8, 64, 3, 0xA02E30, 0x0E1215));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntitySalmon.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
-        }
-        if (RFCEntities.isLocalPufferfishEnabled()) {
-            entities.add(entity(RFCEntities.PUFFERFISH_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityPufferfish.class,
-                    "pufferfish", 9, 64, 3, 0xF6A25A, 0x37C9D2));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityPufferfish.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
-        }
-        if (RFCEntities.isLocalTropicalFishEnabled()) {
-            entities.add(entity(RFCEntities.TROPICAL_FISH_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityTropicalFish.class,
-                    "tropical_fish", 10, 64, 3, 0xEF6915, 0xFFF9EF));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityTropicalFish.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
-        }
-        if (RFCEntities.isLocalDolphinEnabled()) {
-            entities.add(entity(RFCEntities.DOLPHIN_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityDolphin.class,
-                    "dolphin", 11, 80, 3, 0x223B4D, 0xF9F9F9));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityDolphin.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
-        }
-        if (RFCEntities.isLocalDrownedEnabled()) {
-            entities.add(entity(RFCEntities.DROWNED_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityDrowned.class,
-                    "drowned", 12, 80, 3, 0x8FF1D7, 0x799C65));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityDrowned.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.IN_WATER);
-        }
-        if (RFCEntities.isLocalCatEnabled()) {
-            entities.add(entity(RFCEntities.CAT_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityCat.class,
-                    "cat", 14, 80, 3, 0x3B3834, 0xD6C6A8));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityCat.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalFoxEnabled()) {
-            entities.add(entity(RFCEntities.FOX_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityFox.class,
-                    "fox", 15, 80, 3, 0xC86732, 0xE7E4DD));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityFox.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalPandaEnabled()) {
-            entities.add(entity(RFCEntities.PANDA_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityPanda.class,
-                    "panda", 16, 80, 3, 0xD9D9D9, 0x302B2B));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityPanda.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalPillagerEnabled()) {
-            entities.add(entity(RFCEntities.PILLAGER_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityPillager.class,
-                    "pillager", 18, 80, 3, 0x532E2E, 0x6D7F82));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityPillager.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalRavagerEnabled()) {
-            entities.add(entity(RFCEntities.RAVAGER_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityRavager.class,
-                    "ravager", 19, 80, 3, 0x756B5B, 0x463B2E));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityRavager.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalWanderingTraderEnabled()) {
-            entities.add(entity(RFCEntities.WANDERING_TRADER_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader.class,
-                    "wandering_trader", 20, 80, 3, 0x456296, 0xAB8D50));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalTraderLlamaEnabled()) {
-            entities.add(entity(RFCEntities.TRADER_LLAMA_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityTraderLlama.class,
-                    "trader_llama", 21, 80, 3, 0xEAA430, 0x456296));
-            net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
-                    com.canoestudio.retrofuturecore.common.entity.EntityTraderLlama.class,
-                    net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
-        }
-        if (RFCEntities.isLocalPiglinEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCEntities.isLocalPiglinEnabled()) {
             entities.add(entity(RFCEntities.PIGLIN_ID, com.canoestudio.retrofuturecore.common.entity.EntityPiglin.class,
                     "piglin", 25, 80, 3, 0x995F40, 0xF9F3A4));
             net.minecraft.entity.EntitySpawnPlacementRegistry.setPlacementType(
                     com.canoestudio.retrofuturecore.common.entity.EntityPiglin.class,
                     net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
         }
-        if (RFCEntities.isLocalPiglinBruteEnabled()) {
+        if (!NetherUpdateContentSupport.available()
+                && RFCEntities.isLocalPiglinBruteEnabled()) {
             entities.add(entity(RFCEntities.PIGLIN_BRUTE_ID, com.canoestudio.retrofuturecore.common.entity.EntityPiglinBrute.class,
                     "piglin_brute", 26, 80, 3, 0x592A10, 0xF9F3A4));
         }
-        if (RFCEntities.isLocalStriderEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCEntities.isLocalStriderEnabled()) {
             entities.add(entity(RFCEntities.STRIDER_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityStrider.class,
                     "strider", 24, 100, 3, 0x9C3436, 0x4D494D));
@@ -607,7 +431,7 @@ public final class RFCRegistryEvents {
                     com.canoestudio.retrofuturecore.common.entity.EntityStrider.class,
                     com.canoestudio.retrofuturecore.common.world.nether.NetherSpawns.lavaPlacement());
         }
-        if (RFCEntities.isLocalHoglinEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCEntities.isLocalHoglinEnabled()) {
             entities.add(entity(RFCEntities.HOGLIN_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityHoglin.class,
                     "hoglin", 22, 80, 3, 0xC66E55, 0x5F6464));
@@ -615,7 +439,7 @@ public final class RFCRegistryEvents {
                     com.canoestudio.retrofuturecore.common.entity.EntityHoglin.class,
                     net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
         }
-        if (RFCEntities.isLocalZoglinEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCEntities.isLocalZoglinEnabled()) {
             entities.add(entity(RFCEntities.ZOGLIN_ID,
                     com.canoestudio.retrofuturecore.common.entity.EntityZoglin.class,
                     "zoglin", 23, 80, 3, 0xC66E55, 0xE6E6E6));
@@ -623,19 +447,7 @@ public final class RFCRegistryEvents {
                     com.canoestudio.retrofuturecore.common.entity.EntityZoglin.class,
                     net.minecraft.entity.EntityLiving.SpawnPlacementType.ON_GROUND);
         }
-        if (RFCEntities.isLocalTridentProjectileEnabled()) {
-            entities.add(entity(RFCEntities.TRIDENT_ID,
-                    com.canoestudio.retrofuturecore.common.entity.EntityTrident.class,
-                    "trident", 13, 64, 10));
-        }
-        if (RFCItems.isLocalCrossbowEnabled()) {
-            entities.add(EntityEntryBuilder.<com.canoestudio.retrofuturecore.common.entity.EntityCrossbowArrow>create()
-                    .entity(com.canoestudio.retrofuturecore.common.entity.EntityCrossbowArrow.class)
-                    .id(RFCEntities.CROSSBOW_ARROW_ID, 17)
-                    .name(RetrofutureCore.MODID + ".crossbow_arrow")
-                    .tracker(64, 20, false)
-                    .build());
-        }
+        entities.removeIf(entry -> !RFCThemeAvailability.coreOwned(entry.getRegistryName()));
         event.getRegistry().registerAll(entities.toArray(new EntityEntry[0]));
     }
 
@@ -699,7 +511,6 @@ public final class RFCRegistryEvents {
     }
 
     private static void registerFlammability() {
-        setFireInfoIfRegistered(RFCBlocks.SWEET_BERRY_BUSH, 60, 100);
         setFireInfoIfRegistered(RFCBlocks.CAVE_VINES, 15, 60);
         setFireInfoIfRegistered(RFCBlocks.CAVE_VINES_PLANT, 15, 60);
         setFireInfoIfRegistered(RFCBlocks.AZALEA, 30, 60);
@@ -742,55 +553,15 @@ public final class RFCRegistryEvents {
 
     @SubscribeEvent
     public static void registerBiomes(RegistryEvent.Register<Biome> event) {
-        event.getRegistry().register(RFCBiomes.BAMBOO_JUNGLE);
-        event.getRegistry().registerAll(RFCBiomes.MOUNTAIN_BIOMES);
-        event.getRegistry().registerAll(RFCBiomes.OCEAN_BIOMES);
-        BiomeDictionary.addTypes(RFCBiomes.BAMBOO_JUNGLE, BiomeDictionary.Type.JUNGLE,
-                BiomeDictionary.Type.FOREST, BiomeDictionary.Type.HOT,
-                BiomeDictionary.Type.WET);
-        BiomeDictionary.addTypes(RFCBiomes.MEADOW, BiomeDictionary.Type.MOUNTAIN,
-                BiomeDictionary.Type.PLAINS, BiomeDictionary.Type.LUSH);
-        BiomeDictionary.addTypes(RFCBiomes.GROVE, BiomeDictionary.Type.MOUNTAIN,
-                BiomeDictionary.Type.FOREST, BiomeDictionary.Type.CONIFEROUS,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.SNOWY);
-        BiomeDictionary.addTypes(RFCBiomes.SNOWY_SLOPES, BiomeDictionary.Type.MOUNTAIN,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.SNOWY, BiomeDictionary.Type.SPARSE);
-        BiomeDictionary.addTypes(RFCBiomes.JAGGED_PEAKS, BiomeDictionary.Type.MOUNTAIN,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.SNOWY, BiomeDictionary.Type.SPARSE);
-        BiomeDictionary.addTypes(RFCBiomes.FROZEN_PEAKS, BiomeDictionary.Type.MOUNTAIN,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.SNOWY, BiomeDictionary.Type.SPARSE);
-        BiomeDictionary.addTypes(RFCBiomes.STONY_PEAKS, BiomeDictionary.Type.MOUNTAIN,
-                BiomeDictionary.Type.HOT, BiomeDictionary.Type.DRY, BiomeDictionary.Type.SPARSE);
-        BiomeDictionary.addTypes(RFCBiomes.WARM_OCEAN, BiomeDictionary.Type.OCEAN,
-                BiomeDictionary.Type.HOT, BiomeDictionary.Type.WET);
-        BiomeDictionary.addTypes(RFCBiomes.LUKEWARM_OCEAN, BiomeDictionary.Type.OCEAN,
-                BiomeDictionary.Type.WET);
-        BiomeDictionary.addTypes(RFCBiomes.COLD_OCEAN, BiomeDictionary.Type.OCEAN,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.WET);
-        BiomeDictionary.addTypes(RFCBiomes.FROZEN_OCEAN, BiomeDictionary.Type.OCEAN,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.SNOWY, BiomeDictionary.Type.WET);
-        BiomeDictionary.addTypes(RFCBiomes.DEEP_LUKEWARM_OCEAN, BiomeDictionary.Type.OCEAN,
-                BiomeDictionary.Type.WET);
-        BiomeDictionary.addTypes(RFCBiomes.DEEP_COLD_OCEAN, BiomeDictionary.Type.OCEAN,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.WET);
-        BiomeDictionary.addTypes(RFCBiomes.DEEP_FROZEN_OCEAN, BiomeDictionary.Type.OCEAN,
-                BiomeDictionary.Type.COLD, BiomeDictionary.Type.SNOWY, BiomeDictionary.Type.WET);
-        if (RFCItems.isCrimsonEnabled()) {
-            event.getRegistry().register(RFCBiomes.CRIMSON_FOREST);
-            BiomeDictionary.addTypes(RFCBiomes.CRIMSON_FOREST, BiomeDictionary.Type.NETHER,
-                    BiomeDictionary.Type.HOT, BiomeDictionary.Type.DRY, BiomeDictionary.Type.SPOOKY);
-        }
-        if (RFCItems.isWarpedEnabled()) {
-            event.getRegistry().register(RFCBiomes.WARPED_FOREST);
-            BiomeDictionary.addTypes(RFCBiomes.WARPED_FOREST, BiomeDictionary.Type.NETHER,
-                    BiomeDictionary.Type.HOT, BiomeDictionary.Type.DRY, BiomeDictionary.Type.SPOOKY);
-        }
+        // Migrated themes register their own biomes from their module subscribers.
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void registerItems(RegistryEvent.Register<net.minecraft.item.Item> event) {
-        RFCRawOreOreDictionaryCompat.register();
-        RFCDeepslateOreCompat.registerItems();
+        if (LushCavesContentSupport.available()) {
+            RFCRawOreOreDictionaryCompat.register();
+            RFCDeepslateOreCompat.registerItems();
+        }
         List<net.minecraft.item.Item> items = new ArrayList<>();
         if (RFCItems.isFlowersEnabled()) {
             Collections.addAll(items, RFCItems.CORNFLOWER, RFCItems.LILY_OF_THE_VALLEY, RFCItems.WITHER_ROSE,
@@ -799,73 +570,44 @@ public final class RFCRegistryEvents {
         Collections.addAll(items, RFCItems.WHITE_DYE, RFCItems.BLACK_DYE,
                 RFCItems.BLUE_DYE, RFCItems.BROWN_DYE);
         items.add(RFCItems.SUSPICIOUS_STEW);
-        items.add(RFCItems.WARPED_FUNGUS_ON_A_STICK);
+        if (!NetherUpdateContentSupport.available()) {
+            items.add(RFCItems.WARPED_FUNGUS_ON_A_STICK);
+        }
         items.add(RFCItems.LEATHER_HORSE_ARMOR);
-        if (RFCItems.isBambooEnabled()) {
-            items.add(RFCItems.BAMBOO);
-        }
-        if (RFCItems.isScaffoldingEnabled()) {
-            items.add(RFCItems.SCAFFOLDING);
-        }
-        if (RFCItems.isSweetBerryEnabled()) {
-            items.add(RFCItems.SWEET_BERRIES);
-        }
-        if (RFCItems.isMossEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isMossEnabled()) {
             items.add(RFCItems.MOSS_BLOCK);
             items.add(RFCItems.MOSS_CARPET);
         }
-        if (RFCItems.isGlowBerryEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isGlowBerryEnabled()) {
             items.add(RFCItems.GLOW_BERRIES);
         }
-        if (RFCItems.isAzaleaEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isAzaleaEnabled()) {
             items.add(RFCItems.AZALEA);
             items.add(RFCItems.FLOWERING_AZALEA);
             items.add(RFCItems.AZALEA_LEAVES);
             items.add(RFCItems.FLOWERING_AZALEA_LEAVES);
         }
-        if (RFCItems.isDripleafEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isDripleafEnabled()) {
             items.add(RFCItems.SMALL_DRIPLEAF);
             items.add(RFCItems.BIG_DRIPLEAF);
         }
-        if (RFCItems.isRootedDirtEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isRootedDirtEnabled()) {
             items.add(RFCItems.ROOTED_DIRT);
         }
-        if (RFCItems.isHangingRootsEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isHangingRootsEnabled()) {
             items.add(RFCItems.HANGING_ROOTS);
         }
-        if (RFCItems.isSporeBlossomEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isSporeBlossomEnabled()) {
             items.add(RFCItems.SPORE_BLOSSOM);
         }
-        if (RFCItems.isGlowLichenEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isGlowLichenEnabled()) {
             items.add(RFCItems.GLOW_LICHEN);
         }
-        if (RFCEntities.isGlowSquidEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCEntities.isGlowSquidEnabled()) {
             items.add(RFCItems.GLOW_INK_SAC);
         }
-        if (RFCItems.isGlowItemFrameEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isGlowItemFrameEnabled()) {
             items.add(RFCItems.GLOW_ITEM_FRAME);
-        }
-        if (RFCItems.isKelpEnabled()) {
-            items.add(RFCItems.KELP);
-            items.add(RFCItems.DRIED_KELP);
-            items.add(RFCItems.DRIED_KELP_BLOCK);
-        }
-        if (RFCItems.isSeagrassEnabled()) {
-            items.add(RFCItems.SEAGRASS);
-        }
-        if (RFCItems.isSeaPickleEnabled()) {
-            items.add(RFCItems.SEA_PICKLE);
-        }
-        if (RFCItems.isCoralEnabled()) {
-            Collections.addAll(items, RFCItems.CORAL_BLOCK_ITEMS);
-            Collections.addAll(items, RFCItems.DEAD_CORAL_BLOCK_ITEMS);
-            Collections.addAll(items, RFCItems.CORAL_ITEMS);
-            Collections.addAll(items, RFCItems.DEAD_CORAL_ITEMS);
-            Collections.addAll(items, RFCItems.CORAL_FAN_ITEMS);
-            Collections.addAll(items, RFCItems.DEAD_CORAL_FAN_ITEMS);
-        }
-        if (RFCItems.isBlueIceEnabled()) {
-            items.add(RFCItems.BLUE_ICE);
         }
         if (RFCItems.isStrippedWoodEnabled()) {
             Collections.addAll(items, RFCItems.WOOD_ITEMS);
@@ -892,33 +634,10 @@ public final class RFCRegistryEvents {
         if (RFCItems.isPumpkinEnabled()) {
             items.add(RFCItems.PUMPKIN);
         }
-        if (RFCItems.isPrismarineDecorEnabled()) {
-            Collections.addAll(items, RFCItems.PRISMARINE_STAIR_ITEMS);
-            Collections.addAll(items, RFCItems.PRISMARINE_SLAB_ITEMS);
-        }
-        if (RFCItems.isConduitEnabled()) {
-            items.add(RFCItems.NAUTILUS_SHELL);
-            items.add(RFCItems.HEART_OF_THE_SEA);
-            items.add(RFCItems.CONDUIT);
-        }
-        if (RFCItems.isTridentEnabled()) {
-            items.add(RFCItems.TRIDENT);
-        }
-        if (RFCItems.isLocalCrossbowEnabled()) {
-            items.add(RFCItems.CROSSBOW);
-        }
-        if (RFCItems.isFishEnabled()) {
-            Collections.addAll(items, RFCItems.FISH_BUCKETS);
-        }
-        if (RFCItems.isTurtleEnabled()) {
-            items.add(RFCItems.TURTLE_EGG);
-            items.add(RFCItems.TURTLE_SCUTE);
-            items.add(RFCItems.TURTLE_HELMET);
-        }
-        if (RFCItems.isAxolotlEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isAxolotlEnabled()) {
             items.add(RFCItems.AXOLOTL_BUCKET);
         }
-        if (RFCItems.isGoatEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isGoatEnabled()) {
             items.add(RFCItems.GOAT_HORN);
         }
         if (RFCItems.isPhantomEnabled()) {
@@ -927,7 +646,7 @@ public final class RFCRegistryEvents {
         if (RFCItems.isOthersideEnabled()) {
             items.add(RFCItems.MUSIC_DISC_OTHERSIDE);
         }
-        if (RFCItems.isAmethystEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isAmethystEnabled()) {
             items.add(RFCItems.AMETHYST_BLOCK);
             items.add(RFCItems.BUDDING_AMETHYST);
             items.add(RFCItems.SMALL_AMETHYST_BUD);
@@ -935,41 +654,37 @@ public final class RFCRegistryEvents {
             items.add(RFCItems.LARGE_AMETHYST_BUD);
             items.add(RFCItems.AMETHYST_CLUSTER);
             items.add(RFCItems.CALCITE);
-            items.add(RFCItems.SMOOTH_BASALT);
             items.add(RFCItems.TINTED_GLASS);
             items.add(RFCItems.AMETHYST_SHARD);
         }
-        if (RFCItems.isNetheriteEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isNetheriteEnabled()) {
             Collections.addAll(items, RFCItems.NETHERITE_ITEMS);
         }
-        if (RFCItems.isDripstoneEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isDripstoneEnabled()) {
             items.add(RFCItems.DRIPSTONE_BLOCK);
             items.add(RFCItems.POINTED_DRIPSTONE);
         }
-        if (RFCItems.isIronChainEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isIronChainEnabled()) {
             items.add(RFCItems.IRON_CHAIN);
         }
-        if (RFCItems.isLanternEnabled()) {
-            items.add(RFCItems.LANTERN);
-        }
-        if (RFCItems.isLightEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isLightEnabled()) {
             items.add(RFCItems.LIGHT);
         }
-        if (RFCItems.isCandleEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isCandleEnabled()) {
             Collections.addAll(items, RFCItems.CANDLE_ITEMS);
         }
-        if (RFCItems.isPowderSnowEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isPowderSnowEnabled()) {
             items.add(RFCItems.POWDER_SNOW);
             items.add(RFCItems.POWDER_SNOW_BUCKET);
         }
-        if (RFCItems.isDeepslateEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isDeepslateEnabled()) {
             addDeepslateItems(items);
             items.addAll(RFCDeepslateOreCompat.items());
         }
-        if (RFCItems.isRawOreEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isRawOreEnabled()) {
             addRawOreItems(items, false);
         }
-        if (RFCItems.isCopperEnabled()) {
+        if (!LushCavesContentSupport.available() && RFCItems.isCopperEnabled()) {
             items.add(RFCItems.COPPER_ORE);
             addRawOreItems(items, true);
             items.add(RFCItems.COPPER_INGOT);
@@ -988,28 +703,20 @@ public final class RFCRegistryEvents {
                 items.add(RFCItems.DEEPSLATE_COPPER_ORE);
             }
         }
-        if (RFCItems.isHoneyEnabled()) {
-            items.add(RFCItems.HONEY_BOTTLE);
-            items.add(RFCItems.HONEYCOMB);
-            items.add(RFCItems.HONEY_BLOCK);
-            items.add(RFCItems.HONEYCOMB_BLOCK);
-            items.add(RFCItems.BEE_NEST);
-            items.add(RFCItems.BEEHIVE);
-        }
-        if (RFCItems.isCrimsonEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isCrimsonEnabled()) {
             items.add(RFCItems.CRIMSON_NYLIUM);
             items.add(RFCItems.CRIMSON_FUNGUS);
             items.add(RFCItems.CRIMSON_ROOTS);
             items.add(RFCItems.WEEPING_VINES);
         }
-        if (RFCItems.isWarpedEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isWarpedEnabled()) {
             items.add(RFCItems.WARPED_NYLIUM);
             items.add(RFCItems.WARPED_FUNGUS);
             items.add(RFCItems.WARPED_ROOTS);
             items.add(RFCItems.NETHER_SPROUTS);
             items.add(RFCItems.TWISTING_VINES);
         }
-        if (RFCItems.isCrimsonWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isCrimsonWoodEnabled()) {
             items.add(RFCItems.CRIMSON_STEM);
             items.add(RFCItems.STRIPPED_CRIMSON_STEM);
             items.add(RFCItems.CRIMSON_HYPHAE);
@@ -1025,7 +732,7 @@ public final class RFCRegistryEvents {
             items.add(RFCItems.CRIMSON_PRESSURE_PLATE);
             items.add(RFCItems.CRIMSON_SIGN);
         }
-        if (RFCItems.isWarpedWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isWarpedWoodEnabled()) {
             items.add(RFCItems.WARPED_STEM);
             items.add(RFCItems.STRIPPED_WARPED_STEM);
             items.add(RFCItems.WARPED_HYPHAE);
@@ -1042,7 +749,8 @@ public final class RFCRegistryEvents {
             items.add(RFCItems.WARPED_PRESSURE_PLATE);
             items.add(RFCItems.WARPED_SIGN);
         }
-        if (RFCItems.isCrimsonWoodEnabled() || RFCItems.isWarpedWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available()
+                && (RFCItems.isCrimsonWoodEnabled() || RFCItems.isWarpedWoodEnabled())) {
             items.add(RFCItems.SHROOMLIGHT);
         }
         for (RFCCustomRawOres.Entry entry : RFCCustomRawOres.entries()) {
@@ -1051,73 +759,57 @@ public final class RFCRegistryEvents {
                 items.add(entry.blockItem());
             }
         }
-        items.add(RFCItems.BARREL);
-        items.add(RFCItems.CAMPFIRE);
-        Collections.addAll(items, RFCItems.SOUL_SOIL, RFCItems.SOUL_TORCH,
-                RFCItems.SOUL_LANTERN, RFCItems.SOUL_CAMPFIRE);
-        items.add(RFCItems.SMOKER);
-        items.add(RFCItems.BLAST_FURNACE);
-        items.add(RFCItems.COMPOSTER);
-        items.add(RFCItems.STONECUTTER);
-        items.add(RFCItems.GRINDSTONE);
-        items.add(RFCItems.CARTOGRAPHY_TABLE);
-        items.add(RFCItems.LOOM);
-        items.add(RFCItems.LECTERN);
-        items.add(RFCItems.FLETCHING_TABLE);
-        items.add(RFCItems.SMITHING_TABLE);
-        items.add(RFCItems.BELL);
-        items.add(RFCItems.JIGSAW);
+        if (!NetherUpdateContentSupport.available()) {
+            Collections.addAll(items, RFCItems.SOUL_SOIL, RFCItems.SOUL_TORCH);
+        }
         items.add(RFCItems.FLOWER_BANNER_PATTERN);
         items.add(RFCItems.CREEPER_BANNER_PATTERN);
         items.add(RFCItems.SKULL_BANNER_PATTERN);
         items.add(RFCItems.MOJANG_BANNER_PATTERN);
         items.add(RFCItems.GLOBE_BANNER_PATTERN);
-        items.add(RFCItems.PIGLIN_BANNER_PATTERN);
+        if (!NetherUpdateContentSupport.available()) {
+            items.add(RFCItems.PIGLIN_BANNER_PATTERN);
+        }
         items.add(RFCItems.FIELD_MASONED_BANNER_PATTERN);
         items.add(RFCItems.BORDURE_INDENTED_BANNER_PATTERN);
         java.util.Collections.addAll(items, RFCItems.STONE_DECOR_ITEMS);
-        if (RFCItems.isBlackstoneEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isBlackstoneEnabled()) {
             Collections.addAll(items, RFCItems.BLACKSTONE, RFCItems.POLISHED_BLACKSTONE, RFCItems.POLISHED_BLACKSTONE_BRICKS, RFCItems.CRACKED_POLISHED_BLACKSTONE_BRICKS, RFCItems.CHISELED_POLISHED_BLACKSTONE, RFCItems.GILDED_BLACKSTONE, RFCItems.BLACKSTONE_STAIRS, RFCItems.POLISHED_BLACKSTONE_STAIRS, RFCItems.POLISHED_BLACKSTONE_BRICK_STAIRS, RFCItems.BLACKSTONE_WALL, RFCItems.POLISHED_BLACKSTONE_WALL, RFCItems.POLISHED_BLACKSTONE_BRICK_WALL, RFCItems.POLISHED_BLACKSTONE_BUTTON, RFCItems.POLISHED_BLACKSTONE_PRESSURE_PLATE, RFCItems.BLACKSTONE_SLAB, RFCItems.POLISHED_BLACKSTONE_SLAB, RFCItems.POLISHED_BLACKSTONE_BRICK_SLAB);
         }
-        if (RFCItems.isQuartzBricksEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isQuartzBricksEnabled()) {
             items.add(RFCItems.QUARTZ_BRICKS);
         }
-        if (RFCItems.isCryingObsidianEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isCryingObsidianEnabled()) {
             items.add(RFCItems.CRYING_OBSIDIAN);
         }
-        Collections.addAll(items,RFCItems.BASALT,RFCItems.POLISHED_BASALT,RFCItems.NETHER_GOLD_ORE);
-        Collections.addAll(items, RFCItems.CHISELED_NETHER_BRICKS, RFCItems.CRACKED_NETHER_BRICKS,
-                RFCItems.MUSIC_DISC_PIGSTEP);
-        Collections.addAll(items, RFCItems.TARGET, RFCItems.LODESTONE, RFCItems.RESPAWN_ANCHOR);
-        items.removeIf(item -> !RFCItems.shouldRegisterItem(item));
+        if (!NetherUpdateContentSupport.available()) {
+            Collections.addAll(items, RFCItems.BASALT, RFCItems.POLISHED_BASALT,
+                    RFCItems.NETHER_GOLD_ORE, RFCItems.SMOOTH_BASALT);
+            Collections.addAll(items, RFCItems.CHISELED_NETHER_BRICKS,
+                    RFCItems.CRACKED_NETHER_BRICKS, RFCItems.MUSIC_DISC_PIGSTEP);
+            Collections.addAll(items, RFCItems.TARGET, RFCItems.LODESTONE,
+                    RFCItems.RESPAWN_ANCHOR);
+        }
+        items.removeIf(item -> !RFCItems.shouldCoreRegisterItem(item));
         event.getRegistry().registerAll(items.toArray(new net.minecraft.item.Item[0]));
         RFCDeepslateOreCompat.registerOreDictionary();
-        registerOre("stoneBasalt",RFCItems.BASALT);
-        registerOre("stoneBasalt",RFCItems.POLISHED_BASALT);
-        registerOre("oreGold",RFCItems.NETHER_GOLD_ORE);
-        registerOre("oreNetherGold",RFCItems.NETHER_GOLD_ORE);
-        registerOre("oreNetherrackGold",RFCItems.NETHER_GOLD_ORE);
-        if (RFCItems.isNetheriteEnabled()) {
+        if (!NetherUpdateContentSupport.available()) {
+            registerOre("stoneBasalt", RFCItems.BASALT);
+            registerOre("stoneBasalt", RFCItems.POLISHED_BASALT);
+            registerOre("oreGold", RFCItems.NETHER_GOLD_ORE);
+            registerOre("oreNetherGold", RFCItems.NETHER_GOLD_ORE);
+            registerOre("oreNetherrackGold", RFCItems.NETHER_GOLD_ORE);
+        }
+        if (!NetherUpdateContentSupport.available() && RFCItems.isNetheriteEnabled()) {
             registerOre("ingotNetherite", RFCItems.NETHERITE_INGOT);
             registerOre("scrapNetherite", RFCItems.NETHERITE_SCRAP);
             registerOre("ingotAncientDebris", RFCItems.NETHERITE_SCRAP);
             registerOre("oreAncientDebris", RFCItems.ANCIENT_DEBRIS);
         }
-        if (RFCItems.isBambooEnabled()) {
-            registerOre("cropBamboo", RFCItems.BAMBOO);
-        }
         registerOre("dyeWhite", RFCItems.WHITE_DYE);
         registerOre("dyeBlack", RFCItems.BLACK_DYE);
         registerOre("dyeBlue", RFCItems.BLUE_DYE);
         registerOre("dyeBrown", RFCItems.BROWN_DYE);
-        if (RFCItems.isSweetBerryEnabled()) {
-            registerOre("seedSweetBerry", RFCItems.SWEET_BERRIES);
-            registerOre("cropSweetBerry", RFCItems.SWEET_BERRIES);
-            registerOre("cropBerrySweet", RFCItems.SWEET_BERRIES);
-            registerOre("processedFruit", RFCItems.SWEET_BERRIES);
-            registerOre("listAllfruit", RFCItems.SWEET_BERRIES);
-            registerOre("listAllberry", RFCItems.SWEET_BERRIES);
-        }
         if (RFCItems.isGlowBerryEnabled()) {
             registerOre("cropGlowBerry", RFCItems.GLOW_BERRIES);
             registerOre("cropGlowberry", RFCItems.GLOW_BERRIES);
@@ -1129,20 +821,6 @@ public final class RFCRegistryEvents {
         }
         if (RFCItems.isSporeBlossomEnabled()) {
             registerOre("listAllflower", RFCItems.SPORE_BLOSSOM);
-        }
-        if (RFCItems.isKelpEnabled()) {
-            registerOre("cropKelp", RFCItems.KELP);
-            registerOre("cropSeaweed", RFCItems.KELP);
-            registerOre("listAllveggie", RFCItems.KELP);
-            registerOre("foodKelp", RFCItems.DRIED_KELP);
-            registerOre("foodSeaweed", RFCItems.DRIED_KELP);
-            registerOre("listAllveggie", RFCItems.DRIED_KELP);
-        }
-        if (RFCItems.isSeagrassEnabled()) {
-            registerOre("cropSeaweed", RFCItems.SEAGRASS);
-        }
-        if (RFCItems.isBlueIceEnabled()) {
-            registerOre("blockBlueIce", RFCItems.BLUE_ICE);
         }
         if (RFCItems.isStrippedWoodEnabled()) {
             for (net.minecraft.item.Item item : RFCItems.WOOD_ITEMS) {
@@ -1167,10 +845,10 @@ public final class RFCRegistryEvents {
         if (RFCItems.isHoneyEnabled()) {
             registerOre("wax", RFCItems.HONEYCOMB);
         }
-        if (RFCItems.isCrimsonWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isCrimsonWoodEnabled()) {
             registerNetherWoodOreDictionary(true);
         }
-        if (RFCItems.isWarpedWoodEnabled()) {
+        if (!NetherUpdateContentSupport.available() && RFCItems.isWarpedWoodEnabled()) {
             registerNetherWoodOreDictionary(false);
         }
         registerModernOreDictionary();
@@ -1366,16 +1044,6 @@ public final class RFCRegistryEvents {
                                 "netherite_ingot_from_netherite_block"));
             }
         }
-        ItemStack bamboo = RFCItems.effectiveStack(RFCItems.BAMBOO);
-        if (!bamboo.isEmpty() && RFCItems.isItemRegistered(RFCItems.SCAFFOLDING)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.SCAFFOLDING, 6),
-                    "BSB", "B B", "B B", 'B', bamboo, 'S', Items.STRING)
-                    .setRegistryName(RetrofutureCore.MODID, "scaffolding"));
-        }
-        if (!bamboo.isEmpty()) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(Items.STICK), "B", "B", 'B', bamboo)
-                    .setRegistryName(RetrofutureCore.MODID, "stick_from_bamboo"));
-        }
         if (RFCItems.isMossEnabled()) {
             ResourceLocation mossGroup = new ResourceLocation(RetrofutureCore.MODID, "moss");
             ItemStack moss = RFCItems.effectiveStack(RFCItems.MOSS_BLOCK);
@@ -1428,30 +1096,8 @@ public final class RFCRegistryEvents {
                     "N", "I", "N", 'N', Items.IRON_NUGGET, 'I', Items.IRON_INGOT)
                     .setRegistryName(RetrofutureCore.MODID, "iron_chain"));
         }
-        if (RFCItems.isItemRegistered(RFCItems.LANTERN)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.LANTERN),
-                    "NNN", "NTN", "NNN", 'N', "nuggetIron", 'T', net.minecraft.init.Blocks.TORCH)
-                    .setRegistryName(RetrofutureCore.MODID, "lantern"));
-        }
         if (RFCItems.isCandleEnabled()) {
             addCandleRecipes(recipes);
-        }
-        if (RFCItems.isItemRegistered(RFCItems.BARREL)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.BARREL),
-                    "PSP", "P P", "PSP", 'P', "plankWood", 'S', "slabWood")
-                    .setRegistryName(RetrofutureCore.MODID, "barrel"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.COMPOSTER)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.COMPOSTER),
-                    "S S", "S S", "SSS", 'S', "slabWood")
-                    .setRegistryName(RetrofutureCore.MODID, "composter"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.CAMPFIRE)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.CAMPFIRE),
-                    " S ", "SCS", "LLL", 'S', "stickWood", 'L', "logWood",
-                    'C', Ingredient.fromStacks(new ItemStack(Items.COAL, 1, 0),
-                    new ItemStack(Items.COAL, 1, 1)))
-                    .setRegistryName(RetrofutureCore.MODID, "campfire"));
         }
         List<ItemStack> soulBases = new ArrayList<>();
         soulBases.add(new ItemStack(Blocks.SOUL_SAND));
@@ -1465,65 +1111,6 @@ public final class RFCRegistryEvents {
                     .setRegistryName(RetrofutureCore.MODID, "soul_torch"));
         }
         ItemStack soulTorch = RFCItems.effectiveStack(RFCItems.SOUL_TORCH);
-        if (RFCItems.isItemRegistered(RFCItems.SOUL_LANTERN) && !soulTorch.isEmpty()) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.SOUL_LANTERN),
-                    "NNN", "NTN", "NNN", 'N', "nuggetIron", 'T', soulTorch)
-                    .setRegistryName(RetrofutureCore.MODID, "soul_lantern"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.SOUL_CAMPFIRE)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.SOUL_CAMPFIRE),
-                    " S ", "SBS", "LLL", 'S', "stickWood", 'L', "logWood", 'B', soulBase)
-                    .setRegistryName(RetrofutureCore.MODID, "soul_campfire"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.SMOKER)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.SMOKER),
-                    " L ", "LFL", " L ", 'L', "logWood", 'F', net.minecraft.init.Blocks.FURNACE)
-                    .setRegistryName(RetrofutureCore.MODID, "smoker"));
-        }
-        ItemStack smoothStone = RFCModernItemLookup.resolve("minecraft:smooth_stone");
-        if (RFCItems.isItemRegistered(RFCItems.BLAST_FURNACE) && !smoothStone.isEmpty()) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.BLAST_FURNACE),
-                    "III", "IFI", "SSS", 'I', "ingotIron", 'F', net.minecraft.init.Blocks.FURNACE,
-                    'S', smoothStone).setRegistryName(RetrofutureCore.MODID, "blast_furnace"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.STONECUTTER)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.STONECUTTER),
-                    " I ", "SSS", 'I', Items.IRON_INGOT,
-                    'S', new ItemStack(Blocks.STONE, 1, 0))
-                    .setRegistryName(RetrofutureCore.MODID, "stonecutter"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.GRINDSTONE)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.GRINDSTONE),
-                    "xbx", "a a", 'x', "stickWood",
-                    'a', "plankWood", 'b', new ItemStack(
-                    net.minecraft.init.Blocks.STONE_SLAB, 1, 0))
-                    .setRegistryName(RetrofutureCore.MODID, "grindstone"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.CARTOGRAPHY_TABLE)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.CARTOGRAPHY_TABLE),
-                    "xx", "aa", "aa", 'x', Items.PAPER, 'a', "plankWood")
-                    .setRegistryName(RetrofutureCore.MODID, "cartography_table"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.LOOM)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.LOOM),
-                    "SS", "PP", 'S', Items.STRING, 'P', "plankWood")
-                    .setRegistryName(RetrofutureCore.MODID, "loom"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.LECTERN)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.LECTERN),
-                    "SSS", " B ", " S ", 'S', "slabWood", 'B', Blocks.BOOKSHELF)
-                    .setRegistryName(RetrofutureCore.MODID, "lectern"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.FLETCHING_TABLE)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.FLETCHING_TABLE),
-                    "FF", "PP", "PP", 'F', Items.FLINT, 'P', "plankWood")
-                    .setRegistryName(RetrofutureCore.MODID, "fletching_table"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.SMITHING_TABLE)) {
-            recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.SMITHING_TABLE),
-                    "II", "PP", "PP", 'I', Items.IRON_INGOT, 'P', "plankWood")
-                    .setRegistryName(RetrofutureCore.MODID, "smithing_table"));
-        }
         addBannerPatternRecipe(recipes, RFCItems.FLOWER_BANNER_PATTERN,
                 "flower_banner_pattern", new ItemStack(net.minecraft.init.Blocks.RED_FLOWER,
                         1, net.minecraft.block.BlockFlower.EnumFlowerType.OXEYE_DAISY.getMeta()));
@@ -1589,22 +1176,6 @@ public final class RFCRegistryEvents {
             addCopperRecipes(recipes);
         }
         addCustomRawMaterialRecipes(recipes);
-        if (RFCItems.isKelpEnabled()) {
-            ResourceLocation kelpGroup = new ResourceLocation(RetrofutureCore.MODID, "kelp");
-            ItemStack dried = RFCItems.effectiveStack(RFCItems.DRIED_KELP);
-            ItemStack driedBlock = RFCItems.effectiveStack(RFCItems.DRIED_KELP_BLOCK);
-            if (RFCItems.isItemRegistered(RFCItems.DRIED_KELP_BLOCK) && !dried.isEmpty()) {
-                recipes.add(new ShapedOreRecipe(kelpGroup,
-                        new ItemStack(RFCItems.DRIED_KELP_BLOCK),
-                        "###", "###", "###", '#', dried)
-                        .setRegistryName(RetrofutureCore.MODID, "dried_kelp_block"));
-            }
-            if (RFCItems.isItemRegistered(RFCItems.DRIED_KELP) && !driedBlock.isEmpty()) {
-                recipes.add(new ShapelessOreRecipe(kelpGroup,
-                        new ItemStack(RFCItems.DRIED_KELP, 9), driedBlock)
-                        .setRegistryName(RetrofutureCore.MODID, "dried_kelp"));
-            }
-        }
         addAquaticDecorRecipes(recipes);
         if (RFCItems.isHoneyEnabled()) {
             ResourceLocation honeyGroup = new ResourceLocation(RetrofutureCore.MODID, "honey");
@@ -1638,16 +1209,6 @@ public final class RFCRegistryEvents {
                 recipes.add(new ShapedOreRecipe(honeyGroup, new ItemStack(RFCItems.BEEHIVE),
                         "PPP", "HHH", "PPP", 'P', "plankWood", 'H', honeycomb)
                         .setRegistryName(RetrofutureCore.MODID, "beehive"));
-            }
-        }
-        if (RFCItems.isItemRegistered(RFCItems.TURTLE_HELMET)) {
-            ResourceLocation turtleGroup = new ResourceLocation(RetrofutureCore.MODID, "turtle_helmet");
-            ItemStack scute = RFCItems.effectiveStack(RFCItems.TURTLE_SCUTE);
-            if (!scute.isEmpty()) {
-                recipes.add(new ShapedOreRecipe(turtleGroup,
-                        new ItemStack(RFCItems.TURTLE_HELMET),
-                        "XXX", "X X", 'X', scute)
-                        .setRegistryName(RetrofutureCore.MODID, "turtle_helmet"));
             }
         }
         if (RFCItems.isCrimsonWoodEnabled()) {
@@ -1711,20 +1272,6 @@ public final class RFCRegistryEvents {
 
     private static void addAquaticDecorRecipes(List<IRecipe> recipes) {
         ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "aquatic_decor");
-        if (RFCItems.isItemRegistered(RFCItems.BLUE_ICE)) {
-            recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.BLUE_ICE),
-                    "III", "III", "III", 'I', net.minecraft.init.Blocks.PACKED_ICE)
-                    .setRegistryName(RetrofutureCore.MODID, "blue_ice"));
-        }
-        if (RFCItems.isItemRegistered(RFCItems.CONDUIT)) {
-            ItemStack shell = RFCItems.effectiveStack(RFCItems.NAUTILUS_SHELL);
-            ItemStack heart = RFCItems.effectiveStack(RFCItems.HEART_OF_THE_SEA);
-            if (!shell.isEmpty() && !heart.isEmpty()) {
-                recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.CONDUIT),
-                        "SSS", "SHS", "SSS", 'S', shell, 'H', heart)
-                        .setRegistryName(RetrofutureCore.MODID, "conduit"));
-            }
-        }
         for (int i = 0; i < RFCBlocks.OVERWORLD_WOOD_NAMES.length; i++) {
             ItemStack strippedLog = RFCItems.effectiveStack(RFCItems.STRIPPED_LOG_ITEMS[i]);
             ItemStack strippedWood = RFCItems.effectiveStack(RFCItems.STRIPPED_WOOD_ITEMS[i]);
@@ -1771,23 +1318,6 @@ public final class RFCRegistryEvents {
             recipes.add(new ShapelessOreRecipe(null, new ItemStack(Items.PUMPKIN_PIE),
                     new ItemStack(RFCItems.PUMPKIN), Items.SUGAR, Items.EGG)
                     .setRegistryName("minecraft", "pumpkin_pie"));
-        }
-        for (int i = 0; i < RFCItems.PRISMARINE_STAIR_ITEMS.length; i++) {
-            ItemStack material = new ItemStack(net.minecraft.init.Blocks.PRISMARINE, 1, i);
-            if (RFCItems.isItemRegistered(RFCItems.PRISMARINE_STAIR_ITEMS[i])) {
-                recipes.add(new ShapedOreRecipe(group,
-                        new ItemStack(RFCItems.PRISMARINE_STAIR_ITEMS[i], 4),
-                        "P  ", "PP ", "PPP", 'P', material)
-                        .setRegistryName(RetrofutureCore.MODID,
-                                RFCBlocks.PRISMARINE_STAIRS[i].getRegistryName().getPath()));
-            }
-            if (RFCItems.isItemRegistered(RFCItems.PRISMARINE_SLAB_ITEMS[i])) {
-                recipes.add(new ShapedOreRecipe(group,
-                        new ItemStack(RFCItems.PRISMARINE_SLAB_ITEMS[i], 6),
-                        "PPP", 'P', material)
-                        .setRegistryName(RetrofutureCore.MODID,
-                                RFCBlocks.PRISMARINE_SLABS[i].getRegistryName().getPath()));
-            }
         }
     }
 

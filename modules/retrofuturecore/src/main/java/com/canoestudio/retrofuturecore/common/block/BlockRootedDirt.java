@@ -15,6 +15,7 @@ import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IPlantable;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -24,8 +25,8 @@ import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
 public class BlockRootedDirt extends Block implements IGrowable {
     public BlockRootedDirt() {
         super(Material.GROUND);
-        setRegistryName(RetrofutureCore.MODID, "rooted_dirt");
-        setTranslationKey(RetrofutureCore.MODID + ".rooted_dirt");
+        setRegistryName(LushCavesContentSupport.MODID, "rooted_dirt");
+        setTranslationKey(LushCavesContentSupport.MODID + ".rooted_dirt");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.5F);
         setSoundType(RFCSounds.ROOTED_DIRT);

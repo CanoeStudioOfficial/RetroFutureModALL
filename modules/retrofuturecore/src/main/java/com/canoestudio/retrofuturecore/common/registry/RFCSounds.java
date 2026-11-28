@@ -8,6 +8,7 @@ import net.minecraft.init.SoundEvents;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 
 public final class RFCSounds {
     private static final List<SoundEvent> ALL = new ArrayList<>();
@@ -211,22 +212,6 @@ public final class RFCSounds {
     public static final SoundEvent BEEHIVE_SHEAR = sound("block.beehive.shear");
     public static final SoundEvent BEEHIVE_DRIP = sound("block.beehive.drip");
     public static final SoundEvent HONEY_BOTTLE_DRINK = sound("item.honey_bottle.drink");
-    public static final SoundType CORAL = blockSoundType("coral_block");
-    public static final SoundType WET_GRASS = blockSoundType("wet_grass");
-    public static final SoundEvent TURTLE_AMBIENT = sound("entity.turtle.ambient_land");
-    public static final SoundEvent TURTLE_HURT = sound("entity.turtle.hurt");
-    public static final SoundEvent TURTLE_BABY_HURT = sound("entity.turtle.hurt_baby");
-    public static final SoundEvent TURTLE_DEATH = sound("entity.turtle.death");
-    public static final SoundEvent TURTLE_BABY_DEATH = sound("entity.turtle.death_baby");
-    public static final SoundEvent TURTLE_STEP = sound("entity.turtle.shamble");
-    public static final SoundEvent TURTLE_BABY_STEP = sound("entity.turtle.shamble_baby");
-    public static final SoundEvent TURTLE_SWIM = sound("entity.turtle.swim");
-    public static final SoundEvent TURTLE_LAY_EGG = sound("entity.turtle.lay_egg");
-    public static final SoundEvent TURTLE_EGG_CRACK = sound("entity.turtle.egg_crack");
-    public static final SoundEvent TURTLE_EGG_BREAK = sound("entity.turtle.egg_break");
-    public static final SoundEvent TURTLE_EGG_HATCH = sound("entity.turtle.egg_hatch");
-    public static final SoundEvent ZOMBIE_DESTROY_EGG = sound("entity.zombie.destroy_egg");
-    public static final SoundEvent TURTLE_ARMOR_EQUIP = sound("item.armor.equip_turtle");
     public static final SoundEvent NETHERITE_ARMOR_EQUIP = sound("item.armor.equip_netherite");
     public static final SoundEvent ANCIENT_DEBRIS_BREAK = sound("block.ancient_debris.break");
     public static final SoundEvent HORSE_ARMOR = sound("entity.horse.armor");
@@ -280,47 +265,6 @@ public final class RFCSounds {
     public static final SoundEvent AXOLOTL_SWIM = sound("entity.axolotl.swim");
     public static final SoundEvent BUCKET_FILL_AXOLOTL = sound("item.bucket.fill_axolotl");
     public static final SoundEvent BUCKET_EMPTY_AXOLOTL = sound("item.bucket.empty_axolotl");
-    public static final SoundEvent BUCKET_FILL_FISH = sound("item.bucket.fill_fish");
-    public static final SoundEvent BUCKET_EMPTY_FISH = sound("item.bucket.empty_fish");
-    public static final SoundEvent COD_AMBIENT = sound("entity.cod.ambient");
-    public static final SoundEvent COD_DEATH = sound("entity.cod.death");
-    public static final SoundEvent COD_FLOP = sound("entity.cod.flop");
-    public static final SoundEvent COD_HURT = sound("entity.cod.hurt");
-    public static final SoundEvent FISH_SWIM = sound("entity.fish.swim");
-    public static final SoundEvent SALMON_AMBIENT = sound("entity.salmon.ambient");
-    public static final SoundEvent SALMON_DEATH = sound("entity.salmon.death");
-    public static final SoundEvent SALMON_FLOP = sound("entity.salmon.flop");
-    public static final SoundEvent SALMON_HURT = sound("entity.salmon.hurt");
-    public static final SoundEvent PUFFERFISH_AMBIENT = sound("entity.puffer_fish.ambient");
-    public static final SoundEvent PUFFERFISH_BLOW_OUT = sound("entity.puffer_fish.blow_out");
-    public static final SoundEvent PUFFERFISH_BLOW_UP = sound("entity.puffer_fish.blow_up");
-    public static final SoundEvent PUFFERFISH_DEATH = sound("entity.puffer_fish.death");
-    public static final SoundEvent PUFFERFISH_FLOP = sound("entity.puffer_fish.flop");
-    public static final SoundEvent PUFFERFISH_HURT = sound("entity.puffer_fish.hurt");
-    public static final SoundEvent PUFFERFISH_STING = sound("entity.puffer_fish.sting");
-    public static final SoundEvent TROPICAL_FISH_AMBIENT = sound("entity.tropical_fish.ambient");
-    public static final SoundEvent TROPICAL_FISH_DEATH = sound("entity.tropical_fish.death");
-    public static final SoundEvent TROPICAL_FISH_FLOP = sound("entity.tropical_fish.flop");
-    public static final SoundEvent TROPICAL_FISH_HURT = sound("entity.tropical_fish.hurt");
-    public static final SoundEvent DOLPHIN_AMBIENT = sound("entity.dolphin.ambient");
-    public static final SoundEvent DOLPHIN_AMBIENT_WATER = sound("entity.dolphin.ambient_water");
-    public static final SoundEvent DOLPHIN_ATTACK = sound("entity.dolphin.attack");
-    public static final SoundEvent DOLPHIN_DEATH = sound("entity.dolphin.death");
-    public static final SoundEvent DOLPHIN_EAT = sound("entity.dolphin.eat");
-    public static final SoundEvent DOLPHIN_HURT = sound("entity.dolphin.hurt");
-    public static final SoundEvent DOLPHIN_JUMP = sound("entity.dolphin.jump");
-    public static final SoundEvent DOLPHIN_PLAY = sound("entity.dolphin.play");
-    public static final SoundEvent DOLPHIN_SPLASH = sound("entity.dolphin.splash");
-    public static final SoundEvent DOLPHIN_SWIM = sound("entity.dolphin.swim");
-    public static final SoundEvent DROWNED_AMBIENT = sound("entity.drowned.ambient");
-    public static final SoundEvent DROWNED_AMBIENT_WATER = sound("entity.drowned.ambient_water");
-    public static final SoundEvent DROWNED_DEATH = sound("entity.drowned.death");
-    public static final SoundEvent DROWNED_DEATH_WATER = sound("entity.drowned.death_water");
-    public static final SoundEvent DROWNED_HURT = sound("entity.drowned.hurt");
-    public static final SoundEvent DROWNED_HURT_WATER = sound("entity.drowned.hurt_water");
-    public static final SoundEvent DROWNED_SHOOT = sound("entity.drowned.shoot");
-    public static final SoundEvent DROWNED_STEP = sound("entity.drowned.step");
-    public static final SoundEvent DROWNED_SWIM = sound("entity.drowned.swim");
     public static final SoundEvent PLAYER_SWIM = sound("entity.player.swim");
     public static final SoundEvent PLAYER_SPLASH = sound("entity.player.splash");
     public static final SoundEvent PLAYER_SPLASH_HIGH_SPEED = sound("entity.player.splash.high_speed");
@@ -332,16 +276,6 @@ public final class RFCSounds {
             sound("ambient.underwater.loop.additions.rare");
     public static final SoundEvent UNDERWATER_ADDITIONS_ULTRA_RARE =
             sound("ambient.underwater.loop.additions.ultra_rare");
-    public static final SoundEvent ZOMBIE_CONVERTED_TO_DROWNED =
-            sound("entity.zombie.converted_to_drowned");
-    public static final SoundEvent TRIDENT_THROW = sound("item.trident.throw");
-    public static final SoundEvent TRIDENT_HIT = sound("item.trident.hit");
-    public static final SoundEvent TRIDENT_HIT_GROUND = sound("item.trident.hit_ground");
-    public static final SoundEvent TRIDENT_RETURN = sound("item.trident.return");
-    public static final SoundEvent TRIDENT_RIPTIDE_1 = sound("item.trident.riptide_1");
-    public static final SoundEvent TRIDENT_RIPTIDE_2 = sound("item.trident.riptide_2");
-    public static final SoundEvent TRIDENT_RIPTIDE_3 = sound("item.trident.riptide_3");
-    public static final SoundEvent TRIDENT_THUNDER = sound("item.trident.thunder");
     public static final SoundEvent MOOSHROOM_CONVERT = sound("entity.mooshroom.convert");
     public static final SoundEvent MOOSHROOM_EAT = sound("entity.mooshroom.eat");
     public static final SoundEvent MOOSHROOM_SUSPICIOUS_MILK =
@@ -526,19 +460,6 @@ public final class RFCSounds {
     public static final SoundEvent BEACON_AMBIENT = sound("block.beacon.ambient");
     public static final SoundEvent BEACON_DEACTIVATE = sound("block.beacon.deactivate");
     public static final SoundEvent BEACON_POWER_SELECT = sound("block.beacon.power_select");
-    public static final SoundEvent CONDUIT_ACTIVATE = sound("block.conduit.activate");
-    public static final SoundEvent CONDUIT_AMBIENT = sound("block.conduit.ambient");
-    public static final SoundEvent CONDUIT_AMBIENT_SHORT = sound("block.conduit.ambient_short");
-    public static final SoundEvent CONDUIT_ATTACK_TARGET = sound("block.conduit.attack_target");
-    public static final SoundEvent CONDUIT_DEACTIVATE = sound("block.conduit.deactivate");
-    public static final SoundEvent BUBBLE_COLUMN_UPWARDS_AMBIENT =
-            sound("block.bubble_column.upwards_ambient");
-    public static final SoundEvent BUBBLE_COLUMN_WHIRLPOOL_AMBIENT =
-            sound("block.bubble_column.whirlpool_ambient");
-    public static final SoundEvent BUBBLE_COLUMN_UPWARDS_INSIDE =
-            sound("block.bubble_column.upwards_inside");
-    public static final SoundEvent BUBBLE_COLUMN_WHIRLPOOL_INSIDE =
-            sound("block.bubble_column.whirlpool_inside");
     public static final SoundEvent VINE_STEP = sound("block.vine.step");
     public static final SoundEvent PUMPKIN_CARVE = sound("block.pumpkin.carve");
     public static final SoundEvent PIGLIN_ADMIRING_ITEM = sound("entity.piglin.admiring_item");
@@ -589,7 +510,13 @@ public final class RFCSounds {
     }
 
     public static SoundEvent[] all() {
-        return ALL.toArray(new SoundEvent[0]);
+        java.util.List<SoundEvent> available = new java.util.ArrayList<>();
+        for (SoundEvent event : ALL) {
+            if (RFCThemeAvailability.ownerLoaded(event.getRegistryName())) {
+                available.add(event);
+            }
+        }
+        return available.toArray(new SoundEvent[0]);
     }
 
     private static java.util.Map<String, SoundEvent> royalCatSounds() {
@@ -612,9 +539,60 @@ public final class RFCSounds {
     }
 
     private static SoundEvent sound(String name) {
-        ResourceLocation id = new ResourceLocation(RetrofutureCore.MODID, name);
+        String namespace;
+        if (isNetherUpdateSound(name)) {
+            namespace = com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID;
+        } else if (isVillageSound(name)) {
+            namespace = com.canoestudio.retrofuturecore.api.village
+                    .VillageContentSupport.MODID;
+        } else if (isBuzzyBeesSound(name)) {
+            namespace = com.canoestudio.retrofuturecore.api.buzzybees
+                    .BuzzyBeesContentSupport.MODID;
+        } else {
+            namespace = RetrofutureCore.MODID;
+        }
+        ResourceLocation id = new ResourceLocation(namespace, name);
         SoundEvent event = new SoundEvent(id).setRegistryName(id);
         ALL.add(event);
         return event;
+    }
+
+    private static boolean isNetherUpdateSound(String name) {
+        return name.matches("ambient\\.(basalt_deltas|crimson_forest|nether_wastes|"
+                + "soul_sand_valley|warped_forest)(\\..*)?")
+                || name.matches("block\\.(ancient_debris|basalt|chain|fungus|gilded_blackstone|"
+                + "lodestone|nether_bricks|nether_gold_ore|nether_ore|nether_sprouts|"
+                + "nether_wart|nether_wood|nether_wood_button|nether_wood_door|"
+                + "nether_wood_fence_gate|nether_wood_pressure_plate|"
+                + "nether_wood_trapdoor|netherite_block|netherrack|nylium|respawn_anchor|"
+                + "roots|shroomlight|soul_sand|soul_soil|stem|wart_block|weeping_vines)"
+                + "(\\..*)?")
+                || name.matches("entity\\.(hoglin|piglin|piglin_brute|strider|"
+                + "zoglin|zombified_piglin)(\\..*)?")
+                || name.matches("item\\.(armor\\.equip_netherite|lodestone_compass\\.lock|"
+                + "nether_wart\\.plant)")
+                || name.startsWith("music.nether.")
+                || "music_disc.pigstep".equals(name)
+                || "particle.soul_escape".equals(name);
+    }
+
+    private static boolean isVillageSound(String name) {
+        return name.matches("block\\.(bamboo|barrel|bell|blastfurnace|campfire|"
+                + "composter|grindstone|lantern|note_block|scaffolding|smithing_table|"
+                + "smoker|sweet_berry_bush)(\\..*)?")
+                || name.matches("entity\\.(baby_cat|cat|cat_royal|fox|iron_golem|ocelot|"
+                + "panda|pillager|player\\.hurt_sweet_berry_bush|ravager|"
+                + "villager\\.(celebrate|work_.*)|wandering_trader)(\\..*)?")
+                || name.startsWith("event.")
+                || name.matches("item\\.(crossbow|dye\\.use)(\\..*)?")
+                || name.matches("ui\\.(cartography_table|loom|stonecutter)(\\..*)?");
+    }
+
+    private static boolean isBuzzyBeesSound(String name) {
+        return name.startsWith("block.honey_block.")
+                || name.startsWith("entity.bee.")
+                || name.startsWith("block.beehive.")
+                || "item.honey_bottle.drink".equals(name);
     }
 }

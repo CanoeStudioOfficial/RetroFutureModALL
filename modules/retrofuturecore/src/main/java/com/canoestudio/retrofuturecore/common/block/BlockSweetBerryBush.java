@@ -50,8 +50,8 @@ public class BlockSweetBerryBush extends BlockBush implements net.minecraft.bloc
     private static final DamageSource SWEET_BERRY_DAMAGE = new DamageSource("sweetBerryBush");
 
     public BlockSweetBerryBush() {
-        setRegistryName(RetrofutureCore.MODID, "sweet_berry_bush");
-        setTranslationKey(RetrofutureCore.MODID + ".sweet_berry_bush");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "sweet_berry_bush");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".sweet_berry_bush");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.0F);
         setSoundType(RFCSounds.SWEET_BERRY_BUSH);

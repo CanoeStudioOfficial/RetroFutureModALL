@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "retrofuturecore:feature_enabled",
+      "feature": "netherite"
+    }
+  ],
+  "parent": "retrofuturenetherupdate:nether/obtain_ancient_debris",
+  "display": {
+    "description": {
+      "translate": "advancements.nether.netherite_armor.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "item": "retrofuturenetherupdate:netherite_chestplate"
+    },
+    "title": {
+      "translate": "advancements.nether.netherite_armor.title"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "netherite_armor": {
+      "trigger": "retrofuturecore:netherite_armor"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -23,9 +23,14 @@ public final class BlockJigsaw extends Block {
     public static final PropertyEnum<Orientation> ORIENTATION = PropertyEnum.create("orientation", Orientation.class);
 
     public BlockJigsaw() {
+        this(com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.MODID);
+    }
+
+    public BlockJigsaw(String namespace) {
         super(Material.IRON);
-        setRegistryName(RetrofutureCore.MODID, "jigsaw");
-        setTranslationKey(RetrofutureCore.MODID + ".jigsaw");
+        setRegistryName(namespace, "jigsaw");
+        setTranslationKey(namespace + ".jigsaw");
         setBlockUnbreakable();
         setResistance(3600000.0F);
         setSoundType(SoundType.STONE);

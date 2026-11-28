@@ -51,7 +51,13 @@ public final class BlockModernWall extends BlockFutureStone implements IWaterlog
     public static final PropertyEnum<Side> WEST = PropertyEnum.create("west", Side.class);
 
     public BlockModernWall(String name, IBlockState base, float hardness, float resistance) {
-        super(name, hardness, resistance, SoundType.STONE);
+        this(com.canoestudio.retrofuturecore.RetrofutureCore.MODID, name, base,
+                hardness, resistance);
+    }
+
+    public BlockModernWall(String namespace, String name, IBlockState base,
+                           float hardness, float resistance) {
+        super(namespace, name, hardness, resistance, SoundType.STONE);
         setMapColor(base.getMapColor(null, BlockPos.ORIGIN));
         setDefaultState(blockState.getBaseState().withProperty(UP, true)
                 .withProperty(NORTH, Side.NONE).withProperty(EAST, Side.NONE)

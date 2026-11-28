@@ -11,8 +11,8 @@ public final class BlockBasalt extends BlockRotatedPillar {
     public BlockBasalt(String name) {
         super(Material.ROCK,MapColor.BLACK);
         setDefaultState(blockState.getBaseState().withProperty(AXIS, net.minecraft.util.EnumFacing.Axis.Y));
-        setRegistryName(RetrofutureCore.MODID,name);
-        setTranslationKey(RetrofutureCore.MODID+"."+name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID,name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID+"."+name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(1.25F);setResistance(7.0F);
         setHarvestLevel("pickaxe",0);setSoundType(RFCSounds.BASALT);

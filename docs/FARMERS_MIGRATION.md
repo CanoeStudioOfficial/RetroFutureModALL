@@ -18,10 +18,12 @@
 
 ## Workspace baseline
 
-`settings.gradle` discovers `retrofuturecore` and 17 theme module scaffolds.
-The `retrofuturecore` module now contains the complete migrated runtime: 823
-Java files and 6,326 resource files. The theme directories still contain build
-metadata and documentation without migrated gameplay registrations.
+`settings.gradle` discovers `retrofuturecore` and 17 theme modules.
+`retrofutureupdateaquatic` now owns the 1.13 Update Aquatic runtime, with 100
+Java files and 768 resource files. Core retains the CoreMod entry, bootstrap
+tweakers, ASM transformers, shared fluid system, and registry-ID bridges, with
+741 Java files and 5,588 resource files. The other theme directories remain
+scaffolds without migrated gameplay registrations.
 `retrofuturemccore` is absent and remains retired. Root `README.md`
 distinguishes these scaffolds from the implemented core content.
 
@@ -43,7 +45,7 @@ review before they move.
 | `core/**`, `bootstrap/**` | Multiple post-1.12 features / 1.12.2 / 1.12.2 | `retrofuturecore` after hook decoupling | shared CoreMod infrastructure | Yes | Hooks directly import gameplay, registration, worldgen, and client code |
 | `api/**` | Cross-feature API / 1.12.2 / 1.12.2 | `shared-review`, then minimum interfaces in Core or owning themes | shared-review | No | APIs reference fluid storage and biome systems; public API ownership needs call-graph review |
 | `common/world/nether/**`, Nether feature/registry classes | 1.16 Nether Update / 1.12.2 / 1.12.2 | `retrofuturenetherupdate` | Nether Update | Some hooks in Core | World generation and global gameplay hooks; legacy registry IDs need an alias plan |
-| ocean, waterlogged, drowned, trident, coral, aquatic registries/resources | 1.13 Update Aquatic / 1.12.2 / 1.12.2 | `retrofutureupdateaquatic` | Update Aquatic | Some hooks in Core | Fluidlogged API compatibility and shared water mechanics |
+| ocean, waterlogged, drowned, trident, coral, aquatic registries/resources | 1.13 Update Aquatic / 1.12.2 / 1.12.2 | `retrofutureupdateaquatic` (initial split complete) | Update Aquatic | ASM and shared fluid hooks remain in Core | Theme owns content registration and resources; Core accesses theme content through registry-ID bridges |
 | village, raid, workstation, bamboo/scaffolding and pillager classes/resources | 1.14 Village & Pillage / 1.12.2 / 1.12.2 | `retrofuturevillageandpillage` | Village & Pillage | Some hooks in Core | Raid and workstation APIs cross content and command systems |
 | bee, hive, honey and pollination classes/resources | 1.15 Buzzy Bees / 1.12.2 / 1.12.2 | `retrofuturebuzzybees` | Buzzy Bees | Hooks to confirm | Registry and resource ownership must be traced |
 | copper, amethyst, deepslate, caves, height and modern terrain classes/resources | 1.17/1.18 Caves & Cliffs / 1.12.2 / 1.12.2 | `retrofuturelushcave` | Lush Caves and related Caves & Cliffs content | Yes | Height transformer is large and hooks optional mods and multiple feature families |
@@ -86,41 +88,45 @@ content checks pass; runtime target-hit/miss validation is not claimed.
 
 | Surface | Source state | Migration state |
 |---|---|---|
-| Mod ID | `farmers_future_delight` | Runtime migrated under `retrofuturecore`; compatibility migration remains pending |
-| Registry/entity IDs | Registered under the original ID | Not migrated; no namespace rewrite has occurred |
-| Resource namespace | `assets/farmers_future_delight` and related data | Complete resource tree migrated under `assets/retrofuturecore` |
+| Mod ID | `farmers_future_delight` | General runtime migrated under `retrofuturecore`; 1.13 content under `retrofutureupdateaquatic` |
+| Registry/entity IDs | Registered under the original ID | Theme IDs migrated; legacy `farmers_future_delight` and `retrofuturecore` mappings remap to the new theme IDs |
+| Resource namespace | `assets/farmers_future_delight` and related data | Core and Update Aquatic resource trees split under their respective namespaces |
 | Config path and keys | `FFDConfig` and feature-specific configuration | Not yet enumerated |
 | NBT/saved data | World, entity, chunk, fluid, raid, and feature systems | Not yet enumerated |
 | Network channel/messages | `FFDNetwork` | Not yet enumerated |
 | Optional dependencies | JEI, CraftTweaker, Fluidlogged API compatibility | JEI and CraftTweaker compile dependencies added; absent-mod runtime paths need validation |
-| Duplicate registrations | One source entry initializes broad registries | Core registrations migrated; theme split and duplicate-registration validation remain pending |
+| Duplicate registrations | One source entry initializes broad registries | Update Aquatic registrations removed from Core; remaining theme splits and duplicate-registration validation remain pending |
 
-No old-world migration or missing-mapping handler has been implemented. New
-theme module IDs cannot safely own old registry IDs until a transfer table and
-Forge missing-mapping behavior are designed.
+Update Aquatic blocks, items, biomes, and entities include Forge
+`MissingMappings` remapping from the original `farmers_future_delight` and
+early `retrofuturecore` IDs. NBT payload migration and the full old-save feature
+set are not implemented.
 
 ## Not present / pending
 
-Theme scaffolds exist for every listed version, but no theme module has
-implemented gameplay yet. The monolithic source is now present in
-`retrofuturecore`, including the 247 resources under `worldgen/26_3`.
-Feature origins, source-file-to-theme ownership, duplicate registrations,
-resource references, old-world compatibility, and optional-mod runtime paths
-still require validation before content is split into theme modules. The table
-above remains a preliminary group map, not a completed file-level ownership
-classification.
+Update Aquatic is the first completed theme split. The remaining theme
+scaffolds have no gameplay implementation yet. Core still contains shared
+systems and the 247 resources under `worldgen/26_3`. Feature origins,
+source-file-to-theme ownership for the remaining themes, duplicate
+registrations, old-world compatibility, and optional-mod runtime paths still
+require validation.
 
 ## Verification
 
 - `gradlew listMods --no-daemon`: passed; discovers Core and all 17 theme
   scaffolds.
-- `:retrofuturecore:compileJava`: passed after the complete migration.
-- `:retrofuturecore:jar`: passed; the generated jar includes the CoreMod
-  manifest, bootstrap tweakers, all compiled ASM classes, and the migrated
-  resource tree.
-- `buildAllMods --no-daemon --stacktrace`: interrupted during the RFG setup for
-  the theme projects. Several projects completed, but the full task did not.
-- `buildAllInOne --no-daemon --stacktrace`: not rerun after adding theme
-  scaffolds. The earlier one-Core aggregate check predates these additions.
-- Client/server startup, Forge registration scan, old-save migration, and
-  transformer hit/miss checks: not run.
+- `:retrofuturecore:compileJava`: passed without any Update Aquatic content
+  classes on its compile classpath.
+- `:retrofutureupdateaquatic:compileJava`: passed with a one-way dependency on
+  Core.
+- `:retrofuturecore:build :retrofutureupdateaquatic:build :all:jar`: passed,
+  including resource processing, reobfuscated module jars, and the aggregate
+  jar.
+- `:retrofutureupdateaquatic:runClient`: loaded all seven mods, entered an
+  integrated-server test world, and reported no Update Aquatic registration,
+  model, texture, sound, advancement, or loot-table errors.
+- Aggregate jar inspection: no duplicate ZIP entries; CoreMod, bootstrap, and
+  ASM classes occur only once and remain in Core; Update Aquatic content occurs
+  only in the theme module.
+- Dedicated-server startup, old-save migration, and transformer hit/miss
+  instrumentation were not run.

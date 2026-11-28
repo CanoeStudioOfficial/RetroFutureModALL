@@ -40,8 +40,8 @@ public class BlockCookingFurnace extends BlockContainer {
         super(Material.ROCK);
         this.smoking = smoking;
         String name = smoking ? "smoker" : "blast_furnace";
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(3.5F);
         setResistance(3.5F / 3.0F);

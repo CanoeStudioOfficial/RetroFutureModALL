@@ -24,8 +24,8 @@ public class BlockNetherNylium extends Block implements net.minecraft.block.IGro
         super(Material.GRASS);
         this.warped = warped;
         String name = warped ? "warped_nylium" : "crimson_nylium";
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.4F);
         setSoundType(RFCSounds.NYLIUM);

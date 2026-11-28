@@ -23,8 +23,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 public class BlockNetherDoor extends BlockDoor {
     public BlockNetherDoor(String name) {
         super(Material.WOOD);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(3.0F);
         setResistance(3.0F);

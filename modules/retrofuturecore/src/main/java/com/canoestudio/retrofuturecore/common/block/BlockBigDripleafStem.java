@@ -33,6 +33,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
@@ -54,8 +55,8 @@ public class BlockBigDripleafStem extends Block implements IGrowable, IWaterlogg
 
     public BlockBigDripleafStem() {
         super(Material.PLANTS);
-        setRegistryName(RetrofutureCore.MODID, "big_dripleaf_stem");
-        setTranslationKey(RetrofutureCore.MODID + ".big_dripleaf_stem");
+        setRegistryName(LushCavesContentSupport.MODID, "big_dripleaf_stem");
+        setTranslationKey(LushCavesContentSupport.MODID + ".big_dripleaf_stem");
         setHardness(0.1F);
         setSoundType(RFCSounds.BIG_DRIPLEAF);
         setLightOpacity(0);

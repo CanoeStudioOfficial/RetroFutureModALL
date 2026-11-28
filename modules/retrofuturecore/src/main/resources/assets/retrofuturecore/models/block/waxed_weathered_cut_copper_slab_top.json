@@ -1,8 +1,0 @@
-{
-  "parent": "block/upper_slab",
-  "textures": {
-    "bottom": "retrofuturecore:block/weathered_cut_copper",
-    "top": "retrofuturecore:block/weathered_cut_copper",
-    "side": "retrofuturecore:block/weathered_cut_copper"
-  }
-}

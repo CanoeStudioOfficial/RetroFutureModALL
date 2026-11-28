@@ -75,7 +75,8 @@ public final class RFCNetwork {
         CHANNEL.sendTo(new PacketAgeLockState(entity), player);
     }
 
-    public static void sendCookingBook(EntityPlayerMP player, net.minecraft.nbt.NBTTagCompound data) {
+    public static void sendCookingBook(EntityPlayerMP player,
+                                       net.minecraft.nbt.NBTTagCompound data) {
         CHANNEL.sendTo(new PacketCookingBook(data), player);
     }
 
@@ -96,25 +97,28 @@ public final class RFCNetwork {
         CHANNEL.sendToServer(packet);
     }
 
-    public static void sendVillagerState(net.minecraft.entity.passive.EntityVillager villager) {
+    public static void sendVillagerState(
+            net.minecraft.entity.passive.EntityVillager villager) {
         CHANNEL.sendToAllTracking(new PacketVillagerState(villager), villager);
     }
 
     public static void sendVillagerState(EntityPlayerMP player,
-                                         net.minecraft.entity.passive.EntityVillager villager) {
+            net.minecraft.entity.passive.EntityVillager villager) {
         CHANNEL.sendTo(new PacketVillagerState(villager), player);
     }
 
-    public static void sendMerchantState(EntityPlayerMP player, PacketMerchantState packet) {
+    public static void sendMerchantState(EntityPlayerMP player,
+                                         PacketMerchantState packet) {
         CHANNEL.sendTo(packet, player);
     }
 
-    public static void sendVillagerState(net.minecraft.entity.monster.EntityZombieVillager zombie) {
+    public static void sendVillagerState(
+            net.minecraft.entity.monster.EntityZombieVillager zombie) {
         CHANNEL.sendToAllTracking(new PacketVillagerState(zombie), zombie);
     }
 
     public static void sendVillagerState(EntityPlayerMP player,
-                                         net.minecraft.entity.monster.EntityZombieVillager zombie) {
+            net.minecraft.entity.monster.EntityZombieVillager zombie) {
         CHANNEL.sendTo(new PacketVillagerState(zombie), player);
     }
 

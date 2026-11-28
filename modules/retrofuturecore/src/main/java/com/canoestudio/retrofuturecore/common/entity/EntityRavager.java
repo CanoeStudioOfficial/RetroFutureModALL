@@ -388,6 +388,6 @@ public class EntityRavager extends AbstractIllager {
 
     @Override
     public ResourceLocation getLootTable() {
-        return new ResourceLocation(RetrofutureCore.MODID, "entities/ravager");
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "entities/ravager");
     }
 }

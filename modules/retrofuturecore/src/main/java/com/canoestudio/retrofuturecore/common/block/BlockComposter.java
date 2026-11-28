@@ -46,8 +46,8 @@ public class BlockComposter extends BlockContainer {
 
     public BlockComposter() {
         super(Material.WOOD);
-        setRegistryName(RetrofutureCore.MODID, "composter");
-        setTranslationKey(RetrofutureCore.MODID + ".composter");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "composter");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".composter");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.6F);
         setResistance(0.6F / 3.0F);

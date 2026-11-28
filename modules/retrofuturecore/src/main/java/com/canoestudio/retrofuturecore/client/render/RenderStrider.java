@@ -28,7 +28,8 @@ public final class RenderStrider extends RenderLiving<EntityStrider> {
 
     @Override
     protected ResourceLocation getEntityTexture(EntityStrider entity) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/strider/strider"
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, "textures/entity/strider/strider"
                 + (entity.isCold() ? "_cold" : "") + (entity.isChild() ? "_baby" : "") + ".png");
     }
 
@@ -45,7 +46,9 @@ public final class RenderStrider extends RenderLiving<EntityStrider> {
         public void doRenderLayer(EntityStrider entity, float swing, float swingAmount, float partialTicks,
                                   float age, float headYaw, float pitch, float scale) {
             if (!entity.isSaddled() || entity.isChild() || entity.isInvisible()) return;
-            bindTexture(new ResourceLocation(RetrofutureCore.MODID, "textures/entity/equipment/strider_saddle/saddle.png"));
+            bindTexture(new ResourceLocation(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "textures/entity/equipment/strider_saddle/saddle.png"));
             GlStateManager.color(1, 1, 1, 1);
             model.setModelAttributes(getMainModel());
             model.render(entity, swing, swingAmount, age, headYaw, pitch, scale);

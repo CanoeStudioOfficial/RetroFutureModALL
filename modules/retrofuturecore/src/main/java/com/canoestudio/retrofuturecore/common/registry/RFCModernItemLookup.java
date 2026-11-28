@@ -133,23 +133,32 @@ public final class RFCModernItemLookup {
         if (mapped != null) {
             return mapped.copy();
         }
-        if ("kelp".equals(path)) return RFCItems.effectiveStack(RFCItems.KELP);
+        if ("kelp".equals(path)) return effectiveAquaticItem("kelp");
         if ("white_dye".equals(path)) return RFCItems.effectiveStack(RFCItems.WHITE_DYE);
         if ("blue_dye".equals(path)) return RFCItems.effectiveStack(RFCItems.BLUE_DYE);
         if ("brown_dye".equals(path)) return RFCItems.effectiveStack(RFCItems.BROWN_DYE);
         if ("black_dye".equals(path)) return RFCItems.effectiveStack(RFCItems.BLACK_DYE);
-        if ("tropical_fish_bucket".equals(path)) return RFCItems.effectiveStack(RFCItems.TROPICAL_FISH_BUCKET);
-        if ("pufferfish_bucket".equals(path)) return RFCItems.effectiveStack(RFCItems.PUFFERFISH_BUCKET);
-        if ("nautilus_shell".equals(path)) return RFCItems.effectiveStack(RFCItems.NAUTILUS_SHELL);
-        if ("sea_pickle".equals(path)) return RFCItems.effectiveStack(RFCItems.SEA_PICKLE);
-        if ("dried_kelp".equals(path)) return RFCItems.effectiveStack(RFCItems.DRIED_KELP);
-        if ("sweet_berries".equals(path)) return RFCItems.effectiveStack(RFCItems.SWEET_BERRIES);
+        if ("tropical_fish_bucket".equals(path)) return effectiveAquaticItem("tropical_fish_bucket");
+        if ("pufferfish_bucket".equals(path)) return effectiveAquaticItem("pufferfish_bucket");
+        if ("nautilus_shell".equals(path)) return effectiveAquaticItem("nautilus_shell");
+        if ("sea_pickle".equals(path)) return effectiveAquaticItem("sea_pickle");
+        if ("dried_kelp".equals(path)) return effectiveAquaticItem("dried_kelp");
+        if ("sweet_berries".equals(path)) return com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.stack("sweet_berries");
         if ("glow_berries".equals(path)) return RFCItems.effectiveStack(RFCItems.GLOW_BERRIES);
         if ("raw_gold".equals(path)) return RFCItems.effectiveStack(RFCItems.RAW_GOLD);
         if ("raw_iron".equals(path)) return RFCItems.effectiveStack(RFCItems.RAW_IRON);
         if ("raw_copper".equals(path)) return RFCItems.effectiveStack(RFCItems.RAW_COPPER);
         if ("pumpkin".equals(path)) return RFCItems.effectiveStack(RFCItems.PUMPKIN);
         if ("golden_dandelion".equals(path)) return RFCItems.effectiveStack(RFCItems.GOLDEN_DANDELION);
+        if ("blackstone".equals(path)) {
+            return com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.stack("blackstone");
+        }
+        if ("crying_obsidian".equals(path)) {
+            return com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.stack("crying_obsidian");
+        }
         Item item = ForgeRegistries.ITEMS.getValue(id);
         if (item != null && item != Items.AIR) {
             return new ItemStack(item);
@@ -164,5 +173,11 @@ public final class RFCModernItemLookup {
             return new ItemStack(item);
         }
         return ItemStack.EMPTY;
+    }
+
+    private static ItemStack effectiveAquaticItem(String path) {
+        Item item = com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.item(path);
+        return item == null ? ItemStack.EMPTY : new ItemStack(item);
     }
 }

@@ -28,6 +28,8 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.client.particle.ParticleGlowSquid;
 import com.canoestudio.retrofuturecore.client.model.CustomRawOreModelLoader;
@@ -38,62 +40,22 @@ import com.canoestudio.retrofuturecore.client.particle.ParticleFallingNectar;
 import com.canoestudio.retrofuturecore.client.particle.ParticleHoneyDrip;
 import com.canoestudio.retrofuturecore.client.particle.ParticleSmallFlame;
 import com.canoestudio.retrofuturecore.client.particle.ParticleCampfireSmoke;
-import com.canoestudio.retrofuturecore.client.particle.ParticleConduit;
-import com.canoestudio.retrofuturecore.client.particle.ParticleBubbleColumnUp;
 import com.canoestudio.retrofuturecore.client.particle.ParticleCurrentDown;
 import com.canoestudio.retrofuturecore.client.particle.ParticleSporeBlossom;
 import com.canoestudio.retrofuturecore.client.model.CustomStrippedWoodModelLoader;
-import com.canoestudio.retrofuturecore.client.render.RenderBee;
 import com.canoestudio.retrofuturecore.client.render.RenderAxolotl;
 import com.canoestudio.retrofuturecore.client.render.RenderGlowSquid;
 import com.canoestudio.retrofuturecore.client.render.RenderAgeableSquid;
 import com.canoestudio.retrofuturecore.client.render.RenderGlowItemFrame;
 import com.canoestudio.retrofuturecore.client.render.RenderGoat;
-import com.canoestudio.retrofuturecore.client.render.RenderCat;
-import com.canoestudio.retrofuturecore.client.render.RenderFox;
-import com.canoestudio.retrofuturecore.client.render.RenderPanda;
-import com.canoestudio.retrofuturecore.client.render.RenderPillager;
-import com.canoestudio.retrofuturecore.client.render.RenderRavager;
 import com.canoestudio.retrofuturecore.client.render.RenderPhantom;
-import com.canoestudio.retrofuturecore.client.render.RenderTurtle;
 import com.canoestudio.retrofuturecore.client.render.RenderSign;
-import com.canoestudio.retrofuturecore.client.render.RenderConduit;
-import com.canoestudio.retrofuturecore.client.render.RenderConduitItem;
-import com.canoestudio.retrofuturecore.client.render.RenderCod;
-import com.canoestudio.retrofuturecore.client.render.RenderSalmon;
-import com.canoestudio.retrofuturecore.client.render.RenderPufferfish;
-import com.canoestudio.retrofuturecore.client.render.RenderTropicalFish;
-import com.canoestudio.retrofuturecore.client.render.RenderDolphin;
-import com.canoestudio.retrofuturecore.client.render.RenderDrowned;
-import com.canoestudio.retrofuturecore.client.render.RenderTrident;
-import com.canoestudio.retrofuturecore.client.render.RenderTridentItem;
-import com.canoestudio.retrofuturecore.client.render.LayerRiptide;
-import com.canoestudio.retrofuturecore.common.entity.EntityBee;
 import com.canoestudio.retrofuturecore.common.entity.EntityAxolotl;
 import com.canoestudio.retrofuturecore.common.entity.EntityGlowSquid;
 import com.canoestudio.retrofuturecore.common.entity.EntityGlowItemFrame;
 import com.canoestudio.retrofuturecore.common.entity.EntityGoat;
-import com.canoestudio.retrofuturecore.common.entity.EntityCat;
-import com.canoestudio.retrofuturecore.common.entity.EntityFox;
-import com.canoestudio.retrofuturecore.common.entity.EntityPanda;
-import com.canoestudio.retrofuturecore.common.entity.EntityPillager;
-import com.canoestudio.retrofuturecore.common.entity.EntityRavager;
 import com.canoestudio.retrofuturecore.common.entity.EntityPhantom;
-import com.canoestudio.retrofuturecore.common.entity.EntityTurtle;
-import com.canoestudio.retrofuturecore.common.entity.EntityCod;
-import com.canoestudio.retrofuturecore.common.entity.EntitySalmon;
-import com.canoestudio.retrofuturecore.common.entity.EntityPufferfish;
-import com.canoestudio.retrofuturecore.common.entity.EntityTropicalFish;
-import com.canoestudio.retrofuturecore.common.entity.EntityDolphin;
-import com.canoestudio.retrofuturecore.common.entity.EntityDrowned;
-import com.canoestudio.retrofuturecore.common.entity.EntityTrident;
-import com.canoestudio.retrofuturecore.common.entity.EntityCrossbowArrow;
 import net.minecraft.tileentity.TileEntitySign;
-import com.canoestudio.retrofuturecore.common.tile.TileEntityConduit;
-import com.canoestudio.retrofuturecore.common.block.BlockKelp;
-import com.canoestudio.retrofuturecore.common.block.BlockKelpYoung;
-import com.canoestudio.retrofuturecore.common.block.BlockCoralPlant;
-import com.canoestudio.retrofuturecore.common.block.BlockCoralWallFan;
 import com.canoestudio.retrofuturecore.common.block.BlockBigDripleafStem;
 import com.canoestudio.retrofuturecore.common.block.BlockAmethystCluster;
 import com.canoestudio.retrofuturecore.common.block.BlockAzaleaLeaves;
@@ -131,42 +93,56 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void openJigsaw(com.canoestudio.retrofuturecore.common.tile.TileEntityJigsaw tile) {
-        Minecraft.getMinecraft().displayGuiScreen(new com.canoestudio.retrofuturecore.client.GuiJigsawEditor(tile));
+        Minecraft.getMinecraft().displayGuiScreen(
+                new com.canoestudio.retrofuturecore.client.GuiJigsawEditor(tile));
     }
 
     @Override
-    public void handleMerchantState(com.canoestudio.retrofuturecore.common.network.PacketMerchantState state) {
+    public void handleMerchantState(
+            com.canoestudio.retrofuturecore.common.network.PacketMerchantState state) {
         Minecraft.getMinecraft().addScheduledTask(() ->
                 com.canoestudio.retrofuturecore.client.GuiModernMerchant.receive(state));
     }
 
     @Override
-    public Object getWorkstationGui(int id, net.minecraft.entity.player.EntityPlayer player,
-                                    net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos) {
+    public Object getWorkstationGui(int id, EntityPlayer player, net.minecraft.world.World world,
+                                    BlockPos pos) {
         if (id == com.canoestudio.retrofuturecore.common.network.RFCGuiHandler.SMITHING_TABLE) {
             return new com.canoestudio.retrofuturecore.client.GuiSmithingTable(
                     player.inventory, world, pos);
         }
         net.minecraft.tileentity.TileEntity tile = world.getTileEntity(pos);
         if (id == com.canoestudio.retrofuturecore.common.network.RFCGuiHandler.COOKING_FURNACE
-                && tile instanceof com.canoestudio.retrofuturecore.common.tile.TileEntityCookingFurnace) {
-            return new com.canoestudio.retrofuturecore.client.GuiCookingFurnace(player.inventory,
-                    (com.canoestudio.retrofuturecore.common.tile.TileEntityCookingFurnace) tile);
+                && tile instanceof com.canoestudio.retrofuturecore.common.tile
+                .TileEntityCookingFurnace) {
+            return new com.canoestudio.retrofuturecore.client.GuiCookingFurnace(
+                    player.inventory,
+                    (com.canoestudio.retrofuturecore.common.tile
+                            .TileEntityCookingFurnace) tile);
         }
         if (id == com.canoestudio.retrofuturecore.common.network.RFCGuiHandler.STONECUTTER
-                && tile instanceof com.canoestudio.retrofuturecore.common.tile.TileEntityStonecutter) {
-            return new com.canoestudio.retrofuturecore.client.GuiStonecutter(player.inventory,
-                    (com.canoestudio.retrofuturecore.common.tile.TileEntityStonecutter) tile);
+                && tile instanceof com.canoestudio.retrofuturecore.common.tile
+                .TileEntityStonecutter) {
+            return new com.canoestudio.retrofuturecore.client.GuiStonecutter(
+                    player.inventory,
+                    (com.canoestudio.retrofuturecore.common.tile
+                            .TileEntityStonecutter) tile);
         }
         if (id == com.canoestudio.retrofuturecore.common.network.RFCGuiHandler.GRINDSTONE
-                && tile instanceof com.canoestudio.retrofuturecore.common.tile.TileEntityGrindstone) {
-            return new com.canoestudio.retrofuturecore.client.GuiGrindstone(player.inventory,
-                    (com.canoestudio.retrofuturecore.common.tile.TileEntityGrindstone) tile);
+                && tile instanceof com.canoestudio.retrofuturecore.common.tile
+                .TileEntityGrindstone) {
+            return new com.canoestudio.retrofuturecore.client.GuiGrindstone(
+                    player.inventory,
+                    (com.canoestudio.retrofuturecore.common.tile
+                            .TileEntityGrindstone) tile);
         }
         if (id == com.canoestudio.retrofuturecore.common.network.RFCGuiHandler.CARTOGRAPHY_TABLE
-                && tile instanceof com.canoestudio.retrofuturecore.common.tile.TileEntityCartographyTable) {
-            return new com.canoestudio.retrofuturecore.client.GuiCartographyTable(player.inventory,
-                    (com.canoestudio.retrofuturecore.common.tile.TileEntityCartographyTable) tile);
+                && tile instanceof com.canoestudio.retrofuturecore.common.tile
+                .TileEntityCartographyTable) {
+            return new com.canoestudio.retrofuturecore.client.GuiCartographyTable(
+                    player.inventory,
+                    (com.canoestudio.retrofuturecore.common.tile
+                            .TileEntityCartographyTable) tile);
         }
         if (id == com.canoestudio.retrofuturecore.common.network.RFCGuiHandler.LOOM) {
             return new com.canoestudio.retrofuturecore.client.GuiLoom(
@@ -174,11 +150,13 @@ public class ClientProxy extends CommonProxy {
                             player.inventory, world, pos));
         }
         if (id == com.canoestudio.retrofuturecore.common.network.RFCGuiHandler.LECTERN
-                && tile instanceof com.canoestudio.retrofuturecore.common.tile.TileEntityLectern) {
+                && tile instanceof com.canoestudio.retrofuturecore.common.tile
+                .TileEntityLectern) {
             com.canoestudio.retrofuturecore.common.tile.TileEntityLectern lectern =
                     (com.canoestudio.retrofuturecore.common.tile.TileEntityLectern) tile;
             return new com.canoestudio.retrofuturecore.client.GuiLecternBook(player,
-                    new com.canoestudio.retrofuturecore.common.inventory.ContainerLectern(lectern));
+                    new com.canoestudio.retrofuturecore.common.inventory
+                            .ContainerLectern(lectern));
         }
         return null;
     }
@@ -186,8 +164,23 @@ public class ClientProxy extends CommonProxy {
     @Override
     public boolean isHoldingScaffolding() {
         EntityPlayer player = Minecraft.getMinecraft().player;
-        return player != null && (player.getHeldItemMainhand().getItem() == RFCItems.SCAFFOLDING
+        return player != null
+                && (player.getHeldItemMainhand().getItem() == RFCItems.SCAFFOLDING
                 || player.getHeldItemOffhand().getItem() == RFCItems.SCAFFOLDING);
+    }
+
+    @Override
+    public void handleRavagerRoar(
+            com.canoestudio.retrofuturecore.common.entity.EntityRavager ravager) {
+        Minecraft.getMinecraft().addScheduledTask(() -> {
+            Minecraft minecraft = Minecraft.getMinecraft();
+            EntityPlayer player = minecraft.player;
+            if (player != null && !player.isDead && player.world == ravager.world
+                    && ravager.getEntityBoundingBox().grow(4.0D)
+                    .intersects(player.getEntityBoundingBox())) {
+                ravager.applyClientRoarKnockback(player);
+            }
+        });
     }
 
     @Override
@@ -214,48 +207,18 @@ public class ClientProxy extends CommonProxy {
                 WaterloggedBlockApi.registerWaterColorBlock(block);
             }
         }
-        registerModel(RFCItems.SWEET_BERRIES, "sweet_berries");
         registerModel(RFCItems.SUSPICIOUS_STEW, "suspicious_stew");
         registerModel(RFCItems.LEATHER_HORSE_ARMOR, "leather_horse_armor");
         registerModel(RFCItems.WARPED_FUNGUS_ON_A_STICK, "warped_fungus_on_a_stick");
-        registerModel(RFCItems.LANTERN, "lantern");
-        registerModel(RFCItems.BARREL, "barrel");
-        registerModel(RFCItems.CAMPFIRE, "campfire");
         registerModel(RFCItems.SOUL_SOIL, "soul_soil");
         registerModel(RFCItems.SOUL_TORCH, "soul_torch");
-        registerModel(RFCItems.SOUL_LANTERN, "soul_lantern");
-        registerModel(RFCItems.SOUL_CAMPFIRE, "soul_campfire");
-        registerStateMapper(RFCBlocks.SOUL_CAMPFIRE, new StateMap.Builder()
-                .ignore(com.canoestudio.retrofuturecore.common.block.BlockCampfire.SIGNAL_FIRE,
-                        com.canoestudio.retrofuturecore.common.block.BlockCampfire.WATERLOGGED).build());
-        registerStateMapper(RFCBlocks.SOUL_LANTERN, new StateMap.Builder()
-                .ignore(com.canoestudio.retrofuturecore.common.block.BlockLantern.WATERLOGGED).build());
         registerStateMapper(RFCBlocks.SOUL_FIRE, new StateMap.Builder()
                 .ignore(net.minecraft.block.BlockFire.AGE, net.minecraft.block.BlockFire.NORTH,
                         net.minecraft.block.BlockFire.SOUTH, net.minecraft.block.BlockFire.EAST,
                         net.minecraft.block.BlockFire.WEST, net.minecraft.block.BlockFire.UPPER).build());
-        registerStateMapper(RFCBlocks.CAMPFIRE, new StateMap.Builder()
-                .ignore(com.canoestudio.retrofuturecore.common.block.BlockCampfire.SIGNAL_FIRE,
-                        com.canoestudio.retrofuturecore.common.block.BlockCampfire.WATERLOGGED).build());
-        registerModel(RFCItems.SMOKER, "smoker");
-        registerModel(RFCItems.BLAST_FURNACE, "blast_furnace");
-        registerModel(RFCItems.COMPOSTER, "composter");
-        registerModel(RFCItems.STONECUTTER, "stonecutter");
-        registerModel(RFCItems.GRINDSTONE, "grindstone");
-        registerModel(RFCItems.CARTOGRAPHY_TABLE, "cartography_table");
-        registerModel(RFCItems.LOOM, "loom");
-        registerModel(RFCItems.LECTERN, "lectern");
-        registerStateMapper(RFCBlocks.LECTERN, new StateMap.Builder()
-                .ignore(com.canoestudio.retrofuturecore.common.block.BlockLectern.POWERED).build());
-        registerModel(RFCItems.FLETCHING_TABLE, "fletching_table");
-        registerModel(RFCItems.SMITHING_TABLE, "smithing_table");
         if (RFCItems.isNetheriteEnabled()) {
             registerModels(RFCItems.NETHERITE_ITEMS);
         }
-        registerModel(RFCItems.BELL, "bell");
-        registerModel(RFCItems.JIGSAW, "jigsaw");
-        registerStateMapper(RFCBlocks.BELL, new StateMap.Builder()
-                .ignore(com.canoestudio.retrofuturecore.common.block.BlockBell.POWERED).build());
         registerModel(RFCItems.FLOWER_BANNER_PATTERN, "flower_banner_pattern");
         registerModel(RFCItems.CREEPER_BANNER_PATTERN, "creeper_banner_pattern");
         registerModel(RFCItems.SKULL_BANNER_PATTERN, "skull_banner_pattern");
@@ -272,11 +235,6 @@ public class ClientProxy extends CommonProxy {
         registerModel(RFCItems.BLACK_DYE, "black_dye");
         registerModel(RFCItems.BLUE_DYE, "blue_dye");
         registerModel(RFCItems.BROWN_DYE, "brown_dye");
-        registerModel(RFCItems.BAMBOO, "bamboo");
-        registerModel(RFCItems.SCAFFOLDING, "scaffolding");
-        registerStateMapper(RFCBlocks.SCAFFOLDING, new StateMap.Builder()
-                .ignore(com.canoestudio.retrofuturecore.common.block.BlockScaffolding.DISTANCE,
-                        com.canoestudio.retrofuturecore.common.block.BlockScaffolding.WATERLOGGED).build());
         registerModel(RFCItems.MOSS_BLOCK, "moss_block");
         registerModel(RFCItems.MOSS_CARPET, "moss_carpet");
         registerModel(RFCItems.GLOW_BERRIES, "glow_berries");
@@ -293,7 +251,8 @@ public class ClientProxy extends CommonProxy {
         registerModel(RFCItems.SPORE_BLOSSOM, "spore_blossom");
         if (RFCItems.isGlowLichenEnabled()) {
             ModelLoader.setCustomModelResourceLocation(RFCItems.GLOW_LICHEN, 0,
-                    new ModelResourceLocation(RetrofutureCore.MODID + ":glow_lichen_item", "inventory"));
+                    new ModelResourceLocation(
+                            LushCavesContentSupport.MODID + ":glow_lichen_item", "inventory"));
             for (net.minecraft.block.Block block : RFCBlocks.GLOW_LICHEN_VARIANTS) {
                 registerStateMapper(block,
                         new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
@@ -304,52 +263,6 @@ public class ClientProxy extends CommonProxy {
         }
         if (RFCItems.isGlowItemFrameEnabled()) {
             registerModel(RFCItems.GLOW_ITEM_FRAME, "glow_item_frame");
-        }
-        if (RFCItems.isKelpEnabled()) {
-            registerModel(RFCItems.KELP, "kelp");
-            registerModel(RFCItems.DRIED_KELP, "dried_kelp");
-            registerModel(RFCItems.DRIED_KELP_BLOCK, "dried_kelp_block");
-        }
-        if (RFCItems.isSeagrassEnabled()) {
-            registerModel(RFCItems.SEAGRASS, "seagrass");
-        }
-        if (RFCItems.isSeaPickleEnabled()) {
-            registerModel(RFCItems.SEA_PICKLE, "sea_pickle");
-        }
-        if (RFCItems.isCoralEnabled()) {
-            registerModels(RFCItems.CORAL_BLOCK_ITEMS);
-            registerModels(RFCItems.DEAD_CORAL_BLOCK_ITEMS);
-            registerModels(RFCItems.CORAL_ITEMS);
-            registerModels(RFCItems.DEAD_CORAL_ITEMS);
-            registerModels(RFCItems.CORAL_FAN_ITEMS);
-            registerModels(RFCItems.DEAD_CORAL_FAN_ITEMS);
-            for (net.minecraft.block.Block block : RFCBlocks.CORALS) {
-                registerStateMapper(block, new StateMap.Builder()
-                        .ignore(BlockLiquid.LEVEL, BlockCoralPlant.WATERLOGGED).build());
-            }
-            for (net.minecraft.block.Block block : RFCBlocks.DEAD_CORALS) {
-                registerStateMapper(block, new StateMap.Builder()
-                        .ignore(BlockLiquid.LEVEL, BlockCoralPlant.WATERLOGGED).build());
-            }
-            for (net.minecraft.block.Block block : RFCBlocks.CORAL_FANS) {
-                registerStateMapper(block, new StateMap.Builder()
-                        .ignore(BlockLiquid.LEVEL, BlockCoralPlant.WATERLOGGED).build());
-            }
-            for (net.minecraft.block.Block block : RFCBlocks.DEAD_CORAL_FANS) {
-                registerStateMapper(block, new StateMap.Builder()
-                        .ignore(BlockLiquid.LEVEL, BlockCoralPlant.WATERLOGGED).build());
-            }
-            for (net.minecraft.block.Block block : RFCBlocks.CORAL_WALL_FANS) {
-                registerStateMapper(block, new StateMap.Builder()
-                        .ignore(BlockLiquid.LEVEL, BlockCoralWallFan.WATERLOGGED).build());
-            }
-            for (net.minecraft.block.Block block : RFCBlocks.DEAD_CORAL_WALL_FANS) {
-                registerStateMapper(block, new StateMap.Builder()
-                        .ignore(BlockLiquid.LEVEL, BlockCoralWallFan.WATERLOGGED).build());
-            }
-        }
-        if (RFCItems.isBlueIceEnabled()) {
-            registerModel(RFCItems.BLUE_ICE, "blue_ice");
         }
         if (RFCItems.isStrippedWoodEnabled()) {
             registerModels(RFCItems.WOOD_ITEMS);
@@ -366,60 +279,19 @@ public class ClientProxy extends CommonProxy {
         if (RFCItems.isPumpkinEnabled()) {
             registerModel(RFCItems.PUMPKIN, "pumpkin");
         }
-        if (RFCItems.isPrismarineDecorEnabled()) {
-            registerModels(RFCItems.PRISMARINE_STAIR_ITEMS);
-            registerModels(RFCItems.PRISMARINE_SLAB_ITEMS);
-        }
-        if (RFCItems.isConduitEnabled()) {
-            registerModel(RFCItems.NAUTILUS_SHELL, "nautilus_shell");
-            registerModel(RFCItems.HEART_OF_THE_SEA, "heart_of_the_sea");
-            registerModel(RFCItems.CONDUIT, "conduit");
-            registerStateMapper(RFCBlocks.CONDUIT,
-                    new StateMap.Builder().ignore(BlockLiquid.LEVEL,
-                            com.canoestudio.retrofuturecore.common.block.BlockConduit.WATERLOGGED).build());
-        }
-        if (RFCItems.isTridentEnabled()) {
-            registerModel(RFCItems.TRIDENT, "trident");
-            ModelBakery.registerItemVariants(RFCItems.TRIDENT,
-                    new ResourceLocation(RetrofutureCore.MODID, "trident_in_hand"),
-                    new ResourceLocation(RetrofutureCore.MODID, "trident_throwing"));
-        }
-        if (RFCItems.isLocalCrossbowEnabled()) {
-            registerModel(RFCItems.CROSSBOW, "crossbow");
-            ModelBakery.registerItemVariants(RFCItems.CROSSBOW,
-                    new ResourceLocation(RetrofutureCore.MODID, "crossbow_pulling_0"),
-                    new ResourceLocation(RetrofutureCore.MODID, "crossbow_pulling_1"),
-                    new ResourceLocation(RetrofutureCore.MODID, "crossbow_pulling_2"),
-                    new ResourceLocation(RetrofutureCore.MODID, "crossbow_arrow"),
-                    new ResourceLocation(RetrofutureCore.MODID, "crossbow_firework"));
-        }
-        if (RFCItems.isBlockRegistered(RFCBlocks.BUBBLE_COLUMN)) {
-            registerStateMapper(RFCBlocks.BUBBLE_COLUMN,
-                    new StateMap.Builder().ignore(
-                            com.canoestudio.retrofuturecore.common.block.BlockBubbleColumn.DRAG).build());
-        }
-        if (RFCItems.isFishEnabled()) {
-            registerModel(RFCItems.COD_BUCKET, "cod_bucket");
-            registerModel(RFCItems.SALMON_BUCKET, "salmon_bucket");
-            registerModel(RFCItems.PUFFERFISH_BUCKET, "pufferfish_bucket");
-            registerModel(RFCItems.TROPICAL_FISH_BUCKET, "tropical_fish_bucket");
-        }
-        if (RFCItems.isTurtleEnabled()) {
-            registerModel(RFCItems.TURTLE_EGG, "turtle_egg");
-            registerModel(RFCItems.TURTLE_SCUTE, "turtle_scute");
-            registerModel(RFCItems.TURTLE_HELMET, "turtle_helmet");
-        }
         if (RFCItems.isAxolotlEnabled()) {
             registerModel(RFCItems.AXOLOTL_BUCKET, "axolotl_bucket");
         }
         if (RFCItems.isItemRegistered(RFCItems.GOAT_HORN)) {
             for (int instrument = 0; instrument < ItemGoatHorn.INSTRUMENT_COUNT; instrument++) {
                 ModelLoader.setCustomModelResourceLocation(RFCItems.GOAT_HORN, instrument,
-                        new ModelResourceLocation(RetrofutureCore.MODID + ":goat_horn", "inventory"));
+                        new ModelResourceLocation(
+                                LushCavesContentSupport.MODID + ":goat_horn", "inventory"));
             }
             ModelBakery.registerItemVariants(RFCItems.GOAT_HORN,
-                    new ResourceLocation(RetrofutureCore.MODID, "goat_horn"),
-                    new ResourceLocation(RetrofutureCore.MODID, "tooting_goat_horn"));
+                    new ResourceLocation(LushCavesContentSupport.MODID, "goat_horn"),
+                    new ResourceLocation(LushCavesContentSupport.MODID,
+                            "tooting_goat_horn"));
         }
         if (RFCItems.isItemRegistered(RFCItems.PHANTOM_MEMBRANE)) {
             ModelLoader.setCustomModelResourceLocation(RFCItems.PHANTOM_MEMBRANE, 0,
@@ -463,7 +335,8 @@ public class ClientProxy extends CommonProxy {
             for (int level = 0; level <= 15; level++) {
                 String suffix = level < 10 ? "0" + level : Integer.toString(level);
                 ModelLoader.setCustomModelResourceLocation(RFCItems.LIGHT, level,
-                        new ModelResourceLocation(RetrofutureCore.MODID + ":light_" + suffix,
+                        new ModelResourceLocation(
+                                LushCavesContentSupport.MODID + ":light_" + suffix,
                                 "inventory"));
             }
         }
@@ -559,18 +432,11 @@ public class ClientProxy extends CommonProxy {
         registerModel(RFCItems.SPYGLASS, "spyglass");
         if (RFCItems.isItemRegistered(RFCItems.SPYGLASS)) {
             ModelBakery.registerItemVariants(RFCItems.SPYGLASS,
-                    new ResourceLocation(RetrofutureCore.MODID, "spyglass_in_hand"));
+                    new ResourceLocation(LushCavesContentSupport.MODID,
+                            "spyglass_in_hand"));
         }
         if (RFCItems.isDeepslateEnabled()) {
             registerModel(RFCItems.DEEPSLATE_COPPER_ORE, "deepslate_copper_ore");
-        }
-        if (RFCItems.isHoneyEnabled()) {
-            registerModel(RFCItems.HONEY_BOTTLE, "honey_bottle");
-            registerModel(RFCItems.HONEYCOMB, "honeycomb");
-            registerModel(RFCItems.HONEY_BLOCK, "honey_block");
-            registerModel(RFCItems.HONEYCOMB_BLOCK, "honeycomb_block");
-            registerModel(RFCItems.BEE_NEST, "bee_nest");
-            registerModel(RFCItems.BEEHIVE, "beehive");
         }
         if (RFCItems.isCrimsonEnabled()) {
             registerModel(RFCItems.CRIMSON_NYLIUM, "crimson_nylium");
@@ -641,24 +507,6 @@ public class ClientProxy extends CommonProxy {
         registerStateMapper(RFCBlocks.FLOWERING_AZALEA_LEAVES,
                 new StateMap.Builder().ignore(BlockLeaves.DECAYABLE, BlockLeaves.CHECK_DECAY,
                         BlockAzaleaLeaves.WATERLOGGED).build());
-        if (RFCItems.isKelpEnabled()) {
-            registerStateMapper(RFCBlocks.KELP,
-                    new StateMap.Builder().ignore(BlockLiquid.LEVEL, BlockKelp.AGE).build());
-            registerStateMapper(RFCBlocks.KELP_YOUNG,
-                    new StateMap.Builder().ignore(BlockLiquid.LEVEL, BlockKelpYoung.AGE).build());
-            registerStateMapper(RFCBlocks.KELP_PLANT,
-                    new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
-        }
-        if (RFCItems.isSeagrassEnabled()) {
-            registerStateMapper(RFCBlocks.SEAGRASS,
-                    new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
-            registerStateMapper(RFCBlocks.TALL_SEAGRASS,
-                    new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
-        }
-        if (RFCItems.isSeaPickleEnabled()) {
-            registerStateMapper(RFCBlocks.SEA_PICKLE,
-                    new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
-        }
         registerStateMapper(RFCBlocks.SMALL_DRIPLEAF,
                 new StateMap.Builder().ignore(BlockLiquid.LEVEL, BlockSmallDripleaf.WATERLOGGED).build());
         registerStateMapper(RFCBlocks.BIG_DRIPLEAF_STEM,
@@ -669,9 +517,6 @@ public class ClientProxy extends CommonProxy {
                 new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
         registerStateMapper(RFCBlocks.IRON_CHAIN,
                 new StateMap.Builder().ignore(BlockIronChain.WATERLOGGED).build());
-        registerStateMapper(RFCBlocks.LANTERN,
-                new StateMap.Builder().ignore(
-                        com.canoestudio.retrofuturecore.common.block.BlockLantern.WATERLOGGED).build());
         registerStateMapper(RFCBlocks.COBBLED_DEEPSLATE_WALL,
                 new StateMap.Builder().ignore(BlockFutureWall.WATERLOGGED).build());
         registerStateMapper(RFCBlocks.POLISHED_DEEPSLATE_WALL,
@@ -684,9 +529,6 @@ public class ClientProxy extends CommonProxy {
             registerStateMapper(candle,
                     new StateMap.Builder().ignore(BlockCandle.WATERLOGGED).build());
         }
-        registerWaterloggedShapeMappers(RFCBlocks.PRISMARINE_STAIRS);
-        registerWaterloggedShapeMappers(RFCBlocks.PRISMARINE_SLABS);
-        registerWaterloggedShapeMappers(RFCBlocks.PRISMARINE_DOUBLE_SLABS);
         registerWaterloggedShapeMappers(RFCBlocks.COBBLED_DEEPSLATE_STAIRS,
                 RFCBlocks.POLISHED_DEEPSLATE_STAIRS,
                 RFCBlocks.DEEPSLATE_BRICK_STAIRS,
@@ -709,7 +551,9 @@ public class ClientProxy extends CommonProxy {
         registerWaterloggedShapeMappers(RFCBlocks.CRIMSON_SLAB,
                 RFCBlocks.CRIMSON_DOUBLE_SLAB, RFCBlocks.WARPED_SLAB,
                 RFCBlocks.WARPED_DOUBLE_SLAB);
-        registerCustomRawOreModels();
+        if (RFCThemeAvailability.lushCaves()) {
+            registerCustomRawOreModels();
+        }
         registerModels(com.canoestudio.retrofuturecore.common.registry.RFCItems.STONE_DECOR_ITEMS);
         registerModel(RFCItems.CHISELED_NETHER_BRICKS, "chiseled_nether_bricks");
         registerModel(RFCItems.CRACKED_NETHER_BRICKS, "cracked_nether_bricks");
@@ -723,7 +567,9 @@ public class ClientProxy extends CommonProxy {
         registerWaterloggedShapeMappers(com.canoestudio.retrofuturecore.common.registry.RFCStoneDecor
                 .blocks().toArray(new net.minecraft.block.Block[0]));
         registerCustomStrippedWoodModels();
-        RFCDeepslateOreCompatClient.registerModels();
+        if (RFCThemeAvailability.lushCaves()) {
+            RFCDeepslateOreCompatClient.registerModels();
+        }
     }
 
     private static void registerModel(net.minecraft.item.Item item, String name) {
@@ -731,7 +577,8 @@ public class ClientProxy extends CommonProxy {
             return;
         }
         ModelLoader.setCustomModelResourceLocation(item, 0,
-                new ModelResourceLocation(RetrofutureCore.MODID + ":" + name, "inventory"));
+                new ModelResourceLocation(item.getRegistryName().getNamespace() + ":" + name,
+                        "inventory"));
     }
 
     private static void registerModels(net.minecraft.item.Item[] items) {
@@ -762,15 +609,15 @@ public class ClientProxy extends CommonProxy {
                 continue;
             }
             ModelLoader.setCustomModelResourceLocation(entry.item(), 0,
-                    new ModelResourceLocation(RetrofutureCore.MODID
+                    new ModelResourceLocation(LushCavesContentSupport.MODID
                             + ":custom_raw_ore_item/" + entry.material(), "inventory"));
             ModelLoader.setCustomModelResourceLocation(entry.blockItem(), 0,
-                    new ModelResourceLocation(RetrofutureCore.MODID
+                    new ModelResourceLocation(LushCavesContentSupport.MODID
                             + ":custom_raw_ore_block/" + entry.material(), "inventory"));
             ModelLoader.setCustomStateMapper(entry.block(), block -> {
                 Map<IBlockState, ModelResourceLocation> models = new HashMap<>();
                 ModelResourceLocation location = new ModelResourceLocation(
-                        RetrofutureCore.MODID + ":custom_raw_ore_block/"
+                        LushCavesContentSupport.MODID + ":custom_raw_ore_block/"
                                 + entry.material(), "normal");
                 for (IBlockState state : block.getBlockState().getValidStates()) {
                     models.put(state, location);
@@ -887,62 +734,48 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         ModernWaterRendering.installResourcePack(event.getSourceFile());
-        ModelLoaderRegistry.registerLoader(CustomRawOreModelLoader.INSTANCE);
-        ModelLoaderRegistry.registerLoader(CustomDeepslateOreModelLoader.INSTANCE);
+        if (RFCThemeAvailability.lushCaves()) {
+            ModelLoaderRegistry.registerLoader(CustomRawOreModelLoader.INSTANCE);
+            ModelLoaderRegistry.registerLoader(CustomDeepslateOreModelLoader.INSTANCE);
+        }
         ModelLoaderRegistry.registerLoader(CustomStrippedWoodModelLoader.INSTANCE);
         RenderingRegistry.registerEntityRenderingHandler(
                 net.minecraft.entity.passive.EntitySquid.class, RenderAgeableSquid::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class, RenderGlowSquid::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityTurtle.class, RenderTurtle::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class, RenderAxolotl::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityGoat.class, RenderGoat::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityCat.class, RenderCat::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityFox.class, RenderFox::new);
-        RenderingRegistry.registerEntityRenderingHandler(
-                com.canoestudio.retrofuturecore.common.entity.EntityPiglin.class, com.canoestudio.retrofuturecore.client.render.RenderPiglin::new);
-        RenderingRegistry.registerEntityRenderingHandler(
-                com.canoestudio.retrofuturecore.common.entity.EntityPiglinBrute.class, com.canoestudio.retrofuturecore.client.render.RenderPiglin::new);
-        if (com.canoestudio.retrofuturecore.common.RFCPiglinEvents.modernZombified()) {
-            RenderingRegistry.registerEntityRenderingHandler(net.minecraft.entity.monster.EntityPigZombie.class,
-                    com.canoestudio.retrofuturecore.client.render.RenderPiglin::new);
+        if (RFCThemeAvailability.lushCaves()) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class,
+                    RenderGlowSquid::new);
+            RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class,
+                    RenderAxolotl::new);
+            RenderingRegistry.registerEntityRenderingHandler(EntityGoat.class,
+                    RenderGoat::new);
+            RenderingRegistry.registerEntityRenderingHandler(EntityGlowItemFrame.class,
+                    manager -> new RenderGlowItemFrame(manager));
         }
-        RenderingRegistry.registerEntityRenderingHandler(
-                com.canoestudio.retrofuturecore.common.entity.EntityStrider.class,
-                com.canoestudio.retrofuturecore.client.render.RenderStrider::new);
-        RenderingRegistry.registerEntityRenderingHandler(
-                com.canoestudio.retrofuturecore.common.entity.EntityHoglin.class,
-                manager -> new com.canoestudio.retrofuturecore.client.render.RenderHoglin<>(manager));
-        RenderingRegistry.registerEntityRenderingHandler(
-                com.canoestudio.retrofuturecore.common.entity.EntityZoglin.class,
-                manager -> new com.canoestudio.retrofuturecore.client.render.RenderHoglin<>(manager));
-        RenderingRegistry.registerEntityRenderingHandler(EntityPanda.class, RenderPanda::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityPillager.class, RenderPillager::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityRavager.class, RenderRavager::new);
-        RenderingRegistry.registerEntityRenderingHandler(
-                com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader.class,
-                com.canoestudio.retrofuturecore.client.render.RenderWanderingTrader::new);
-        RenderingRegistry.registerEntityRenderingHandler(
-                com.canoestudio.retrofuturecore.common.entity.EntityTraderLlama.class,
-                com.canoestudio.retrofuturecore.client.render.RenderTraderLlama::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityBee.class, RenderBee::new);
+        if (RFCThemeAvailability.nether()) {
+            RenderingRegistry.registerEntityRenderingHandler(
+                    com.canoestudio.retrofuturecore.common.entity.EntityPiglin.class,
+                    com.canoestudio.retrofuturecore.client.render.RenderPiglin::new);
+            RenderingRegistry.registerEntityRenderingHandler(
+                    com.canoestudio.retrofuturecore.common.entity.EntityPiglinBrute.class,
+                    com.canoestudio.retrofuturecore.client.render.RenderPiglin::new);
+            if (com.canoestudio.retrofuturecore.common.RFCPiglinEvents.modernZombified()) {
+                RenderingRegistry.registerEntityRenderingHandler(
+                        net.minecraft.entity.monster.EntityPigZombie.class,
+                        com.canoestudio.retrofuturecore.client.render.RenderPiglin::new);
+            }
+            RenderingRegistry.registerEntityRenderingHandler(
+                    com.canoestudio.retrofuturecore.common.entity.EntityStrider.class,
+                    com.canoestudio.retrofuturecore.client.render.RenderStrider::new);
+            RenderingRegistry.registerEntityRenderingHandler(
+                    com.canoestudio.retrofuturecore.common.entity.EntityHoglin.class,
+                    manager -> new com.canoestudio.retrofuturecore.client.render.RenderHoglin<>(
+                            manager));
+            RenderingRegistry.registerEntityRenderingHandler(
+                    com.canoestudio.retrofuturecore.common.entity.EntityZoglin.class,
+                    manager -> new com.canoestudio.retrofuturecore.client.render.RenderHoglin<>(
+                            manager));
+        }
         RenderingRegistry.registerEntityRenderingHandler(EntityPhantom.class, RenderPhantom::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityGlowItemFrame.class,
-                manager -> new RenderGlowItemFrame(manager));
-        RenderingRegistry.registerEntityRenderingHandler(EntityCod.class, RenderCod::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntitySalmon.class, RenderSalmon::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityPufferfish.class,
-                RenderPufferfish::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityTropicalFish.class,
-                RenderTropicalFish::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityDolphin.class,
-                RenderDolphin::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityDrowned.class,
-                RenderDrowned::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityTrident.class,
-                RenderTrident::new);
-        RenderingRegistry.registerEntityRenderingHandler(EntityCrossbowArrow.class,
-                com.canoestudio.retrofuturecore.client.render.RenderCrossbowArrow::new);
-        RFCItems.TRIDENT.setTileEntityItemStackRenderer(new RenderTridentItem());
         if (RFCItems.isSignTextEnabled()) {
             ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySign.class, new RenderSign());
         }
@@ -957,25 +790,6 @@ public class ClientProxy extends CommonProxy {
         com.canoestudio.retrofuturecore.client.RFCModernMenus.install();
         com.canoestudio.retrofuturecore.client.friends.RFCFriendsMenu.install();
         AquaAcrobaticsWaterCompat.registerBiomeColors();
-        if (RFCItems.isItemRegistered(RFCItems.CONDUIT)) {
-            ClientRegistry.bindTileEntitySpecialRenderer(TileEntityConduit.class,
-                    new RenderConduit());
-            RFCItems.CONDUIT.setTileEntityItemStackRenderer(new RenderConduitItem());
-        }
-        ClientRegistry.bindTileEntitySpecialRenderer(com.canoestudio.retrofuturecore.common.tile.TileEntityCampfire.class,
-                new com.canoestudio.retrofuturecore.client.render.RenderCampfireContents());
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                com.canoestudio.retrofuturecore.common.tile.TileEntityBell.class,
-                new com.canoestudio.retrofuturecore.client.render.RenderBell());
-        ClientRegistry.bindTileEntitySpecialRenderer(
-                com.canoestudio.retrofuturecore.common.tile.TileEntityLectern.class,
-                new com.canoestudio.retrofuturecore.client.render.RenderLecternBook());
-        if (RFCItems.isItemRegistered(RFCItems.TRIDENT)) {
-            for (RenderPlayer renderer : Minecraft.getMinecraft()
-                    .getRenderManager().getSkinMap().values()) {
-                renderer.addLayer(new LayerRiptide(renderer));
-            }
-        }
     }
 
     @Override
@@ -1155,18 +969,21 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void spawnConduitParticle(net.minecraft.world.World world, double x, double y,
                                      double z, double motionX, double motionY, double motionZ) {
-        Minecraft.getMinecraft().effectRenderer.addEffect(ParticleConduit.create(
-                world, x, y, z, motionX, motionY, motionZ));
+        com.canoestudio.retrofuturecore.api.client.RFCParticleBridge.spawnConduit(
+                world, x, y, z, motionX, motionY, motionZ);
     }
 
     @Override
     public void spawnBubbleColumnParticle(net.minecraft.world.World world, double x, double y,
                                           double z, double motionX, double motionY,
                                           double motionZ, boolean dragDown) {
-        Minecraft.getMinecraft().effectRenderer.addEffect(dragDown
-                ? ParticleCurrentDown.create(world, x, y, z)
-                : ParticleBubbleColumnUp.create(world, x, y, z,
-                        motionX, motionY, motionZ));
+        if (dragDown) {
+            Minecraft.getMinecraft().effectRenderer.addEffect(
+                    ParticleCurrentDown.create(world, x, y, z));
+        } else {
+            com.canoestudio.retrofuturecore.api.client.RFCParticleBridge.spawnBubbleColumn(
+                    world, x, y, z, motionX, motionY, motionZ);
+        }
     }
 
     @Override
@@ -1213,19 +1030,6 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public void handleRavagerRoar(EntityRavager ravager) {
-        Minecraft.getMinecraft().addScheduledTask(() -> {
-            Minecraft minecraft = Minecraft.getMinecraft();
-            EntityPlayer player = minecraft.player;
-            if (player != null && !player.isDead && player.world == ravager.world
-                    && ravager.getEntityBoundingBox().grow(4.0D)
-                    .intersects(player.getEntityBoundingBox())) {
-                ravager.applyClientRoarKnockback(player);
-            }
-        });
-    }
-
-    @Override
     public void handleDrownedConverting(int dimension, int entityId, boolean converting) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
             net.minecraft.world.World world = Minecraft.getMinecraft().world;
@@ -1235,7 +1039,7 @@ public class ClientProxy extends CommonProxy {
             net.minecraft.entity.Entity entity = world.getEntityByID(entityId);
             if (entity instanceof net.minecraft.entity.EntityLivingBase) {
                 entity.getEntityData().setBoolean(
-                        com.canoestudio.retrofuturecore.common.RFCGameplayEvents.DROWNED_CONVERTING_TAG,
+                        "retrofutureupdateaquatic.drownedConverting",
                         converting);
             }
         });

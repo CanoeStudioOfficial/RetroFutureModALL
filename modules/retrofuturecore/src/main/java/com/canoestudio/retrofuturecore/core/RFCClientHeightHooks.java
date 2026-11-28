@@ -41,7 +41,6 @@ import com.canoestudio.retrofuturecore.client.AquaAcrobaticsWaterCompat;
 import com.canoestudio.retrofuturecore.client.RFCLoadingScreenRenderer;
 import com.canoestudio.retrofuturecore.client.ModernWaterRendering;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.block.BlockSeaPickle;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.client.model.WaterloggedPlantBakedModel;
 import com.canoestudio.retrofuturecore.common.world.WorldTypeExtended;
@@ -210,10 +209,18 @@ public final class RFCClientHeightHooks {
     }
 
     public static int shaderBlockAlias(IBlockState state, int mappedId) {
-        if (state == null || !(state.getBlock() instanceof BlockSeaPickle)) {
+        if (state == null || state.getBlock().getRegistryName() == null
+                || !"sea_pickle".equals(state.getBlock().getRegistryName().getPath())) {
             return mappedId;
         }
-        boolean waterlogged = state.getValue(BlockSeaPickle.WATERLOGGED);
+        boolean waterlogged = false;
+        for (net.minecraft.block.properties.IProperty<?> property : state.getPropertyKeys()) {
+            if ("waterlogged".equals(property.getName())) {
+                waterlogged = Boolean.TRUE.equals(state.getValue(
+                        (net.minecraft.block.properties.IProperty<Boolean>) property));
+                break;
+            }
+        }
         int alias = getSeaPickleShaderAlias(waterlogged);
         return alias >= 0 ? alias : mappedId;
     }

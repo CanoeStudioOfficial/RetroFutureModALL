@@ -1,0 +1,278 @@
+{
+  "block.honey_block.break": {
+    "sounds": [
+      "retrofuturebuzzybees:block/honeyblock/break1",
+      "retrofuturebuzzybees:block/honeyblock/break2",
+      "retrofuturebuzzybees:block/honeyblock/break3",
+      "retrofuturebuzzybees:block/honeyblock/break4",
+      "retrofuturebuzzybees:block/honeyblock/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.honey_block.step": {
+    "sounds": [
+      "retrofuturebuzzybees:block/honeyblock/step1",
+      "retrofuturebuzzybees:block/honeyblock/step2",
+      "retrofuturebuzzybees:block/honeyblock/step3",
+      "retrofuturebuzzybees:block/honeyblock/step4",
+      "retrofuturebuzzybees:block/honeyblock/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.honey_block.place": {
+    "sounds": [
+      "retrofuturebuzzybees:block/honeyblock/break1",
+      "retrofuturebuzzybees:block/honeyblock/break2",
+      "retrofuturebuzzybees:block/honeyblock/break3",
+      "retrofuturebuzzybees:block/honeyblock/break4",
+      "retrofuturebuzzybees:block/honeyblock/break5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.honey_block.hit": {
+    "sounds": [
+      "retrofuturebuzzybees:block/honeyblock/step1",
+      "retrofuturebuzzybees:block/honeyblock/step2",
+      "retrofuturebuzzybees:block/honeyblock/step3",
+      "retrofuturebuzzybees:block/honeyblock/step4",
+      "retrofuturebuzzybees:block/honeyblock/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.honey_block.fall": {
+    "sounds": [
+      "retrofuturebuzzybees:block/honeyblock/step1",
+      "retrofuturebuzzybees:block/honeyblock/step2",
+      "retrofuturebuzzybees:block/honeyblock/step3",
+      "retrofuturebuzzybees:block/honeyblock/step4",
+      "retrofuturebuzzybees:block/honeyblock/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.honey_block.slide": {
+    "sounds": [
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide1",
+        "pitch": 0.9,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide2",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide3",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/honeyblock/slide4",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.honey_block.slide"
+  },
+  "entity.bee.ambient": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/loop1",
+      "retrofuturebuzzybees:mob/bee/loop2",
+      "retrofuturebuzzybees:mob/bee/loop3",
+      "retrofuturebuzzybees:mob/bee/loop4",
+      "retrofuturebuzzybees:mob/bee/loop5"
+    ],
+    "subtitle": "subtitles.entity.bee.ambient"
+  },
+  "entity.bee.aggressive": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/aggressive1",
+      "retrofuturebuzzybees:mob/bee/aggressive2",
+      "retrofuturebuzzybees:mob/bee/aggressive3"
+    ],
+    "subtitle": "subtitles.entity.bee.angry"
+  },
+  "entity.bee.loop": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/loop1",
+      "retrofuturebuzzybees:mob/bee/loop2",
+      "retrofuturebuzzybees:mob/bee/loop3",
+      "retrofuturebuzzybees:mob/bee/loop4",
+      "retrofuturebuzzybees:mob/bee/loop5"
+    ],
+    "subtitle": "subtitles.entity.bee.ambient"
+  },
+  "entity.bee.loop_aggressive": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/aggressive1",
+      "retrofuturebuzzybees:mob/bee/aggressive2",
+      "retrofuturebuzzybees:mob/bee/aggressive3"
+    ],
+    "subtitle": "subtitles.entity.bee.angry"
+  },
+  "entity.bee.hurt": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/hurt1",
+      "retrofuturebuzzybees:mob/bee/hurt2",
+      "retrofuturebuzzybees:mob/bee/hurt3"
+    ],
+    "subtitle": "subtitles.entity.bee.hurt"
+  },
+  "entity.bee.death": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/death1",
+      "retrofuturebuzzybees:mob/bee/death2"
+    ],
+    "subtitle": "subtitles.entity.bee.death"
+  },
+  "entity.bee.pollinate": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/pollinate1",
+      "retrofuturebuzzybees:mob/bee/pollinate2",
+      "retrofuturebuzzybees:mob/bee/pollinate3",
+      "retrofuturebuzzybees:mob/bee/pollinate4"
+    ],
+    "subtitle": "subtitles.entity.bee.pollinate"
+  },
+  "entity.bee.sting": {
+    "sounds": [
+      "retrofuturebuzzybees:mob/bee/sting"
+    ],
+    "subtitle": "subtitles.entity.bee.sting"
+  },
+  "block.beehive.enter": {
+    "sounds": [
+      "retrofuturebuzzybees:block/beehive/enter"
+    ],
+    "subtitle": "subtitles.block.beehive.enter"
+  },
+  "block.beehive.exit": {
+    "sounds": [
+      "retrofuturebuzzybees:block/beehive/exit"
+    ],
+    "subtitle": "subtitles.block.beehive.exit"
+  },
+  "block.beehive.work": {
+    "sounds": [
+      "retrofuturebuzzybees:block/beehive/work1",
+      "retrofuturebuzzybees:block/beehive/work2",
+      "retrofuturebuzzybees:block/beehive/work3",
+      "retrofuturebuzzybees:block/beehive/work4"
+    ],
+    "subtitle": "subtitles.block.beehive.work"
+  },
+  "block.beehive.shear": {
+    "sounds": [
+      "retrofuturebuzzybees:block/beehive/shear"
+    ],
+    "subtitle": "subtitles.block.beehive.shear"
+  },
+  "block.beehive.drip": {
+    "sounds": [
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip1",
+        "pitch": 0.7,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip1",
+        "pitch": 0.9,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip2",
+        "pitch": 0.7,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip2",
+        "pitch": 0.9,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip3",
+        "pitch": 0.7,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip3",
+        "pitch": 0.9,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip4",
+        "pitch": 0.7,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip4",
+        "pitch": 0.9,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip5",
+        "pitch": 0.7,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip5",
+        "pitch": 0.9,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip6",
+        "pitch": 0.7,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      },
+      {
+        "name": "retrofuturebuzzybees:block/beehive/drip6",
+        "pitch": 0.9,
+        "volume": 0.3,
+        "attenuation_distance": 8
+      }
+    ],
+    "subtitle": "subtitles.block.beehive.drip"
+  },
+  "item.honey_bottle.drink": {
+    "sounds": [
+      "retrofuturebuzzybees:item/bottle/drink_honey1",
+      "retrofuturebuzzybees:item/bottle/drink_honey2",
+      {
+        "name": "retrofuturebuzzybees:item/bottle/drink_honey3",
+        "volume": 0.35
+      },
+      {
+        "name": "retrofuturebuzzybees:item/bottle/drink_honey3",
+        "volume": 0.75
+      }
+    ],
+    "subtitle": "subtitles.item.honey_bottle.drink"
+  }
+}

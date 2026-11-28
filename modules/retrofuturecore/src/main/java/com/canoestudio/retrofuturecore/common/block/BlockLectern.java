@@ -37,8 +37,8 @@ public class BlockLectern extends BlockContainer {
 
     public BlockLectern() {
         super(Material.WOOD);
-        setRegistryName(RetrofutureCore.MODID, "lectern");
-        setTranslationKey(RetrofutureCore.MODID + ".lectern");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "lectern");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".lectern");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.5F);
         setResistance(2.5F);

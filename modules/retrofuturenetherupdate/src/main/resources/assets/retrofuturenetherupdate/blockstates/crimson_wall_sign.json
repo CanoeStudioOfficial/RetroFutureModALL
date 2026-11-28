@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "retrofuturenetherupdate:crimson_sign_particle"
+    },
+    "facing=south": {
+      "model": "retrofuturenetherupdate:crimson_sign_particle"
+    },
+    "facing=east": {
+      "model": "retrofuturenetherupdate:crimson_sign_particle"
+    },
+    "facing=west": {
+      "model": "retrofuturenetherupdate:crimson_sign_particle"
+    }
+  }
+}

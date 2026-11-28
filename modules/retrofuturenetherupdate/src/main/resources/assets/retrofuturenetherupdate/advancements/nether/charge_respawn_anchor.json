@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "retrofuturecore:feature_enabled",
+      "feature": "respawn_anchor"
+    }
+  ],
+  "parent": "minecraft:nether/root",
+  "display": {
+    "description": {
+      "translate": "advancements.nether.charge_respawn_anchor.description"
+    },
+    "icon": {
+      "item": "retrofuturenetherupdate:respawn_anchor"
+    },
+    "title": {
+      "translate": "advancements.nether.charge_respawn_anchor.title"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "charge_respawn_anchor": {
+      "trigger": "retrofuturecore:charge_respawn_anchor"
+    }
+  }
+}

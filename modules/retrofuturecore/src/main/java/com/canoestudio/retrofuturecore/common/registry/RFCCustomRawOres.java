@@ -38,6 +38,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
@@ -349,7 +350,8 @@ public final class RFCCustomRawOres {
             this.configuredColor = configuredColor;
             this.lang = lang;
             this.blockLang = blockLang;
-            this.block = new BlockFutureMetal("raw_" + material + "_block", 1);
+            this.block = new BlockFutureMetal(LushCavesContentSupport.MODID,
+                    "raw_" + material + "_block", 1);
             this.item = new CustomRawOreItem(this);
             this.blockItem = new CustomRawOreItemBlock(this);
         }
@@ -613,8 +615,8 @@ public final class RFCCustomRawOres {
 
         private CustomRawOreItem(Entry entry) {
             this.entry = entry;
-            setRegistryName(RetrofutureCore.MODID, "raw_" + entry.material);
-            setTranslationKey(RetrofutureCore.MODID + ".raw_" + entry.material);
+            setRegistryName(LushCavesContentSupport.MODID, "raw_" + entry.material);
+            setTranslationKey(LushCavesContentSupport.MODID + ".raw_" + entry.material);
             setCreativeTab(RFCCreativeTab.INSTANCE);
         }
 
@@ -631,7 +633,7 @@ public final class RFCCustomRawOres {
             super(entry.block);
             this.entry = entry;
             setRegistryName(entry.block.getRegistryName());
-            setTranslationKey(RetrofutureCore.MODID + ".raw_"
+            setTranslationKey(LushCavesContentSupport.MODID + ".raw_"
                     + entry.material + "_block");
             setCreativeTab(RFCCreativeTab.INSTANCE);
         }

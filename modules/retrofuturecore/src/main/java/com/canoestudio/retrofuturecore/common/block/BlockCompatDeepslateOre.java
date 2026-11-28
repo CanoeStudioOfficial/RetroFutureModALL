@@ -14,6 +14,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomRawOres;
@@ -26,7 +27,8 @@ public final class BlockCompatDeepslateOre extends BlockFutureStone {
 
     public BlockCompatDeepslateOre(String name, String material, IBlockState sourceState,
                                    ItemStack sourceStack, int harvestLevel) {
-        super(name, 4.5F, 3.0F, SoundType.STONE, harvestLevel);
+        super(LushCavesContentSupport.MODID, name, 4.5F, 3.0F, SoundType.STONE,
+                harvestLevel);
         this.material = material;
         this.sourceState = sourceState;
         this.sourceStack = sourceStack.copy();

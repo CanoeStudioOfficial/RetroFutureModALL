@@ -41,7 +41,7 @@ import com.canoestudio.retrofuturecore.api.raid.RaidEventContext;
 import com.canoestudio.retrofuturecore.api.raid.RaidEventDefinition;
 import com.canoestudio.retrofuturecore.api.raid.RaidEventRegistry;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCRaidManager extends WorldSavedData {
     static final Logger LOGGER = LogManager.getLogger("RFC Raids");
     static final String MEMBER_TAG = "retrofuturecore:raid_member";

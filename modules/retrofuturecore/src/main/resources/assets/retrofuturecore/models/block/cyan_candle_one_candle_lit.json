@@ -1,7 +1,0 @@
-{
-  "parent": "retrofuturecore:block/template_candle",
-  "textures": {
-    "all": "retrofuturecore:block/cyan_candle_lit",
-    "particle": "retrofuturecore:block/cyan_candle_lit"
-  }
-}

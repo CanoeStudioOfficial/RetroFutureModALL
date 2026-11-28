@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCVillagerReputation {
     private static final String GOSSIP_TAG = "retrofuturecore:gossips";
     private static final String DECAY_TAG = "retrofuturecore:gossip_decay";
@@ -183,7 +183,7 @@ public final class RFCVillagerReputation {
     public static void applyPrices(EntityVillager villager, MerchantRecipeList recipes,
                                    @Nullable EntityPlayer player) {
         int reputation = player == null ? 0 : getReputation(villager, player.getUniqueID());
-        Potion hero = Potion.getPotionFromResourceLocation(RetrofutureCore.MODID + ":hero_of_the_village");
+        Potion hero = Potion.getPotionFromResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ":hero_of_the_village");
         PotionEffect effect = player == null || hero == null ? null : player.getActivePotionEffect(hero);
         double discount = effect == null ? 0.0D : (double) (0.3F + 0.0625F * effect.getAmplifier());
         for (MerchantRecipe recipe : recipes) {

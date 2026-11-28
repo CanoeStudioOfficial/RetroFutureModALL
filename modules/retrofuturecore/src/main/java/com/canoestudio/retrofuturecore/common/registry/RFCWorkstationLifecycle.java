@@ -27,10 +27,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCWorkstationLifecycle {
-    private static final String WORKSITE_TAG = RetrofutureCore.MODID + ".workstation";
-    private static final String NEXT_SEARCH_TAG = RetrofutureCore.MODID + ".workstationSearchAt";
+    private static final String WORKSITE_TAG = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".workstation";
+    private static final String NEXT_SEARCH_TAG = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".workstationSearchAt";
     private static final int SEARCH_RADIUS = 48;
     private static final int SEARCH_INTERVAL = 20;
     private static final int TRAVEL_LIMIT = 1200;

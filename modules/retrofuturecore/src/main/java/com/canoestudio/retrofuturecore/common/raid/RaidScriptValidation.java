@@ -26,7 +26,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.raid.RaidEventDefinition;
 import com.canoestudio.retrofuturecore.api.raid.RaidEventRegistry;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RaidScriptValidation {
     private static final Set<String> FAILURES = new LinkedHashSet<>();
     private static final Map<String, Set<Integer>> REFERENCES = new LinkedHashMap<>();

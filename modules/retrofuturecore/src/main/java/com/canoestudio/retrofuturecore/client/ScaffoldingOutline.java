@@ -23,7 +23,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.block.BlockScaffolding;
 import com.canoestudio.retrofuturecore.core.RFCSoulFireHooks;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, value = Side.CLIENT)
 public final class ScaffoldingOutline {
     private static final Map<List<AxisAlignedBB>, List<double[]>> EDGES = new HashMap<>();
 

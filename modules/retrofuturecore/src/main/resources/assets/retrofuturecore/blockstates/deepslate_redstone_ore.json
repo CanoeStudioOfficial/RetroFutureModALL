@@ -1,6 +1,0 @@
-{
-  "variants": {
-    "lit=false": { "model": "retrofuturecore:deepslate_redstone_ore" },
-    "lit=true": { "model": "retrofuturecore:deepslate_redstone_ore" }
-  }
-}

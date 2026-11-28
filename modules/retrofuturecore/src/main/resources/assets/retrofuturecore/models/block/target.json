@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "retrofuturecore:block/target_top",
-    "side": "retrofuturecore:block/target_side"
-  }
-}

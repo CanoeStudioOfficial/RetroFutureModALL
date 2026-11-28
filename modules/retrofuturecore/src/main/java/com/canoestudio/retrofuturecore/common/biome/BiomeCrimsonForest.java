@@ -11,6 +11,7 @@ public class BiomeCrimsonForest extends BiomeHell {
                 .setTemperature(2.0F)
                 .setRainfall(0.0F)
                 .setRainDisabled());
-        setRegistryName(RetrofutureCore.MODID, "crimson_forest");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, "crimson_forest");
     }
 }

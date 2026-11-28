@@ -18,7 +18,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCZombieVillagerState {
     public static final String STATE_TAG = "retrofuturecore:zombie_villager";
     public static final String CLIENT_STATE = "retrofuturecore:zombie_villager_client_state";

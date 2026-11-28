@@ -254,7 +254,7 @@ final class RFCTradeItemModifiers {
         if (loaded) return;
         loaded = true;
         try (InputStream stream = RFCTradeItemModifiers.class.getResourceAsStream(
-                "/assets/retrofuturecore/trades/trade_tags.json")) {
+                "/assets/retrofuturevillageandpillage/trades/trade_tags.json")) {
             if (stream == null) throw new IllegalStateException("Missing trade tags");
             JsonObject root = new JsonParser().parse(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
             for (JsonElement element : root.getAsJsonArray("tradedEquipment")) TRADED_EQUIPMENT.add(element.getAsString());

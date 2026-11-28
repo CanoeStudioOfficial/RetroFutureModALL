@@ -25,7 +25,7 @@ import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIPillagerPatrol;
 import com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration.Member;
 import com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration.Patrol;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCPatrolSpawner {
     private static final Map<WorldServer, Integer> DELAYS = new WeakHashMap<>();
 

@@ -40,7 +40,8 @@ import com.canoestudio.retrofuturecore.common.entity.EntityStrider;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.netherupdate
+        .NetherUpdateContentSupport.MODID)
 public final class NetherSpawns {
     private static final Map<RFCVerticalBiome, Table> TABLES = new HashMap<>();
     private static final RFCVerticalBiome[] BIOMES = {RFCVerticalBiome.NETHER_WASTES, RFCVerticalBiome.SOUL_SAND_VALLEY,

@@ -1,6 +1,0 @@
-{
-  "parent": "block/wall_gate_open",
-  "textures": {
-    "texture": "retrofuturecore:block/warped_planks"
-  }
-}

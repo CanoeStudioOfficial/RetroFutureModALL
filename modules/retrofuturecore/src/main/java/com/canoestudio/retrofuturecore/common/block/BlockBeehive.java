@@ -49,8 +49,10 @@ public class BlockBeehive extends Block {
         super(Material.WOOD);
         this.naturalNest = naturalNest;
         String name = naturalNest ? "bee_nest" : "beehive";
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.buzzybees
+                .BuzzyBeesContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.buzzybees
+                .BuzzyBeesContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(naturalNest ? 0.3F : 0.6F);
         setSoundType(SoundType.WOOD);

@@ -11,6 +11,7 @@ import com.canoestudio.retrofuturecore.common.block.BlockWoodWallSign;
 import net.minecraft.block.material.MapColor;
 
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.block.BlockAzalea;
 import com.canoestudio.retrofuturecore.common.block.BlockAzaleaLeaves;
 import com.canoestudio.retrofuturecore.common.block.BlockAmethyst;
@@ -18,20 +19,13 @@ import com.canoestudio.retrofuturecore.common.block.BlockAmethystCluster;
 import com.canoestudio.retrofuturecore.common.block.BlockBeehive;
 import com.canoestudio.retrofuturecore.common.block.BlockBigDripleaf;
 import com.canoestudio.retrofuturecore.common.block.BlockBigDripleafStem;
-import com.canoestudio.retrofuturecore.common.block.BlockBlueIce;
-import com.canoestudio.retrofuturecore.common.block.BlockBubbleColumn;
 import com.canoestudio.retrofuturecore.common.block.BlockBuddingAmethyst;
 import com.canoestudio.retrofuturecore.common.block.BlockCandle;
 import com.canoestudio.retrofuturecore.common.block.BlockCandleCake;
 import com.canoestudio.retrofuturecore.common.block.BlockCaveVines;
 import com.canoestudio.retrofuturecore.common.block.BlockCaveVinesPlant;
-import com.canoestudio.retrofuturecore.common.block.BlockCoralBlock;
-import com.canoestudio.retrofuturecore.common.block.BlockCoralPlant;
-import com.canoestudio.retrofuturecore.common.block.BlockCoralWallFan;
-import com.canoestudio.retrofuturecore.common.block.BlockConduit;
 import com.canoestudio.retrofuturecore.common.block.BlockLightningRod;
 import com.canoestudio.retrofuturecore.common.block.BlockLight;
-import com.canoestudio.retrofuturecore.common.block.BlockDriedKelp;
 import com.canoestudio.retrofuturecore.common.block.BlockDeepslate;
 import com.canoestudio.retrofuturecore.common.block.BlockFutureCauldron;
 import com.canoestudio.retrofuturecore.common.block.BlockFutureStone;
@@ -56,9 +50,6 @@ import com.canoestudio.retrofuturecore.common.block.BlockBell;
 import com.canoestudio.retrofuturecore.common.block.BlockAncientDebris;
 import com.canoestudio.retrofuturecore.common.block.BlockBamboo;
 import com.canoestudio.retrofuturecore.common.block.BlockBambooSapling;
-import com.canoestudio.retrofuturecore.common.block.BlockKelp;
-import com.canoestudio.retrofuturecore.common.block.BlockKelpPlant;
-import com.canoestudio.retrofuturecore.common.block.BlockKelpYoung;
 import com.canoestudio.retrofuturecore.common.block.BlockMoss;
 import com.canoestudio.retrofuturecore.common.block.BlockMossCarpet;
 import com.canoestudio.retrofuturecore.common.block.BlockNetherBlock;
@@ -87,19 +78,17 @@ import com.canoestudio.retrofuturecore.common.block.BlockOverworldTrapDoor;
 import com.canoestudio.retrofuturecore.common.block.BlockRootedDirt;
 import com.canoestudio.retrofuturecore.common.block.BlockSporeBlossom;
 import com.canoestudio.retrofuturecore.common.block.BlockStrippedLog;
-import com.canoestudio.retrofuturecore.common.block.BlockSeagrass;
-import com.canoestudio.retrofuturecore.common.block.BlockSeaPickle;
 import com.canoestudio.retrofuturecore.common.block.BlockSmallDripleaf;
 import com.canoestudio.retrofuturecore.common.block.BlockSweetBerryBush;
-import com.canoestudio.retrofuturecore.common.block.BlockTallSeagrass;
 import com.canoestudio.retrofuturecore.common.block.BlockTintedGlass;
-import com.canoestudio.retrofuturecore.common.block.BlockTurtleEgg;
 import com.canoestudio.retrofuturecore.common.block.BlockWeatheringCopper;
 import com.canoestudio.retrofuturecore.common.block.BlockWeatheringCopperSlab;
 import com.canoestudio.retrofuturecore.common.block.BlockWeatheringCopperStairs;
 import com.canoestudio.retrofuturecore.common.block.CopperWeathering;
 
 public final class RFCBlocks {
+    private static final String LUSHCAVES = LushCavesContentSupport.MODID;
+
     public static final com.canoestudio.retrofuturecore.common.block.BlockCampfire CAMPFIRE =
             new com.canoestudio.retrofuturecore.common.block.BlockCampfire();
     public static final com.canoestudio.retrofuturecore.common.block.BlockCookingFurnace SMOKER =
@@ -124,6 +113,7 @@ public final class RFCBlocks {
     public static final com.canoestudio.retrofuturecore.common.block.BlockNetheriteBlock NETHERITE_BLOCK =
             new com.canoestudio.retrofuturecore.common.block.BlockNetheriteBlock();
     public static final BlockFutureStone QUARTZ_BRICKS = new BlockFutureStone(
+            com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID,
             "quartz_bricks", 0.8F, 4.0F, SoundType.STONE).setMapColor(MapColor.QUARTZ);
     public static final BlockCryingObsidian CRYING_OBSIDIAN = new BlockCryingObsidian();
     public static final BlockFutureStone CHISELED_NETHER_BRICKS = netherBricks("chiseled_nether_bricks");
@@ -139,7 +129,10 @@ public final class RFCBlocks {
             new com.canoestudio.retrofuturecore.common.block.BlockJigsaw();
 
     private static BlockFutureStone netherBricks(String name) {
-        BlockFutureStone block = new BlockFutureStone(name, 2.0F, 6.0F, RFCSounds.NETHER_BRICKS);
+        BlockFutureStone block = new BlockFutureStone(
+                com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID,
+                name, 2.0F, 6.0F, RFCSounds.NETHER_BRICKS);
         block.setResistance(10.0F);
         block.setMapColor(MapColor.NETHERRACK);
         return block;
@@ -178,9 +171,10 @@ public final class RFCBlocks {
     public static final BlockAzalea AZALEA = new BlockAzalea(false);
     public static final BlockAzalea FLOWERING_AZALEA = new BlockAzalea(true);
     public static final BlockPottedNetherPlant POTTED_AZALEA_BUSH =
-            new BlockPottedNetherPlant("potted_azalea_bush", AZALEA);
+            new BlockPottedNetherPlant(LUSHCAVES, "potted_azalea_bush", AZALEA);
     public static final BlockPottedNetherPlant POTTED_FLOWERING_AZALEA_BUSH =
-            new BlockPottedNetherPlant("potted_flowering_azalea_bush", FLOWERING_AZALEA);
+            new BlockPottedNetherPlant(LUSHCAVES, "potted_flowering_azalea_bush",
+                    FLOWERING_AZALEA);
     public static final BlockAzaleaLeaves AZALEA_LEAVES = new BlockAzaleaLeaves(false);
     public static final BlockAzaleaLeaves FLOWERING_AZALEA_LEAVES = new BlockAzaleaLeaves(true);
     public static final BlockSmallDripleaf SMALL_DRIPLEAF = new BlockSmallDripleaf();
@@ -203,30 +197,33 @@ public final class RFCBlocks {
             new BlockGlowLichen("glow_lichen_7", 7)
     };
     public static final BlockAmethyst AMETHYST_BLOCK =
-            new BlockAmethyst("amethyst_block", RFCSounds.AMETHYST);
+            new BlockAmethyst(LUSHCAVES, "amethyst_block", RFCSounds.AMETHYST);
     public static final BlockBuddingAmethyst BUDDING_AMETHYST = new BlockBuddingAmethyst();
     public static final BlockAmethystCluster SMALL_AMETHYST_BUD =
-            new BlockAmethystCluster("small_amethyst_bud", 3.0F, 8.0F, 1,
+            new BlockAmethystCluster(LUSHCAVES, "small_amethyst_bud", 3.0F, 8.0F, 1,
                     RFCSounds.SMALL_AMETHYST_BUD, false);
     public static final BlockAmethystCluster MEDIUM_AMETHYST_BUD =
-            new BlockAmethystCluster("medium_amethyst_bud", 4.0F, 10.0F, 2,
+            new BlockAmethystCluster(LUSHCAVES, "medium_amethyst_bud", 4.0F, 10.0F, 2,
                     RFCSounds.MEDIUM_AMETHYST_BUD, false);
     public static final BlockAmethystCluster LARGE_AMETHYST_BUD =
-            new BlockAmethystCluster("large_amethyst_bud", 5.0F, 10.0F, 4,
+            new BlockAmethystCluster(LUSHCAVES, "large_amethyst_bud", 5.0F, 10.0F, 4,
                     RFCSounds.LARGE_AMETHYST_BUD, false);
     public static final BlockAmethystCluster AMETHYST_CLUSTER =
-            new BlockAmethystCluster("amethyst_cluster", 7.0F, 10.0F, 5,
+            new BlockAmethystCluster(LUSHCAVES, "amethyst_cluster", 7.0F, 10.0F, 5,
                     RFCSounds.AMETHYST_CLUSTER, true);
     public static final BlockFutureStone CALCITE =
-            new BlockFutureStone("calcite", 0.75F, 0.75F, RFCSounds.CALCITE);
+            new BlockFutureStone(LUSHCAVES, "calcite", 0.75F, 0.75F, RFCSounds.CALCITE);
     public static final com.canoestudio.retrofuturecore.common.block.BlockBasalt BASALT = new com.canoestudio.retrofuturecore.common.block.BlockBasalt("basalt");
     public static final com.canoestudio.retrofuturecore.common.block.BlockBasalt POLISHED_BASALT = new com.canoestudio.retrofuturecore.common.block.BlockBasalt("polished_basalt");
     public static final com.canoestudio.retrofuturecore.common.block.BlockNetherGoldOre NETHER_GOLD_ORE = new com.canoestudio.retrofuturecore.common.block.BlockNetherGoldOre();
     public static final BlockFutureStone SMOOTH_BASALT =
-            new BlockFutureStone("smooth_basalt", 1.25F, 4.2F, RFCSounds.BASALT);
+            new BlockFutureStone(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "smooth_basalt", 1.25F, 4.2F, RFCSounds.BASALT);
     public static final BlockTintedGlass TINTED_GLASS = new BlockTintedGlass();
     public static final BlockFutureStone DRIPSTONE_BLOCK =
-            new BlockFutureStone("dripstone_block", 1.5F, 1.0F, RFCSounds.DRIPSTONE_BLOCK);
+            new BlockFutureStone(LUSHCAVES, "dripstone_block", 1.5F, 1.0F,
+                    RFCSounds.DRIPSTONE_BLOCK);
     public static final BlockPointedDripstone POINTED_DRIPSTONE = new BlockPointedDripstone();
     public static final BlockIronChain IRON_CHAIN = new BlockIronChain();
     public static final BlockLantern LANTERN = new BlockLantern();
@@ -250,12 +247,14 @@ public final class RFCBlocks {
     public static final BlockBamboo BAMBOO = new BlockBamboo();
     public static final BlockScaffolding SCAFFOLDING = new BlockScaffolding();
     public static final BlockBambooSapling BAMBOO_SAPLING = new BlockBambooSapling();
-    public static final BlockPottedNetherPlant POTTED_BAMBOO = new BlockPottedNetherPlant("potted_bamboo", BAMBOO) {
-        @Override
-        protected net.minecraft.item.ItemStack plantStack() {
-            return RFCItems.effectiveStack(RFCItems.BAMBOO);
-        }
-    };
+    public static final BlockPottedNetherPlant POTTED_BAMBOO =
+            new BlockPottedNetherPlant(com.canoestudio.retrofuturecore.api.village
+                    .VillageContentSupport.MODID, "potted_bamboo", BAMBOO) {
+                @Override
+                protected net.minecraft.item.ItemStack plantStack() {
+                    return RFCItems.effectiveStack(RFCItems.BAMBOO);
+                }
+            };
     public static final BlockLight LIGHT = new BlockLight();
     public static final BlockCandle[] CANDLES = candles();
     public static final BlockCandleCake[] CANDLE_CAKES = candleCakes(CANDLES);
@@ -279,112 +278,171 @@ public final class RFCBlocks {
     public static final BlockBlackstone.Gilded GILDED_BLACKSTONE =
             new BlockBlackstone.Gilded(RFCSounds.GILDED_BLACKSTONE);
     public static final BlockFutureStairs BLACKSTONE_STAIRS = blackstoneProperties(
-            new BlockFutureStairs("blackstone_stairs", BLACKSTONE.getDefaultState(), SoundType.STONE), 1.5F);
+            new BlockFutureStairs(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "blackstone_stairs", BLACKSTONE.getDefaultState(), SoundType.STONE), 1.5F);
     public static final BlockFutureSlab.Half BLACKSTONE_SLAB = blackstoneProperties(
-            new BlockFutureSlab.Half("blackstone_slab", SoundType.STONE), 2.0F);
+            new BlockFutureSlab.Half(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "blackstone_slab", SoundType.STONE), 2.0F);
     public static final BlockFutureSlab.Double BLACKSTONE_DOUBLE_SLAB = blackstoneProperties(
-            new BlockFutureSlab.Double("blackstone_double_slab", SoundType.STONE, BLACKSTONE_SLAB), 2.0F);
+            new BlockFutureSlab.Double(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "blackstone_double_slab", SoundType.STONE, BLACKSTONE_SLAB), 2.0F);
     public static final com.canoestudio.retrofuturecore.common.block.BlockModernWall BLACKSTONE_WALL =
-            new com.canoestudio.retrofuturecore.common.block.BlockModernWall("blackstone_wall", BLACKSTONE.getDefaultState(), 1.5F, 6.0F);
+            new com.canoestudio.retrofuturecore.common.block.BlockModernWall(
+                    com.canoestudio.retrofuturecore.api.netherupdate
+                            .NetherUpdateContentSupport.MODID,
+                    "blackstone_wall", BLACKSTONE.getDefaultState(), 1.5F, 6.0F);
     public static final BlockFutureStairs POLISHED_BLACKSTONE_STAIRS = blackstoneProperties(
-            new BlockFutureStairs("polished_blackstone_stairs", POLISHED_BLACKSTONE.getDefaultState(), SoundType.STONE), 2.0F);
+            new BlockFutureStairs(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_stairs", POLISHED_BLACKSTONE.getDefaultState(),
+                    SoundType.STONE), 2.0F);
     public static final BlockFutureSlab.Half POLISHED_BLACKSTONE_SLAB = blackstoneProperties(
-            new BlockFutureSlab.Half("polished_blackstone_slab", SoundType.STONE), 2.0F);
+            new BlockFutureSlab.Half(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_slab", SoundType.STONE), 2.0F);
     public static final BlockFutureSlab.Double POLISHED_BLACKSTONE_DOUBLE_SLAB = blackstoneProperties(
-            new BlockFutureSlab.Double("polished_blackstone_double_slab", SoundType.STONE, POLISHED_BLACKSTONE_SLAB), 2.0F);
+            new BlockFutureSlab.Double(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_double_slab", SoundType.STONE,
+                    POLISHED_BLACKSTONE_SLAB), 2.0F);
     public static final com.canoestudio.retrofuturecore.common.block.BlockModernWall POLISHED_BLACKSTONE_WALL =
-            new com.canoestudio.retrofuturecore.common.block.BlockModernWall("polished_blackstone_wall", POLISHED_BLACKSTONE.getDefaultState(), 2.0F, 6.0F);
+            new com.canoestudio.retrofuturecore.common.block.BlockModernWall(
+                    com.canoestudio.retrofuturecore.api.netherupdate
+                            .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_wall", POLISHED_BLACKSTONE.getDefaultState(),
+                    2.0F, 6.0F);
     public static final BlockFutureStairs POLISHED_BLACKSTONE_BRICK_STAIRS = blackstoneProperties(
-            new BlockFutureStairs("polished_blackstone_brick_stairs", POLISHED_BLACKSTONE_BRICKS.getDefaultState(), SoundType.STONE), 1.5F);
+            new BlockFutureStairs(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_brick_stairs",
+                    POLISHED_BLACKSTONE_BRICKS.getDefaultState(), SoundType.STONE), 1.5F);
     public static final BlockFutureSlab.Half POLISHED_BLACKSTONE_BRICK_SLAB = blackstoneProperties(
-            new BlockFutureSlab.Half("polished_blackstone_brick_slab", SoundType.STONE), 2.0F);
+            new BlockFutureSlab.Half(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_brick_slab", SoundType.STONE), 2.0F);
     public static final BlockFutureSlab.Double POLISHED_BLACKSTONE_BRICK_DOUBLE_SLAB = blackstoneProperties(
-            new BlockFutureSlab.Double("polished_blackstone_brick_double_slab", SoundType.STONE, POLISHED_BLACKSTONE_BRICK_SLAB), 2.0F);
+            new BlockFutureSlab.Double(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_brick_double_slab", SoundType.STONE,
+                    POLISHED_BLACKSTONE_BRICK_SLAB), 2.0F);
     public static final com.canoestudio.retrofuturecore.common.block.BlockModernWall POLISHED_BLACKSTONE_BRICK_WALL =
-            new com.canoestudio.retrofuturecore.common.block.BlockModernWall("polished_blackstone_brick_wall", POLISHED_BLACKSTONE_BRICKS.getDefaultState(), 1.5F, 6.0F);
+            new com.canoestudio.retrofuturecore.common.block.BlockModernWall(
+                    com.canoestudio.retrofuturecore.api.netherupdate
+                            .NetherUpdateContentSupport.MODID,
+                    "polished_blackstone_brick_wall",
+                    POLISHED_BLACKSTONE_BRICKS.getDefaultState(), 1.5F, 6.0F);
     public static final BlockBlackstone.Button POLISHED_BLACKSTONE_BUTTON = new BlockBlackstone.Button();
     public static final BlockBlackstone.PressurePlate POLISHED_BLACKSTONE_PRESSURE_PLATE = new BlockBlackstone.PressurePlate();
 
     public static final BlockDeepslate DEEPSLATE = new BlockDeepslate();
     public static final BlockFutureStone COBBLED_DEEPSLATE =
-            new BlockFutureStone("cobbled_deepslate", 3.5F, 6.0F, RFCSounds.DEEPSLATE);
+            new BlockFutureStone(LUSHCAVES, "cobbled_deepslate", 3.5F, 6.0F,
+                    RFCSounds.DEEPSLATE);
     public static final BlockFutureStone POLISHED_DEEPSLATE =
-            new BlockFutureStone("polished_deepslate", 3.5F, 6.0F, RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureStone(LUSHCAVES, "polished_deepslate", 3.5F, 6.0F,
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStone DEEPSLATE_BRICKS =
-            new BlockFutureStone("deepslate_bricks", 3.5F, 6.0F, RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureStone(LUSHCAVES, "deepslate_bricks", 3.5F, 6.0F,
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStone CRACKED_DEEPSLATE_BRICKS =
-            new BlockFutureStone("cracked_deepslate_bricks", 3.5F, 6.0F, RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureStone(LUSHCAVES, "cracked_deepslate_bricks", 3.5F, 6.0F,
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStone DEEPSLATE_TILES =
-            new BlockFutureStone("deepslate_tiles", 3.5F, 6.0F, RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureStone(LUSHCAVES, "deepslate_tiles", 3.5F, 6.0F,
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStone CRACKED_DEEPSLATE_TILES =
-            new BlockFutureStone("cracked_deepslate_tiles", 3.5F, 6.0F, RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureStone(LUSHCAVES, "cracked_deepslate_tiles", 3.5F, 6.0F,
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStone CHISELED_DEEPSLATE =
-            new BlockFutureStone("chiseled_deepslate", 3.5F, 6.0F, RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureStone(LUSHCAVES, "chiseled_deepslate", 3.5F, 6.0F,
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStone TUFF =
-            new BlockFutureStone("tuff", 1.5F, 6.0F, RFCSounds.TUFF);
+            new BlockFutureStone(LUSHCAVES, "tuff", 1.5F, 6.0F, RFCSounds.TUFF);
     public static final BlockInfestedDeepslate INFESTED_DEEPSLATE = new BlockInfestedDeepslate();
 
     public static final BlockFutureStairs COBBLED_DEEPSLATE_STAIRS = new BlockFutureStairs(
-            "cobbled_deepslate_stairs", COBBLED_DEEPSLATE.getDefaultState(), RFCSounds.DEEPSLATE);
+            LUSHCAVES, "cobbled_deepslate_stairs", COBBLED_DEEPSLATE.getDefaultState(),
+            RFCSounds.DEEPSLATE);
     public static final BlockFutureStairs POLISHED_DEEPSLATE_STAIRS = new BlockFutureStairs(
-            "polished_deepslate_stairs", POLISHED_DEEPSLATE.getDefaultState(), RFCSounds.DEEPSLATE_BRICKS);
+            LUSHCAVES, "polished_deepslate_stairs", POLISHED_DEEPSLATE.getDefaultState(),
+            RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStairs DEEPSLATE_BRICK_STAIRS = new BlockFutureStairs(
-            "deepslate_brick_stairs", DEEPSLATE_BRICKS.getDefaultState(), RFCSounds.DEEPSLATE_BRICKS);
+            LUSHCAVES, "deepslate_brick_stairs", DEEPSLATE_BRICKS.getDefaultState(),
+            RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureStairs DEEPSLATE_TILE_STAIRS = new BlockFutureStairs(
-            "deepslate_tile_stairs", DEEPSLATE_TILES.getDefaultState(), RFCSounds.DEEPSLATE_BRICKS);
+            LUSHCAVES, "deepslate_tile_stairs", DEEPSLATE_TILES.getDefaultState(),
+            RFCSounds.DEEPSLATE_BRICKS);
 
     public static final BlockFutureSlab.Half COBBLED_DEEPSLATE_SLAB =
-            new BlockFutureSlab.Half("cobbled_deepslate_slab", RFCSounds.DEEPSLATE);
+            new BlockFutureSlab.Half(LUSHCAVES, "cobbled_deepslate_slab", RFCSounds.DEEPSLATE);
     public static final BlockFutureSlab.Double COBBLED_DEEPSLATE_DOUBLE_SLAB =
-            new BlockFutureSlab.Double("cobbled_deepslate_double_slab", RFCSounds.DEEPSLATE,
+            new BlockFutureSlab.Double(LUSHCAVES, "cobbled_deepslate_double_slab",
+                    RFCSounds.DEEPSLATE,
                     COBBLED_DEEPSLATE_SLAB);
     public static final BlockFutureSlab.Half POLISHED_DEEPSLATE_SLAB =
-            new BlockFutureSlab.Half("polished_deepslate_slab", RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureSlab.Half(LUSHCAVES, "polished_deepslate_slab",
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureSlab.Double POLISHED_DEEPSLATE_DOUBLE_SLAB =
-            new BlockFutureSlab.Double("polished_deepslate_double_slab", RFCSounds.DEEPSLATE_BRICKS,
+            new BlockFutureSlab.Double(LUSHCAVES, "polished_deepslate_double_slab",
+                    RFCSounds.DEEPSLATE_BRICKS,
                     POLISHED_DEEPSLATE_SLAB);
     public static final BlockFutureSlab.Half DEEPSLATE_BRICK_SLAB =
-            new BlockFutureSlab.Half("deepslate_brick_slab", RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureSlab.Half(LUSHCAVES, "deepslate_brick_slab",
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureSlab.Double DEEPSLATE_BRICK_DOUBLE_SLAB =
-            new BlockFutureSlab.Double("deepslate_brick_double_slab", RFCSounds.DEEPSLATE_BRICKS,
+            new BlockFutureSlab.Double(LUSHCAVES, "deepslate_brick_double_slab",
+                    RFCSounds.DEEPSLATE_BRICKS,
                     DEEPSLATE_BRICK_SLAB);
     public static final BlockFutureSlab.Half DEEPSLATE_TILE_SLAB =
-            new BlockFutureSlab.Half("deepslate_tile_slab", RFCSounds.DEEPSLATE_BRICKS);
+            new BlockFutureSlab.Half(LUSHCAVES, "deepslate_tile_slab",
+                    RFCSounds.DEEPSLATE_BRICKS);
     public static final BlockFutureSlab.Double DEEPSLATE_TILE_DOUBLE_SLAB =
-            new BlockFutureSlab.Double("deepslate_tile_double_slab", RFCSounds.DEEPSLATE_BRICKS,
+            new BlockFutureSlab.Double(LUSHCAVES, "deepslate_tile_double_slab",
+                    RFCSounds.DEEPSLATE_BRICKS,
                     DEEPSLATE_TILE_SLAB);
 
     public static final BlockFutureWall COBBLED_DEEPSLATE_WALL =
-            new BlockFutureWall("cobbled_deepslate_wall", COBBLED_DEEPSLATE);
+            new BlockFutureWall(LUSHCAVES, "cobbled_deepslate_wall", COBBLED_DEEPSLATE);
     public static final BlockFutureWall POLISHED_DEEPSLATE_WALL =
-            new BlockFutureWall("polished_deepslate_wall", POLISHED_DEEPSLATE);
+            new BlockFutureWall(LUSHCAVES, "polished_deepslate_wall", POLISHED_DEEPSLATE);
     public static final BlockFutureWall DEEPSLATE_BRICK_WALL =
-            new BlockFutureWall("deepslate_brick_wall", DEEPSLATE_BRICKS);
+            new BlockFutureWall(LUSHCAVES, "deepslate_brick_wall", DEEPSLATE_BRICKS);
     public static final BlockFutureWall DEEPSLATE_TILE_WALL =
-            new BlockFutureWall("deepslate_tile_wall", DEEPSLATE_TILES);
+            new BlockFutureWall(LUSHCAVES, "deepslate_tile_wall", DEEPSLATE_TILES);
 
     public static final BlockFutureOre DEEPSLATE_COAL_ORE =
-            new BlockFutureOre("deepslate_coal_ore", BlockFutureOre.Drop.COAL, 0);
+            new BlockFutureOre(LUSHCAVES, "deepslate_coal_ore", BlockFutureOre.Drop.COAL, 0);
     public static final BlockFutureOre DEEPSLATE_IRON_ORE =
-            new BlockFutureOre("deepslate_iron_ore", BlockFutureOre.Drop.IRON, 1);
+            new BlockFutureOre(LUSHCAVES, "deepslate_iron_ore", BlockFutureOre.Drop.IRON, 1);
     public static final BlockFutureOre DEEPSLATE_COPPER_ORE =
-            new BlockFutureOre("deepslate_copper_ore", BlockFutureOre.Drop.COPPER, 1);
+            new BlockFutureOre(LUSHCAVES, "deepslate_copper_ore",
+                    BlockFutureOre.Drop.COPPER, 1);
     public static final BlockFutureOre DEEPSLATE_GOLD_ORE =
-            new BlockFutureOre("deepslate_gold_ore", BlockFutureOre.Drop.GOLD, 2);
+            new BlockFutureOre(LUSHCAVES, "deepslate_gold_ore", BlockFutureOre.Drop.GOLD, 2);
     public static final BlockFutureRedstoneOre DEEPSLATE_REDSTONE_ORE =
-            new BlockFutureRedstoneOre();
+            new BlockFutureRedstoneOre(LUSHCAVES);
     public static final BlockFutureOre DEEPSLATE_LAPIS_ORE =
-            new BlockFutureOre("deepslate_lapis_ore", BlockFutureOre.Drop.LAPIS, 1);
+            new BlockFutureOre(LUSHCAVES, "deepslate_lapis_ore",
+                    BlockFutureOre.Drop.LAPIS, 1);
     public static final BlockFutureOre DEEPSLATE_DIAMOND_ORE =
-            new BlockFutureOre("deepslate_diamond_ore", BlockFutureOre.Drop.DIAMOND, 2);
+            new BlockFutureOre(LUSHCAVES, "deepslate_diamond_ore",
+                    BlockFutureOre.Drop.DIAMOND, 2);
     public static final BlockFutureOre DEEPSLATE_EMERALD_ORE =
-            new BlockFutureOre("deepslate_emerald_ore", BlockFutureOre.Drop.EMERALD, 2);
+            new BlockFutureOre(LUSHCAVES, "deepslate_emerald_ore",
+                    BlockFutureOre.Drop.EMERALD, 2);
     public static final BlockFutureOre COPPER_ORE = new BlockFutureOre(
-            "copper_ore", BlockFutureOre.Drop.COPPER, 1, 3.0F, net.minecraft.block.SoundType.STONE);
+            LUSHCAVES, "copper_ore", BlockFutureOre.Drop.COPPER, 1, 3.0F,
+            net.minecraft.block.SoundType.STONE);
 
-    public static final BlockFutureMetal RAW_IRON_BLOCK = new BlockFutureMetal("raw_iron_block", 1);
-    public static final BlockFutureMetal RAW_GOLD_BLOCK = new BlockFutureMetal("raw_gold_block", 2);
-    public static final BlockFutureMetal RAW_COPPER_BLOCK = new BlockFutureMetal("raw_copper_block", 1);
+    public static final BlockFutureMetal RAW_IRON_BLOCK =
+            new BlockFutureMetal(LUSHCAVES, "raw_iron_block", 1);
+    public static final BlockFutureMetal RAW_GOLD_BLOCK =
+            new BlockFutureMetal(LUSHCAVES, "raw_gold_block", 2);
+    public static final BlockFutureMetal RAW_COPPER_BLOCK =
+            new BlockFutureMetal(LUSHCAVES, "raw_copper_block", 1);
     public static final BlockFutureMetal[] RAW_ORE_BLOCKS = rawOreBlocks();
 
     public static final BlockWeatheringCopper[] COPPER_BLOCKS = new BlockWeatheringCopper[] {
@@ -456,25 +514,6 @@ public final class RFCBlocks {
     public static final BlockWeatheringCopperSlab.Double CUT_COPPER_DOUBLE_SLAB =
             CUT_COPPER_DOUBLE_SLABS[0];
     public static final BlockLightningRod LIGHTNING_ROD = LIGHTNING_RODS[0];
-    public static final BlockKelpYoung KELP_YOUNG = new BlockKelpYoung();
-    public static final BlockKelp KELP = new BlockKelp();
-    public static final BlockKelpPlant KELP_PLANT = new BlockKelpPlant();
-    public static final BlockDriedKelp DRIED_KELP_BLOCK = new BlockDriedKelp();
-    public static final BlockSeagrass SEAGRASS = new BlockSeagrass();
-    public static final BlockTallSeagrass TALL_SEAGRASS = new BlockTallSeagrass();
-    public static final BlockSeaPickle SEA_PICKLE = new BlockSeaPickle();
-    public static final BlockCoralBlock[] DEAD_CORAL_BLOCKS = coralBlocks(null);
-    public static final BlockCoralBlock[] CORAL_BLOCKS = coralBlocks(DEAD_CORAL_BLOCKS);
-    public static final BlockCoralPlant[] DEAD_CORALS = corals(false, null);
-    public static final BlockCoralPlant[] CORALS = corals(false, DEAD_CORALS);
-    public static final BlockCoralWallFan[] DEAD_CORAL_WALL_FANS = coralWallFans(null);
-    public static final BlockCoralWallFan[] CORAL_WALL_FANS = coralWallFans(DEAD_CORAL_WALL_FANS);
-    public static final BlockCoralPlant[] DEAD_CORAL_FANS = corals(true, null);
-    public static final BlockCoralPlant[] CORAL_FANS = corals(true, DEAD_CORAL_FANS);
-    public static final BlockTurtleEgg TURTLE_EGG = new BlockTurtleEgg();
-    public static final BlockBlueIce BLUE_ICE = new BlockBlueIce();
-    public static final BlockConduit CONDUIT = new BlockConduit();
-    public static final BlockBubbleColumn BUBBLE_COLUMN = new BlockBubbleColumn();
     public static final BlockStrippedLog[] WOODS = overworldWoods();
     public static final BlockStrippedLog[] STRIPPED_LOGS = strippedLogs(false);
     public static final BlockStrippedLog[] STRIPPED_WOODS = strippedLogs(true);
@@ -483,10 +522,6 @@ public final class RFCBlocks {
     public static final BlockOverworldButton[] OVERWORLD_BUTTONS = overworldButtons();
     public static final BlockOverworldPressurePlate[] OVERWORLD_PRESSURE_PLATES = overworldPressurePlates();
     public static final BlockNoFacePumpkin PUMPKIN = new BlockNoFacePumpkin();
-    public static final BlockFutureStairs[] PRISMARINE_STAIRS = prismarineStairs();
-    public static final BlockFutureSlab.Half[] PRISMARINE_SLABS = prismarineSlabs();
-    public static final BlockFutureSlab.Double[] PRISMARINE_DOUBLE_SLABS =
-            prismarineDoubleSlabs(PRISMARINE_SLABS);
     public static final BlockHoney HONEY_BLOCK = new BlockHoney();
     public static final BlockHoneycomb HONEYCOMB_BLOCK = new BlockHoneycomb();
     public static final BlockBeehive BEE_NEST = new BlockBeehive(true);
@@ -500,13 +535,21 @@ public final class RFCBlocks {
     public static final BlockNetherPlant NETHER_SPROUTS =
             new BlockNetherPlant("nether_sprouts", 12.0D, 3.0D);
     public static final BlockPottedNetherPlant POTTED_CRIMSON_FUNGUS =
-            new BlockPottedNetherPlant("potted_crimson_fungus", CRIMSON_FUNGUS);
+            new BlockPottedNetherPlant(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID, "potted_crimson_fungus",
+                    CRIMSON_FUNGUS);
     public static final BlockPottedNetherPlant POTTED_WARPED_FUNGUS =
-            new BlockPottedNetherPlant("potted_warped_fungus", WARPED_FUNGUS);
+            new BlockPottedNetherPlant(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID, "potted_warped_fungus",
+                    WARPED_FUNGUS);
     public static final BlockPottedNetherPlant POTTED_CRIMSON_ROOTS =
-            new BlockPottedNetherPlant("potted_crimson_roots", CRIMSON_ROOTS);
+            new BlockPottedNetherPlant(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID, "potted_crimson_roots",
+                    CRIMSON_ROOTS);
     public static final BlockPottedNetherPlant POTTED_WARPED_ROOTS =
-            new BlockPottedNetherPlant("potted_warped_roots", WARPED_ROOTS);
+            new BlockPottedNetherPlant(com.canoestudio.retrofuturecore.api.netherupdate
+                    .NetherUpdateContentSupport.MODID, "potted_warped_roots",
+                    WARPED_ROOTS);
     public static final BlockNetherVine WEEPING_VINES = new BlockNetherVine("weeping_vines", false, false);
     public static final BlockNetherVinePlant WEEPING_VINES_PLANT = new BlockNetherVinePlant("weeping_vines_plant", false);
     public static final BlockNetherVine TWISTING_VINES = new BlockNetherVine("twisting_vines", true, true);
@@ -562,8 +605,7 @@ public final class RFCBlocks {
         registerCopperFamily(LIGHTNING_RODS_WATERLOGGED,
                 WAXED_LIGHTNING_RODS_WATERLOGGED);
         registerWaterloggedRendering(AZALEA_LEAVES, FLOWERING_AZALEA_LEAVES,
-                KELP_YOUNG, KELP, KELP_PLANT, SEAGRASS,
-                TALL_SEAGRASS, SEA_PICKLE, SMALL_DRIPLEAF, BIG_DRIPLEAF_STEM,
+                SMALL_DRIPLEAF, BIG_DRIPLEAF_STEM,
                 BIG_DRIPLEAF, BIG_DRIPLEAF_WATERLOGGED, HANGING_ROOTS,
                 SMALL_AMETHYST_BUD, MEDIUM_AMETHYST_BUD, LARGE_AMETHYST_BUD,
                 AMETHYST_CLUSTER, IRON_CHAIN, LANTERN);
@@ -576,17 +618,6 @@ public final class RFCBlocks {
                 DEEPSLATE_BRICK_WALL, DEEPSLATE_TILE_WALL);
         registerWaterloggedRendering(CANDLES);
         registerWaterloggedRendering(GLOW_LICHEN_VARIANTS);
-        registerWaterloggedRendering(DEAD_CORALS);
-        registerWaterloggedRendering(CORALS);
-        registerWaterloggedRendering(DEAD_CORAL_FANS);
-        registerWaterloggedRendering(CORAL_FANS);
-        registerWaterloggedRendering(DEAD_CORAL_WALL_FANS);
-        registerWaterloggedRendering(CORAL_WALL_FANS);
-        registerWaterloggedRendering(CONDUIT);
-        registerWaterloggedRendering(BUBBLE_COLUMN);
-        registerWaterloggedRendering(PRISMARINE_STAIRS);
-        registerWaterloggedRendering(PRISMARINE_SLABS);
-        registerWaterloggedRendering(PRISMARINE_DOUBLE_SLABS);
         registerWaterloggedRendering(COBBLED_DEEPSLATE_STAIRS, POLISHED_DEEPSLATE_STAIRS,
                 DEEPSLATE_BRICK_STAIRS, DEEPSLATE_TILE_STAIRS,
                 COBBLED_DEEPSLATE_SLAB, POLISHED_DEEPSLATE_SLAB,
@@ -616,42 +647,11 @@ public final class RFCBlocks {
         };
     }
 
-    private static BlockCoralBlock[] coralBlocks(BlockCoralBlock[] deadVariants) {
-        BlockCoralBlock[] blocks = new BlockCoralBlock[CORAL_NAMES.length];
-        for (int i = 0; i < blocks.length; i++) {
-            String prefix = deadVariants == null ? "dead_" : "";
-            blocks[i] = new BlockCoralBlock(prefix + CORAL_NAMES[i] + "_coral_block", i,
-                    deadVariants == null ? null : deadVariants[i]);
-        }
-        return blocks;
-    }
-
-    private static BlockCoralPlant[] corals(boolean fan, BlockCoralPlant[] deadVariants) {
-        BlockCoralPlant[] blocks = new BlockCoralPlant[CORAL_NAMES.length];
-        for (int i = 0; i < blocks.length; i++) {
-            String prefix = deadVariants == null ? "dead_" : "";
-            String suffix = fan ? "_coral_fan" : "_coral";
-            blocks[i] = new BlockCoralPlant(prefix + CORAL_NAMES[i] + suffix, i, fan,
-                    deadVariants == null ? null : deadVariants[i]);
-        }
-        return blocks;
-    }
-
     private static <T extends Block> T blackstoneProperties(T block, float hardness) {
         block.setHardness(hardness);
         block.setResistance(6.0F / 3.0F);
         if (block instanceof BlockFutureSlab) ((BlockFutureSlab) block).setMapColor(MapColor.BLACK);
         return block;
-    }
-
-    private static BlockCoralWallFan[] coralWallFans(BlockCoralWallFan[] deadVariants) {
-        BlockCoralWallFan[] blocks = new BlockCoralWallFan[CORAL_NAMES.length];
-        for (int i = 0; i < blocks.length; i++) {
-            String prefix = deadVariants == null ? "dead_" : "";
-            blocks[i] = new BlockCoralWallFan(prefix + CORAL_NAMES[i]
-                    + "_coral_wall_fan", i, deadVariants == null ? null : deadVariants[i]);
-        }
-        return blocks;
     }
 
     private static BlockWeatheringCopper copperBlock(String name,
@@ -721,56 +721,14 @@ public final class RFCBlocks {
         return signs;
     }
 
-    private static BlockFutureStairs[] prismarineStairs() {
-        net.minecraft.block.state.IBlockState[] states = {
-                net.minecraft.init.Blocks.PRISMARINE.getStateFromMeta(0),
-                net.minecraft.init.Blocks.PRISMARINE.getStateFromMeta(1),
-                net.minecraft.init.Blocks.PRISMARINE.getStateFromMeta(2)
-        };
-        String[] names = {"prismarine_stairs", "prismarine_brick_stairs",
-                "dark_prismarine_stairs"};
-        BlockFutureStairs[] stairs = new BlockFutureStairs[names.length];
-        for (int i = 0; i < names.length; i++) {
-            stairs[i] = new BlockFutureStairs(names[i], states[i], net.minecraft.block.SoundType.STONE);
-            stairs[i].setHardness(1.5F);
-            stairs[i].setResistance(10.0F);
-        }
-        return stairs;
-    }
-
-    private static BlockFutureSlab.Half[] prismarineSlabs() {
-        String[] names = {"prismarine_slab", "prismarine_brick_slab",
-                "dark_prismarine_slab"};
-        BlockFutureSlab.Half[] slabs = new BlockFutureSlab.Half[names.length];
-        for (int i = 0; i < names.length; i++) {
-            slabs[i] = new BlockFutureSlab.Half(names[i], net.minecraft.block.SoundType.STONE);
-            slabs[i].setHardness(1.5F);
-            slabs[i].setResistance(10.0F);
-        }
-        return slabs;
-    }
-
-    private static BlockFutureSlab.Double[] prismarineDoubleSlabs(
-            BlockFutureSlab.Half[] itemSlabs) {
-        String[] names = {"prismarine_double_slab", "prismarine_brick_double_slab",
-                "dark_prismarine_double_slab"};
-        BlockFutureSlab.Double[] slabs = new BlockFutureSlab.Double[names.length];
-        for (int i = 0; i < names.length; i++) {
-            slabs[i] = new BlockFutureSlab.Double(names[i], net.minecraft.block.SoundType.STONE,
-                    itemSlabs[i]);
-            slabs[i].setHardness(1.5F);
-            slabs[i].setResistance(10.0F);
-        }
-        return slabs;
-    }
-
     private static BlockFutureMetal[] rawOreBlocks() {
         BlockFutureMetal[] blocks = new BlockFutureMetal[RFCRawOres.NAMES.length];
         blocks[0] = RAW_GOLD_BLOCK;
         blocks[1] = RAW_IRON_BLOCK;
         blocks[2] = RAW_COPPER_BLOCK;
         for (int i = 3; i < blocks.length; i++) {
-            blocks[i] = new BlockFutureMetal(RFCRawOres.rawBlockName(RFCRawOres.NAMES[i]), 1);
+            blocks[i] = new BlockFutureMetal(LUSHCAVES,
+                    RFCRawOres.rawBlockName(RFCRawOres.NAMES[i]), 1);
         }
         return blocks;
     }

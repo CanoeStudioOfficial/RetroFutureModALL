@@ -20,12 +20,12 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.entity.EntityTrident;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.registry.RFCEnchantments;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.aquatic
+        .AquaticContentBridge.MODID)
 public final class RFCRiptide {
     private static final String TICKS_TAG = RetrofutureCore.MODID + ".riptideTicks";
     private static final Map<EntityPlayer, AxisAlignedBB> PREVIOUS_BOUNDS = new WeakHashMap<>();
@@ -92,7 +92,8 @@ public final class RFCRiptide {
     public static void onLivingHurt(LivingHurtEvent event) {
         Entity source = event.getSource().getTrueSource();
         if (!(source instanceof EntityLivingBase)
-                || event.getSource().getImmediateSource() instanceof EntityTrident) {
+                || com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.isEntity(event.getSource().getImmediateSource(), "trident")) {
             return;
         }
         ItemStack held = ((EntityLivingBase) source).getHeldItemMainhand();

@@ -30,7 +30,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCVillagerTypes;
 
 @SideOnly(Side.CLIENT)
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, value = Side.CLIENT)
 public final class RenderModernVillager extends RenderLiving<EntityVillager> {
     private static final String[] BADGES = {"stone", "iron", "gold", "emerald", "diamond"};
     private static final Map<ResourceLocation, String> HATS = new HashMap<>();
@@ -73,7 +73,7 @@ public final class RenderModernVillager extends RenderLiving<EntityVillager> {
     }
 
     private static ResourceLocation texture(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/villager/" + path + ".png");
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/entity/villager/" + path + ".png");
     }
 
     @Override

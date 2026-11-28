@@ -33,7 +33,7 @@ public final class RFCCookingRecipeAdvancements {
             new ConcurrentHashMap<>();
     private static final Map<ResourceLocation, RecipeToken> REFERENCES = new ConcurrentHashMap<>();
     private static Set<ResourceLocation> defaults = Collections.emptySet();
-    private static final ResourceLocation INGREDIENT = new ResourceLocation(RetrofutureCore.MODID,
+    private static final ResourceLocation INGREDIENT = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
             "cooking_ingredient");
 
     private RFCCookingRecipeAdvancements() {
@@ -57,7 +57,7 @@ public final class RFCCookingRecipeAdvancements {
     }
 
     public static ResourceLocation defaultAdvancement(WorkstationRecipes.Type type, ResourceLocation recipe) {
-        return new ResourceLocation(RetrofutureCore.MODID, "recipes/"
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "recipes/"
                 + type.name().toLowerCase(Locale.ROOT) + "/" + recipe.getNamespace() + "/"
                 + recipe.getPath());
     }
@@ -125,7 +125,7 @@ public final class RFCCookingRecipeAdvancements {
 
     @Nullable
     private static RecipeToken resolveCookingRecipe(ResourceLocation reference) {
-        if (RetrofutureCore.MODID.equals(reference.getNamespace())
+        if (com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID.equals(reference.getNamespace())
                 && reference.getPath().startsWith("cooking/")) {
             String[] parts = reference.getPath().split("/", 4);
             if (parts.length != 4 || parts[2].isEmpty() || parts[3].isEmpty()) return null;
@@ -183,7 +183,7 @@ public final class RFCCookingRecipeAdvancements {
         private RecipeToken(WorkstationRecipes.Type type, ResourceLocation recipe) {
             this.type = type;
             this.recipe = recipe;
-            this.name = new ResourceLocation(RetrofutureCore.MODID,
+            this.name = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "cooking/" + type.name().toLowerCase(Locale.ROOT) + "/"
                             + recipe.getNamespace() + "/" + recipe.getPath());
         }

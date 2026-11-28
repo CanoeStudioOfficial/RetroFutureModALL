@@ -17,8 +17,8 @@ import com.canoestudio.retrofuturecore.core.RFCSoulFireHooks;
 
 public final class BlockSoulFire extends BlockFire {
     public BlockSoulFire() {
-        setRegistryName(RetrofutureCore.MODID, "soul_fire");
-        setTranslationKey(RetrofutureCore.MODID + ".soul_fire");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "soul_fire");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".soul_fire");
         setLightLevel(10.0F / 15.0F);
         setTickRandomly(false);
     }

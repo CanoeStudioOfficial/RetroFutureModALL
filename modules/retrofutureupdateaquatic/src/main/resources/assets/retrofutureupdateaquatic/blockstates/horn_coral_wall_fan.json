@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=east": { "model": "retrofutureupdateaquatic:horn_coral_wall_fan", "y": 90 },
+        "facing=south": { "model": "retrofutureupdateaquatic:horn_coral_wall_fan", "y": 180 },
+        "facing=west": { "model": "retrofutureupdateaquatic:horn_coral_wall_fan", "y": 270 },
+        "facing=north": { "model": "retrofutureupdateaquatic:horn_coral_wall_fan", "y": 0 }
+    }
+}

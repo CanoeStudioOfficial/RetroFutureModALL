@@ -629,7 +629,7 @@ public final class RFCTradeConfiguration {
     private static void copyExample(String name) throws IOException {
         File file = new File(configurationDirectory, name);
         if (file.exists()) return;
-        String path = "/assets/retrofuturecore/trades/" + name;
+        String path = "/assets/retrofuturevillageandpillage/trades/" + name;
         try (InputStream input = RFCTradeConfiguration.class.getResourceAsStream(path)) {
             if (input == null) throw new IOException("Missing trade example " + path);
             try (FileOutputStream output = new FileOutputStream(file)) {

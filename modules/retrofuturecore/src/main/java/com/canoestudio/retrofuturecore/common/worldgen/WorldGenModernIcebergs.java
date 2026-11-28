@@ -50,7 +50,8 @@ public final class WorldGenModernIcebergs {
             for (int sourceZ = targetChunkZ - 1; sourceZ <= targetChunkZ + 1; sourceZ++) {
                 generateCandidate(world, sourceX, sourceZ, minX, minZ, maxX, maxZ,
                         16, PACKED_SALT, PACKED_ICE);
-                Block blueIce = RFCItems.effectiveBlock(RFCBlocks.BLUE_ICE);
+                Block blueIce = com.canoestudio.retrofuturecore.api.aquatic
+                        .AquaticContentBridge.block("blue_ice");
                 if (blueIce != null) {
                     generateCandidate(world, sourceX, sourceZ, minX, minZ, maxX, maxZ,
                             200, BLUE_SALT, blueIce.getDefaultState());

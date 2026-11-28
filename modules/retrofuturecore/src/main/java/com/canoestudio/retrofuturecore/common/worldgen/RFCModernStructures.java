@@ -54,7 +54,11 @@ public final class RFCModernStructures {
 
     @Nullable
     private static Class<? extends EntityLiving> pillagerType() {
-        if (RFCEntities.isLocalPillagerEnabled()) return EntityPillager.class;
+        EntityEntry local = com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.entity("pillager");
+        if (local != null && EntityLiving.class.isAssignableFrom(local.getEntityClass())) {
+            return local.getEntityClass().asSubclass(EntityLiving.class);
+        }
         if (RFCConfig.pillagerMode != RFCConfig.FeatureMode.AUTO) return null;
         EntityEntry external = RFCCompat.getExternalEntityEntry(RFCCompat.Feature.PILLAGER, "pillager");
         Class<? extends Entity> type = external == null ? null : external.getEntityClass();
@@ -109,7 +113,7 @@ public final class RFCModernStructures {
 
     public static boolean isOutpost(String name) {
         return "Pillager_Outpost".equals(name) || "RFCPillagerOutpost".equals(name)
-                || "retrofuturecore:pillager_outpost".equals(name);
+                || "retrofuturevillageandpillage:pillager_outpost".equals(name);
     }
 
     public static BlockPos locateOutpost(World world, BlockPos position, boolean unexplored) {

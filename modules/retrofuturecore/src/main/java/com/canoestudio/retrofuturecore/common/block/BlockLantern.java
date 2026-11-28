@@ -48,8 +48,13 @@ public class BlockLantern extends Block implements IWaterloggableBlock {
     public BlockLantern(boolean soul) {
         super(Material.IRON);
         String name = soul ? "soul_lantern" : "lantern";
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        String namespace = soul
+                ? com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID
+                : com.canoestudio.retrofuturecore.api.village
+                        .VillageContentSupport.MODID;
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setDefaultState(blockState.getBaseState().withProperty(HANGING, false)
                 .withProperty(WATERLOGGED, false));

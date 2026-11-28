@@ -1,0 +1,6 @@
+{
+  "parent": "retrofuturevillageandpillage:block/template_lantern",
+  "textures": {
+    "lantern": "retrofuturevillageandpillage:blocks/soul_lantern"
+  }
+}

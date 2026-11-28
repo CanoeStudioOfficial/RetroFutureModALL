@@ -12,7 +12,8 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.lushcave
+        .LushCavesContentSupport.MODID, value = Side.CLIENT)
 public final class CavesAndCliffsMusic {
     private CavesAndCliffsMusic() {
     }

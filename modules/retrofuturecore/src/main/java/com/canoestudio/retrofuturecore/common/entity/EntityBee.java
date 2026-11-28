@@ -63,7 +63,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.block.BlockSweetBerryBush;
+import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 import com.canoestudio.retrofuturecore.common.block.BlockCaveVinesBase;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBeehive;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
@@ -693,7 +693,8 @@ public class EntityBee extends EntityAnimal implements EntityFlying {
 
     private static boolean isVanillaBeeGrowable(Block block) {
         return block instanceof BlockCrops || block instanceof BlockStem
-                || block instanceof BlockSweetBerryBush || block instanceof BlockCaveVinesBase;
+                || VillageContentSupport.isSweetBerryBush(block)
+                || block instanceof BlockCaveVinesBase;
     }
 
     @Nullable

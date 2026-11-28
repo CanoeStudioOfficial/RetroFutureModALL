@@ -58,7 +58,7 @@ import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCZombieVillagerState;
 
 @SideOnly(Side.CLIENT)
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, value = Side.CLIENT)
 public final class RenderModernZombieVillager extends RenderLiving<EntityZombieVillager> {
     private static final String[] BADGES = {"stone", "iron", "gold", "emerald", "diamond"};
     private static final Map<ResourceLocation, String> HATS = new HashMap<>();
@@ -135,7 +135,7 @@ public final class RenderModernZombieVillager extends RenderLiving<EntityZombieV
     }
 
     private static ResourceLocation texture(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/zombie_villager/" + path + ".png");
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/entity/zombie_villager/" + path + ".png");
     }
 
     @Override
@@ -171,7 +171,8 @@ public final class RenderModernZombieVillager extends RenderLiving<EntityZombieV
         ItemArmor armor = (ItemArmor) stack.getItem();
         if (armor == RFCItems.NETHERITE_HELMET || armor == RFCItems.NETHERITE_CHESTPLATE
                 || armor == RFCItems.NETHERITE_LEGGINGS || armor == RFCItems.NETHERITE_BOOTS) return "netherite";
-        if (armor == RFCItems.TURTLE_HELMET) return "turtle_scute";
+        if (armor == com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.item("turtle_helmet")) return "turtle_scute";
         ResourceLocation id = armor.getRegistryName();
         if (armor.getClass() != ItemArmor.class || id == null || !"minecraft".equals(id.getNamespace())) return "";
         switch (armor.getArmorMaterial()) {

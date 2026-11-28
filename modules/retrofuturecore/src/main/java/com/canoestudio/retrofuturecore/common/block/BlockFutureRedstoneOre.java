@@ -13,12 +13,17 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public final class BlockFutureRedstoneOre extends BlockFutureOre {
     public static final PropertyBool LIT = PropertyBool.create("lit");
 
     public BlockFutureRedstoneOre() {
-        super("deepslate_redstone_ore", Drop.REDSTONE, 2);
+        this(RetrofutureCore.MODID);
+    }
+
+    public BlockFutureRedstoneOre(String namespace) {
+        super(namespace, "deepslate_redstone_ore", Drop.REDSTONE, 2);
         setDefaultState(blockState.getBaseState().withProperty(LIT, false));
         setTickRandomly(true);
     }

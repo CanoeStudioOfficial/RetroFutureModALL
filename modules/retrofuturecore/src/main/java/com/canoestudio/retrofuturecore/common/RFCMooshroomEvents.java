@@ -23,7 +23,8 @@ import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village
+        .VillageContentSupport.MODID)
 public final class RFCMooshroomEvents {
     private RFCMooshroomEvents() {
     }

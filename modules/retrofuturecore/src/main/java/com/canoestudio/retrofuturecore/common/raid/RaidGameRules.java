@@ -6,7 +6,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RaidGameRules {
     public static final String RAIDS = "minecraft:raids";
     public static final String PATROLS = "minecraft:spawn_patrols";

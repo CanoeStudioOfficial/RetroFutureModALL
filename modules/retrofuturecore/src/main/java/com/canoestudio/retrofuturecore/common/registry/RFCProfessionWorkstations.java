@@ -58,12 +58,18 @@ public final class RFCProfessionWorkstations {
     }
 
     public static synchronized void configure(File directory) throws IOException {
+        if (!com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.available()) {
+            return;
+        }
         configurationDirectory = directory;
         File config = new File(directory, CONFIG_FILE);
         File example = new File(directory, "_example_" + CONFIG_FILE);
         if (!example.exists()) {
             try (InputStream input = RFCProfessionWorkstations.class.getResourceAsStream(
-                    "/assets/retrofuturecore/workstations/_example_" + CONFIG_FILE)) {
+                    "/assets/" + com.canoestudio.retrofuturecore.api.village
+                            .VillageContentSupport.MODID
+                            + "/workstations/_example_" + CONFIG_FILE)) {
                 if (input == null) throw new IOException("Missing profession workstation example");
                 try (FileOutputStream output = new FileOutputStream(example)) {
                     byte[] buffer = new byte[8192];
@@ -122,7 +128,9 @@ public final class RFCProfessionWorkstations {
             try {
                 JsonObject entry = element.getAsJsonObject();
                 if (entry.has("enabled") && !entry.get("enabled").getAsBoolean()) continue;
-                ResourceLocation professionId = new ResourceLocation(entry.get("profession").getAsString());
+                ResourceLocation professionId = migrateLegacyId(
+                        new ResourceLocation(entry.get("profession").getAsString()),
+                        ForgeRegistries.VILLAGER_PROFESSIONS);
                 VillagerProfession profession = ForgeRegistries.VILLAGER_PROFESSIONS.getValue(professionId);
                 if (profession == null) {
                     LOGGER.warn("Ignoring unknown villager profession {}", professionId);
@@ -503,7 +511,7 @@ public final class RFCProfessionWorkstations {
                 entry.addProperty("generatedFallback", !mason);
                 JsonArray workstations = new JsonArray();
                 JsonObject chest = new JsonObject();
-                chest.addProperty("block", mason ? RetrofutureCore.MODID + ":stonecutter" : DEFAULT_CHEST);
+                chest.addProperty("block", mason ? com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ":stonecutter" : DEFAULT_CHEST);
                 workstations.add(chest);
                 entry.add("workstations", workstations);
                 mappings.add(entry);
@@ -602,6 +610,17 @@ public final class RFCProfessionWorkstations {
         }
     }
 
+    private static ResourceLocation migrateLegacyId(ResourceLocation id,
+            net.minecraftforge.registries.IForgeRegistry<?> registry) {
+        if (!RetrofutureCore.MODID.equals(id.getNamespace())) {
+            return id;
+        }
+        ResourceLocation themed = new ResourceLocation(
+                com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
+                id.getPath());
+        return !registry.containsKey(id) && registry.containsKey(themed) ? themed : id;
+    }
+
     private static final class BlockStateMatcher {
         private final Block block;
         @Nullable
@@ -616,9 +635,11 @@ public final class RFCProfessionWorkstations {
 
         @Nullable
         private static BlockStateMatcher parse(JsonObject entry) {
-            ResourceLocation id = new ResourceLocation(entry.get("block").getAsString());
+            ResourceLocation id = migrateLegacyId(
+                    new ResourceLocation(entry.get("block").getAsString()),
+                    ForgeRegistries.BLOCKS);
             Block block = ForgeRegistries.BLOCKS.containsKey(id) ? ForgeRegistries.BLOCKS.getValue(id) : null;
-            if (block == null && RetrofutureCore.MODID.equals(id.getNamespace())) {
+            if (block == null && com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID.equals(id.getNamespace())) {
                 net.minecraft.item.Item local = RFCItems.localBlockItem(id);
                 if (local instanceof net.minecraft.item.ItemBlock) {
                     block = RFCItems.effectiveBlock(((net.minecraft.item.ItemBlock) local).getBlock());

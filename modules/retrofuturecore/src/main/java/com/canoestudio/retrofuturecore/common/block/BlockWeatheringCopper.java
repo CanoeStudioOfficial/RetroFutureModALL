@@ -8,6 +8,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -20,8 +21,8 @@ public class BlockWeatheringCopper extends Block implements IWeatheringCopper {
         super(Material.IRON);
         this.weatherState = weatherState;
         this.waxed = waxed;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(LushCavesContentSupport.MODID, name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(3.0F);
         setResistance(6.0F / 3.0F);

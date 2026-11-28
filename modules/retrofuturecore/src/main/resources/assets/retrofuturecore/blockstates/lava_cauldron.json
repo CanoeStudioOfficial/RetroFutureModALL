@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "level=0": { "model": "retrofuturecore:lava_cauldron" },
-    "level=1": { "model": "retrofuturecore:lava_cauldron" },
-    "level=2": { "model": "retrofuturecore:lava_cauldron" },
-    "level=3": { "model": "retrofuturecore:lava_cauldron" }
-  }
-}

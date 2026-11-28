@@ -23,9 +23,9 @@ import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfessio
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCVillagerTypes {
-    public static final ResourceLocation MASON = new ResourceLocation(RetrofutureCore.MODID, "mason");
+    public static final ResourceLocation MASON = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "mason");
     private static final Set<String> TYPES = new HashSet<>(Arrays.asList(
             "desert", "jungle", "plains", "savanna", "snow", "swamp", "taiga"));
     private static final Map<EntityVillager, NBTTagCompound> LAST_STATE = new WeakHashMap<>();
@@ -85,11 +85,11 @@ public final class RFCVillagerTypes {
     public static String byBiome(Biome biome) {
         if (biome == RFCBiomes.GROVE || biome == RFCBiomes.SNOWY_SLOPES
                 || biome == RFCBiomes.JAGGED_PEAKS || biome == RFCBiomes.FROZEN_PEAKS
-                || biome == RFCBiomes.FROZEN_OCEAN || biome == RFCBiomes.DEEP_FROZEN_OCEAN) return "snow";
+                ) return "snow";
         ResourceLocation id = biome.getRegistryName();
         if (id == null) return "plains";
         String name = id.getPath();
-        if (RetrofutureCore.MODID.equals(id.getNamespace()) && "bamboo_jungle".equals(name)) return "jungle";
+        if (com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID.equals(id.getNamespace()) && "bamboo_jungle".equals(name)) return "jungle";
         if (!"minecraft".equals(id.getNamespace())) return "plains";
         switch (name) {
             case "desert":

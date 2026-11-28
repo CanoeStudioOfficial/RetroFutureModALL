@@ -23,11 +23,11 @@ import com.canoestudio.retrofuturecore.common.inventory.ContainerSmithingTable;
 
 public final class GuiSmithingTable extends GuiContainer {
     private static final ResourceLocation BACKGROUND = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/gui/container/smithing.png");
+            com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/container/smithing.png");
     private static final ResourceLocation TEMPLATE_SLOT = new ResourceLocation(
-            RetrofutureCore.MODID,
+            com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
             "textures/gui/sprites/container/slot/smithing_template_netherite_upgrade.png");
-    private static final ResourceLocation ERROR = new ResourceLocation(RetrofutureCore.MODID,
+    private static final ResourceLocation ERROR = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
             "textures/gui/sprites/container/smithing/error.png");
     private final InventoryPlayer playerInventory;
     private final EntityArmorStand preview;

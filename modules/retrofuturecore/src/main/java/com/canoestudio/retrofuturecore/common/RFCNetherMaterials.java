@@ -26,7 +26,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCEnchantments;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
-@Mod.EventBusSubscriber(modid=RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid=com.canoestudio.retrofuturecore.api.netherupdate
+        .NetherUpdateContentSupport.MODID)
 public final class RFCNetherMaterials {
     private static final UUID SOUL_SPEED_ID=UUID.fromString("87f46a96-686f-4796-b035-22e16ee9e038");
     private RFCNetherMaterials() { }

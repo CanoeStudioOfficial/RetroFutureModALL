@@ -39,8 +39,8 @@ public class BlockBell extends BlockContainer {
 
     public BlockBell() {
         super(Material.IRON);
-        setRegistryName(RetrofutureCore.MODID, "bell");
-        setTranslationKey(RetrofutureCore.MODID + ".bell");
+        setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "bell");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".bell");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(5.0F);
         setResistance(5.0F);

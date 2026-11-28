@@ -23,15 +23,16 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.storage.MapData;
 
 import com.canoestudio.retrofuturecore.common.entity.EntityGlowItemFrame;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 
 public class RenderGlowItemFrame extends Render<EntityGlowItemFrame> {
     private static final ResourceLocation MAP_BACKGROUND_TEXTURES =
             new ResourceLocation("textures/map/map_background.png");
     private final Minecraft minecraft = Minecraft.getMinecraft();
     private final ModelResourceLocation frameModel = new ModelResourceLocation(
-            "retrofuturecore:glow_item_frame", "normal");
+            LushCavesContentSupport.MODID + ":glow_item_frame", "normal");
     private final ModelResourceLocation mapModel = new ModelResourceLocation(
-            "retrofuturecore:glow_item_frame_map", "map");
+            LushCavesContentSupport.MODID + ":glow_item_frame_map", "map");
     private final RenderItem itemRenderer;
 
     public RenderGlowItemFrame(RenderManager manager) {

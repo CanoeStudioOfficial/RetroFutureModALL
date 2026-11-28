@@ -33,6 +33,7 @@ import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCRawOres;
 
 public final class RFCConfig {
@@ -1034,10 +1035,12 @@ public final class RFCConfig {
                         "minecraft:glow_squid", "minecraft:cod", "minecraft:salmon",
                         "minecraft:pufferfish", "minecraft:puffer_fish", "minecraft:tropical_fish",
                         "minecraft:dolphin", "minecraft:turtle", "minecraft:axolotl",
-                        "retrofuturecore:glow_squid", "retrofuturecore:cod",
+                        LushCavesContentSupport.MODID + ":glow_squid",
+                        "retrofuturecore:cod",
                         "retrofuturecore:salmon", "retrofuturecore:pufferfish",
                         "retrofuturecore:tropical_fish", "retrofuturecore:dolphin",
-                        "retrofuturecore:turtle", "retrofuturecore:axolotl",
+                        "retrofuturecore:turtle",
+                        LushCavesContentSupport.MODID + ":axolotl",
                         "futuremc:cod", "futuremc:salmon", "futuremc:pufferfish",
                         "futuremc:tropical_fish", "oe:cod", "oe:salmon", "oe:pufferfish",
                         "oe:tropical_fish", "oe:dolphin", "oe:turtle", "oe:glow_squid"},

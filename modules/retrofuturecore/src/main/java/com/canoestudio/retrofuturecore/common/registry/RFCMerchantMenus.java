@@ -20,7 +20,7 @@ import com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.network.PacketMerchantState;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCMerchantMenus {
     private static final Map<EntityPlayerMP, Integer> WINDOWS = new WeakHashMap<>();
 

@@ -21,7 +21,7 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIVillagerShowTrades;
 
 @SideOnly(Side.CLIENT)
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, value = Side.CLIENT)
 public final class LayerVillagerHeldItem implements LayerRenderer<EntityVillager> {
     private static final Set<RenderVillager> INSTALLED = Collections.newSetFromMap(new WeakHashMap<>());
     private final RenderLivingBase<EntityVillager> renderer;

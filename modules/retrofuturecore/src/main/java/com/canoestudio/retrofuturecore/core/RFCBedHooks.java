@@ -23,7 +23,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.block.BlockRespawnAnchor;
-import com.canoestudio.retrofuturecore.common.registry.RFCVillagerHomes;
+import com.canoestudio.retrofuturecore.api.village.VillageGameplayBridge;
 
 @Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
 public final class RFCBedHooks {
@@ -91,7 +91,7 @@ public final class RFCBedHooks {
             EntityPlayer player, BlockPos pos) {
         if (result != null || player.world.isRemote) return result;
         if (player.isEntityAlive() && !player.isPlayerSleeping()
-                && RFCVillagerHomes.wakeSleepingVillager(player.world, pos)) {
+                && VillageGameplayBridge.wakeVillager(player.world, pos)) {
             return EntityPlayer.SleepResult.OTHER_PROBLEM;
         }
         if (!RFCConfig.modernBedSpawn || !isVanillaBed(player, pos)

@@ -128,7 +128,7 @@ public final class CookingRecipeBook extends Gui {
     }
 
     private static ResourceLocation texture(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/gui/" + path);
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/" + path);
     }
 
     private void sprite(String name, int left, int top, int width, int height) {

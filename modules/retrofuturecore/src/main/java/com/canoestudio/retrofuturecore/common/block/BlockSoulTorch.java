@@ -12,8 +12,8 @@ import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public final class BlockSoulTorch extends BlockTorch {
     public BlockSoulTorch() {
-        setRegistryName(RetrofutureCore.MODID, "soul_torch");
-        setTranslationKey(RetrofutureCore.MODID + ".soul_torch");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "soul_torch");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".soul_torch");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.0F);
         setSoundType(net.minecraft.block.SoundType.WOOD);

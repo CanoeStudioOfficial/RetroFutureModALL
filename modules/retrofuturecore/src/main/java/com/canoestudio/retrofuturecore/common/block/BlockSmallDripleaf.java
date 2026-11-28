@@ -40,6 +40,7 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -53,8 +54,8 @@ public class BlockSmallDripleaf extends Block implements IGrowable, IWaterloggab
 
     public BlockSmallDripleaf() {
         super(Material.PLANTS);
-        setRegistryName(RetrofutureCore.MODID, "small_dripleaf");
-        setTranslationKey(RetrofutureCore.MODID + ".small_dripleaf");
+        setRegistryName(LushCavesContentSupport.MODID, "small_dripleaf");
+        setTranslationKey(LushCavesContentSupport.MODID + ".small_dripleaf");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.0F);
         setSoundType(RFCSounds.SMALL_DRIPLEAF);

@@ -11,15 +11,15 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.item.ItemOminousBottle;
 import com.canoestudio.retrofuturecore.common.potion.PotionRaidEffect;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCRaidContent {
     public static final Potion BAD_OMEN = new PotionRaidEffect("bad_omen", 745784, false);
     public static final Potion RAID_OMEN = new PotionRaidEffect("raid_omen", 14565464, false);
     public static final Potion HERO_OF_THE_VILLAGE =
             new PotionRaidEffect("hero_of_the_village", 0x44FF44, true);
     public static final Item OMINOUS_BOTTLE = new ItemOminousBottle()
-            .setRegistryName(RetrofutureCore.MODID, "ominous_bottle")
-            .setTranslationKey(RetrofutureCore.MODID + ".ominous_bottle");
+            .setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "ominous_bottle")
+            .setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".ominous_bottle");
     public static final SoundEvent OMINOUS_BOTTLE_DISPOSE = sound("item.ominous_bottle.dispose");
     public static final SoundEvent BAD_OMEN_APPLY = sound("event.mob_effect.bad_omen");
     public static final SoundEvent RAID_OMEN_APPLY = sound("event.mob_effect.raid_omen");
@@ -47,7 +47,7 @@ public final class RFCRaidContent {
     }
 
     private static SoundEvent sound(String name) {
-        ResourceLocation id = new ResourceLocation(RetrofutureCore.MODID, name);
+        ResourceLocation id = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, name);
         return new SoundEvent(id).setRegistryName(id);
     }
 }

@@ -24,6 +24,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
@@ -54,8 +55,8 @@ public class BlockCandle extends BlockAbstractCandle implements IWaterloggableBl
 
     public BlockCandle(String name) {
         super(Material.CIRCUITS);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(LushCavesContentSupport.MODID, name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.1F);
         setSoundType(RFCSounds.CANDLE);

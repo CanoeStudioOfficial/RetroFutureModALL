@@ -28,6 +28,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 
 public class BlockCandleCake extends BlockAbstractCandle {
     private static final AxisAlignedBB OUTLINE = new AxisAlignedBB(
@@ -48,8 +49,8 @@ public class BlockCandleCake extends BlockAbstractCandle {
     public BlockCandleCake(String name, BlockCandle candle) {
         super(Material.CAKE);
         this.candle = candle;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(LushCavesContentSupport.MODID, name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         setHardness(0.5F);
         setSoundType(SoundType.CLOTH);
         setDefaultState(blockState.getBaseState().withProperty(LIT, false));

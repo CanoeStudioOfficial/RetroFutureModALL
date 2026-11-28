@@ -28,7 +28,8 @@ public final class RFCCreativeTab extends RFCDeferredCreativeTab {
 
     @Override
     public ItemStack createIcon() {
-        ItemStack berries = RFCItems.effectiveStack(RFCItems.SWEET_BERRIES);
+        ItemStack berries = com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.stack("sweet_berries");
         return berries.isEmpty() ? new ItemStack(Items.APPLE) : berries;
     }
 

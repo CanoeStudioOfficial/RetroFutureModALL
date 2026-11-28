@@ -25,9 +25,13 @@ public class BlockFutureWall extends BlockWall implements IWaterloggableBlock {
     public static final PropertyBool WATERLOGGED = PropertyBool.create("waterlogged");
 
     public BlockFutureWall(String name, Block modelBlock) {
+        this(RetrofutureCore.MODID, name, modelBlock);
+    }
+
+    public BlockFutureWall(String namespace, String name, Block modelBlock) {
         super(modelBlock);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(namespace, name);
+        setTranslationKey(namespace + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHarvestLevel("pickaxe", 0);
         setDefaultState(getDefaultState().withProperty(WATERLOGGED, false));

@@ -22,7 +22,7 @@ import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.network.PacketMerchantState;
 
 public final class GuiModernMerchant extends GuiContainer {
-    private static final ResourceLocation BACKGROUND = new ResourceLocation(RetrofutureCore.MODID,
+    private static final ResourceLocation BACKGROUND = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
             "textures/gui/container/modern_villager.png");
     private static final int[] LEVEL_XP = {0, 10, 70, 150, 250};
     private final IMerchant merchant;
@@ -169,7 +169,7 @@ public final class GuiModernMerchant extends GuiContainer {
     }
 
     private void drawButton(int left, int top, boolean hovered) {
-        mc.getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+        mc.getTextureManager().bindTexture(new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                 "textures/gui/sprites/widget/button" + (hovered ? "_highlighted" : "") + ".png"));
         drawModalRectWithCustomSizedTexture(left, top, 0, 0, 44, 20, 200, 20);
         drawModalRectWithCustomSizedTexture(left + 44, top, 156, 0, 44, 20, 200, 20);
@@ -182,7 +182,7 @@ public final class GuiModernMerchant extends GuiContainer {
 
     private void bindSprite(String name) {
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        mc.getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+        mc.getTextureManager().bindTexture(new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                 "textures/gui/sprites/container/villager/" + name + ".png"));
     }
 

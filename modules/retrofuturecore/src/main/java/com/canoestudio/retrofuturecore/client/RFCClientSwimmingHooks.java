@@ -20,7 +20,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.client.event.InputUpdateEvent;
 
 import com.canoestudio.retrofuturecore.common.RFCRiptide;
-import com.canoestudio.retrofuturecore.common.item.ItemCrossbow;
+import com.canoestudio.retrofuturecore.api.village.CrossbowSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.core.RFCGameplayHooks;
 
@@ -160,27 +160,27 @@ public final class RFCClientSwimmingHooks {
 
     private static void applyCrossbowPose(ModelBiped model, EntityPlayer player) {
         ItemStack activeStack = player.isHandActive() ? player.getActiveItemStack() : ItemStack.EMPTY;
-        if (!activeStack.isEmpty() && activeStack.getItem() == RFCItems.CROSSBOW) {
+        if (CrossbowSupport.isCrossbow(activeStack.getItem())) {
             boolean holdingRight = activeHandSide(player) == EnumHandSide.RIGHT;
-            if (ItemCrossbow.isCharged(activeStack)) {
+            if (CrossbowSupport.isCharged(activeStack)) {
                 applyCrossbowHold(model, holdingRight);
             } else {
                 applyCrossbowCharge(model, holdingRight,
-                        ItemCrossbow.getChargeDuration(activeStack),
-                        RFCItems.CROSSBOW.getMaxItemUseDuration(activeStack)
+                        CrossbowSupport.chargeDuration(activeStack),
+                        activeStack.getMaxItemUseDuration()
                                 - player.getItemInUseCount());
             }
             return;
         }
         ItemStack mainHand = player.getHeldItem(EnumHand.MAIN_HAND);
-        if (!mainHand.isEmpty() && mainHand.getItem() == RFCItems.CROSSBOW
-                && ItemCrossbow.isCharged(mainHand)) {
+        if (CrossbowSupport.isCrossbow(mainHand.getItem())
+                && CrossbowSupport.isCharged(mainHand)) {
             applyCrossbowHold(model, player.getPrimaryHand() == EnumHandSide.RIGHT);
             return;
         }
         ItemStack offHand = player.getHeldItem(EnumHand.OFF_HAND);
-        if (!offHand.isEmpty() && offHand.getItem() == RFCItems.CROSSBOW
-                && ItemCrossbow.isCharged(offHand)) {
+        if (CrossbowSupport.isCrossbow(offHand.getItem())
+                && CrossbowSupport.isCharged(offHand)) {
             applyCrossbowHold(model, player.getPrimaryHand() != EnumHandSide.RIGHT);
         }
     }
@@ -240,7 +240,8 @@ public final class RFCClientSwimmingHooks {
                                          EntityPlayer player) {
         if (!player.isHandActive() || player.getItemInUseCount() <= 0
                 || player.getActiveItemStack().isEmpty()
-                || player.getActiveItemStack().getItem() != RFCItems.TRIDENT) {
+                || player.getActiveItemStack().getItem()
+                != com.canoestudio.retrofuturecore.api.aquatic.AquaticContentBridge.item("trident")) {
             return;
         }
         float speed = 1.0F;

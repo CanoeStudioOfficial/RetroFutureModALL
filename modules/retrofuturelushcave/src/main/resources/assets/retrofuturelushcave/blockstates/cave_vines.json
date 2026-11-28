@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "berries=false": { "model": "retrofuturelushcave:cave_vines" },
+    "berries=true": { "model": "retrofuturelushcave:cave_vines_lit" }
+  }
+}

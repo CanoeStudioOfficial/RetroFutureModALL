@@ -35,7 +35,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.block.BlockBell;
-import com.canoestudio.retrofuturecore.common.entity.EntityDrowned;
 import com.canoestudio.retrofuturecore.common.entity.EntityPillager;
 import com.canoestudio.retrofuturecore.common.entity.EntityRavager;
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIVillagerBreed;
@@ -45,7 +44,7 @@ import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIVillagerJumpOnBe
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIVillagerSocial;
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIVillagerShowTrades;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCVillagerRoutines {
     private static final Set<EntityVillager> INSTALLED = Collections.newSetFromMap(new WeakHashMap<>());
     private static final String NEXT_HOME_SEARCH = "retrofuturecore:home_search_at";
@@ -116,7 +115,6 @@ public final class RFCVillagerRoutines {
         }
         villager.tasks.addTask(1, new EntityAIAvoidEntity<>(villager, EntityPillager.class, 15.0F, 0.75D, 0.75D));
         villager.tasks.addTask(1, new EntityAIAvoidEntity<>(villager, EntityRavager.class, 12.0F, 0.75D, 0.75D));
-        villager.tasks.addTask(1, new EntityAIAvoidEntity<>(villager, EntityDrowned.class, 8.0F, 0.75D, 0.75D));
         villager.tasks.addTask(1, new EntityAIAvoidEntity<>(villager, EntityIllusionIllager.class, 12.0F, 0.75D, 0.75D));
         villager.tasks.addTask(4, new EntityAIVillagerShowTrades(villager));
         villager.tasks.addTask(5, new EntityAIVillagerRoutine(villager));

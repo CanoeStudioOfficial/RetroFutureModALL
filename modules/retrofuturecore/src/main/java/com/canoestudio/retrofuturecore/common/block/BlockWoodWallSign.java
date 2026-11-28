@@ -9,15 +9,13 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 import java.util.Random;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-
 public class BlockWoodWallSign extends BlockWallSign implements IBlockWoodSign {
     private final String woodName;
 
     public BlockWoodWallSign(String woodName) {
         this.woodName = woodName;
-        setRegistryName(RetrofutureCore.MODID, woodName + "_wall_sign");
-        setTranslationKey(RetrofutureCore.MODID + "." + woodName + "_wall_sign");
+        setRegistryName(namespace(), woodName + "_wall_sign");
+        setTranslationKey(namespace() + "." + woodName + "_wall_sign");
         setHardness(1.0F);
         setSoundType(isNetherWood() ? com.canoestudio.retrofuturecore.common.registry.RFCSounds.NETHER_WOOD
                 : SoundType.WOOD);
@@ -37,11 +35,18 @@ public class BlockWoodWallSign extends BlockWallSign implements IBlockWoodSign {
 
     @Override
     public Item getItemDropped(IBlockState state, Random random, int fortune) {
-        return Item.getByNameOrId(RetrofutureCore.MODID + ":" + woodName + "_sign");
+        return Item.getByNameOrId(namespace() + ":" + woodName + "_sign");
     }
 
     @Override
     public ItemStack getItem(World world, BlockPos position, IBlockState state) {
         return new ItemStack(getItemDropped(state, world.rand, 0));
+    }
+
+    private String namespace() {
+        return isNetherWood()
+                ? com.canoestudio.retrofuturecore.api.netherupdate
+                        .NetherUpdateContentSupport.MODID
+                : com.canoestudio.retrofuturecore.RetrofutureCore.MODID;
     }
 }

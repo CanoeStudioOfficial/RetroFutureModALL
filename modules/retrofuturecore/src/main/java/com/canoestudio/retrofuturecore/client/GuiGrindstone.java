@@ -10,8 +10,8 @@ import com.canoestudio.retrofuturecore.common.tile.TileEntityGrindstone;
 
 public class GuiGrindstone extends GuiContainer {
     private static final ResourceLocation BACKGROUND = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/gui/container/grindstone.png");
-    private static final ResourceLocation ERROR = new ResourceLocation(RetrofutureCore.MODID,
+            com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/container/grindstone.png");
+    private static final ResourceLocation ERROR = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
             "textures/gui/sprites/container/grindstone/error.png");
     private final InventoryPlayer playerInventory;
     private final TileEntityGrindstone grindstone;

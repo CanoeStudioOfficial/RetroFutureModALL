@@ -26,7 +26,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.lushcave
+        .LushCavesContentSupport.MODID)
 public final class RFCCauldronEvents {
     private RFCCauldronEvents() {
     }

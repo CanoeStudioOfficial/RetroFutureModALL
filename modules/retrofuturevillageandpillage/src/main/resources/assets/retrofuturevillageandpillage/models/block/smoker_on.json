@@ -1,0 +1,4 @@
+{
+  "parent": "retrofuturevillageandpillage:block/smoker",
+  "textures": { "front": "retrofuturevillageandpillage:blocks/smoker_front_on" }
+}

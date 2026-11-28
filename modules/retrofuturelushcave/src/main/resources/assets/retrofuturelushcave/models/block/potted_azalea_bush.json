@@ -1,0 +1,8 @@
+{
+  "parent": "retrofuturelushcave:block/template_potted_azalea_bush",
+  "textures": {
+    "plant": "retrofuturelushcave:block/potted_azalea_bush_plant",
+    "side": "retrofuturelushcave:block/potted_azalea_bush_side",
+    "top": "retrofuturelushcave:block/potted_azalea_bush_top"
+  }
+}

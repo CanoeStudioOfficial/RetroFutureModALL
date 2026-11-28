@@ -1,7 +1,0 @@
-{
-  "parent": "block/door_top_rh",
-  "textures": {
-    "bottom": "retrofuturecore:block/crimson_door_bottom",
-    "top": "retrofuturecore:block/crimson_door_top"
-  }
-}

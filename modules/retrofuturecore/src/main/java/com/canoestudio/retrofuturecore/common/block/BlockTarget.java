@@ -24,8 +24,8 @@ public final class BlockTarget extends Block {
 
     public BlockTarget() {
         super(Material.GRASS);
-        setRegistryName(RetrofutureCore.MODID, "target");
-        setTranslationKey(RetrofutureCore.MODID + ".target");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "target");
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".target");
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.5F);
         setSoundType(SoundType.PLANT);

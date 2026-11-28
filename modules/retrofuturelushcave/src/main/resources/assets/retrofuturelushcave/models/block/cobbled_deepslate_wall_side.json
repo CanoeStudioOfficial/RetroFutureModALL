@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_side",
+  "textures": {
+    "wall": "retrofuturelushcave:block/cobbled_deepslate"
+  }
+}

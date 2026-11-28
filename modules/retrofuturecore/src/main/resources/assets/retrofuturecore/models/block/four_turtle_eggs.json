@@ -1,6 +1,0 @@
-{
-  "parent": "retrofuturecore:block/template_four_turtle_eggs",
-  "textures": {
-    "all": "retrofuturecore:block/turtle_egg"
-  }
-}

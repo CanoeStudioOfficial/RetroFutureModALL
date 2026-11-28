@@ -46,7 +46,8 @@ public final class RFCWanderingTraderTrades {
     private static void load() {
         if (loaded) return;
         loaded = true;
-        String path = "/assets/retrofuturecore/trades/wandering_trader_defaults.json";
+        String path = "/assets/retrofuturevillageandpillage/trades/"
+                + "wandering_trader_defaults.json";
         try (InputStream stream = RFCWanderingTraderTrades.class.getResourceAsStream(path)) {
             if (stream == null) throw new IllegalStateException("Missing " + path);
             JsonObject root = new JsonParser().parse(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();

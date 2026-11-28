@@ -17,7 +17,7 @@ import com.canoestudio.retrofuturecore.common.entity.EntityRavager;
 import com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID)
 public final class RFCWanderingTraderEvents {
     private RFCWanderingTraderEvents() {
     }

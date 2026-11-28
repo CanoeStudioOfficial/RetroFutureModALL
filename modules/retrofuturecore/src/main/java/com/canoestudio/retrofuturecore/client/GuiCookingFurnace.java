@@ -62,7 +62,7 @@ public class GuiCookingFurnace extends GuiContainer {
     }
 
     private static ResourceLocation texture(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/gui/" + path);
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/" + path);
     }
 
     @Override

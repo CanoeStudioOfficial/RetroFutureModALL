@@ -20,6 +20,7 @@ import net.minecraftforge.client.model.ICustomModelLoader;
 import net.minecraftforge.client.model.IModel;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomDeepslateOres;
 
 public final class CustomDeepslateOreModelLoader implements ICustomModelLoader {
@@ -39,7 +40,7 @@ public final class CustomDeepslateOreModelLoader implements ICustomModelLoader {
 
     @Override
     public boolean accepts(ResourceLocation modelLocation) {
-        return RetrofutureCore.MODID.equals(modelLocation.getNamespace())
+        return LushCavesContentSupport.MODID.equals(modelLocation.getNamespace())
                 && modelLocation.getPath().startsWith(PREFIX);
     }
 
@@ -56,7 +57,7 @@ public final class CustomDeepslateOreModelLoader implements ICustomModelLoader {
             return model.retexture(ImmutableMap.of("all", texture(entry).toString()));
         }
         return ModelLoaderRegistry.getModel(new ResourceLocation(
-                RetrofutureCore.MODID, "block/deepslate_compat_ore"));
+                LushCavesContentSupport.MODID, "block/deepslate_compat_ore"));
     }
 
     public int color(RFCCustomDeepslateOres.Entry entry, int tintIndex) {
@@ -80,12 +81,12 @@ public final class CustomDeepslateOreModelLoader implements ICustomModelLoader {
     }
 
     private ResourceLocation texture(RFCCustomDeepslateOres.Entry entry) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(LushCavesContentSupport.MODID,
                 "block/custom_deepslate_ores/" + entry.material());
     }
 
     private ResourceLocation textureFile(RFCCustomDeepslateOres.Entry entry) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(LushCavesContentSupport.MODID,
                 "textures/block/custom_deepslate_ores/" + entry.material() + ".png");
     }
 

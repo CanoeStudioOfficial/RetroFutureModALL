@@ -29,6 +29,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
@@ -37,8 +38,8 @@ public class BlockLight extends Block {
 
     public BlockLight() {
         super(Material.AIR);
-        setRegistryName(RetrofutureCore.MODID, "light");
-        setTranslationKey(RetrofutureCore.MODID + ".light");
+        setRegistryName(LushCavesContentSupport.MODID, "light");
+        setTranslationKey(LushCavesContentSupport.MODID + ".light");
         setHardness(0.0F);
         setLightOpacity(0);
         setDefaultState(blockState.getBaseState().withProperty(LEVEL, 15));

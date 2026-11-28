@@ -16,7 +16,7 @@ public final class ParticleCampfireSmoke extends Particle {
         motionY = 0.07D + rand.nextFloat() / 500.0F;
         motionZ = 0.0D;
         setParticleTexture(Minecraft.getMinecraft().getTextureMapBlocks().getAtlasSprite(
-                RetrofutureCore.MODID + ":particle/big_smoke_" + rand.nextInt(12)));
+                com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ":particle/big_smoke_" + rand.nextInt(12)));
     }
 
     public static ParticleCampfireSmoke create(World world, double x, double y, double z,

@@ -19,6 +19,7 @@ import javax.annotation.Nullable;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -40,8 +41,8 @@ public class BlockAzalea extends BlockBush implements IGrowable {
         super(Material.PLANTS);
         this.flowering = flowering;
         String name = flowering ? "flowering_azalea" : "azalea";
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(LushCavesContentSupport.MODID, name);
+        setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(0.0F);
         setSoundType(flowering ? RFCSounds.FLOWERING_AZALEA : RFCSounds.AZALEA);

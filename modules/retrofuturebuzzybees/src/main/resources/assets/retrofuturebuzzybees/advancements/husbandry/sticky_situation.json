@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {"type": "retrofuturecore:feature_enabled", "feature": "honey"}
+  ],
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {"item": "retrofuturebuzzybees:honey_block"},
+    "title": {"translate": "advancements.retrofuturebuzzybees.husbandry.sticky_situation.title"},
+    "description": {"translate": "advancements.retrofuturebuzzybees.husbandry.sticky_situation.description"},
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sticky_situation": {
+      "trigger": "retrofuturecore:sticky_situation"
+    }
+  }
+}

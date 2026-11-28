@@ -102,7 +102,7 @@ public class EntityPillager extends AbstractIllager implements IRangedAttackMob 
 
     @Override
     protected ResourceLocation getLootTable() {
-        return new ResourceLocation(RetrofutureCore.MODID, "entities/pillager");
+        return new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "entities/pillager");
     }
 
     @Override

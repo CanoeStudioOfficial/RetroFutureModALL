@@ -46,8 +46,8 @@ public abstract class BlockNetherSlab extends BlockSlab implements IWaterloggabl
                     .withProperty(WATERLOGGED, false);
         }
         setDefaultState(state);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         if (!isDouble()) {
             setCreativeTab(RFCCreativeTab.INSTANCE);
         }

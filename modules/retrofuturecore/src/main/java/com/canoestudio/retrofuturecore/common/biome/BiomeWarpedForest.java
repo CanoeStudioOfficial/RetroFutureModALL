@@ -11,6 +11,7 @@ public class BiomeWarpedForest extends BiomeHell {
                 .setTemperature(2.0F)
                 .setRainfall(0.0F)
                 .setRainDisabled());
-        setRegistryName(RetrofutureCore.MODID, "warped_forest");
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, "warped_forest");
     }
 }

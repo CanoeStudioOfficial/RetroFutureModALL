@@ -6,6 +6,7 @@ import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.world.biome.Biome;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 
 public final class BiomeModernMountain extends Biome implements ModernWaterBiome {
     private final int skyColor;
@@ -18,7 +19,7 @@ public final class BiomeModernMountain extends Biome implements ModernWaterBiome
         super(properties(displayName, temperature, rainfall, waterColor, snow));
         this.skyColor = skyColor;
         this.modernWaterColor = waterColor;
-        setRegistryName(RetrofutureCore.MODID, registryName);
+        setRegistryName(LushCavesContentSupport.MODID, registryName);
         configureCreatureSpawns(spawnProfile);
     }
 

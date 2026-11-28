@@ -8,6 +8,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.client.model.ModelAxolotl;
 import com.canoestudio.retrofuturecore.client.model.ModelAxolotlBaby;
 import com.canoestudio.retrofuturecore.common.entity.EntityAxolotl;
@@ -41,7 +42,8 @@ public class RenderAxolotl extends RenderLiving<EntityAxolotl> {
     private static ResourceLocation[] textures(boolean baby) {
         ResourceLocation[] textures = new ResourceLocation[EntityAxolotl.Variant.values().length];
         for (EntityAxolotl.Variant variant : EntityAxolotl.Variant.values()) {
-            textures[variant.getId()] = new ResourceLocation(RetrofutureCore.MODID,
+            textures[variant.getId()] = new ResourceLocation(
+                    LushCavesContentSupport.MODID,
                     "textures/entity/axolotl/axolotl_" + variant.getName()
                             + (baby ? "_baby" : "") + ".png");
         }

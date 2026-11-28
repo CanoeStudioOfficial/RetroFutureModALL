@@ -55,9 +55,16 @@ public final class ModernSpawnEggModel extends BakedModelWrapper<IBakedModel> {
         registerModel("minecraft", "evocation_illager", "evoker");
         registerModel("minecraft", "vindication_illager", "vindicator");
         registerModel("minecraft", "zombie_pigman", "zombified_piglin");
-        registerModels(RetrofutureCore.MODID, "axolotl", "bee", "cat", "cod", "dolphin", "drowned",
-                "fox", "glow_squid", "goat", "panda", "phantom", "pillager", "pufferfish", "ravager",
-                "salmon", "trader_llama", "tropical_fish", "turtle", "wandering_trader", "hoglin", "zoglin", "strider", "piglin", "piglin_brute");
+        registerModels(RetrofutureCore.MODID, "axolotl", "glow_squid", "goat",
+                "phantom", "hoglin", "zoglin", "strider", "piglin", "piglin_brute");
+        registerModels(com.canoestudio.retrofuturecore.api.aquatic
+                .AquaticContentBridge.MODID, "cod", "dolphin", "drowned", "pufferfish",
+                "salmon", "tropical_fish", "turtle");
+        registerModels(com.canoestudio.retrofuturecore.api.village
+                .VillageContentSupport.MODID, "cat", "fox", "panda", "pillager", "ravager",
+                "trader_llama", "wandering_trader");
+        registerModels(com.canoestudio.retrofuturecore.api.buzzybees
+                .BuzzyBeesContentSupport.MODID, "bee");
     }
 
     private static void registerModels(String domain, String... names) {

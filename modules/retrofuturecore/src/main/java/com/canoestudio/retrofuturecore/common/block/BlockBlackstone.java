@@ -21,7 +21,8 @@ import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class BlockBlackstone extends BlockFutureStone {
     public BlockBlackstone(String name, float hardness, SoundType sound) {
-        super(name, hardness, 6.0F, sound);
+        super(com.canoestudio.retrofuturecore.api.netherupdate
+                .NetherUpdateContentSupport.MODID, name, hardness, 6.0F, sound);
         setMapColor(MapColor.BLACK);
     }
 
@@ -56,8 +57,8 @@ public class BlockBlackstone extends BlockFutureStone {
 
     public static final class Button extends BlockButtonStone {
         public Button() {
-            setRegistryName(RetrofutureCore.MODID, "polished_blackstone_button");
-            setTranslationKey(RetrofutureCore.MODID + ".polished_blackstone_button");
+            setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "polished_blackstone_button");
+            setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".polished_blackstone_button");
             setCreativeTab(RFCCreativeTab.INSTANCE);
             setHardness(0.5F);
         }
@@ -66,8 +67,8 @@ public class BlockBlackstone extends BlockFutureStone {
     public static final class PressurePlate extends BlockPressurePlate {
         public PressurePlate() {
             super(Material.ROCK, Sensitivity.MOBS);
-            setRegistryName(RetrofutureCore.MODID, "polished_blackstone_pressure_plate");
-            setTranslationKey(RetrofutureCore.MODID + ".polished_blackstone_pressure_plate");
+            setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "polished_blackstone_pressure_plate");
+            setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".polished_blackstone_pressure_plate");
             setCreativeTab(RFCCreativeTab.INSTANCE);
             setHardness(0.5F);
         }

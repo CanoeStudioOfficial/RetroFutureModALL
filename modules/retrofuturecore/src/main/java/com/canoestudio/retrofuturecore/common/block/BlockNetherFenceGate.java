@@ -17,8 +17,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 public class BlockNetherFenceGate extends BlockFenceGate {
     public BlockNetherFenceGate(String name) {
         super(BlockPlanks.EnumType.OAK);
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
+        setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         setCreativeTab(RFCCreativeTab.INSTANCE);
         setHardness(2.0F);
         setResistance(3.0F);

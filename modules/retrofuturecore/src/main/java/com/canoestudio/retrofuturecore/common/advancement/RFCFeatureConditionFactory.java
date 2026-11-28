@@ -24,10 +24,14 @@ public final class RFCFeatureConditionFactory implements IConditionFactory {
             case "powder_snow":
                 return RFCItems::isPowderSnowEnabled;
             case "fish":
-                return () -> RFCEntities.isLocalCodEnabled()
-                        || RFCEntities.isLocalSalmonEnabled()
-                        || RFCEntities.isLocalPufferfishEnabled()
-                        || RFCEntities.isLocalTropicalFishEnabled();
+                return () -> com.canoestudio.retrofuturecore.api.aquatic
+                        .AquaticContentBridge.entity("cod") != null
+                        || com.canoestudio.retrofuturecore.api.aquatic
+                        .AquaticContentBridge.entity("salmon") != null
+                        || com.canoestudio.retrofuturecore.api.aquatic
+                        .AquaticContentBridge.entity("pufferfish") != null
+                        || com.canoestudio.retrofuturecore.api.aquatic
+                        .AquaticContentBridge.entity("tropical_fish") != null;
             case "honey":
                 return RFCItems::isHoneyEnabled;
             case "target":
@@ -54,7 +58,8 @@ public final class RFCFeatureConditionFactory implements IConditionFactory {
                 return () -> com.canoestudio.retrofuturecore.common.RFCConfig.bastionRemnantMode
                         != com.canoestudio.retrofuturecore.common.RFCConfig.FeatureMode.DISABLED;
             case "trident":
-                return () -> RFCItems.isItemRegistered(RFCItems.TRIDENT);
+                return () -> com.canoestudio.retrofuturecore.api.aquatic
+                        .AquaticContentBridge.item("trident") != null;
             default:
                 throw new JsonSyntaxException("Unknown RetrofutureCore feature: " + feature);
         }

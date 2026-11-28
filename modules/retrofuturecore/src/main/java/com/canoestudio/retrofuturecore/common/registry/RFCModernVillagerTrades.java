@@ -191,7 +191,7 @@ public final class RFCModernVillagerTrades {
         if (loaded) return;
         loaded = true;
         try (InputStream stream = RFCModernVillagerTrades.class.getResourceAsStream(
-                "/assets/retrofuturecore/trades/villager_defaults.json")) {
+                "/assets/retrofuturevillageandpillage/trades/villager_defaults.json")) {
             if (stream == null) throw new IllegalStateException("Missing villager trade defaults");
             JsonObject root = new JsonParser().parse(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
             for (JsonElement element : root.getAsJsonArray("groups")) {

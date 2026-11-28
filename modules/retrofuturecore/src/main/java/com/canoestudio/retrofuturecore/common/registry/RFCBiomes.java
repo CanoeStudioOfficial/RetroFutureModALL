@@ -4,7 +4,6 @@ import net.minecraft.world.biome.Biome;
 
 import com.canoestudio.retrofuturecore.common.biome.BiomeCrimsonForest;
 import com.canoestudio.retrofuturecore.common.biome.BiomeModernMountain;
-import com.canoestudio.retrofuturecore.common.biome.BiomeModernOcean;
 import com.canoestudio.retrofuturecore.common.biome.BiomeBambooJungle;
 import com.canoestudio.retrofuturecore.common.biome.BiomeWarpedForest;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCModernBiomeResolver;
@@ -32,57 +31,36 @@ public final class RFCBiomes {
     public static final Biome STONY_PEAKS = new BiomeModernMountain(
             "stony_peaks", "Stony Peaks", 1.0F, 0.3F, 0x76A8FF, 0x3F76E4, false,
             BiomeModernMountain.SpawnProfile.EMPTY);
-    public static final BiomeModernOcean WARM_OCEAN = new BiomeModernOcean(
-            "warm_ocean", "Warm Ocean", BiomeModernOcean.Type.WARM, 0x43D5EE, 0x041F33);
-    public static final BiomeModernOcean LUKEWARM_OCEAN = new BiomeModernOcean(
-            "lukewarm_ocean", "Lukewarm Ocean", BiomeModernOcean.Type.LUKEWARM,
-            0x45ADF2, 0x041633);
-    public static final BiomeModernOcean COLD_OCEAN = new BiomeModernOcean(
-            "cold_ocean", "Cold Ocean", BiomeModernOcean.Type.COLD, 0x3D57D6, 0x050533);
-    public static final BiomeModernOcean FROZEN_OCEAN = new BiomeModernOcean(
-            "frozen_ocean", "Frozen Ocean", BiomeModernOcean.Type.FROZEN,
-            0x3938C9, 0x050533);
-    public static final BiomeModernOcean DEEP_LUKEWARM_OCEAN = new BiomeModernOcean(
-            "deep_lukewarm_ocean", "Deep Lukewarm Ocean",
-            BiomeModernOcean.Type.DEEP_LUKEWARM, 0x45ADF2, 0x041633);
-    public static final BiomeModernOcean DEEP_COLD_OCEAN = new BiomeModernOcean(
-            "deep_cold_ocean", "Deep Cold Ocean", BiomeModernOcean.Type.DEEP_COLD,
-            0x3D57D6, 0x050533);
-    public static final BiomeModernOcean DEEP_FROZEN_OCEAN = new BiomeModernOcean(
-            "deep_frozen_ocean", "Deep Frozen Ocean", BiomeModernOcean.Type.DEEP_FROZEN,
-            0x3938C9, 0x050533);
 
     public static final Biome[] MOUNTAIN_BIOMES = {
             MEADOW, GROVE, SNOWY_SLOPES, JAGGED_PEAKS, FROZEN_PEAKS, STONY_PEAKS
     };
-    public static final Biome[] OCEAN_BIOMES = {
-            WARM_OCEAN, LUKEWARM_OCEAN, COLD_OCEAN, FROZEN_OCEAN,
-            DEEP_LUKEWARM_OCEAN, DEEP_COLD_OCEAN, DEEP_FROZEN_OCEAN
-    };
     public static final Biome[] MODERN_WATER_BIOMES = {
-            MEADOW, GROVE, SNOWY_SLOPES, JAGGED_PEAKS, FROZEN_PEAKS, STONY_PEAKS,
-            WARM_OCEAN, LUKEWARM_OCEAN, COLD_OCEAN, FROZEN_OCEAN,
-            DEEP_LUKEWARM_OCEAN, DEEP_COLD_OCEAN, DEEP_FROZEN_OCEAN
+            MEADOW, GROVE, SNOWY_SLOPES, JAGGED_PEAKS, FROZEN_PEAKS, STONY_PEAKS
     };
 
     public static Biome forModernBiome(RFCModernBiomeResolver.ModernBiome biome) {
         switch (biome) {
             case BAMBOO_JUNGLE:
-                return BAMBOO_JUNGLE;
+                return net.minecraftforge.fml.common.registry.ForgeRegistries.BIOMES.getValue(
+                        new net.minecraft.util.ResourceLocation(
+                                com.canoestudio.retrofuturecore.api.village
+                                        .VillageContentSupport.MODID,
+                                "bamboo_jungle"));
             case WARM_OCEAN:
-                return WARM_OCEAN;
+                return oceanBiome("warm_ocean");
             case LUKEWARM_OCEAN:
-                return LUKEWARM_OCEAN;
+                return oceanBiome("lukewarm_ocean");
             case COLD_OCEAN:
-                return COLD_OCEAN;
+                return oceanBiome("cold_ocean");
             case FROZEN_OCEAN:
-                return FROZEN_OCEAN;
+                return oceanBiome("frozen_ocean");
             case DEEP_LUKEWARM_OCEAN:
-                return DEEP_LUKEWARM_OCEAN;
+                return oceanBiome("deep_lukewarm_ocean");
             case DEEP_COLD_OCEAN:
-                return DEEP_COLD_OCEAN;
+                return oceanBiome("deep_cold_ocean");
             case DEEP_FROZEN_OCEAN:
-                return DEEP_FROZEN_OCEAN;
+                return oceanBiome("deep_frozen_ocean");
             case MEADOW:
                 return MEADOW;
             case GROVE:
@@ -103,6 +81,11 @@ public final class RFCBiomes {
     public static Biome forModernMountainBiome(RFCModernBiomeResolver.ModernBiome biome) {
         Biome resolved = forModernBiome(biome);
         return resolved instanceof BiomeModernMountain ? resolved : null;
+    }
+
+    private static Biome oceanBiome(String path) {
+        return net.minecraftforge.fml.common.registry.ForgeRegistries.BIOMES.getValue(
+                new net.minecraft.util.ResourceLocation("retrofutureupdateaquatic", path));
     }
 
     public static Biome forVerticalBiome(RFCVerticalBiome biome) {
