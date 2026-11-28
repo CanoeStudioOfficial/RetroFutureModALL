@@ -27,7 +27,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -49,7 +48,7 @@ public class BlockBamboo extends Block implements IGrowable {
         super(Material.WOOD, MapColor.FOLIAGE);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "bamboo");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".bamboo");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(1.0F);
         setLightOpacity(0);
         setSoundType(RFCSounds.BAMBOO);

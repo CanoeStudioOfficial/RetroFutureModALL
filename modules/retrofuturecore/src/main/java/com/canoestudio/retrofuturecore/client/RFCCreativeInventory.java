@@ -19,7 +19,6 @@ import net.minecraft.block.BlockBush;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -41,8 +40,8 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.RFCDeferredCreativeTab;
 
 @Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
@@ -50,12 +49,13 @@ public final class RFCCreativeInventory {
     private static final CreativeTabs[] ORIGINALS = {CreativeTabs.BUILDING_BLOCKS, CreativeTabs.DECORATIONS,
             CreativeTabs.REDSTONE, CreativeTabs.TRANSPORTATION, CreativeTabs.MISC, CreativeTabs.TOOLS,
             CreativeTabs.COMBAT, CreativeTabs.FOOD, CreativeTabs.BREWING};
-    private static final String[] CATEGORIES = {"building_blocks", "colored_blocks", "natural_blocks",
-            "functional_blocks", "redstone_blocks", "tools_and_utilities", "combat", "food_and_drinks",
-            "ingredients", "spawn_eggs"};
-    private static final CreativeTabs[] MODERN_TABS = {CreativeTabs.BUILDING_BLOCKS, CreativeTabs.DECORATIONS,
-            CreativeTabs.TRANSPORTATION, CreativeTabs.MISC, CreativeTabs.REDSTONE, CreativeTabs.TOOLS,
-            CreativeTabs.COMBAT, CreativeTabs.FOOD, CreativeTabs.BREWING};
+    private static final String[] CATEGORIES = {"building_blocks", "colored_blocks",
+            "natural_blocks", "functional_blocks", "redstone_blocks", "tools_and_utilities",
+            "combat", "food_and_drinks", "ingredients", "spawn_eggs"};
+    private static final CreativeTabs[] MODERN_TABS = {CreativeTabs.BUILDING_BLOCKS,
+            CreativeTabs.DECORATIONS, CreativeTabs.TRANSPORTATION, CreativeTabs.MISC,
+            CreativeTabs.REDSTONE, CreativeTabs.TOOLS, CreativeTabs.COMBAT,
+            CreativeTabs.FOOD, CreativeTabs.BREWING};
     private static final String[] WOODS = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
     private static final String[] COLORS = {"white", "orange", "magenta", "light_blue", "yellow", "lime",
             "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"};
@@ -71,7 +71,6 @@ public final class RFCCreativeInventory {
     private static Map<CreativeTabs, Integer> tabPages = Collections.emptyMap();
     private static CreativeTabs[] creativeTabsSnapshot;
     private static RFCConfig.CreativeInventoryMode snapshotMode;
-    private static boolean rfcHasItemsSnapshot;
     private static boolean spawnEggsHasItemsSnapshot;
     private static boolean tabSnapshotReady;
     private static long tabSnapshotGeneration;
@@ -85,11 +84,12 @@ public final class RFCCreativeInventory {
 
     public static void install() {
         if (modern() && spawnEggs == null) {
-            spawnEggs = new RFCDeferredCreativeTab("retrofuturecore.spawn_eggs") {
+            spawnEggs = new RFCDeferredCreativeTab("itemGroup.spawnEggs") {
                 @Override
                 public ItemStack createIcon() {
                     ItemStack egg = new ItemStack(Items.SPAWN_EGG);
-                    ItemMonsterPlacer.applyEntityIdToItemStack(egg, new ResourceLocation("minecraft", "creeper"));
+                    ItemMonsterPlacer.applyEntityIdToItemStack(egg,
+                            new ResourceLocation("minecraft", "pig"));
                     return egg;
                 }
 
@@ -111,35 +111,34 @@ public final class RFCCreativeInventory {
     }
 
     public static void afterDisplay(CreativeTabs tab, NonNullList<ItemStack> items) {
-        if (gathering || RFCConfig.creativeInventoryMode == RFCConfig.CreativeInventoryMode.MOD_TAB) return;
-        if (tab == RFCCreativeTab.INSTANCE) {
-            items.removeIf(stack -> managed(stack) && (modern() ? !categories(stack).isEmpty()
-                    : classicTab(stack) != RFCCreativeTab.INSTANCE));
+        if (gathering || RFCConfig.creativeInventoryMode
+                == RFCConfig.CreativeInventoryMode.MOD_TAB) {
             return;
         }
         if (modern()) {
             int category = modernIndex(tab);
-            if (category < 0) return;
-            List<Entry> source = collect(true);
+            if (category < 0) {
+                return;
+            }
             List<ItemStack> selected = new ArrayList<>();
-            for (Entry entry : source) {
-                String namespace = entry.stack.getItem().getRegistryName().getNamespace();
+            for (Entry entry : collect(true)) {
                 List<String> groups = categories(entry.stack);
-                if ("minecraft".equals(namespace) || RetrofutureCore.MODID.equals(namespace)) {
-                    if (groups.contains(CATEGORIES[category]) || groups.isEmpty()
-                            && !RetrofutureCore.MODID.equals(namespace) && modernDestination(entry.tab) == tab) {
-                        addUnique(selected, entry.stack);
-                    }
-                } else if (displayTab(entry.tab, entry.stack) == tab) {
+                if (groups.contains(CATEGORIES[category])
+                        || groups.isEmpty() && displayTab(entry.tab, entry.stack) == tab) {
                     addUnique(selected, entry.stack);
                 }
             }
-            selected.sort(Comparator.comparingInt(stack -> rank(stack, CATEGORIES[category])));
+            selected.sort(Comparator.comparingInt(
+                    stack -> rank(stack, CATEGORIES[category])));
             items.clear();
             items.addAll(selected);
         } else if (Arrays.asList(ORIGINALS).contains(tab)) {
             List<ItemStack> additions = new ArrayList<>();
-            for (Entry entry : collect(false)) if (managed(entry.stack) && classicTab(entry.stack) == tab) additions.add(entry.stack);
+            for (Entry entry : collect(false)) {
+                if (managed(entry.stack) && classicTab(entry.stack) == tab) {
+                    additions.add(entry.stack);
+                }
+            }
             insertClassic(tab, items, additions);
         }
     }
@@ -154,10 +153,9 @@ public final class RFCCreativeInventory {
 
     public static void refreshTabSnapshot() {
         install();
-        rfcHasItemsSnapshot = calculateHasItems(RFCCreativeTab.INSTANCE);
-        spawnEggsHasItemsSnapshot = modern() && spawnEggs != null && calculateHasItems(spawnEggs);
+        spawnEggsHasItemsSnapshot =
+                modern() && spawnEggs != null && calculateHasItems(spawnEggs);
         CreativeTabs[] previousTabs = CreativeTabs.CREATIVE_TAB_ARRAY;
-        RFCCreativeTab.INSTANCE.setRegistered(rfcHasItemsSnapshot);
         if (spawnEggs != null) spawnEggs.setRegistered(spawnEggsHasItemsSnapshot);
         if (previousTabs != CreativeTabs.CREATIVE_TAB_ARRAY) GuiModernCreativeInventory.restoreSelection(previousTabs);
         List<CreativeTabs> firstPage = new ArrayList<>();
@@ -171,7 +169,7 @@ public final class RFCCreativeInventory {
             }
         }
         List<CreativeTabs> result = new ArrayList<>();
-        for (CreativeTabs tab : CreativeTabs.CREATIVE_TAB_ARRAY) if (tab != null && tab != spawnEggs
+        for (CreativeTabs tab : CreativeTabs.CREATIVE_TAB_ARRAY) if (tab != null
                 && !firstPage.contains(tab)) result.add(tab);
         Map<CreativeTabs, Integer> indices = new IdentityHashMap<>();
         Map<CreativeTabs, Integer> pages = new IdentityHashMap<>();
@@ -216,7 +214,6 @@ public final class RFCCreativeInventory {
         gathering = true;
         try {
             if (vanilla) for (CreativeTabs tab : ORIGINALS) collect(tab, result);
-            collect(RFCCreativeTab.INSTANCE, result);
         } finally {
             gathering = false;
         }
@@ -289,13 +286,13 @@ public final class RFCCreativeInventory {
                     || material == Material.LEAVES || material == Material.CORAL || id.contains("coral")
                     || id.endsWith("_mushroom") || id.endsWith("roots") || id.equals("kelp")
                     || categories(stack).contains("functional_blocks") && !id.equals("tinted_glass")) return CreativeTabs.DECORATIONS;
-            if (id.equals("light") || id.equals("jigsaw") || id.startsWith("infested_")) return RFCCreativeTab.INSTANCE;
+            if (id.equals("light") || id.equals("jigsaw") || id.startsWith("infested_")) return CreativeTabs.MISC;
             return CreativeTabs.BUILDING_BLOCKS;
         }
         if (categories(stack).contains("ingredients")) return CreativeTabs.MISC;
         if (categories(stack).contains("natural_blocks")) return CreativeTabs.DECORATIONS;
         if (categories(stack).contains("building_blocks")) return CreativeTabs.BUILDING_BLOCKS;
-        return RFCCreativeTab.INSTANCE;
+        return CreativeTabs.MISC;
     }
 
     public static List<String> categories(ItemStack stack) {
@@ -454,7 +451,7 @@ public final class RFCCreativeInventory {
             List<String> groups = categories(stack);
             if (!groups.isEmpty()) {
                 int index = Arrays.asList(CATEGORIES).indexOf(groups.get(0));
-                return index == 9 ? spawnEggs : MODERN_TABS[index];
+                if (index >= 0) return index == 9 ? spawnEggs : MODERN_TABS[index];
             }
         }
         return modernDestination(original);
@@ -475,8 +472,12 @@ public final class RFCCreativeInventory {
             case 4: return new ItemStack(Items.REDSTONE);
             case 5: return new ItemStack(Items.DIAMOND_PICKAXE);
             case 6:
-                Item sword = Item.REGISTRY.getObject(new ResourceLocation(RetrofutureCore.MODID, "netherite_sword"));
-                return new ItemStack(sword == null || sword == Items.AIR ? Items.DIAMOND_SWORD : sword);
+                Item sword = RFCThemeAvailability.nether()
+                        ? Item.REGISTRY.getObject(new ResourceLocation(
+                        RetrofutureCore.MODID, "netherite_sword"))
+                        : null;
+                return new ItemStack(sword == null || sword == Items.AIR
+                        ? Items.DIAMOND_SWORD : sword);
             case 7: return new ItemStack(Items.GOLDEN_APPLE);
             case 8: return new ItemStack(Items.IRON_INGOT);
             default: return original;

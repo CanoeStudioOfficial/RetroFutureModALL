@@ -19,7 +19,6 @@ import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
@@ -31,7 +30,7 @@ public class BlockSporeBlossom extends Block {
         super(Material.PLANTS);
         setRegistryName(LushCavesContentSupport.MODID, "spore_blossom");
         setTranslationKey(LushCavesContentSupport.MODID + ".spore_blossom");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(RFCSounds.SPORE_BLOSSOM);
         setLightOpacity(0);

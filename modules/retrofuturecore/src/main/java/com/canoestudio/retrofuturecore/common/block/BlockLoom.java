@@ -17,7 +17,6 @@ import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 
 public class BlockLoom extends Block {
@@ -28,7 +27,7 @@ public class BlockLoom extends Block {
         super(Material.WOOD);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "loom");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".loom");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(2.5F);
         setResistance(2.5F);
         setSoundType(SoundType.WOOD);

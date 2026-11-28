@@ -26,6 +26,7 @@ import com.canoestudio.retrofuturecore.common.entity.EntityTraderLlama;
 import com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
+import com.canoestudio.retrofuturecore.common.registry.RFCRaidContent;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBell;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityCampfire;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityLectern;
@@ -67,12 +68,13 @@ public final class VillageClientProxy extends VillageCommonProxy {
 
     @SubscribeEvent
     public static void onModelRegistry(ModelRegistryEvent event) {
-        Item[] items = {RFCItems.CAMPFIRE, RFCItems.SMOKER,
+        Item[] items = {RFCRaidContent.OMINOUS_BOTTLE,
+                RFCItems.CAMPFIRE, RFCItems.SMOKER,
                 RFCItems.BLAST_FURNACE, RFCItems.BARREL, RFCItems.COMPOSTER,
                 RFCItems.STONECUTTER, RFCItems.GRINDSTONE, RFCItems.CARTOGRAPHY_TABLE,
                 RFCItems.LOOM, RFCItems.LECTERN, RFCItems.FLETCHING_TABLE,
                 RFCItems.SMITHING_TABLE, RFCItems.BELL, RFCItems.JIGSAW,
-                RFCItems.BAMBOO, RFCItems.SCAFFOLDING, RFCItems.SWEET_BERRIES,
+                RFCItems.LANTERN, RFCItems.BAMBOO, RFCItems.SCAFFOLDING, RFCItems.SWEET_BERRIES,
                 RFCItems.CROSSBOW};
         for (Item item : items) {
             ModelLoader.setCustomModelResourceLocation(item, 0,

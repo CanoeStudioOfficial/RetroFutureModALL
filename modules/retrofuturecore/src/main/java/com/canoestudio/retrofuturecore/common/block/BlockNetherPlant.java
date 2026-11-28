@@ -11,7 +11,6 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCNetherBlockProvider;
@@ -37,7 +36,7 @@ public class BlockNetherPlant extends BlockBush {
         this.supportsMycelium = supportsMycelium;
         setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
         setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(name.endsWith("_fungus") ? RFCSounds.FUNGUS
                 : "nether_sprouts".equals(name) ? RFCSounds.NETHER_SPROUTS : RFCSounds.ROOTS);

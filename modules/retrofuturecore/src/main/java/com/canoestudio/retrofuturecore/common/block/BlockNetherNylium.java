@@ -12,7 +12,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.worldgen.NetherForestFeatures;
@@ -26,7 +25,7 @@ public class BlockNetherNylium extends Block implements net.minecraft.block.IGro
         String name = warped ? "warped_nylium" : "crimson_nylium";
         setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
         setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.4F);
         setSoundType(RFCSounds.NYLIUM);
         setHarvestLevel("pickaxe", 0);

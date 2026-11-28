@@ -38,13 +38,11 @@ import net.minecraftforge.fml.common.registry.EntityEntry;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.entity.EntityTurtle;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
-import com.canoestudio.retrofutureupdateaquatic.AquaticCreativeTab;
 import com.canoestudio.retrofutureupdateaquatic.AquaticEntities;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticSounds;
@@ -66,7 +64,7 @@ public class BlockTurtleEgg extends Block {
         super(Material.CIRCUITS);
         setRegistryName(Tags.MOD_ID, "turtle_egg");
         setTranslationKey(Tags.MOD_ID + ".turtle_egg");
-        setCreativeTab(AquaticCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.5F);
         setSoundType(SoundType.METAL);
         setTickRandomly(true);

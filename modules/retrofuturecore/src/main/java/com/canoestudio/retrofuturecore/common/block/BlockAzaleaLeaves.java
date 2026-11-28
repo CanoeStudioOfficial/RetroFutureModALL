@@ -30,7 +30,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -45,7 +44,7 @@ public class BlockAzaleaLeaves extends BlockLeaves implements IWaterloggableBloc
         String name = flowering ? "flowering_azalea_leaves" : "azalea_leaves";
         setRegistryName(LushCavesContentSupport.MODID, name);
         setTranslationKey(LushCavesContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.2F);
         setSoundType(RFCSounds.AZALEA_LEAVES);
         setDefaultState(blockState.getBaseState()

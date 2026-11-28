@@ -16,7 +16,6 @@ import net.minecraftforge.common.IPlantable;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -27,7 +26,7 @@ public class BlockRootedDirt extends Block implements IGrowable {
         super(Material.GROUND);
         setRegistryName(LushCavesContentSupport.MODID, "rooted_dirt");
         setTranslationKey(LushCavesContentSupport.MODID + ".rooted_dirt");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.5F);
         setSoundType(RFCSounds.ROOTED_DIRT);
         setHarvestLevel("shovel", 0);

@@ -13,14 +13,13 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class BlockTintedGlass extends BlockGlass {
     public BlockTintedGlass() {
         super(Material.GLASS, false);
         setRegistryName(LushCavesContentSupport.MODID, "tinted_glass");
         setTranslationKey(LushCavesContentSupport.MODID + ".tinted_glass");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.3F);
         setSoundType(SoundType.GLASS);
         setLightOpacity(255);

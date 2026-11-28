@@ -22,7 +22,6 @@ import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityGrindstone;
 
@@ -36,7 +35,7 @@ public class BlockGrindstone extends BlockContainer {
         super(Material.ROCK);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "grindstone");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".grindstone");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(2.0F);
         setResistance(2.0F);
         setSoundType(SoundType.STONE);

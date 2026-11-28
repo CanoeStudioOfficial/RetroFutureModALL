@@ -29,7 +29,6 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.CompostingRules;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityComposter;
@@ -48,7 +47,7 @@ public class BlockComposter extends BlockContainer {
         super(Material.WOOD);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "composter");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".composter");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.6F);
         setResistance(0.6F / 3.0F);
         setSoundType(SoundType.WOOD);

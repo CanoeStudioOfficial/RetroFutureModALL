@@ -13,7 +13,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -27,7 +26,7 @@ public class BlockDeepslate extends BlockRotatedPillar {
         super(Material.ROCK);
         setRegistryName(LushCavesContentSupport.MODID, name);
         setTranslationKey(LushCavesContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(3.0F);
         setResistance(6.0F / 3.0F);
         setSoundType(RFCSounds.DEEPSLATE);

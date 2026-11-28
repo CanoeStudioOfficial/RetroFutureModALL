@@ -1,6 +1,7 @@
 package com.canoestudio.retrofutureupdateaquatic;
 
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.block.BlockBlueIce;
 import com.canoestudio.retrofuturecore.common.block.BlockBubbleColumn;
 import com.canoestudio.retrofuturecore.common.block.BlockConduit;
@@ -107,6 +108,7 @@ public final class AquaticBlocks {
             blocks.add(TURTLE_EGG);
         }
         for (Block block : blocks) {
+            block.setCreativeTab(RFCCreativeTabs.forBlock(block));
             if (!event.getRegistry().containsKey(block.getRegistryName())) {
                 event.getRegistry().register(block);
             }

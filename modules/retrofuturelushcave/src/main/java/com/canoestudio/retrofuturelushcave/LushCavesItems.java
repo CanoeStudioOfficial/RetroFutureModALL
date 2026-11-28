@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturelushcave;
 
 import com.canoestudio.retrofuturecore.common.registry.RFCDeepslateOreCompat;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomRawOres;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
@@ -115,6 +116,7 @@ public final class LushCavesItems {
         }
         Set<Item> unique = Collections.newSetFromMap(new IdentityHashMap<>());
         for (Item item : items) {
+            item.setCreativeTab(RFCCreativeTabs.forItem(item));
             if (item != null && unique.add(item) && RFCItems.shouldRegisterItem(item)
                     && !event.getRegistry().containsKey(item.getRegistryName())) {
                 event.getRegistry().register(item);

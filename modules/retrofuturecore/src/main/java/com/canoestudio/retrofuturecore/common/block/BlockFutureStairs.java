@@ -21,7 +21,6 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 
@@ -38,7 +37,7 @@ public class BlockFutureStairs extends BlockStairs implements IWaterloggableBloc
         this.useNeighborBrightness = true;
         setRegistryName(namespace, name);
         setTranslationKey(namespace + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(3.5F);
         setResistance(6.0F / 3.0F);
         setSoundType(sound);

@@ -2,12 +2,11 @@ package com.canoestudio.retrofuturecore.common.item;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
 public final class ItemNetheriteComponent extends Item implements INetheriteItem {
     public ItemNetheriteComponent() {
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     @Override

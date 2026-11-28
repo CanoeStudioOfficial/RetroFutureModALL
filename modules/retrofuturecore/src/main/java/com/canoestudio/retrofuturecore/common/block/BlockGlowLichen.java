@@ -44,7 +44,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.fluid.RFCStoredFluidStates;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -83,7 +82,7 @@ public class BlockGlowLichen extends Block implements IGrowable, IWaterloggableB
         setLightOpacity(0);
         setLightLevel(7.0F / 15.0F);
         setTickRandomly(true);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setDefaultState(blockState.getBaseState()
                 .withProperty(BlockLiquid.LEVEL, 0)
                 .withProperty(DOWN, false)

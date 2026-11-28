@@ -1,6 +1,7 @@
 package com.canoestudio.retrofutureupdateaquatic;
 
 import com.canoestudio.retrofuturecore.common.item.ItemBlockDriedKelp;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.item.ItemCoralFan;
 import com.canoestudio.retrofuturecore.common.item.ItemDriedKelp;
 import com.canoestudio.retrofuturecore.common.item.ItemFishBucket;
@@ -45,23 +46,23 @@ public final class AquaticItems {
     public static final Item KELP = new ItemKelp(AquaticBlocks.KELP)
             .setRegistryName(Tags.MOD_ID, "kelp")
             .setTranslationKey(Tags.MOD_ID + ".kelp")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item DRIED_KELP = new ItemDriedKelp()
             .setRegistryName(Tags.MOD_ID, "dried_kelp")
             .setTranslationKey(Tags.MOD_ID + ".dried_kelp")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item DRIED_KELP_BLOCK = new ItemBlockDriedKelp(AquaticBlocks.DRIED_KELP_BLOCK)
             .setRegistryName(AquaticBlocks.DRIED_KELP_BLOCK.getRegistryName())
             .setTranslationKey(Tags.MOD_ID + ".dried_kelp_block")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item SEAGRASS = new ItemSeagrass(AquaticBlocks.SEAGRASS)
             .setRegistryName(Tags.MOD_ID, "seagrass")
             .setTranslationKey(Tags.MOD_ID + ".seagrass")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item SEA_PICKLE = new ItemSeaPickle(AquaticBlocks.SEA_PICKLE)
             .setRegistryName(Tags.MOD_ID, "sea_pickle")
             .setTranslationKey(Tags.MOD_ID + ".sea_pickle")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item[] CORAL_BLOCK_ITEMS = coralBlockItems(AquaticBlocks.CORAL_BLOCKS);
     public static final Item[] DEAD_CORAL_BLOCK_ITEMS =
             coralBlockItems(AquaticBlocks.DEAD_CORAL_BLOCKS);
@@ -81,11 +82,11 @@ public final class AquaticItems {
     public static final Item HEART_OF_THE_SEA = new ItemHeartOfTheSea()
             .setRegistryName(Tags.MOD_ID, "heart_of_the_sea")
             .setTranslationKey(Tags.MOD_ID + ".heart_of_the_sea")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item TRIDENT = new ItemTrident()
             .setRegistryName(Tags.MOD_ID, "trident")
             .setTranslationKey(Tags.MOD_ID + ".trident")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item CONDUIT = blockItem(AquaticBlocks.CONDUIT);
     public static final Item COD_BUCKET = fishBucket("cod");
     public static final Item SALMON_BUCKET = fishBucket("salmon");
@@ -97,12 +98,12 @@ public final class AquaticItems {
     public static final Item TURTLE_EGG = new ItemTurtleEgg(AquaticBlocks.TURTLE_EGG)
             .setRegistryName(AquaticBlocks.TURTLE_EGG.getRegistryName())
             .setTranslationKey(Tags.MOD_ID + ".turtle_egg")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item TURTLE_SCUTE = simpleItem("turtle_scute");
     public static final Item TURTLE_HELMET = new ItemTurtleHelmet(TURTLE_SCUTE_ARMOR)
             .setRegistryName(Tags.MOD_ID, "turtle_helmet")
             .setTranslationKey(Tags.MOD_ID + ".turtle_helmet")
-            .setCreativeTab(AquaticCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
 
     private AquaticItems() {
     }
@@ -148,6 +149,7 @@ public final class AquaticItems {
             add(items, TURTLE_EGG, TURTLE_SCUTE, TURTLE_HELMET);
         }
         for (Item item : items) {
+            item.setCreativeTab(RFCCreativeTabs.forItem(item));
             if (!event.getRegistry().containsKey(item.getRegistryName())) {
                 event.getRegistry().register(item);
             }
@@ -234,13 +236,13 @@ public final class AquaticItems {
     private static Item simpleItem(String name) {
         return new Item().setRegistryName(Tags.MOD_ID, name)
                 .setTranslationKey(Tags.MOD_ID + "." + name)
-                .setCreativeTab(AquaticCreativeTab.INSTANCE);
+                .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     private static Item fishBucket(String path) {
         return new ItemFishBucket(path).setRegistryName(Tags.MOD_ID, path + "_bucket")
                 .setTranslationKey(Tags.MOD_ID + "." + path + "_bucket")
-                .setCreativeTab(AquaticCreativeTab.INSTANCE);
+                .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     private static Item[] coralBlockItems(
@@ -270,7 +272,7 @@ public final class AquaticItems {
                     .setRegistryName(floorFans[i].getRegistryName())
                     .setTranslationKey(Tags.MOD_ID + "."
                             + floorFans[i].getRegistryName().getPath())
-                    .setCreativeTab(AquaticCreativeTab.INSTANCE);
+                    .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
         return items;
     }
@@ -286,7 +288,7 @@ public final class AquaticItems {
     private static Item blockItem(Block block) {
         return new ItemBlock(block).setRegistryName(block.getRegistryName())
                 .setTranslationKey(Tags.MOD_ID + "." + block.getRegistryName().getPath())
-                .setCreativeTab(AquaticCreativeTab.INSTANCE);
+                .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     private static Item[] slabItems(BlockSlab[] slabs,
@@ -296,7 +298,7 @@ public final class AquaticItems {
             ItemSlab item = new ItemSlab(slabs[i], slabs[i], doubleSlabs[i]);
             item.setRegistryName(slabs[i].getRegistryName());
             item.setTranslationKey(Tags.MOD_ID + "." + slabs[i].getRegistryName().getPath());
-            item.setCreativeTab(AquaticCreativeTab.INSTANCE);
+            item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
             items[i] = item;
         }
         return items;

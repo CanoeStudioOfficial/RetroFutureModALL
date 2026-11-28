@@ -27,7 +27,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -57,7 +56,7 @@ public class BlockCandle extends BlockAbstractCandle implements IWaterloggableBl
         super(Material.CIRCUITS);
         setRegistryName(LushCavesContentSupport.MODID, name);
         setTranslationKey(LushCavesContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.1F);
         setSoundType(RFCSounds.CANDLE);
         setDefaultState(blockState.getBaseState().withProperty(CANDLES, 1)

@@ -28,7 +28,6 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockLantern extends Block implements IWaterloggableBlock {
@@ -55,7 +54,7 @@ public class BlockLantern extends Block implements IWaterloggableBlock {
                         .VillageContentSupport.MODID;
         setRegistryName(namespace, name);
         setTranslationKey(namespace + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setDefaultState(blockState.getBaseState().withProperty(HANGING, false)
                 .withProperty(WATERLOGGED, false));
         setHardness(3.5F);

@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturelushcave;
 
 import com.canoestudio.retrofuturecore.common.block.CopperWeathering;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomRawOres;
 import com.canoestudio.retrofuturecore.common.registry.RFCDeepslateOreCompat;
@@ -108,6 +109,7 @@ public final class LushCavesBlocks {
         }
         Set<Block> unique = Collections.newSetFromMap(new IdentityHashMap<>());
         for (Block block : blocks) {
+            block.setCreativeTab(RFCCreativeTabs.forBlock(block));
             if (block != null && unique.add(block)
                     && !event.getRegistry().containsKey(block.getRegistryName())) {
                 event.getRegistry().register(block);

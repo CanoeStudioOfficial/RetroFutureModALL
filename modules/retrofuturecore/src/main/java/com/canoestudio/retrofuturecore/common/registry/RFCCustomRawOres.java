@@ -41,7 +41,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.block.BlockFutureMetal;
 
 public final class RFCCustomRawOres {
@@ -617,7 +616,7 @@ public final class RFCCustomRawOres {
             this.entry = entry;
             setRegistryName(LushCavesContentSupport.MODID, "raw_" + entry.material);
             setTranslationKey(LushCavesContentSupport.MODID + ".raw_" + entry.material);
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
 
         @Override
@@ -635,7 +634,7 @@ public final class RFCCustomRawOres {
             setRegistryName(entry.block.getRegistryName());
             setTranslationKey(LushCavesContentSupport.MODID + ".raw_"
                     + entry.material + "_block");
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
 
         @Override

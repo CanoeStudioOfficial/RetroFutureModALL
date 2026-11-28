@@ -4,7 +4,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class BlockFutureMetal extends Block {
     public BlockFutureMetal(String name, int harvestLevel) {
@@ -15,7 +14,7 @@ public class BlockFutureMetal extends Block {
         super(Material.IRON);
         setRegistryName(namespace, name);
         setTranslationKey(namespace + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(5.0F);
         setResistance(6.0F / 3.0F);
         setSoundType(SoundType.STONE);

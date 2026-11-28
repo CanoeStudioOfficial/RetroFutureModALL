@@ -20,7 +20,6 @@ import net.minecraft.world.World;
 import net.minecraft.block.state.BlockFaceShape;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityLectern;
@@ -39,7 +38,7 @@ public class BlockLectern extends BlockContainer {
         super(Material.WOOD);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "lectern");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".lectern");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(2.5F);
         setResistance(2.5F);
         setSoundType(SoundType.WOOD);

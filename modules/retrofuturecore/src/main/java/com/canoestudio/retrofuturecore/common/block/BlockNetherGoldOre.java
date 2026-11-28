@@ -9,14 +9,13 @@ import net.minecraft.item.Item;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public final class BlockNetherGoldOre extends BlockOre {
     public BlockNetherGoldOre() {
         super(MapColor.NETHERRACK);
         setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID,"nether_gold_ore");
         setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID+".nether_gold_ore");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(3);setResistance(5);setHarvestLevel("pickaxe",0);
         setSoundType(com.canoestudio.retrofuturecore.common.registry.RFCSounds.NETHER_GOLD_ORE);
     }

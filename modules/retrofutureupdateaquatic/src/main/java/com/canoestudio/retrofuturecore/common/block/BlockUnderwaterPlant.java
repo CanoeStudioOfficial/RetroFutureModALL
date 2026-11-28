@@ -21,7 +21,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
@@ -34,7 +33,7 @@ import net.minecraft.world.Explosion;
 public abstract class BlockUnderwaterPlant extends BlockBush implements IWaterloggableBlock {
     protected BlockUnderwaterPlant() {
         super(Material.WATER);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(AquaticSounds.WET_GRASS);
     }

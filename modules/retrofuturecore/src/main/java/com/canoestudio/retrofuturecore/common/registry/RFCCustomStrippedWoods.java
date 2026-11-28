@@ -44,7 +44,6 @@ import net.minecraftforge.registries.IForgeRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.block.BlockStrippedLog;
 
@@ -686,7 +685,7 @@ public final class RFCCustomStrippedWoods {
             setRegistryName(block.getRegistryName());
             setTranslationKey(RetrofutureCore.MODID + "."
                     + block.getRegistryName().getPath());
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
 
         @Override

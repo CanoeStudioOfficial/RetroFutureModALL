@@ -18,7 +18,6 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
@@ -35,7 +34,7 @@ public class BlockFutureFlower extends BlockBush {
         setTranslationKey(RetrofutureCore.MODID + "." + name);
         setHardness(0.0F);
         setSoundType(SoundType.PLANT);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setTickRandomly(false);
     }
 

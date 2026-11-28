@@ -38,7 +38,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -51,7 +50,7 @@ public class BlockHangingRoots extends Block implements IWaterloggableBlock {
         super(Material.PLANTS);
         setRegistryName(LushCavesContentSupport.MODID, "hanging_roots");
         setTranslationKey(LushCavesContentSupport.MODID + ".hanging_roots");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(RFCSounds.HANGING_ROOTS);
         setLightOpacity(0);

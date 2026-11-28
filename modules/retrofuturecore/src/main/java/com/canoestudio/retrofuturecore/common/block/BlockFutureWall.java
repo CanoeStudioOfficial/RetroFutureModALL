@@ -19,7 +19,6 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class BlockFutureWall extends BlockWall implements IWaterloggableBlock {
     public static final PropertyBool WATERLOGGED = PropertyBool.create("waterlogged");
@@ -32,14 +31,14 @@ public class BlockFutureWall extends BlockWall implements IWaterloggableBlock {
         super(modelBlock);
         setRegistryName(namespace, name);
         setTranslationKey(namespace + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHarvestLevel("pickaxe", 0);
         setDefaultState(getDefaultState().withProperty(WATERLOGGED, false));
     }
 
     @Override
     public void getSubBlocks(net.minecraft.creativetab.CreativeTabs tab, NonNullList<ItemStack> items) {
-        if (tab == RFCCreativeTab.INSTANCE || tab == net.minecraft.creativetab.CreativeTabs.SEARCH) {
+        if (tab == net.minecraft.creativetab.CreativeTabs.MISC || tab == net.minecraft.creativetab.CreativeTabs.SEARCH) {
             items.add(new ItemStack(this));
         }
     }

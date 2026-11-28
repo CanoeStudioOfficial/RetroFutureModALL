@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturenetherupdate;
 
 import com.canoestudio.retrofuturecore.common.RFCConfig;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import java.util.ArrayList;
@@ -140,6 +141,7 @@ public final class NetherItems {
             items.add(RFCItems.WARPED_FUNGUS_ON_A_STICK);
         }
         for (Item item : items) {
+            item.setCreativeTab(RFCCreativeTabs.forItem(item));
             if (item != null && item.getRegistryName() != null
                     && !event.getRegistry().containsKey(item.getRegistryName())) {
                 event.getRegistry().register(item);

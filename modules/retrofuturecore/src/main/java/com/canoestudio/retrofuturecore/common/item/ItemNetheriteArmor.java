@@ -9,7 +9,6 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public final class ItemNetheriteArmor extends ItemArmor implements INetheriteItem {
     private static final UUID BOOTS_KNOCKBACK = UUID.fromString("d39a168a-2a7d-4a95-b3d0-879d39a00001");
@@ -19,7 +18,7 @@ public final class ItemNetheriteArmor extends ItemArmor implements INetheriteIte
 
     public ItemNetheriteArmor(ArmorMaterial material, EntityEquipmentSlot slot) {
         super(material, 0, slot);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     @Override

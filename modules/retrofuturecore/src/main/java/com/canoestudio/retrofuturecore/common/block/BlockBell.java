@@ -25,7 +25,6 @@ import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBell;
@@ -41,7 +40,7 @@ public class BlockBell extends BlockContainer {
         super(Material.IRON);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "bell");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".bell");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(5.0F);
         setResistance(5.0F);
         setSoundType(SoundType.METAL);

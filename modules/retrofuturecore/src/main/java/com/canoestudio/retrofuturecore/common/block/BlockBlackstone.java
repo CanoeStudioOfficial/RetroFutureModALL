@@ -17,7 +17,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class BlockBlackstone extends BlockFutureStone {
     public BlockBlackstone(String name, float hardness, SoundType sound) {
@@ -59,7 +58,7 @@ public class BlockBlackstone extends BlockFutureStone {
         public Button() {
             setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "polished_blackstone_button");
             setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".polished_blackstone_button");
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
             setHardness(0.5F);
         }
     }
@@ -69,7 +68,7 @@ public class BlockBlackstone extends BlockFutureStone {
             super(Material.ROCK, Sensitivity.MOBS);
             setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "polished_blackstone_pressure_plate");
             setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".polished_blackstone_pressure_plate");
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
             setHardness(0.5F);
         }
 

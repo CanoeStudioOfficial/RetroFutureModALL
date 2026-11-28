@@ -17,7 +17,6 @@ import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -29,7 +28,7 @@ public class BlockMossCarpet extends Block {
         super(Material.CARPET);
         setRegistryName(LushCavesContentSupport.MODID, "moss_carpet");
         setTranslationKey(LushCavesContentSupport.MODID + ".moss_carpet");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.1F);
         setSoundType(RFCSounds.MOSS_CARPET);
     }

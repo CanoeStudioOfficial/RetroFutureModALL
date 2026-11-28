@@ -25,7 +25,6 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 
 public class BlockOverworldTrapDoor extends BlockTrapDoor implements IWaterloggableBlock {
@@ -40,7 +39,7 @@ public class BlockOverworldTrapDoor extends BlockTrapDoor implements IWaterlogga
                 waterlogged ? name + "_waterlogged" : name);
         setTranslationKey(RetrofutureCore.MODID + "." + name);
         if (!waterlogged) {
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
         setHardness(3.0F);
         setResistance(3.0F);

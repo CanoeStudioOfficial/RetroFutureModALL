@@ -41,7 +41,6 @@ import net.minecraftforge.registries.IForgeRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.block.BlockCompatDeepslateOre;
 
 public final class RFCCustomDeepslateOres {
@@ -695,7 +694,7 @@ public final class RFCCustomDeepslateOres {
             this.entry = entry;
             setRegistryName(block.getRegistryName());
             setTranslationKey(block.getTranslationKey());
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
 
         @Override

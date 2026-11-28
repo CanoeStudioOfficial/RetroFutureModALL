@@ -6,7 +6,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.EnumHelper;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public final class ItemLeatherHorseArmor extends Item {
     public static final int DEFAULT_COLOR = 0xA06540;
@@ -15,7 +14,7 @@ public final class ItemLeatherHorseArmor extends Item {
 
     public ItemLeatherHorseArmor() {
         setMaxStackSize(1);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     @Override

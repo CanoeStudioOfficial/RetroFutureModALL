@@ -19,7 +19,6 @@ import net.minecraftforge.common.IPlantable;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -32,7 +31,7 @@ public class BlockMoss extends Block implements IGrowable {
         super(Material.GRASS);
         setRegistryName(LushCavesContentSupport.MODID, "moss_block");
         setTranslationKey(LushCavesContentSupport.MODID + ".moss_block");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.1F);
         setSoundType(RFCSounds.MOSS);
     }

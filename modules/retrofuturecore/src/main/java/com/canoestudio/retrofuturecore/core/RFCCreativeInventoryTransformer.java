@@ -21,9 +21,8 @@ public final class RFCCreativeInventoryTransformer implements IClassTransformer 
         if (bytes == null) return null;
         String target = transformedName == null ? name : transformedName;
         boolean tabs = "net.minecraft.creativetab.CreativeTabs".equals(target);
-        boolean dedicated = "com.canoestudio.retrofuturecore.common.RFCCreativeTab".equals(target);
         boolean gui = "net.minecraft.client.gui.inventory.GuiContainerCreative".equals(target);
-        if (!tabs && !dedicated && !gui) return bytes;
+        if (!tabs && !gui) return bytes;
         if (!net.minecraftforge.fml.relauncher.FMLLaunchHandler.side().isClient()) return bytes;
         ClassReader reader = new ClassReader(bytes);
         ClassNode node = new ClassNode();
@@ -57,7 +56,7 @@ public final class RFCCreativeInventoryTransformer implements IClassTransformer 
                         changed = true;
                     }
                 }
-                if ((tabs || dedicated) && instruction.getOpcode() == Opcodes.RETURN
+                if (tabs && instruction.getOpcode() == Opcodes.RETURN
                         && ("displayAllRelevantItems".equals(method.name) || "func_78018_a".equals(method.name))
                         && ("(L" + LIST + ";)V").equals(method.desc)) {
                     InsnList hook = new InsnList();

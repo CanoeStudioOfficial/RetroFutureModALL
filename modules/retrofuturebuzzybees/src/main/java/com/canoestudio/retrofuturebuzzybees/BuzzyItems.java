@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturebuzzybees;
 
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.item.Item;
@@ -32,6 +33,7 @@ public final class BuzzyItems {
             add(items, HONEY_BLOCK, HONEYCOMB_BLOCK, BEE_NEST, BEEHIVE);
         }
         for (Item item : items) {
+            item.setCreativeTab(RFCCreativeTabs.forItem(item));
             if (item.getRegistryName() != null
                     && !event.getRegistry().containsKey(item.getRegistryName())) {
                 event.getRegistry().register(item);

@@ -35,6 +35,7 @@ import com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSuppo
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.block.CopperWeathering;
 
 @Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
@@ -274,6 +275,9 @@ public final class RFCRegistryEvents {
                     RFCBlocks.NETHER_GOLD_ORE, RFCBlocks.SMOOTH_BASALT);
         }
         blocks.removeIf(block -> !RFCItems.shouldCoreRegisterBlock(block));
+        for (net.minecraft.block.Block block : blocks) {
+            block.setCreativeTab(RFCCreativeTabs.forBlock(block));
+        }
         event.getRegistry().registerAll(blocks.toArray(new net.minecraft.block.Block[0]));
         WaterloggedBlockApi.prepareUniversalStateCarriers(event.getRegistry());
         CopperWeathering.rebuildEffectiveMappings();
@@ -791,6 +795,9 @@ public final class RFCRegistryEvents {
                     RFCItems.RESPAWN_ANCHOR);
         }
         items.removeIf(item -> !RFCItems.shouldCoreRegisterItem(item));
+        for (net.minecraft.item.Item item : items) {
+            item.setCreativeTab(RFCCreativeTabs.forItem(item));
+        }
         event.getRegistry().registerAll(items.toArray(new net.minecraft.item.Item[0]));
         RFCDeepslateOreCompat.registerOreDictionary();
         if (!NetherUpdateContentSupport.available()) {

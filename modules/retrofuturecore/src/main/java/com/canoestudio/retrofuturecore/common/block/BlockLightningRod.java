@@ -31,7 +31,6 @@ import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -66,7 +65,7 @@ public class BlockLightningRod extends BlockDirectional
                 waterlogged ? name + "_waterlogged" : name);
         setTranslationKey(LushCavesContentSupport.MODID + "." + name);
         if (!waterlogged) {
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
         setDefaultState(blockState.getBaseState()
                 .withProperty(FACING, EnumFacing.UP)

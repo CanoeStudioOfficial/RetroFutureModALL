@@ -21,13 +21,12 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class ItemSuspiciousStew extends ItemSoup {
     public ItemSuspiciousStew() {
         super(6);
         setAlwaysEdible();
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     public ItemStack createStack(Potion effect, int duration) {

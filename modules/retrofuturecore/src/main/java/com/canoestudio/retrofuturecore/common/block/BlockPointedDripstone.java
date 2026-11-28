@@ -42,7 +42,6 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCModernStoneProvider;
@@ -89,7 +88,7 @@ public class BlockPointedDripstone extends BlockFalling {
         super(Material.ROCK);
         setRegistryName(LushCavesContentSupport.MODID, "pointed_dripstone");
         setTranslationKey(LushCavesContentSupport.MODID + ".pointed_dripstone");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(1.5F);
         setResistance(1.0F);
         setSoundType(RFCSounds.POINTED_DRIPSTONE);

@@ -28,7 +28,6 @@ import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -49,7 +48,7 @@ public abstract class BlockNetherSlab extends BlockSlab implements IWaterloggabl
         setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
         setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
         if (!isDouble()) {
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
         setHardness(2.0F);
         setResistance(3.0F);
@@ -108,7 +107,7 @@ public abstract class BlockNetherSlab extends BlockSlab implements IWaterloggabl
 
     @Override
     public void getSubBlocks(net.minecraft.creativetab.CreativeTabs tab, NonNullList<ItemStack> items) {
-        if ((tab == RFCCreativeTab.INSTANCE || tab == net.minecraft.creativetab.CreativeTabs.SEARCH)
+        if ((tab == net.minecraft.creativetab.CreativeTabs.MISC || tab == net.minecraft.creativetab.CreativeTabs.SEARCH)
                 && !isDouble()) {
             items.add(new ItemStack(this));
         }

@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturevillageandpillage;
 
 import com.canoestudio.retrofuturecore.common.RFCConfig;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +62,7 @@ public final class VillageBlocks {
                 GRINDSTONE, CARTOGRAPHY_TABLE, LOOM, LECTERN, FLETCHING_TABLE,
                 SMITHING_TABLE, BELL, JIGSAW);
         for (Block block : blocks) {
+            block.setCreativeTab(RFCCreativeTabs.forBlock(block));
             if (!event.getRegistry().containsKey(block.getRegistryName())) {
                 event.getRegistry().register(block);
             }

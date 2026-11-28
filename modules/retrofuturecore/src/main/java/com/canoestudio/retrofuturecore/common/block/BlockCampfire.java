@@ -34,7 +34,6 @@ import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.fluid.RFCFluidloggedApiAccess;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityCampfire;
@@ -62,7 +61,7 @@ public class BlockCampfire extends BlockContainer implements IWaterloggableBlock
                         .VillageContentSupport.MODID;
         setRegistryName(namespace, name);
         setTranslationKey(namespace + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(2.0F);
         setResistance(2.0F / 3.0F);
         setLightLevel(0.0F);

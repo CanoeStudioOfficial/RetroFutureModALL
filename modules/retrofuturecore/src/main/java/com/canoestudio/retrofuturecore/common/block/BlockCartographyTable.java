@@ -19,7 +19,6 @@ import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityCartographyTable;
 
@@ -31,7 +30,7 @@ public class BlockCartographyTable extends BlockContainer {
         super(Material.WOOD);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "cartography_table");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".cartography_table");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(2.5F);
         setResistance(2.5F);
         setSoundType(SoundType.WOOD);

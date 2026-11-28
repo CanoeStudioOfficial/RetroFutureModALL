@@ -29,7 +29,6 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 
@@ -67,7 +66,7 @@ public abstract class BlockFutureSlab extends BlockSlab implements IWaterloggabl
         setRegistryName(namespace, name);
         setTranslationKey(namespace + "." + name);
         if (!isDouble()) {
-            setCreativeTab(RFCCreativeTab.INSTANCE);
+            setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
         setHardness(3.5F);
         setResistance(6.0F / 3.0F);
@@ -124,7 +123,7 @@ public abstract class BlockFutureSlab extends BlockSlab implements IWaterloggabl
 
     @Override
     public void getSubBlocks(net.minecraft.creativetab.CreativeTabs tab, NonNullList<ItemStack> items) {
-        if ((tab == RFCCreativeTab.INSTANCE || tab == net.minecraft.creativetab.CreativeTabs.SEARCH)
+        if ((tab == net.minecraft.creativetab.CreativeTabs.MISC || tab == net.minecraft.creativetab.CreativeTabs.SEARCH)
                 && !isDouble()) {
             items.add(new ItemStack(this));
         }

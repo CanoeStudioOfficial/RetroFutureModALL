@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturenetherupdate;
 
 import com.canoestudio.retrofuturecore.common.RFCConfig;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.block.BlockJigsaw;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import java.util.ArrayList;
@@ -117,6 +118,7 @@ public final class NetherBlocks {
                     RFCBlocks.POLISHED_BLACKSTONE_BRICK_DOUBLE_SLAB);
         }
         for (Block block : blocks) {
+            block.setCreativeTab(RFCCreativeTabs.forBlock(block));
             if (block.getRegistryName() != null
                     && !event.getRegistry().containsKey(block.getRegistryName())) {
                 event.getRegistry().register(block);

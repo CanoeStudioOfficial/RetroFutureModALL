@@ -30,9 +30,7 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityConduit;
-import com.canoestudio.retrofutureupdateaquatic.AquaticCreativeTab;
 import com.canoestudio.retrofutureupdateaquatic.Tags;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.world.Explosion;
@@ -46,7 +44,7 @@ public class BlockConduit extends BlockContainer implements IWaterloggableBlock 
         super(Material.GLASS, MapColor.DIAMOND);
         setRegistryName(Tags.MOD_ID, "conduit");
         setTranslationKey(Tags.MOD_ID + ".conduit");
-        setCreativeTab(AquaticCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(3.0F);
         setResistance(5.0F);
         setSoundType(SoundType.STONE);

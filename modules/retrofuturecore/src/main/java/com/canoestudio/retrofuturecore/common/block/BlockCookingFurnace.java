@@ -25,7 +25,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
@@ -42,7 +41,7 @@ public class BlockCookingFurnace extends BlockContainer {
         String name = smoking ? "smoker" : "blast_furnace";
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, name);
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(3.5F);
         setResistance(3.5F / 3.0F);
         setHarvestLevel("pickaxe", 0);

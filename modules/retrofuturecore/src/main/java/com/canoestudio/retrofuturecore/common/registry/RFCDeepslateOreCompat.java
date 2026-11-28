@@ -22,7 +22,6 @@ import org.apache.logging.log4j.Logger;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.block.BlockCompatDeepslateOre;
 
 public final class RFCDeepslateOreCompat {
@@ -118,7 +117,7 @@ public final class RFCDeepslateOreCompat {
                     definition.item = new ItemBlock(definition.block)
                             .setRegistryName(definition.block.getRegistryName())
                             .setTranslationKey(definition.block.getTranslationKey())
-                            .setCreativeTab(RFCCreativeTab.INSTANCE);
+                            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
                 }
             }
         }

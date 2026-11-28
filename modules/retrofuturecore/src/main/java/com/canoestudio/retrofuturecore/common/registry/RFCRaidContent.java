@@ -31,11 +31,6 @@ public final class RFCRaidContent {
     }
 
     @SubscribeEvent
-    public static void registerItems(RegistryEvent.Register<Item> event) {
-        event.getRegistry().register(OMINOUS_BOTTLE);
-    }
-
-    @SubscribeEvent
     public static void registerPotions(RegistryEvent.Register<Potion> event) {
         event.getRegistry().registerAll(BAD_OMEN, RAID_OMEN, HERO_OF_THE_VILLAGE);
     }

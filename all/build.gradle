@@ -161,3 +161,53 @@ tasks.named('jar') {
         manifest.attributes(attributes)
     }
 }
+
+def allRunModsDir = rootProject.file('modules/retrofuturelushcave/run/mods')
+def nonBootstrapModules = {
+    modProjects().findAll {
+        it.name != 'retrofuturecore' && it.name != 'retrofuturelushcave'
+    }
+}
+
+def prepareAllRunClient = tasks.register('prepareAllRunClient') {
+    group = 'run'
+    description = 'Stages every non-bootstrap theme module for :all:runClient.'
+    dependsOn nonBootstrapModules().collect { "${it.path}:reobfJar" }
+    doLast {
+        delete fileTree(allRunModsDir) {
+            include 'all-run-*.jar'
+        }
+        allRunModsDir.mkdirs()
+        nonBootstrapModules().each { module ->
+            def moduleJar = module.tasks.named('reobfJar')
+                    .flatMap { it.archiveFile }
+                    .get()
+                    .asFile
+            copy {
+                from moduleJar
+                into allRunModsDir
+                rename { "all-run-${moduleJar.name}" }
+            }
+        }
+    }
+}
+
+def cleanupAllRunClient = tasks.register('cleanupAllRunClient') {
+    group = 'run'
+    description = 'Removes theme jars staged by :all:runClient.'
+    doLast {
+        delete fileTree(allRunModsDir) {
+            include 'all-run-*.jar'
+        }
+    }
+}
+
+tasks.register('runClient') {
+    group = 'run'
+    description = 'Runs the Lush Caves development client with every theme module loaded.'
+    dependsOn prepareAllRunClient
+    dependsOn ':retrofuturelushcave:runClient'
+    finalizedBy cleanupAllRunClient
+}
+
+tasks.getByPath(':retrofuturelushcave:runClient').mustRunAfter(prepareAllRunClient)

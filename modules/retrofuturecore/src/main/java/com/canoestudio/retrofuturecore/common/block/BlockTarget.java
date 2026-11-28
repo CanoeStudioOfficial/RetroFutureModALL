@@ -17,7 +17,6 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public final class BlockTarget extends Block {
     public static final PropertyInteger POWER = PropertyInteger.create("power", 0, 15);
@@ -26,7 +25,7 @@ public final class BlockTarget extends Block {
         super(Material.GRASS);
         setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "target");
         setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".target");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.5F);
         setSoundType(SoundType.PLANT);
         setDefaultState(blockState.getBaseState().withProperty(POWER, 0));

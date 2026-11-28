@@ -1,6 +1,8 @@
 package com.canoestudio.retrofuturevillageandpillage;
 
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
+import com.canoestudio.retrofuturecore.common.registry.RFCRaidContent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -26,6 +28,7 @@ public final class VillageItems {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void register(RegistryEvent.Register<Item> event) {
         List<Item> items = new ArrayList<>();
+        items.add(RFCRaidContent.OMINOUS_BOTTLE);
         Collections.addAll(items, RFCItems.CAMPFIRE,
                 RFCItems.SMOKER, RFCItems.BLAST_FURNACE, RFCItems.BARREL,
                 RFCItems.COMPOSTER, RFCItems.STONECUTTER, RFCItems.GRINDSTONE,
@@ -45,6 +48,7 @@ public final class VillageItems {
             items.add(SWEET_BERRIES);
         }
         for (Item item : items) {
+            item.setCreativeTab(RFCCreativeTabs.forItem(item));
             if (registered(item) && !event.getRegistry().containsKey(item.getRegistryName())) {
                 event.getRegistry().register(item);
             }

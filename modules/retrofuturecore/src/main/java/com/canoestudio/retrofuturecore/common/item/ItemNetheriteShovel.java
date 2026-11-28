@@ -5,12 +5,11 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item.ToolMaterial;
 import net.minecraft.item.ItemSpade;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public final class ItemNetheriteShovel extends ItemSpade implements INetheriteItem {
     public ItemNetheriteShovel(ToolMaterial material) {
         super(material);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     @Override

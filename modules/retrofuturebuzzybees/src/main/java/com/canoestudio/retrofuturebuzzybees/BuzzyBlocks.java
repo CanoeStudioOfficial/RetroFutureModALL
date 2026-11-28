@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturebuzzybees;
 
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
+import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +30,7 @@ public final class BuzzyBlocks {
         List<Block> blocks = new ArrayList<>();
         add(blocks, HONEY_BLOCK, HONEYCOMB_BLOCK, BEE_NEST, BEEHIVE);
         for (Block block : blocks) {
+            block.setCreativeTab(RFCCreativeTabs.forBlock(block));
             if (!event.getRegistry().containsKey(block.getRegistryName())) {
                 event.getRegistry().register(block);
             }

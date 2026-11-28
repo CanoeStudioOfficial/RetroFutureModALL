@@ -34,10 +34,8 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
-import com.canoestudio.retrofutureupdateaquatic.AquaticCreativeTab;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticSounds;
 import com.canoestudio.retrofutureupdateaquatic.Tags;
@@ -63,7 +61,7 @@ public class BlockCoralPlant extends Block implements IWaterloggableBlock {
         this.deadVariant = deadVariant;
         setRegistryName(Tags.MOD_ID, name);
         setTranslationKey(Tags.MOD_ID + "." + name);
-        setCreativeTab(AquaticCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(deadVariant == null ? SoundType.STONE : AquaticSounds.WET_GRASS);
         if (deadVariant == null) {

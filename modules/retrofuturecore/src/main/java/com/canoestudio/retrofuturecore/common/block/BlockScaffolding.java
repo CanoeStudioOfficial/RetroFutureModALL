@@ -34,7 +34,6 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockScaffolding extends BlockFalling implements IWaterloggableBlock {
@@ -53,7 +52,7 @@ public class BlockScaffolding extends BlockFalling implements IWaterloggableBloc
         super(Material.CIRCUITS);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "scaffolding");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".scaffolding");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0);
         setLightOpacity(0);
         setSoundType(RFCSounds.SCAFFOLDING);

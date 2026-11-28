@@ -32,7 +32,6 @@ import net.minecraft.world.World;
 import net.minecraft.block.properties.PropertyInteger;
 import net.minecraftforge.common.ForgeHooks;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.entity.EntityBee;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -52,7 +51,7 @@ public class BlockSweetBerryBush extends BlockBush implements net.minecraft.bloc
     public BlockSweetBerryBush() {
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "sweet_berry_bush");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".sweet_berry_bush");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(RFCSounds.SWEET_BERRY_BUSH);
         setTickRandomly(true);

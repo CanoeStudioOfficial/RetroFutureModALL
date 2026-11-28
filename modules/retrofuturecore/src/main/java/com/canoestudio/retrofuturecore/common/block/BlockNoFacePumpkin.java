@@ -19,7 +19,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockNoFacePumpkin extends Block {
@@ -27,7 +26,7 @@ public class BlockNoFacePumpkin extends Block {
         super(Material.GOURD, MapColor.ADOBE);
         setRegistryName(RetrofutureCore.MODID, "pumpkin");
         setTranslationKey(RetrofutureCore.MODID + ".pumpkin");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(1.0F);
         setSoundType(SoundType.WOOD);
     }

@@ -24,7 +24,6 @@ import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.World;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBarrel;
 
 public class BlockBarrel extends BlockContainer {
@@ -35,7 +34,7 @@ public class BlockBarrel extends BlockContainer {
         super(Material.WOOD);
         setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "barrel");
         setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID + ".barrel");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(2.5F);
         setResistance(2.5F / 3.0F);
         setSoundType(SoundType.WOOD);

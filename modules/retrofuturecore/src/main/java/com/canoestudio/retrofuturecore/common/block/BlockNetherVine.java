@@ -27,7 +27,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.item.ItemNetherVine;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -55,7 +54,7 @@ public class BlockNetherVine extends Block implements IGrowable, IShearable {
         this.warped = warped;
         setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, name);
         setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(growsUpward ? RFCSounds.TWISTING_VINES : RFCSounds.WEEPING_VINES);
         setLightOpacity(0);

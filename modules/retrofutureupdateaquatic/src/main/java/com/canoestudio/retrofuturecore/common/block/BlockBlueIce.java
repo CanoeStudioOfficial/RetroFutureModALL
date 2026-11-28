@@ -7,8 +7,6 @@ import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
-import com.canoestudio.retrofutureupdateaquatic.AquaticCreativeTab;
 import com.canoestudio.retrofutureupdateaquatic.Tags;
 
 public class BlockBlueIce extends Block {
@@ -16,7 +14,7 @@ public class BlockBlueIce extends Block {
         super(Material.PACKED_ICE);
         setRegistryName(Tags.MOD_ID, "blue_ice");
         setTranslationKey(Tags.MOD_ID + ".blue_ice");
-        setCreativeTab(AquaticCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(2.8F);
         setResistance(14.0F / 3.0F);
         setSoundType(SoundType.GLASS);

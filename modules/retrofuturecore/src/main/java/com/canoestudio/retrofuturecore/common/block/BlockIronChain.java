@@ -21,7 +21,6 @@ import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockIronChain extends Block implements IWaterloggableBlock {
@@ -43,7 +42,7 @@ public class BlockIronChain extends Block implements IWaterloggableBlock {
         super(Material.IRON);
         setRegistryName(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID, "iron_chain");
         setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport.MODID + ".iron_chain");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setDefaultState(blockState.getBaseState().withProperty(AXIS, EnumFacing.Axis.Y)
                 .withProperty(WATERLOGGED, false));
         setHardness(5.0F);

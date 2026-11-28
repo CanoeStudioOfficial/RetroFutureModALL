@@ -8,7 +8,6 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 
 public class BlockFutureStone extends Block {
     private MapColor mapColor = MapColor.STONE;
@@ -42,7 +41,7 @@ public class BlockFutureStone extends Block {
         super(Material.ROCK);
         setRegistryName(namespace, name);
         setTranslationKey(namespace + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(hardness);
         setResistance(resistance / 3.0F);
         setSoundType(soundType);

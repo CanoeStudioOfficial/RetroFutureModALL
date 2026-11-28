@@ -35,7 +35,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBeehive;
 
@@ -53,7 +52,7 @@ public class BlockBeehive extends Block {
                 .BuzzyBeesContentSupport.MODID, name);
         setTranslationKey(com.canoestudio.retrofuturecore.api.buzzybees
                 .BuzzyBeesContentSupport.MODID + "." + name);
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(naturalNest ? 0.3F : 0.6F);
         setSoundType(SoundType.WOOD);
         setDefaultState(blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH)

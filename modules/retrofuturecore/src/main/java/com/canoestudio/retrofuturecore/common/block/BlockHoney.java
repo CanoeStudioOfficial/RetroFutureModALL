@@ -20,7 +20,6 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import javax.annotation.Nullable;
 
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -38,7 +37,7 @@ public class BlockHoney extends Block {
                 .BuzzyBeesContentSupport.MODID, "honey_block");
         setTranslationKey(com.canoestudio.retrofuturecore.api.buzzybees
                 .BuzzyBeesContentSupport.MODID + ".honey_block");
-        setCreativeTab(RFCCreativeTab.INSTANCE);
+        setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(0.0F);
         setSoundType(HONEY_SOUND);
     }

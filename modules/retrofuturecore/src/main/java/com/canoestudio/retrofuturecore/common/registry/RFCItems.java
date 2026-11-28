@@ -31,7 +31,6 @@ import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.RFCCreativeTab;
 import com.canoestudio.retrofuturecore.common.item.ItemAxolotlBucket;
 import com.canoestudio.retrofuturecore.common.item.ItemBigDripleaf;
 import com.canoestudio.retrofuturecore.common.item.ItemCandle;
@@ -87,7 +86,7 @@ public final class RFCItems {
                     "sweet_berries")
             .setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID
                     + ".sweet_berries")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item SUSPICIOUS_STEW = new ItemSuspiciousStew()
             .setRegistryName(RetrofutureCore.MODID, "suspicious_stew")
             .setTranslationKey(RetrofutureCore.MODID + ".suspicious_stew");
@@ -135,69 +134,69 @@ public final class RFCItems {
     public static final Item MOSS_BLOCK = new ItemBlock(RFCBlocks.MOSS_BLOCK)
             .setRegistryName(RFCBlocks.MOSS_BLOCK.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".moss_block")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item MOSS_CARPET = new ItemBlock(RFCBlocks.MOSS_CARPET)
             .setRegistryName(RFCBlocks.MOSS_CARPET.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".moss_carpet")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item GLOW_BERRIES = new ItemGlowBerries()
             .setRegistryName(LUSHCAVES, "glow_berries")
             .setTranslationKey(LUSHCAVES + ".glow_berries")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item AZALEA = new ItemNetherPlant(RFCBlocks.AZALEA,
             RFCBlocks.POTTED_AZALEA_BUSH)
             .setRegistryName(RFCBlocks.AZALEA.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".azalea")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item FLOWERING_AZALEA = new ItemNetherPlant(RFCBlocks.FLOWERING_AZALEA,
             RFCBlocks.POTTED_FLOWERING_AZALEA_BUSH)
             .setRegistryName(RFCBlocks.FLOWERING_AZALEA.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".flowering_azalea")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item AZALEA_LEAVES = new ItemBlock(RFCBlocks.AZALEA_LEAVES)
             .setRegistryName(RFCBlocks.AZALEA_LEAVES.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".azalea_leaves")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item FLOWERING_AZALEA_LEAVES = new ItemBlock(RFCBlocks.FLOWERING_AZALEA_LEAVES)
             .setRegistryName(RFCBlocks.FLOWERING_AZALEA_LEAVES.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".flowering_azalea_leaves")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item SMALL_DRIPLEAF = new ItemSmallDripleaf(RFCBlocks.SMALL_DRIPLEAF)
             .setRegistryName(RFCBlocks.SMALL_DRIPLEAF.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".small_dripleaf")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item BIG_DRIPLEAF = new ItemBigDripleaf()
             .setRegistryName(LUSHCAVES, "big_dripleaf")
             .setTranslationKey(LUSHCAVES + ".big_dripleaf")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item ROOTED_DIRT = new ItemBlock(RFCBlocks.ROOTED_DIRT)
             .setRegistryName(RFCBlocks.ROOTED_DIRT.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".rooted_dirt")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item HANGING_ROOTS = new ItemHangingRoots(RFCBlocks.HANGING_ROOTS)
             .setRegistryName(RFCBlocks.HANGING_ROOTS.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".hanging_roots")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item SPORE_BLOSSOM = new ItemBlock(RFCBlocks.SPORE_BLOSSOM)
             .setRegistryName(RFCBlocks.SPORE_BLOSSOM.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".spore_blossom")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item GLOW_LICHEN = new ItemBlock(RFCBlocks.GLOW_LICHEN)
             .setRegistryName(RFCBlocks.GLOW_LICHEN.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".glow_lichen")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item GLOW_INK_SAC = new ItemGlowInkSac()
             .setRegistryName(LUSHCAVES, "glow_ink_sac")
             .setTranslationKey(LUSHCAVES + ".glow_ink_sac")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item GLOW_ITEM_FRAME = new ItemGlowItemFrame()
             .setRegistryName(LUSHCAVES, "glow_item_frame")
             .setTranslationKey(LUSHCAVES + ".glow_item_frame")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item PHANTOM_MEMBRANE = new Item()
             .setRegistryName(RetrofutureCore.MODID, "phantom_membrane")
             .setTranslationKey(RetrofutureCore.MODID + ".phantom_membrane")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item MUSIC_DISC_OTHERSIDE =
             new ItemMusicDisc("otherside", RFCSounds.MUSIC_DISC_OTHERSIDE);
     public static final Item MUSIC_DISC_PIGSTEP = new ItemMusicDisc("pigstep", RFCSounds.MUSIC_DISC_PIGSTEP);
@@ -255,7 +254,7 @@ public final class RFCItems {
             .setRegistryName(RFCBlocks.SCAFFOLDING.getRegistryName())
             .setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID
                     + ".scaffolding")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item BAMBOO =
             new ItemNetherPlant(RFCBlocks.BAMBOO, RFCBlocks.POTTED_BAMBOO) {
                 @Override
@@ -265,7 +264,7 @@ public final class RFCItems {
             }.setRegistryName(RFCBlocks.BAMBOO.getRegistryName())
                     .setTranslationKey(com.canoestudio.retrofuturecore.api.village
                             .VillageContentSupport.MODID + ".bamboo")
-                    .setCreativeTab(RFCCreativeTab.INSTANCE);
+                    .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item LIGHT = new ItemLightBlock(RFCBlocks.LIGHT)
             .setRegistryName(RFCBlocks.LIGHT.getRegistryName())
             .setTranslationKey(LUSHCAVES + ".light");
@@ -275,11 +274,11 @@ public final class RFCItems {
     public static final Item POWDER_SNOW_BUCKET = new ItemPowderSnowBucket()
             .setRegistryName(LUSHCAVES, "powder_snow_bucket")
             .setTranslationKey(LUSHCAVES + ".powder_snow_bucket")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item AMETHYST_SHARD = new Item()
             .setRegistryName(LUSHCAVES, "amethyst_shard")
             .setTranslationKey(LUSHCAVES + ".amethyst_shard")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item BLACKSTONE = blockItem(RFCBlocks.BLACKSTONE);
     public static final Item POLISHED_BLACKSTONE = blockItem(RFCBlocks.POLISHED_BLACKSTONE);
     public static final Item POLISHED_BLACKSTONE_BRICKS = blockItem(RFCBlocks.POLISHED_BLACKSTONE_BRICKS);
@@ -372,24 +371,24 @@ public final class RFCItems {
     public static final Item SPYGLASS = new ItemSpyglass()
             .setRegistryName(LUSHCAVES, "spyglass")
             .setTranslationKey(LUSHCAVES + ".spyglass")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item HONEY_BOTTLE = new ItemHoneyBottle()
             .setRegistryName(com.canoestudio.retrofuturecore.api.buzzybees
                     .BuzzyBeesContentSupport.MODID, "honey_bottle")
             .setTranslationKey(com.canoestudio.retrofuturecore.api.buzzybees
                     .BuzzyBeesContentSupport.MODID + ".honey_bottle")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item HONEYCOMB = new ItemHoneycomb()
             .setRegistryName(com.canoestudio.retrofuturecore.api.buzzybees
                     .BuzzyBeesContentSupport.MODID, "honeycomb")
             .setTranslationKey(com.canoestudio.retrofuturecore.api.buzzybees
                     .BuzzyBeesContentSupport.MODID + ".honeycomb")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item HONEY_BLOCK = new ItemBlock(RFCBlocks.HONEY_BLOCK)
             .setRegistryName(RFCBlocks.HONEY_BLOCK.getRegistryName())
             .setTranslationKey(com.canoestudio.retrofuturecore.api.buzzybees
                     .BuzzyBeesContentSupport.MODID + ".honey_block")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item HONEYCOMB_BLOCK = blockItem(RFCBlocks.HONEYCOMB_BLOCK);
     public static final Item BEE_NEST = blockItem(RFCBlocks.BEE_NEST);
     public static final Item BEEHIVE = blockItem(RFCBlocks.BEEHIVE);
@@ -411,21 +410,21 @@ public final class RFCItems {
                     .NetherUpdateContentSupport.MODID, "warped_fungus_on_a_stick")
             .setTranslationKey(com.canoestudio.retrofuturecore.api.netherupdate
                     .NetherUpdateContentSupport.MODID + ".warped_fungus_on_a_stick")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item CROSSBOW = new ItemCrossbow()
             .setRegistryName(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
                     "crossbow")
             .setTranslationKey(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID
                     + ".crossbow")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item AXOLOTL_BUCKET = new ItemAxolotlBucket()
             .setRegistryName(LUSHCAVES, "axolotl_bucket")
             .setTranslationKey(LUSHCAVES + ".axolotl_bucket")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item GOAT_HORN = new ItemGoatHorn()
             .setRegistryName(LUSHCAVES, "goat_horn")
             .setTranslationKey(LUSHCAVES + ".goat_horn")
-            .setCreativeTab(RFCCreativeTab.INSTANCE);
+            .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item CRIMSON_NYLIUM = blockItem(RFCBlocks.CRIMSON_NYLIUM);
     public static final Item WARPED_NYLIUM = blockItem(RFCBlocks.WARPED_NYLIUM);
     public static final Item CRIMSON_FUNGUS = netherPlantItem(RFCBlocks.CRIMSON_FUNGUS,
@@ -725,7 +724,7 @@ public final class RFCItems {
     private static Item flowerItem(Block flower, Block pot) {
         Item item = new ItemNetherPlant(flower, pot).setRegistryName(flower.getRegistryName())
                 .setTranslationKey(flower.getTranslationKey().substring(5))
-                .setCreativeTab(RFCCreativeTab.INSTANCE);
+                .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         LOCAL_ITEM_BLOCKS.put(item, flower);
         LOCAL_BLOCK_ITEMS_BY_NAME.put(item.getRegistryName(), item);
         return item;
@@ -1303,7 +1302,7 @@ public final class RFCItems {
         item.setRegistryName(block.getRegistryName());
         item.setTranslationKey(block.getRegistryName().getNamespace() + "."
                 + block.getRegistryName().getPath());
-        item.setCreativeTab(RFCCreativeTab.INSTANCE);
+        item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return rememberBlockItem(item, block);
     }
 
@@ -1315,7 +1314,7 @@ public final class RFCItems {
         return new Item()
                 .setRegistryName(namespace, name)
                 .setTranslationKey(namespace + "." + name)
-                .setCreativeTab(RFCCreativeTab.INSTANCE);
+                .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     private static Item netheriteComponent(String name) {
@@ -1327,7 +1326,7 @@ public final class RFCItems {
                 .NetherUpdateContentSupport.MODID;
         item.setRegistryName(namespace, name);
         item.setTranslationKey(namespace + "." + name);
-        item.setCreativeTab(RFCCreativeTab.INSTANCE);
+        item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return item;
     }
 
@@ -1348,7 +1347,7 @@ public final class RFCItems {
         return new ItemModernDye(color)
                 .setRegistryName(RetrofutureCore.MODID, name)
                 .setTranslationKey(RetrofutureCore.MODID + "." + name)
-                .setCreativeTab(RFCCreativeTab.INSTANCE);
+                .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     private static Item bannerPatternItem(String name, BannerPattern pattern) {
@@ -1359,7 +1358,7 @@ public final class RFCItems {
         return new ItemBannerPattern(pattern)
                 .setRegistryName(namespace, name)
                 .setTranslationKey(namespace + "." + name)
-                .setCreativeTab(RFCCreativeTab.INSTANCE);
+                .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
     private static Item[] blockItems(Block[] blocks) {
@@ -1383,7 +1382,7 @@ public final class RFCItems {
         item.setRegistryName(standing.getRegistryName());
         item.setTranslationKey(standing.getRegistryName().getNamespace() + "."
                 + standing.getWoodName() + "_sign");
-        item.setCreativeTab(RFCCreativeTab.INSTANCE);
+        item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return rememberBlockItem(item, standing);
     }
 
@@ -1417,7 +1416,7 @@ public final class RFCItems {
             item.setRegistryName(blocks[i].getRegistryName());
             item.setTranslationKey(blocks[i].getRegistryName().getNamespace() + "."
                     + blocks[i].getRegistryName().getPath());
-            item.setCreativeTab(RFCCreativeTab.INSTANCE);
+            item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
             items[i] = rememberBlockItem(item, blocks[i]);
         }
         return items;
@@ -1437,7 +1436,7 @@ public final class RFCItems {
         item.setRegistryName(block.getRegistryName());
         item.setTranslationKey(block.getRegistryName().getNamespace() + "."
                 + block.getRegistryName().getPath());
-        item.setCreativeTab(RFCCreativeTab.INSTANCE);
+        item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return rememberBlockItem(item, block);
     }
 
@@ -1447,7 +1446,7 @@ public final class RFCItems {
         item.setRegistryName(block.getRegistryName());
         item.setTranslationKey(block.getRegistryName().getNamespace() + "."
                 + block.getRegistryName().getPath());
-        item.setCreativeTab(RFCCreativeTab.INSTANCE);
+        item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return rememberBlockItem(item, block);
     }
 
@@ -1461,7 +1460,7 @@ public final class RFCItems {
         item.setRegistryName(slab.getRegistryName());
         item.setTranslationKey(slab.getRegistryName().getNamespace() + "."
                 + slab.getRegistryName().getPath());
-        item.setCreativeTab(RFCCreativeTab.INSTANCE);
+        item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return rememberBlockItem(item, slab);
     }
 
@@ -1474,7 +1473,7 @@ public final class RFCItems {
         };
         item.setRegistryName(door.getRegistryName());
         item.setTranslationKey(RetrofutureCore.MODID + "." + door.getRegistryName().getPath());
-        item.setCreativeTab(RFCCreativeTab.INSTANCE);
+        item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return rememberBlockItem(item, door);
     }
 
