@@ -53,7 +53,10 @@ public final class RFCLegacyWallModels {
         baked.put("minecraft:blocks/cobblestone_mossy",
                 new Parts(atlas, "minecraft:blocks/cobblestone_mossy"));
         for (Block block : new Block[] {
-                RFCBlocks.DEEPSLATE_BRICK_WALL, RFCBlocks.DEEPSLATE_TILE_WALL}) {
+                RFCBlocks.COBBLED_DEEPSLATE_WALL,
+                RFCBlocks.POLISHED_DEEPSLATE_WALL,
+                RFCBlocks.DEEPSLATE_BRICK_WALL,
+                RFCBlocks.DEEPSLATE_TILE_WALL}) {
             if (block != null && block.getRegistryName() != null) {
                 String texture = texture(block.getDefaultState());
                 baked.put(texture, new Parts(atlas, texture));
@@ -69,8 +72,16 @@ public final class RFCLegacyWallModels {
                     ? "minecraft:blocks/cobblestone_mossy"
                     : "minecraft:blocks/cobblestone";
         }
+        if (block == RFCBlocks.DEEPSLATE_BRICK_WALL) {
+            return block.getRegistryName().getNamespace()
+                    + ":block/deepslate_bricks";
+        }
+        if (block == RFCBlocks.DEEPSLATE_TILE_WALL) {
+            return block.getRegistryName().getNamespace()
+                    + ":block/deepslate_tiles";
+        }
         String name = block.getRegistryName().getPath();
-        return RetrofutureCore.MODID + ":block/"
+        return block.getRegistryName().getNamespace() + ":block/"
                 + name.substring(0, name.length() - "_wall".length());
     }
 

@@ -183,8 +183,13 @@ public final class WildSculkSpread {
             boolean surface = false;
             for (EnumFacing direction : EnumFacing.values()) {
                 BlockPos neighbor = origin.offset(direction);
-                if (Block.NULL_AABB.equals(world.getBlockState(neighbor)
-                        .getCollisionBoundingBox(world, neighbor))) {
+                if (!world.isBlockLoaded(neighbor)) {
+                    continue;
+                }
+                IBlockState neighborState = world.getBlockState(neighbor);
+                if (neighborState != null && Block.FULL_BLOCK_AABB.equals(
+                        neighborState.getCollisionBoundingBox(world,
+                                neighbor))) {
                     surface = true;
                     break;
                 }
