@@ -404,6 +404,42 @@ public final class WildBlockTypes {
         }
     }
 
+    public static final class LogBlock extends BlockRotatedPillar {
+        public LogBlock(net.minecraft.block.material.MapColor color,
+                        SoundType sound) {
+            super(Material.WOOD, color);
+            setSoundType(sound);
+            setDefaultState(blockState.getBaseState()
+                    .withProperty(AXIS, EnumFacing.Axis.Y));
+        }
+
+        @Override
+        public boolean isWood(IBlockAccess world, BlockPos pos) {
+            return true;
+        }
+
+        @Override
+        public boolean canSustainLeaves(IBlockState state, IBlockAccess world,
+                                        BlockPos pos) {
+            return true;
+        }
+
+        @Override
+        public void breakBlock(World world, BlockPos pos, IBlockState state) {
+            super.breakBlock(world, pos, state);
+            if (!world.isAreaLoaded(pos.add(-1, 0, -1),
+                    pos.add(1, 0, 1))) {
+                return;
+            }
+            for (BlockPos.MutableBlockPos nearby : BlockPos.getAllInBoxMutable(
+                    pos.add(-1, -1, -1), pos.add(1, 1, 1))) {
+                IBlockState adjacent = world.getBlockState(nearby);
+                adjacent.getBlock().beginLeavesDecay(
+                        adjacent, world, nearby);
+            }
+        }
+    }
+
     public static final class StairsBlock extends BlockStairs {
         public StairsBlock(IBlockState model, SoundType sound) {
             super(model);

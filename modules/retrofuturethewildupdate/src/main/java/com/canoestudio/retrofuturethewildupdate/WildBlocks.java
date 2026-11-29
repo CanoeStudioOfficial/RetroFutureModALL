@@ -96,13 +96,15 @@ public final class WildBlocks {
                     "frogspawn", 0.0F, 0.0F, SoundType.SLIME);
 
     public static final Block MANGROVE_LOG =
-            pillar("mangrove_log", Material.WOOD, 2.0F, SoundType.WOOD, 0);
+            log("mangrove_log", net.minecraft.block.material.MapColor.BROWN);
     public static final Block MANGROVE_WOOD =
-            pillar("mangrove_wood", Material.WOOD, 2.0F, SoundType.WOOD, 0);
+            log("mangrove_wood", net.minecraft.block.material.MapColor.BROWN);
     public static final Block STRIPPED_MANGROVE_LOG =
-            pillar("stripped_mangrove_log", Material.WOOD, 2.0F, SoundType.WOOD, 0);
+            log("stripped_mangrove_log",
+                    net.minecraft.block.material.MapColor.RED);
     public static final Block STRIPPED_MANGROVE_WOOD =
-            pillar("stripped_mangrove_wood", Material.WOOD, 2.0F, SoundType.WOOD, 0);
+            log("stripped_mangrove_wood",
+                    net.minecraft.block.material.MapColor.RED);
     public static final Block MANGROVE_PLANKS =
             simple("mangrove_planks", Material.WOOD, 2.0F, 3.0F, SoundType.WOOD);
     public static final Block MANGROVE_STAIRS = stairs(
@@ -250,6 +252,12 @@ public final class WildBlocks {
             block.setLightLevel(light / 15.0F);
         }
         return block;
+    }
+
+    private static Block log(String name,
+                             net.minecraft.block.material.MapColor color) {
+        return setup(new WildBlockTypes.LogBlock(color, SoundType.WOOD),
+                name, 2.0F, 3.3333333F, SoundType.WOOD);
     }
 
     private static Block stairs(String name, IBlockState model, SoundType sound) {
