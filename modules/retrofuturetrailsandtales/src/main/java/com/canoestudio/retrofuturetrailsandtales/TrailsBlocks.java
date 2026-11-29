@@ -17,14 +17,24 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsChiseledBookshelfBlock;
+import com.canoestudio.retrofuturetrailsandtales.block.TrailsCherryLeaves;
+import com.canoestudio.retrofuturetrailsandtales.block.TrailsCherrySaplingBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsDecoratedPotBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsBambooBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsBambooSaplingBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsHangingSignBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsPitcherCropBlock;
+import com.canoestudio.retrofuturetrailsandtales.block.TrailsPinkPetalsBlock;
+import com.canoestudio.retrofuturetrailsandtales.block.TrailsPitcherPlantBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsSnifferEggBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsSuspiciousBlock;
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsTorchflowerCropBlock;
+import com.canoestudio.retrofuturetrailsandtales.block
+        .TrailsWoodStandingSign;
+import com.canoestudio.retrofuturetrailsandtales.block
+        .TrailsWoodWallSign;
+import com.canoestudio.retrofuturetrailsandtales.block
+        .TrailsPiglinHeadBlock;
 
 @Mod.EventBusSubscriber(modid = Tags.MOD_ID)
 public final class TrailsBlocks {
@@ -68,17 +78,21 @@ public final class TrailsBlocks {
             new TrailsBlockTypes.TrailsPressurePlate(),
             "cherry_pressure_plate", 0.5F, 0.5F, SoundType.WOOD);
     public static final Block CHERRY_LEAVES = setup(
-            new TrailsBlockTypes.CutoutBlock(Material.LEAVES, SoundType.PLANT),
-            "cherry_leaves", 0.2F, 0.2F, SoundType.PLANT);
+            new TrailsCherryLeaves(),
+            "cherry_leaves", 0.2F, 0.2F, TrailsSounds.CHERRY_LEAVES);
     public static final Block CHERRY_SAPLING = setup(
-            new TrailsBlockTypes.PlantBlock(SoundType.PLANT),
+            new TrailsCherrySaplingBlock(),
             "cherry_sapling", 0.0F, 0.0F, SoundType.PLANT);
+    public static final Block PINK_PETALS = setup(
+            new TrailsPinkPetalsBlock(), "pink_petals",
+            0.0F, 0.0F, SoundType.PLANT);
 
     public static final Block BAMBOO = setup(new TrailsBambooBlock(),
-            "bamboo", 1.0F, 1.0F, SoundType.PLANT);
+            "bamboo", 1.0F, 1.0F, TrailsSounds.BAMBOO);
     public static final Block BAMBOO_SAPLING =
             setup(new TrailsBambooSaplingBlock(),
-                    "bamboo_sapling", 1.0F, 1.0F, SoundType.PLANT);
+                    "bamboo_sapling", 1.0F, 1.0F,
+                    TrailsSounds.BAMBOO_SAPLING);
     public static final Block BAMBOO_BLOCK =
             pillar("bamboo_block", Material.WOOD, 2.0F, SoundType.WOOD);
     public static final Block STRIPPED_BAMBOO_BLOCK =
@@ -131,14 +145,16 @@ public final class TrailsBlocks {
             new TrailsChiseledBookshelfBlock(),
             "chiseled_bookshelf", 1.5F, 3.0F, SoundType.WOOD);
     public static final Block SUSPICIOUS_SAND = setup(
-            new TrailsSuspiciousBlock(Blocks.SAND,
+            new TrailsSuspiciousBlock("suspicious_sand", Blocks.SAND,
                     net.minecraft.block.material.MapColor.SAND,
+                    SoundType.SAND,
                     TrailsSounds.BRUSH_SAND,
                     TrailsSounds.BRUSH_SAND_COMPLETE),
             "suspicious_sand", 0.25F, 0.25F, SoundType.SAND);
     public static final Block SUSPICIOUS_GRAVEL = setup(
-            new TrailsSuspiciousBlock(Blocks.GRAVEL,
+            new TrailsSuspiciousBlock("suspicious_gravel", Blocks.GRAVEL,
                     net.minecraft.block.material.MapColor.STONE,
+                    SoundType.GROUND,
                     TrailsSounds.BRUSH_GRAVEL,
                     TrailsSounds.BRUSH_GRAVEL_COMPLETE),
             "suspicious_gravel", 0.25F, 0.25F, SoundType.GROUND);
@@ -152,10 +168,13 @@ public final class TrailsBlocks {
             new TrailsBlockTypes.PlantBlock(SoundType.PLANT),
             "torchflower", 0.0F, 0.0F, SoundType.PLANT);
     public static final Block PITCHER_PLANT = setup(
-            new TrailsBlockTypes.PlantBlock(SoundType.PLANT),
+            new TrailsPitcherPlantBlock(),
             "pitcher_plant", 0.0F, 0.0F, SoundType.PLANT);
     public static final Block SNIFFER_EGG = setup(new TrailsSnifferEggBlock(),
             "sniffer_egg", 0.5F, 0.5F, SoundType.GROUND);
+    public static final Block PIGLIN_HEAD = setup(
+            new TrailsPiglinHeadBlock(),
+            "piglin_head", 1.0F, 1.0F, SoundType.STONE);
     public static final Block POTTED_CHERRY_SAPLING = noItem(simple(
             "potted_cherry_sapling", Material.CIRCUITS, 0.0F, 0.0F,
             SoundType.STONE));
@@ -188,6 +207,14 @@ public final class TrailsBlocks {
             hangingPair("crimson", SoundType.WOOD);
     public static final Block[] WARPED_HANGING_SIGNS =
             hangingPair("warped", SoundType.WOOD);
+    public static final TrailsWoodStandingSign CHERRY_SIGN =
+            sign("cherry");
+    public static final TrailsWoodWallSign CHERRY_WALL_SIGN =
+            wallSign("cherry");
+    public static final TrailsWoodStandingSign BAMBOO_SIGN =
+            sign("bamboo");
+    public static final TrailsWoodWallSign BAMBOO_WALL_SIGN =
+            wallSign("bamboo");
 
     private TrailsBlocks() {
     }
@@ -212,7 +239,9 @@ public final class TrailsBlocks {
                 && block != TORCHFLOWER_CROP && block != PITCHER_CROP
                 && block != POTTED_CHERRY_SAPLING
                 && block != POTTED_TORCHFLOWER && block != POTTED_BAMBOO
-                && !isWallHangingSign(block);
+                && !isWallHangingSign(block)
+                && block != CHERRY_WALL_SIGN
+                && block != BAMBOO_WALL_SIGN;
     }
 
     private static Block simple(String name, Material material, float hardness,
@@ -267,13 +296,23 @@ public final class TrailsBlocks {
 
     private static Block[] hangingPair(String wood, SoundType sound) {
         TrailsHangingSignBlock ceiling =
-                setup(new TrailsHangingSignBlock.Ceiling(sound),
+                setup(new TrailsHangingSignBlock.Ceiling(wood, sound),
                         wood + "_hanging_sign", 1.0F, 1.0F, sound);
         TrailsHangingSignBlock wall =
-                noItem(setup(new TrailsHangingSignBlock.Wall(sound),
+                noItem(setup(new TrailsHangingSignBlock.Wall(wood, sound),
                         wood + "_wall_hanging_sign",
                         1.0F, 1.0F, sound));
         return new Block[] {ceiling, wall};
+    }
+
+    private static TrailsWoodStandingSign sign(String wood) {
+        return setup(new TrailsWoodStandingSign(wood),
+                wood + "_sign", 1.0F, 1.0F, SoundType.WOOD);
+    }
+
+    private static TrailsWoodWallSign wallSign(String wood) {
+        return noItem(setup(new TrailsWoodWallSign(wood),
+                wood + "_wall_sign", 1.0F, 1.0F, SoundType.WOOD));
     }
 
     private static boolean isWallHangingSign(Block block) {

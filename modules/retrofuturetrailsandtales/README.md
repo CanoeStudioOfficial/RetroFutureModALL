@@ -2,6 +2,6 @@
 
 Theme: Minecraft 1.20 Trails & Tales.
 
-Status: module scaffold. Feature code and resources have not yet been migrated.
-Keep this module dependent on `retrofuturecore` only when migrated code uses its
-public API.
+Status: migrated to Minecraft 1.20.1 content with the RetroFuture theme system.
+Includes Trails & Tales world generation, blocks, items, entities, archaeology,
+decorated pots, hanging signs, model resources and localization.

@@ -244,7 +244,8 @@ extends EntityAnimal {
         Block block = state.getBlock();
         if (block != Blocks.GRASS && block != Blocks.DIRT
                 && block != RFCBlocks.ROOTED_DIRT
-                && block != RFCBlocks.MOSS_BLOCK) {
+                && block != RFCBlocks.MOSS_BLOCK
+                && !isWildMud(block)) {
             return false;
         }
         for (DigSite site : this.explored) {
@@ -252,6 +253,17 @@ extends EntityAnimal {
             return false;
         }
         return true;
+    }
+
+    private static boolean isWildMud(Block block) {
+        if (block.getRegistryName() == null
+                || !"retrofuturethewildupdate".equals(
+                block.getRegistryName().getNamespace())) {
+            return false;
+        }
+        String path = block.getRegistryName().getPath();
+        return "mud".equals(path)
+                || "muddy_mangrove_roots".equals(path);
     }
 
     private void uncoverSeeds(BlockPos pos) {

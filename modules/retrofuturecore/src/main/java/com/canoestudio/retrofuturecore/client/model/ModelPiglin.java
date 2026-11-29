@@ -52,6 +52,16 @@ public final class ModelPiglin extends ModelBiped {
         ModelRenderer part=new ModelRenderer(this,textureX,textureY);part.setRotationPoint(posX,posY,posZ);return part;
     }
 
+    public void renderHead(float yaw, float animation) {
+        bipedHead.rotateAngleY = yaw * ((float) Math.PI / 180.0F);
+        float phase = animation * (float) Math.PI * 0.2F;
+        leftEar.rotateAngleZ =
+                -(MathHelper.cos(phase * 1.2F) + 2.5F) * 0.2F;
+        rightEar.rotateAngleZ =
+                (MathHelper.cos(phase) + 2.5F) * 0.2F;
+        bipedHead.render(0.0625F);
+    }
+
     @Override
     public void render(Entity entity,float swing,float amount,float age,float headYaw,float pitch,float scale) {
         setRotationAngles(swing,amount,age,headYaw,pitch,scale,entity);

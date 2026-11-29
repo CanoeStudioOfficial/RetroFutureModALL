@@ -2,6 +2,7 @@ package com.canoestudio.retrofuturethewildupdate.block;
 
 import com.canoestudio.retrofuturethewildupdate.WildSounds;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -15,7 +16,7 @@ public final class WildSculkBlock extends Block {
     private final int experience;
 
     public WildSculkBlock(int experience) {
-        super(Material.ROCK);
+        super(Material.GROUND, MapColor.BLACK);
         this.experience = experience;
         setHardness(0.2F);
         setResistance(0.33333334F);

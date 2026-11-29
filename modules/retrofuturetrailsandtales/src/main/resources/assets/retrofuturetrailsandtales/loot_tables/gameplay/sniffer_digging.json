@@ -7,6 +7,10 @@
         {
           "type": "item",
           "name": "retrofuturetrailsandtales:torchflower_seeds"
+        },
+        {
+          "type": "item",
+          "name": "retrofuturetrailsandtales:pitcher_pod"
         }
       ]
     }

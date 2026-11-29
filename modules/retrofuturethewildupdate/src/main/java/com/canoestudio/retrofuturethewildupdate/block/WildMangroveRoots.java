@@ -7,6 +7,7 @@ import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturethewildupdate.WildSounds;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyBool;
@@ -30,7 +31,7 @@ public final class WildMangroveRoots extends Block
             PropertyBool.create("waterlogged");
 
     public WildMangroveRoots() {
-        super(Material.WOOD);
+        super(Material.WOOD, MapColor.BROWN);
         setHardness(0.7F);
         setResistance(0.7F);
         setSoundType(SoundType.WOOD);
@@ -75,11 +76,6 @@ public final class WildMangroveRoots extends Block
 
     @Override
     public boolean isOpaqueCube(IBlockState state) {
-        return false;
-    }
-
-    @Override
-    public boolean isFullCube(IBlockState state) {
         return false;
     }
 
@@ -142,5 +138,14 @@ public final class WildMangroveRoots extends Block
         onBlockHarvested(world, pos, state, player);
         return WaterloggedBlockApi.restoreFluid(world, pos, state,
                 world.isRemote ? 11 : 3);
+    }
+
+    @Override
+    public void onBlockExploded(World world, BlockPos pos,
+                                net.minecraft.world.Explosion explosion) {
+        IBlockState state = world.getBlockState(pos);
+        dropBlockAsItem(world, pos, state, 0);
+        WaterloggedBlockApi.restoreFluid(world, pos, state, 3);
+        onExplosionDestroy(world, pos, explosion);
     }
 }

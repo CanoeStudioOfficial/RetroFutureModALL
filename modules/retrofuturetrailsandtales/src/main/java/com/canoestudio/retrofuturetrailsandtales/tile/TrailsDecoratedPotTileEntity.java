@@ -2,7 +2,8 @@ package com.canoestudio.retrofuturetrailsandtales.tile;
 
 import java.util.List;
 
-import com.canoestudio.retrofuturetrailsandtales.TrailsItems;
+import javax.annotation.Nullable;
+
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -11,12 +12,28 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.MathHelper;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.ItemStackHandler;
+
+import com.canoestudio.retrofuturetrailsandtales.TrailsItems;
 
 public final class TrailsDecoratedPotTileEntity extends TileEntity {
+    public static final int BACK = 0;
+    public static final int LEFT = 1;
+    public static final int RIGHT = 2;
+    public static final int FRONT = 3;
+    private static final int WOBBLE_EVENT = 1;
     private static final String DECORATIONS = "Sherds";
-    private ItemStack contents = ItemStack.EMPTY;
+    private final ItemStackHandler inventory = new ItemStackHandler(1) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            markDirty();
+        }
+    };
     private NonNullList<ItemStack> decorations =
             NonNullList.withSize(4, ItemStack.EMPTY);
     private long wobbleStart = Long.MIN_VALUE;
@@ -26,24 +43,14 @@ public final class TrailsDecoratedPotTileEntity extends TileEntity {
         return item == Items.BRICK || TrailsItems.isPotterySherd(item);
     }
 
-    public static NonNullList<ItemStack> decorationsFromStack(ItemStack stack) {
-        return readDecorations(stack.getSubCompound("BlockEntityTag"));
+    public static NonNullList<ItemStack> decorationsFromStack(
+            ItemStack stack) {
+        return readDecorations(
+                stack.getSubCompound("BlockEntityTag"));
     }
 
-    public static ItemStack createStack(List<ItemStack> sherds) {
-        ItemStack stack = new ItemStack(TrailsItems.DECORATED_POT);
-        boolean decorated = false;
-        for (ItemStack sherd : sherds) {
-            decorated |= !sherd.isEmpty();
-        }
-        if (decorated) {
-            stack.setTagInfo("BlockEntityTag",
-                    writeDecorations(new NBTTagCompound(), sherds));
-        }
-        return stack;
-    }
-
-    private static NonNullList<ItemStack> readDecorations(NBTTagCompound tag) {
+    private static NonNullList<ItemStack> readDecorations(
+            @Nullable NBTTagCompound tag) {
         NonNullList<ItemStack> result =
                 NonNullList.withSize(4, ItemStack.EMPTY);
         if (tag == null) {
@@ -51,8 +58,10 @@ public final class TrailsDecoratedPotTileEntity extends TileEntity {
         }
         NBTTagList entries = tag.getTagList(DECORATIONS, 10);
         for (int side = 0;
-                side < Math.min(entries.tagCount(), result.size()); ++side) {
-            ItemStack stack = new ItemStack(entries.getCompoundTagAt(side));
+                side < Math.min(entries.tagCount(), result.size());
+                side++) {
+            ItemStack stack =
+                    new ItemStack(entries.getCompoundTagAt(side));
             if (stack.isEmpty() || !isDecoration(stack.getItem())) {
                 continue;
             }
@@ -62,20 +71,29 @@ public final class TrailsDecoratedPotTileEntity extends TileEntity {
         return result;
     }
 
-    private static NBTTagCompound writeDecorations(NBTTagCompound tag,
-                                                   List<ItemStack> sherds) {
+    private static NBTTagCompound writeDecorations(
+            NBTTagCompound tag, List<ItemStack> sherds) {
         NBTTagList entries = new NBTTagList();
         for (ItemStack sherd : sherds) {
             if (sherd.isEmpty()) {
                 entries.appendTag(new NBTTagCompound());
-            } else {
-                ItemStack single = sherd.copy();
-                single.setCount(1);
-                entries.appendTag(single.writeToNBT(new NBTTagCompound()));
+                continue;
             }
+            ItemStack single = sherd.copy();
+            single.setCount(1);
+            entries.appendTag(single.writeToNBT(new NBTTagCompound()));
         }
         tag.setTag(DECORATIONS, entries);
         return tag;
+    }
+
+    public static ItemStack createStack(List<ItemStack> sherds) {
+        ItemStack stack = new ItemStack(TrailsItems.DECORATED_POT);
+        if (sherds.stream().anyMatch(sherd -> !sherd.isEmpty())) {
+            stack.setTagInfo("BlockEntityTag",
+                    writeDecorations(new NBTTagCompound(), sherds));
+        }
+        return stack;
     }
 
     public List<ItemStack> getDecorations() {
@@ -88,55 +106,44 @@ public final class TrailsDecoratedPotTileEntity extends TileEntity {
     }
 
     public boolean insert(ItemStack held) {
-        if (held.isEmpty()
-                || !contents.isEmpty()
-                        && (!ItemStack.areItemsEqual(contents, held)
-                                || !ItemStack.areItemStackTagsEqual(
-                                        contents, held))) {
+        if (held.isEmpty()) {
             return false;
         }
-        int limit = Math.min(64, held.getMaxStackSize());
-        if (!contents.isEmpty() && contents.getCount() >= limit) {
-            return false;
-        }
-        if (contents.isEmpty()) {
-            contents = held.copy();
-            contents.setCount(1);
-        } else {
-            contents.grow(1);
-        }
-        markDirty();
-        return true;
-    }
-
-    public ItemStack takeContents() {
-        ItemStack result = contents;
-        contents = ItemStack.EMPTY;
-        markDirty();
-        return result;
+        ItemStack single = held.copy();
+        single.setCount(1);
+        return inventory.insertItem(0, single, false).isEmpty();
     }
 
     public float fullness() {
-        return contents.isEmpty() ? 0.0F
-                : (float) contents.getCount()
-                        / Math.min(64, contents.getMaxStackSize());
+        ItemStack stored = inventory.getStackInSlot(0);
+        return stored.isEmpty() ? 0.0F
+                : (float) stored.getCount()
+                / Math.min(64, stored.getMaxStackSize());
     }
 
     public int comparatorPower() {
-        float fullness = fullness();
-        return fullness <= 0.0F ? 0 : MathHelper.floor(fullness * 14.0F) + 1;
+        return fullness() == 0.0F ? 0
+                : MathHelper.floor(fullness() * 14.0F) + 1;
+    }
+
+    public ItemStack takeContents() {
+        return inventory.extractItem(
+                0, inventory.getSlotLimit(0), false);
     }
 
     public void wobble(boolean inserted) {
-        world.addBlockEvent(pos, getBlockType(), 1, inserted ? 1 : 0);
+        world.addBlockEvent(pos, getBlockType(), WOBBLE_EVENT,
+                inserted ? 1 : 0);
     }
 
     public float wobbleProgress(float partialTicks) {
         if (wobbleStart == Long.MIN_VALUE) {
             return 1.0F;
         }
-        return MathHelper.clamp((world.getTotalWorldTime() - wobbleStart
-                + partialTicks) / (filled ? 7.0F : 10.0F), 0.0F, 1.0F);
+        return MathHelper.clamp(
+                (world.getTotalWorldTime() - wobbleStart
+                        + partialTicks) / (filled ? 7.0F : 10.0F),
+                0.0F, 1.0F);
     }
 
     public boolean lastInsertionSucceeded() {
@@ -145,7 +152,7 @@ public final class TrailsDecoratedPotTileEntity extends TileEntity {
 
     @Override
     public boolean receiveClientEvent(int id, int type) {
-        if (id != 1) {
+        if (id != WOBBLE_EVENT) {
             return super.receiveClientEvent(id, type);
         }
         wobbleStart = world.getTotalWorldTime();
@@ -154,27 +161,49 @@ public final class TrailsDecoratedPotTileEntity extends TileEntity {
     }
 
     @Override
-    public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-        super.writeToNBT(compound);
-        if (!contents.isEmpty()) {
-            compound.setTag("Item",
-                    contents.writeToNBT(new NBTTagCompound()));
-        }
-        return writeDecorations(compound, decorations);
+    public boolean hasCapability(Capability<?> capability,
+                                 @Nullable EnumFacing side) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY
+                || super.hasCapability(capability, side);
     }
 
     @Override
-    public void readFromNBT(NBTTagCompound compound) {
-        super.readFromNBT(compound);
-        contents = compound.hasKey("Item")
-                ? new ItemStack(compound.getCompoundTag("Item"))
-                : ItemStack.EMPTY;
-        decorations = readDecorations(compound);
+    public <T> T getCapability(Capability<T> capability,
+                               @Nullable EnumFacing side) {
+        if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+            return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(
+                    inventory);
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public NBTTagCompound writeToNBT(NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        if (!inventory.getStackInSlot(0).isEmpty()) {
+            tag.setTag("Item", inventory.getStackInSlot(0)
+                    .writeToNBT(new NBTTagCompound()));
+        }
+        return writeDecorations(tag, decorations);
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        inventory.setStackInSlot(0,
+                new ItemStack(tag.getCompoundTag("Item")));
+        decorations = readDecorations(tag);
     }
 
     @Override
     public NBTTagCompound getUpdateTag() {
-        return writeDecorations(super.getUpdateTag(), decorations);
+        return writeDecorations(
+                super.writeToNBT(new NBTTagCompound()), decorations);
+    }
+
+    @Override
+    public void handleUpdateTag(NBTTagCompound tag) {
+        decorations = readDecorations(tag);
     }
 
     @Override
@@ -185,6 +214,6 @@ public final class TrailsDecoratedPotTileEntity extends TileEntity {
     @Override
     public void onDataPacket(NetworkManager network,
                              SPacketUpdateTileEntity packet) {
-        decorations = readDecorations(packet.getNbtCompound());
+        handleUpdateTag(packet.getNbtCompound());
     }
 }

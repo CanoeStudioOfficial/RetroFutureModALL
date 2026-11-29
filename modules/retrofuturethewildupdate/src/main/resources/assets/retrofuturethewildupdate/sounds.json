@@ -2759,5 +2759,55 @@
       "retrofuturethewildupdate:block/sculk/step6"
     ],
     "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.chiseled_soulshale.break": {
+    "sounds": [
+      "retrofuturethewildupdate:block/chiseled_soulshale/break1",
+      "retrofuturethewildupdate:block/chiseled_soulshale/break2",
+      "retrofuturethewildupdate:block/chiseled_soulshale/break3",
+      "retrofuturethewildupdate:block/chiseled_soulshale/break4",
+      "retrofuturethewildupdate:block/chiseled_soulshale/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.chiseled_soulshale.step": {
+    "sounds": [
+      "retrofuturethewildupdate:block/chiseled_soulshale/step1",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step2",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step3",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step4",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.chiseled_soulshale.place": {
+    "sounds": [
+      "retrofuturethewildupdate:block/chiseled_soulshale/place1",
+      "retrofuturethewildupdate:block/chiseled_soulshale/place2",
+      "retrofuturethewildupdate:block/chiseled_soulshale/place3",
+      "retrofuturethewildupdate:block/chiseled_soulshale/place4",
+      "retrofuturethewildupdate:block/chiseled_soulshale/place5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.chiseled_soulshale.hit": {
+    "sounds": [
+      "retrofuturethewildupdate:block/chiseled_soulshale/hit1",
+      "retrofuturethewildupdate:block/chiseled_soulshale/hit2",
+      "retrofuturethewildupdate:block/chiseled_soulshale/hit3",
+      "retrofuturethewildupdate:block/chiseled_soulshale/hit4",
+      "retrofuturethewildupdate:block/chiseled_soulshale/hit5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.chiseled_soulshale.fall": {
+    "sounds": [
+      "retrofuturethewildupdate:block/chiseled_soulshale/step1",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step2",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step3",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step4",
+      "retrofuturethewildupdate:block/chiseled_soulshale/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
   }
 }

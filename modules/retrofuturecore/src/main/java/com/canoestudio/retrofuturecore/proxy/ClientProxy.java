@@ -741,6 +741,9 @@ public class ClientProxy extends CommonProxy {
         ModelLoaderRegistry.registerLoader(CustomStrippedWoodModelLoader.INSTANCE);
         RenderingRegistry.registerEntityRenderingHandler(
                 net.minecraft.entity.passive.EntitySquid.class, RenderAgeableSquid::new);
+        RenderingRegistry.registerEntityRenderingHandler(
+                net.minecraft.entity.monster.EntityVex.class,
+                com.canoestudio.retrofuturecore.client.render.RenderModernVex::new);
         if (RFCThemeAvailability.lushCaves()) {
             RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class,
                     RenderGlowSquid::new);

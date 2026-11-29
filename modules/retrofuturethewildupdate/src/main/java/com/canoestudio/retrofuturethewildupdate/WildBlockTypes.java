@@ -394,7 +394,12 @@ public final class WildBlockTypes {
 
     public static final class PillarBlock extends BlockRotatedPillar {
         public PillarBlock(Material material, SoundType sound) {
-            super(material, material.getMaterialMapColor());
+            this(material, material.getMaterialMapColor(), sound);
+        }
+
+        public PillarBlock(Material material, net.minecraft.block.material.MapColor color,
+                           SoundType sound) {
+            super(material, color);
             setSoundType(sound);
             setDefaultState(blockState.getBaseState().withProperty(AXIS, EnumFacing.Axis.Y));
         }

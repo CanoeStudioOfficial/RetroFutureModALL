@@ -3,6 +3,7 @@ package com.canoestudio.retrofuturetrailsandtales;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.block.SoundType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraftforge.event.RegistryEvent;
@@ -12,6 +13,32 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 @Mod.EventBusSubscriber(modid = Tags.MOD_ID)
 public final class TrailsSounds {
     private static final List<SoundEvent> ALL = new ArrayList<>();
+
+    public static final SoundEvent BAMBOO_BREAK =
+            sound("block.bamboo.break");
+    public static final SoundEvent BAMBOO_STEP =
+            sound("block.bamboo.step");
+    public static final SoundEvent BAMBOO_PLACE =
+            sound("block.bamboo.place");
+    public static final SoundEvent BAMBOO_HIT =
+            sound("block.bamboo.hit");
+    public static final SoundEvent BAMBOO_FALL =
+            sound("block.bamboo.fall");
+    public static final SoundType BAMBOO = new SoundType(1.0F, 1.0F,
+            BAMBOO_BREAK, BAMBOO_STEP, BAMBOO_PLACE, BAMBOO_HIT,
+            BAMBOO_FALL);
+    public static final SoundType BAMBOO_SAPLING = new SoundType(1.0F, 1.0F,
+            sound("block.bamboo_sapling.break"),
+            BAMBOO_STEP,
+            sound("block.bamboo_sapling.place"),
+            sound("block.bamboo_sapling.hit"),
+            BAMBOO_FALL);
+    public static final SoundType CHERRY_LEAVES = new SoundType(1.0F, 1.0F,
+            sound("block.cherry_leaves.break"),
+            sound("block.cherry_leaves.step"),
+            sound("block.cherry_leaves.place"),
+            sound("block.cherry_leaves.hit"),
+            sound("block.cherry_leaves.fall"));
 
     public static final SoundEvent CAMEL_AMBIENT = sound("entity.camel.ambient");
     public static final SoundEvent CAMEL_HURT = sound("entity.camel.hurt");
@@ -66,6 +93,10 @@ public final class TrailsSounds {
             sound("block.chiseled_bookshelf.pickup");
     public static final SoundEvent BOOKSHELF_PICKUP_ENCHANTED =
             sound("block.chiseled_bookshelf.pickup.enchanted");
+    public static final SoundEvent MUSIC_DISC_RELIC =
+            sound("music_disc.relic");
+    public static final SoundEvent SIGN_WAXED_INTERACT_FAIL =
+            sound("block.hanging_sign.waxed_interact_fail");
 
     private TrailsSounds() {
     }

@@ -1,21 +1,30 @@
 package com.canoestudio.retrofuturecore.common;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockStandingSign;
 import net.minecraft.block.BlockWallSign;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
+import com.canoestudio.retrofuturecore.common.block.IHangingSign;
 
 public final class RFCSignText {
     private static final String GLOW_KEY = "glowingText";
     private static final String BACK_GLOW_KEY = "glowingBackText";
+    private static final String COLOR_KEY = "textDyeColor";
+    private static final String BACK_COLOR_KEY = "backTextDyeColor";
     private static final String WAXED_KEY = "waxedText";
     private static final String BACK_TEXT_PREFIX = "backText";
+    private static final int[] TEXT_COLORS = {
+            0xFFFFFF, 0xFF6A00, 0xFF00FF, 0x9AC6FF, 0xFFFF00,
+            0xBFFF00, 0xFF9ADF, 0x808080, 0xD3D3D3, 0x00FFFF,
+            0xA020F0, 0x0000FF, 0x8B4513, 0x00FF00, 0xFF0000, 0
+    };
 
     private RFCSignText() {
     }
@@ -50,8 +59,12 @@ public final class RFCSignText {
             return false;
         }
         TextFormatting formatting = textFormatting(dye);
+        String colorKey = back ? BACK_COLOR_KEY : COLOR_KEY;
+        boolean changed = !sign.getTileData().hasKey(colorKey, 99)
+                || sign.getTileData().getInteger(colorKey)
+                != dye.getMetadata();
+        sign.getTileData().setInteger(colorKey, dye.getMetadata());
         ITextComponent[] text = back ? getBackText(sign) : sign.signText;
-        boolean changed = false;
         for (int i = 0; i < text.length; i++) {
             ITextComponent original = text[i];
             if (original == null) {
@@ -70,6 +83,47 @@ public final class RFCSignText {
             sign.markDirty();
         }
         return changed;
+    }
+
+    public static int getTextColor(TileEntitySign sign, boolean back) {
+        EnumDyeColor dye = getDyeColor(sign, back);
+        return TEXT_COLORS[(dye == null ? EnumDyeColor.BLACK : dye).getMetadata()];
+    }
+
+    public static ITextComponent getRenderText(TileEntitySign sign,
+                                               ITextComponent text,
+                                               boolean back) {
+        return getDyeColor(sign, back) == null ? text : recolor(text, null);
+    }
+
+    private static EnumDyeColor getDyeColor(TileEntitySign sign, boolean back) {
+        String key = back ? BACK_COLOR_KEY : COLOR_KEY;
+        NBTTagCompound data = sign.getTileData();
+        if (data.hasKey(key, 99)) {
+            return EnumDyeColor.byMetadata(data.getInteger(key));
+        }
+        ITextComponent[] lines = back ? getBackText(sign) : sign.signText;
+        TextFormatting legacy = null;
+        for (ITextComponent line : lines) {
+            if (line == null || line.getUnformattedText().isEmpty()) {
+                continue;
+            }
+            TextFormatting color = line.getStyle().getColor();
+            if (legacy != null && color != legacy) {
+                return null;
+            }
+            if (color != null) {
+                legacy = color;
+            }
+        }
+        if (legacy != null) {
+            for (EnumDyeColor color : EnumDyeColor.values()) {
+                if (textFormatting(color) == legacy) {
+                    return color;
+                }
+            }
+        }
+        return null;
     }
 
     public static ITextComponent[] getBackText(TileEntitySign sign) {
@@ -116,20 +170,23 @@ public final class RFCSignText {
     }
 
     public static boolean isBackSide(TileEntitySign sign, EntityPlayer player) {
-        int metadata = sign.getBlockMetadata();
+        IBlockState state = player.world.getBlockState(sign.getPos());
+        Block block = state.getBlock();
+        int metadata = block.getMetaFromState(state);
         double yaw;
-        if (sign.getBlockType() instanceof BlockStandingSign
-                || sign.getBlockType() == Blocks.STANDING_SIGN) {
+        if (block instanceof IHangingSign) {
+            yaw = ((IHangingSign) block).rotationSegment(state) * 22.5D;
+        } else if (block instanceof BlockStandingSign) {
             yaw = metadata * 22.5D;
-        } else if (sign.getBlockType() instanceof BlockWallSign || sign.getBlockType() == Blocks.WALL_SIGN) {
+        } else if (block instanceof BlockWallSign) {
             yaw = metadata == 2 ? 180.0D : metadata == 4 ? 90.0D
                     : metadata == 5 ? -90.0D : 0.0D;
         } else {
             return false;
         }
         double radians = Math.toRadians(yaw);
-        double frontX = Math.sin(radians);
-        double frontZ = -Math.cos(radians);
+        double frontX = -Math.sin(radians);
+        double frontZ = Math.cos(radians);
         double dx = player.posX - (sign.getPos().getX() + 0.5D);
         double dz = player.posZ - (sign.getPos().getZ() + 0.5D);
         return dx * frontX + dz * frontZ < 0.0D;

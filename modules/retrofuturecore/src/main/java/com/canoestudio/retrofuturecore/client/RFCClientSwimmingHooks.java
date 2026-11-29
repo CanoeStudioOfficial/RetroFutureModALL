@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.init.MobEffects;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
@@ -20,6 +21,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.client.event.InputUpdateEvent;
 
 import com.canoestudio.retrofuturecore.common.RFCRiptide;
+import com.canoestudio.retrofuturecore.common.registry.RFCEnchantments;
 import com.canoestudio.retrofuturecore.api.village.CrossbowSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.core.RFCGameplayHooks;
@@ -40,15 +42,28 @@ public final class RFCClientSwimmingHooks {
             return;
         }
         EntityPlayerSP player = (EntityPlayerSP) event.getEntityPlayer();
-        if (RFCGameplayHooks.isSwimming(player) && event.getMovementInput().sneak) {
+        boolean modernSwimming = RFCGameplayHooks.isSwimming(player);
+        if (modernSwimming && event.getMovementInput().sneak) {
             event.getMovementInput().moveStrafe /= 0.3F;
             event.getMovementInput().moveForward /= 0.3F;
-        } else if (!event.getMovementInput().sneak && !player.capabilities.isFlying
-                && (player.height == 1.5F || RFCGameplayHooks.hasSwimmingPose(player)
-                && !player.isInWater())) {
-            event.getMovementInput().moveStrafe *= 0.3F;
-            event.getMovementInput().moveForward *= 0.3F;
+            return;
         }
+        if (player.capabilities.isFlying) {
+            return;
+        }
+        boolean forcedLowPose = RFCGameplayHooks.isSwimmingSystemEnabled()
+                && (player.height == 1.5F
+                || RFCGameplayHooks.hasSwimmingPose(player)
+                && !player.isInWater());
+        if (!event.getMovementInput().sneak && !forcedLowPose) {
+            return;
+        }
+        float multiplier = RFCEnchantments.getSwiftSneakSpeed(player);
+        if (event.getMovementInput().sneak) {
+            multiplier /= 0.3F;
+        }
+        event.getMovementInput().moveStrafe *= multiplier;
+        event.getMovementInput().moveForward *= multiplier;
     }
 
     public static void updateLocalPlayer(EntityPlayerSP player) {

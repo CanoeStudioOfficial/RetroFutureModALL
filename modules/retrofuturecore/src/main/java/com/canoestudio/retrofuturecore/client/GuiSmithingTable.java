@@ -19,18 +19,26 @@ import net.minecraft.world.World;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.api.ArmorTrims;
+import com.canoestudio.retrofuturecore.api.IArmorTrimTemplate;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerSmithingTable;
 
 public final class GuiSmithingTable extends GuiContainer {
     private static final ResourceLocation BACKGROUND = new ResourceLocation(
             com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "textures/gui/container/smithing.png");
-    private static final ResourceLocation TEMPLATE_SLOT = new ResourceLocation(
-            com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
-            "textures/gui/sprites/container/slot/smithing_template_netherite_upgrade.png");
+    private static final ResourceLocation[] TEMPLATES = slots(
+            "smithing_template_armor_trim",
+            "smithing_template_netherite_upgrade");
+    private static final ResourceLocation[] ARMOR = slots(
+            "helmet", "chestplate", "leggings", "boots");
+    private static final ResourceLocation[] MATERIALS = slots(
+            "ingot", "redstone_dust", "lapis_lazuli", "quartz",
+            "diamond", "emerald", "amethyst_shard");
     private static final ResourceLocation ERROR = new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID,
             "textures/gui/sprites/container/smithing/error.png");
     private final InventoryPlayer playerInventory;
     private final EntityArmorStand preview;
+    private int ticks;
 
     public GuiSmithingTable(InventoryPlayer playerInventory, World world, BlockPos pos) {
         super(new ContainerSmithingTable(playerInventory, world, pos));
@@ -62,10 +70,10 @@ public final class GuiSmithingTable extends GuiContainer {
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         mc.getTextureManager().bindTexture(BACKGROUND);
         drawModalRectWithCustomSizedTexture(guiLeft, guiTop, 0, 0, xSize, ySize, 256, 256);
-        if (!inventorySlots.getSlot(0).getHasStack()) {
-            mc.getTextureManager().bindTexture(TEMPLATE_SLOT);
-            drawModalRectWithCustomSizedTexture(guiLeft + 8, guiTop + 48,
-                    0, 0, 16, 16, 16, 16);
+        drawEmptySlot(0, TEMPLATES);
+        if (hasTrimTemplate()) {
+            drawEmptySlot(1, ARMOR);
+            drawEmptySlot(2, MATERIALS);
         }
         if (hasRecipeError()) {
             mc.getTextureManager().bindTexture(ERROR);
@@ -80,6 +88,52 @@ public final class GuiSmithingTable extends GuiContainer {
         drawDefaultBackground();
         super.drawScreen(mouseX, mouseY, partialTicks);
         renderHoveredToolTip(mouseX, mouseY);
+        if (hasTrimTemplate()) {
+            if (emptySlotHovered(1, mouseX, mouseY)) {
+                drawHoveringText(I18n.format("item.retrofuturecore."
+                        + "smithing_template.armor_trim.base_slot_description"),
+                        mouseX, mouseY);
+            } else if (emptySlotHovered(2, mouseX, mouseY)) {
+                drawHoveringText(I18n.format("item.retrofuturecore."
+                        + "smithing_template.armor_trim."
+                        + "additions_slot_description"), mouseX, mouseY);
+            }
+        }
+    }
+
+    @Override
+    public void updateScreen() {
+        super.updateScreen();
+        ticks = (ticks + 1) % 1680;
+    }
+
+    private static ResourceLocation[] slots(String... names) {
+        return java.util.Arrays.stream(names)
+                .map(name -> new ResourceLocation(RetrofutureCore.MODID,
+                        "textures/gui/sprites/container/slot/"
+                                + name + ".png"))
+                .toArray(ResourceLocation[]::new);
+    }
+
+    private boolean hasTrimTemplate() {
+        return inventorySlots.getSlot(0).getStack().getItem()
+                instanceof IArmorTrimTemplate;
+    }
+
+    private boolean emptySlotHovered(int index, int mouseX, int mouseY) {
+        return !inventorySlots.getSlot(index).getHasStack()
+                && isPointInRegion(8 + index * 18, 48, 16, 16,
+                mouseX, mouseY);
+    }
+
+    private void drawEmptySlot(int index, ResourceLocation[] icons) {
+        if (inventorySlots.getSlot(index).getHasStack()) {
+            return;
+        }
+        mc.getTextureManager().bindTexture(
+                icons[ticks / 30 % icons.length]);
+        drawModalRectWithCustomSizedTexture(guiLeft + 8 + index * 18,
+                guiTop + 48, 0, 0, 16, 16, 16, 16);
     }
 
     private boolean hasRecipeError() {
@@ -92,7 +146,10 @@ public final class GuiSmithingTable extends GuiContainer {
         }
         ItemStack result = inventorySlots.getSlot(3).getStack();
         if (!result.isEmpty()) {
-            EntityEquipmentSlot slot = EntityLiving.getSlotForItemStack(result);
+            ArmorTrims.Armor armor = ArmorTrims.getArmor(result);
+            EntityEquipmentSlot slot = armor == null
+                    ? EntityLiving.getSlotForItemStack(result)
+                    : armor.slot;
             preview.setItemStackToSlot(slot.getSlotType() == EntityEquipmentSlot.Type.ARMOR
                     ? slot : EntityEquipmentSlot.OFFHAND, result.copy());
         }

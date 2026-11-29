@@ -1,26 +1,40 @@
 package com.canoestudio.retrofuturetrailsandtales.item;
 
-import com.canoestudio.retrofuturetrailsandtales.Tags;
-import com.canoestudio.retrofuturetrailsandtales.TrailsSounds;
-import com.canoestudio.retrofuturetrailsandtales.block.TrailsSuspiciousBlock;
-import com.canoestudio.retrofuturetrailsandtales.tile.TrailsBrushableTileEntity;
+import javax.annotation.Nullable;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.EntitySelectors;
 import net.minecraft.util.EnumActionResult;
+import net.minecraft.util.EnumBlockRenderType;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.EnumHandSide;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
+import com.canoestudio.retrofuturetrailsandtales.TrailsSounds;
+import com.canoestudio.retrofuturetrailsandtales.block
+        .TrailsSuspiciousBlock;
+import com.canoestudio.retrofuturetrailsandtales.tile
+        .TrailsBrushableTileEntity;
+
 public final class TrailsBrushItem extends Item {
+    public static final int CYCLE = 10;
     private static final int USE_DURATION = 200;
 
     public TrailsBrushItem() {
@@ -30,8 +44,8 @@ public final class TrailsBrushItem extends Item {
                 (stack, world, entity) -> entity != null
                         && entity.isHandActive()
                         && entity.getActiveItemStack() == stack
-                        ? (USE_DURATION - entity.getItemInUseCount()) % 10 / 10.0F
-                        : 0.0F);
+                        ? (USE_DURATION - entity.getItemInUseCount())
+                        % CYCLE / (float) CYCLE : 0.0F);
     }
 
     @Override
@@ -40,23 +54,37 @@ public final class TrailsBrushItem extends Item {
     }
 
     @Override
-    public ActionResult<ItemStack> onItemRightClick(World world,
-                                                    EntityPlayer player,
-                                                    EnumHand hand) {
-        ItemStack stack = player.getHeldItem(hand);
+    public ActionResult<ItemStack> onItemRightClick(
+            World world, EntityPlayer player, EnumHand hand) {
+        return new ActionResult<>(EnumActionResult.PASS,
+                player.getHeldItem(hand));
+    }
+
+    @Override
+    public EnumActionResult onItemUse(EntityPlayer player, World world,
+                                      BlockPos pos, EnumHand hand,
+                                      EnumFacing side, float hitX,
+                                      float hitY, float hitZ) {
         RayTraceResult hit = target(player);
-        if (hit == null || !(world.getBlockState(hit.getBlockPos()).getBlock()
-                instanceof TrailsSuspiciousBlock)) {
-            return new ActionResult<>(EnumActionResult.PASS, stack);
+        if (hit == null || !pos.equals(hit.getBlockPos())) {
+            return EnumActionResult.PASS;
         }
         player.setActiveHand(hand);
-        return new ActionResult<>(EnumActionResult.SUCCESS, stack);
+        return EnumActionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(
+            ItemStack oldStack, ItemStack newStack,
+            boolean slotChanged) {
+        return slotChanged || oldStack.getItem() != newStack.getItem();
     }
 
     @Override
     public void onUsingTick(ItemStack stack, EntityLivingBase user,
-                            int count) {
-        if (!(user instanceof EntityPlayer) || count < 0) {
+                            int ticksRemaining) {
+        if (!(user instanceof EntityPlayer)
+                || ticksRemaining < 0) {
             user.stopActiveHand();
             return;
         }
@@ -66,69 +94,100 @@ public final class TrailsBrushItem extends Item {
             player.stopActiveHand();
             return;
         }
-        int elapsed = USE_DURATION - count + 1;
-        if (elapsed % 10 != 5) {
+        if ((USE_DURATION - ticksRemaining + 1) % CYCLE != 5) {
             return;
         }
         World world = player.world;
         BlockPos pos = hit.getBlockPos();
-        if (!(world.getBlockState(pos).getBlock()
-                instanceof TrailsSuspiciousBlock)) {
-            player.stopActiveHand();
-            return;
-        }
-        TrailsSuspiciousBlock block =
-                (TrailsSuspiciousBlock) world.getBlockState(pos).getBlock();
-        world.playSound(player, pos, block.getBrushSound(),
+        IBlockState state = world.getBlockState(pos);
+        Block block = state.getBlock();
+        SoundEvent sound = block instanceof TrailsSuspiciousBlock
+                ? ((TrailsSuspiciousBlock) block).brushSound()
+                : TrailsSounds.BRUSH_GENERIC;
+        world.playSound(player, pos, sound,
                 SoundCategory.BLOCKS, 1.0F, 1.0F);
         if (world.isRemote) {
-            dust(player, hit);
+            if (state.getRenderType() !=
+                    EnumBlockRenderType.INVISIBLE) {
+                dust(player, hit, state);
+            }
             return;
         }
         TileEntity tile = world.getTileEntity(pos);
         if (tile instanceof TrailsBrushableTileEntity
-                && ((TrailsBrushableTileEntity) tile).brush(player,
-                        hit.sideHit)) {
+                && ((TrailsBrushableTileEntity) tile)
+                .brush(player, hit.sideHit)) {
             stack.damageItem(1, player);
         }
     }
 
-    @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack,
-                                               ItemStack newStack,
-                                               boolean slotChanged) {
-        return slotChanged || oldStack.getItem() != newStack.getItem();
-    }
-
+    @Nullable
     private static RayTraceResult target(EntityPlayer player) {
         Vec3d eye = player.getPositionEyes(1.0F);
         Vec3d look = player.getLook(1.0F);
         double reach = player.getAttributeMap()
-                .getAttributeInstance(EntityPlayer.REACH_DISTANCE).getAttributeValue();
-        Vec3d end = eye.add(look.scale(reach));
-        RayTraceResult hit = player.world.rayTraceBlocks(eye, end, false,
-                true, false);
-        return hit != null && hit.typeOfHit == RayTraceResult.Type.BLOCK
-                ? hit : null;
+                .getAttributeInstance(EntityPlayer.REACH_DISTANCE)
+                .getAttributeValue();
+        Vec3d range = look.scale(player.capabilities.isCreativeMode
+                ? reach : Math.max(0.0D, reach - 0.5D));
+        Vec3d end = eye.add(range);
+        RayTraceResult block = player.world.rayTraceBlocks(
+                eye, end, false, true, false);
+        if (block == null
+                || block.typeOfHit != RayTraceResult.Type.BLOCK) {
+            return null;
+        }
+        for (Entity entity : player.world.getEntitiesInAABBexcluding(
+                player, player.getEntityBoundingBox()
+                        .expand(range.x, range.y, range.z).grow(1.0D),
+                candidate -> EntitySelectors.NOT_SPECTATING
+                        .apply(candidate) && candidate.canBeCollidedWith())) {
+            if (entity == player.getRidingEntity()
+                    && !entity.canRiderInteract()) {
+                continue;
+            }
+            AxisAlignedBB bounds = entity.getEntityBoundingBox()
+                    .grow(entity.getCollisionBorderSize());
+            if (bounds.contains(eye)
+                    || bounds.calculateIntercept(eye,
+                    block.hitVec) != null) {
+                return null;
+            }
+        }
+        return block;
     }
 
-    private static void dust(EntityPlayer player, RayTraceResult hit) {
-        Vec3d location = hit.hitVec;
-        World world = player.world;
-        int count = 7 + world.rand.nextInt(5);
-        for (int particle = 0; particle < count; ++particle) {
-            world.spawnParticle(EnumParticleTypes.BLOCK_CRACK,
-                    location.x, location.y, location.z,
-                    world.rand.nextGaussian() * 0.12D,
-                    world.rand.nextGaussian() * 0.12D,
-                    world.rand.nextGaussian() * 0.12D,
-                    net.minecraft.block.Block.getStateId(
-                            world.getBlockState(hit.getBlockPos())));
+    private static void dust(EntityPlayer player, RayTraceResult hit,
+                             IBlockState state) {
+        Vec3d look = player.getLook(0.0F);
+        EnumFacing side = hit.sideHit;
+        double spreadX = look.z;
+        double spreadZ = -look.x;
+        if (side.getAxis() == EnumFacing.Axis.Z) {
+            spreadX = -side.getZOffset();
+            spreadZ = 0.1D * side.getZOffset();
+        } else if (side.getAxis() == EnumFacing.Axis.X) {
+            spreadX = 0.1D * side.getXOffset();
+            spreadZ = side.getXOffset();
         }
-        if (player.ticksExisted % 20 == 0) {
-            world.playSound(player, player.getPosition(),
-                    TrailsSounds.BRUSH_GENERIC, SoundCategory.PLAYERS,
-                    0.25F, 1.0F);
+        EnumHandSide arm = player.getActiveHand() == EnumHand.MAIN_HAND
+                ? player.getPrimaryHand()
+                : player.getPrimaryHand().opposite();
+        int sign = arm == EnumHandSide.RIGHT ? 1 : -1;
+        World world = player.world;
+        Vec3d location = hit.hitVec;
+        int count = 7 + world.rand.nextInt(5);
+        for (int particle = 0; particle < count; particle++) {
+            world.spawnParticle(EnumParticleTypes.BLOCK_CRACK,
+                    location.x - (side == EnumFacing.WEST
+                            ? 1.0E-6D : 0.0D),
+                    location.y,
+                    location.z - (side == EnumFacing.NORTH
+                            ? 1.0E-6D : 0.0D),
+                    spreadX * sign * 3.0D * world.rand.nextDouble(),
+                    0.0D,
+                    spreadZ * sign * 3.0D * world.rand.nextDouble(),
+                    Block.getStateId(state));
         }
     }
 }

@@ -9,12 +9,15 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeJungle;
 import net.minecraftforge.common.BiomeManager;
+import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import com.canoestudio.retrofuturecore.common.biome.ModernWaterBiome;
 
 @Mod.EventBusSubscriber(modid = Tags.MOD_ID)
 public final class TrailsBiomes {
@@ -28,6 +31,15 @@ public final class TrailsBiomes {
     public static void register(RegistryEvent.Register<Biome> event) {
         event.getRegistry().register(CHERRY_GROVE);
         event.getRegistry().register(BAMBOO_JUNGLE);
+        BiomeDictionary.addTypes(CHERRY_GROVE,
+                BiomeDictionary.Type.FOREST,
+                BiomeDictionary.Type.HILLS,
+                BiomeDictionary.Type.LUSH);
+        BiomeDictionary.addTypes(BAMBOO_JUNGLE,
+                BiomeDictionary.Type.JUNGLE,
+                BiomeDictionary.Type.FOREST,
+                BiomeDictionary.Type.HOT,
+                BiomeDictionary.Type.WET);
     }
 
     public static void addToOverworld() {
@@ -37,17 +49,20 @@ public final class TrailsBiomes {
                 new BiomeManager.BiomeEntry(BAMBOO_JUNGLE, 7));
     }
 
-    public static final class CherryGrove extends Biome {
+    public static final class CherryGrove extends Biome
+            implements ModernWaterBiome {
         public CherryGrove() {
             super(new BiomeProperties("Cherry Grove")
                     .setTemperature(0.5F).setRainfall(0.8F)
+                    .setWaterColor(0x5DB7EF)
                     .setBaseHeight(0.1F).setHeightVariation(0.2F));
             setRegistryName(Tags.MOD_ID, "cherry_grove");
             topBlock = Blocks.GRASS.getDefaultState();
             fillerBlock = Blocks.DIRT.getDefaultState();
-            decorator.treesPerChunk = 2;
-            decorator.flowersPerChunk = 5;
-            decorator.grassPerChunk = 3;
+            decorator.treesPerChunk = 0;
+            decorator.extraTreeChance = 0.0F;
+            decorator.flowersPerChunk = 0;
+            decorator.grassPerChunk = 4;
             spawnableCreatureList.clear();
             spawnableCreatureList.add(new SpawnListEntry(
                     EntityPig.class, 1, 1, 2));
@@ -59,28 +74,38 @@ public final class TrailsBiomes {
 
         @Override
         public int getSkyColorByTemp(float temperature) {
-            return 0x7BA9FF;
+            return 0x7BA4FF;
         }
 
         @SideOnly(Side.CLIENT)
         @Override
         public int getGrassColorAtPos(BlockPos pos) {
-            return 0xB7E0A8;
+            return 0xB6DB61;
         }
 
         @SideOnly(Side.CLIENT)
         @Override
         public int getFoliageColorAtPos(BlockPos pos) {
-            return 0xB7E0A8;
+            return 0xB6DB61;
+        }
+
+        @Override
+        public int getModernWaterColor() {
+            return 0x5DB7EF;
+        }
+
+        @Override
+        public int getModernWaterFogColor() {
+            return 0x5DB7EF;
         }
     }
 
     public static final class BambooJungle extends BiomeJungle {
         public BambooJungle() {
             super(false, new BiomeProperties("Bamboo Jungle")
-                    .setTemperature(0.95F).setRainfall(0.9F));
+                    .setTemperature(0.95F).setRainfall(0.9F)
+                    .setWaterColor(0x3F76E4));
             setRegistryName(Tags.MOD_ID, "bamboo_jungle");
-            decorator.treesPerChunk = 8;
         }
     }
 }

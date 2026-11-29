@@ -46,6 +46,8 @@ import com.canoestudio.retrofuturecore.common.world.RFCWorldTypes;
 @Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
 public final class RFCModernStructures {
     private static final Map<World, MapGenRFCPillagerOutpost> OUTPOSTS = new WeakHashMap<>();
+    private static final Map<World, MapGenRFCTrailRuins> TRAIL_RUINS =
+            new WeakHashMap<>();
     private static final Map<World, Set<RFCJigsawStructureStart>> PENDING = new WeakHashMap<>();
     private static final Set<World> CHANGED = Collections.newSetFromMap(new WeakHashMap<World, Boolean>());
     private static boolean initialized;
@@ -109,6 +111,10 @@ public final class RFCModernStructures {
             outposts.generate(world, chunkX, chunkZ, null);
             outposts.addTerrain(chunkX, chunkZ, builder);
         }
+        MapGenRFCTrailRuins ruins = TRAIL_RUINS.computeIfAbsent(world,
+                ignored -> new MapGenRFCTrailRuins());
+        ruins.generate(world, chunkX, chunkZ, null);
+        ruins.addTerrain(chunkX, chunkZ, builder);
         RFCStructureRegistry.addTerrain(world, chunkX, chunkZ, builder);
         return builder.build();
     }
@@ -116,6 +122,37 @@ public final class RFCModernStructures {
     public static boolean isOutpost(String name) {
         return "Pillager_Outpost".equals(name) || "RFCPillagerOutpost".equals(name)
                 || "retrofuturevillageandpillage:pillager_outpost".equals(name);
+    }
+
+    public static boolean isTrailRuins(String name) {
+        return "Trail_Ruins".equals(name)
+                || "trail_ruins".equals(name)
+                || "minecraft:trail_ruins".equals(name)
+                || "RFCTrailRuins".equals(name)
+                || "retrofuturetrailsandtales:trail_ruins".equals(name);
+    }
+
+    public static BlockPos locateTrailRuins(World world,
+                                            BlockPos position,
+                                            boolean unexplored) {
+        if (!supported(world)) {
+            return null;
+        }
+        return TRAIL_RUINS.computeIfAbsent(world,
+                ignored -> new MapGenRFCTrailRuins())
+                .getNearestStructurePos(world, position, unexplored);
+    }
+
+    public static boolean insideTrailRuins(World world,
+                                           BlockPos position) {
+        if (!supported(world)) {
+            return false;
+        }
+        MapGenRFCTrailRuins ruins = TRAIL_RUINS.computeIfAbsent(world,
+                ignored -> new MapGenRFCTrailRuins());
+        ruins.generate(world, position.getX() >> 4,
+                position.getZ() >> 4, null);
+        return ruins.isInsideStructure(position);
     }
 
     public static BlockPos locateOutpost(World world, BlockPos position, boolean unexplored) {
@@ -160,14 +197,35 @@ public final class RFCModernStructures {
         if (supported(world, generator) && pillagerType() != null) {
             OUTPOSTS.computeIfAbsent(world, ignored -> new MapGenRFCPillagerOutpost());
         }
+        if (supported(world, generator)) {
+            TRAIL_RUINS.computeIfAbsent(world,
+                    ignored -> new MapGenRFCTrailRuins());
+        }
     }
 
     public static void generate(World world, int chunkX, int chunkZ) {
-        if (!supported(world) || pillagerType() == null) return;
-        MapGenRFCPillagerOutpost generator = OUTPOSTS.computeIfAbsent(world, ignored -> new MapGenRFCPillagerOutpost());
-        generator.generate(world, chunkX, chunkZ, null);
-        generator.generateStructure(world, new Random(world.getSeed() ^ (long) chunkX * 341873128712L
-                ^ (long) chunkZ * 132897987541L ^ 165745296L), new ChunkPos(chunkX, chunkZ));
+        if (!supported(world)) return;
+        Random random = new Random(world.getSeed()
+                ^ (long) chunkX * 341873128712L
+                ^ (long) chunkZ * 132897987541L);
+        if (pillagerType() != null) {
+            MapGenRFCPillagerOutpost generator =
+                    OUTPOSTS.computeIfAbsent(world,
+                            ignored -> new MapGenRFCPillagerOutpost());
+            generator.generate(world, chunkX, chunkZ, null);
+            generator.generateStructure(world,
+                    new Random(world.getSeed()
+                            ^ (long) chunkX * 341873128712L
+                            ^ (long) chunkZ * 132897987541L
+                            ^ 165745296L),
+                    new ChunkPos(chunkX, chunkZ));
+        }
+        MapGenRFCTrailRuins ruins = TRAIL_RUINS.computeIfAbsent(world,
+                ignored -> new MapGenRFCTrailRuins());
+        ruins.generate(world, chunkX, chunkZ, null);
+        ruins.generateStructure(world,
+                new Random(random.nextLong() ^ 0x4F9A62BL),
+                new ChunkPos(chunkX, chunkZ));
     }
 
     static void defer(World world, RFCJigsawStructureStart start) {
@@ -215,6 +273,7 @@ public final class RFCModernStructures {
     @SubscribeEvent
     public static void onWorldUnload(WorldEvent.Unload event) {
         OUTPOSTS.remove(event.getWorld());
+        TRAIL_RUINS.remove(event.getWorld());
         PENDING.remove(event.getWorld());
         CHANGED.remove(event.getWorld());
     }

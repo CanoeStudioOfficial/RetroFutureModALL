@@ -13,6 +13,7 @@ import com.canoestudio.retrofuturethewildupdate.WildBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.EnumPushReaction;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyBool;
@@ -32,6 +33,7 @@ import net.minecraft.util.NonNullList;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.IBlockAccess;
@@ -58,7 +60,7 @@ public final class WildSculkVeinBlock extends Block
     private final int highBits;
 
     public WildSculkVeinBlock(int variant) {
-        super(Material.VINE);
+        super(Material.VINE, MapColor.BLACK);
         this.variant = variant;
         this.highBits = variant << 4;
         setHardness(0.2F);
@@ -346,6 +348,32 @@ public final class WildSculkVeinBlock extends Block
 
     @Override
     @Nullable
+    public RayTraceResult collisionRayTrace(IBlockState state, World world,
+                                            BlockPos pos, Vec3d start,
+                                            Vec3d end) {
+        int current = mask(state);
+        if (current == 0) {
+            return rayTrace(pos, start, end, FULL_BLOCK_AABB);
+        }
+        RayTraceResult closest = null;
+        double distance = Double.POSITIVE_INFINITY;
+        for (int face = 0; face < SHAPES.length; face++) {
+            if ((current & 1 << face) == 0) {
+                continue;
+            }
+            RayTraceResult hit = rayTrace(pos, start, end, SHAPES[face]);
+            if (hit == null
+                    || !(hit.hitVec.squareDistanceTo(start) < distance)) {
+                continue;
+            }
+            closest = hit;
+            distance = hit.hitVec.squareDistanceTo(start);
+        }
+        return closest;
+    }
+
+    @Override
+    @Nullable
     public AxisAlignedBB getCollisionBoundingBox(IBlockState state,
                                                   IBlockAccess world,
                                                   BlockPos pos) {
@@ -360,6 +388,11 @@ public final class WildSculkVeinBlock extends Block
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
+    }
+
+    @Override
+    public boolean isPassable(IBlockAccess world, BlockPos pos) {
+        return true;
     }
 
     @Override

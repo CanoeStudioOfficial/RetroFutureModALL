@@ -1,7 +1,12 @@
 package com.canoestudio.retrofuturecore.common.item;
 
+import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.annotation.Nullable;
+import net.minecraft.init.Blocks;
+import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.item.Item;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemMap;
@@ -65,7 +70,9 @@ public final class RFCMapDecorations {
     }
 
     public static void read(MapData data, NBTTagCompound tag) {
-        ((RFCMapDecorationData) data).rfc$setDecorations(tag.getCompoundTag(DATA_KEY).copy());
+        NBTTagCompound decorations = tag.getCompoundTag(DATA_KEY).copy();
+        ((RFCMapDecorationData) data).rfc$setDecorations(decorations);
+        RFCMapBanners.restore(data, decorations);
     }
 
     public static NBTTagCompound write(NBTTagCompound tag, MapData data) {
@@ -101,7 +108,7 @@ public final class RFCMapDecorations {
         return true;
     }
 
-    private static byte coordinate(float position) {
+    static byte coordinate(float position) {
         if (position <= -63.0F) return -128;
         if (position >= 63.0F) return 127;
         return (byte) (position * 2.0F + 0.5D);
@@ -110,14 +117,41 @@ public final class RFCMapDecorations {
     public static Packet<?> sync(@Nullable Packet<?> packet, MapData data, EntityPlayer player) {
         NBTTagCompound decorations = get(data);
         if (packet == null || decorations.isEmpty() || !(player instanceof EntityPlayerMP)) return packet;
+        Map<String, MapDecoration> markers = visibleMarkers(data, player);
+        RFCNetwork.sendMapDecorations((EntityPlayerMP) player, data.mapName,
+                icons(markers, decorations));
+        return packet;
+    }
+
+    public static Collection<MapDecoration> visibleDecorations(MapData data,
+                                                                EntityPlayer player) {
+        return visibleMarkers(data, player).values();
+    }
+
+    private static Map<String, MapDecoration> visibleMarkers(MapData data,
+                                                              EntityPlayer viewer) {
+        LinkedHashMap<String, MapDecoration> result =
+                new LinkedHashMap<>(data.mapDecorations);
+        for (EntityPlayer other : viewer.world.playerEntities) {
+            if (other != viewer
+                    && other.getItemStackFromSlot(EntityEquipmentSlot.HEAD).getItem()
+                    == Item.getItemFromBlock(Blocks.PUMPKIN)) {
+                result.remove(other.getName());
+            }
+        }
+        return result;
+    }
+
+    private static NBTTagCompound icons(Map<String, MapDecoration> markers,
+                                         NBTTagCompound decorations) {
         NBTTagCompound icons = new NBTTagCompound();
         int index = 0;
-        for (Map.Entry<String, MapDecoration> entry : data.mapDecorations.entrySet()) {
+        for (Map.Entry<String, MapDecoration> entry : markers.entrySet()) {
             String decoration = decorations.getString(entry.getKey());
             if (texture(decoration) != null) icons.setString("icon-" + index, decoration);
             index++;
         }
-        RFCNetwork.sendMapDecorations((EntityPlayerMP) player, data.mapName, icons);
-        return packet;
+        RFCMapBanners.writeIcons(markers.values(), decorations, icons);
+        return icons;
     }
 }

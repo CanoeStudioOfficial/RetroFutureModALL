@@ -3,6 +3,7 @@ package com.canoestudio.retrofuturethewildupdate.block;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.EnumPushReaction;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -23,7 +24,7 @@ public final class WildReinforcedDeepslateBlock extends Block {
     private static final float[] FATIGUE = {0.3F, 0.09F, 0.0027F, 8.1E-4F};
 
     public WildReinforcedDeepslateBlock() {
-        super(Material.ROCK);
+        super(Material.ROCK, MapColor.GRAY);
         setHardness(55.0F);
         setResistance(2000.0F);
         setSoundType(RFCSounds.DEEPSLATE);

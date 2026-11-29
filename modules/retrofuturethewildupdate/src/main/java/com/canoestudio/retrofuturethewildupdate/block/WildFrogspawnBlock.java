@@ -109,8 +109,13 @@ public final class WildFrogspawnBlock extends Block {
     }
 
     @Override
-    public boolean isReplaceable(IBlockAccess world, BlockPos pos) {
+    public boolean isPassable(IBlockAccess world, BlockPos pos) {
         return true;
+    }
+
+    @Override
+    protected boolean canSilkHarvest() {
+        return false;
     }
 
     @Override

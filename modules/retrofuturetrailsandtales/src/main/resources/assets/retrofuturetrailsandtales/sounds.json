@@ -1391,7 +1391,7 @@
   "entity.camel.saddle": {
     "sounds": [
       {
-        "name": "retrofuturetrailsandtales:entity.horse.saddle",
+        "name": "minecraft:entity.horse.saddle",
         "pitch": 0.8,
         "type": "event",
         "volume": 0.5
@@ -1777,5 +1777,48 @@
       }
     ],
     "subtitle": "subtitles.chiseled_bookshelf.take_enchanted"
+  },
+  "music_disc.relic": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:records/relic",
+        "stream": true
+      }
+    ]
+  },
+  "block.hanging_sign.waxed_interact_fail": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block.sign.waxed_interact_fail",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.hanging_sign.waxed_interact_fail"
+  },
+  "block.sign.waxed_interact_fail": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/sign/waxed_interact_fail1",
+      {
+        "name": "retrofuturetrailsandtales:block/sign/waxed_interact_fail1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/sign/waxed_interact_fail2",
+        "pitch": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/sign/waxed_interact_fail2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/sign/waxed_interact_fail3",
+        "pitch": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/sign/waxed_interact_fail3",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.sign.waxed_interact_fail"
   }
 }

@@ -7,10 +7,12 @@ import net.minecraft.enchantment.EnchantmentDamage;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.EnumEnchantmentType;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.registries.IForgeRegistry;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
@@ -76,6 +78,30 @@ public final class RFCEnchantments {
 
     public static int getQuickCharge(ItemStack stack) {
         return getCrossbowLevel(stack, QUICK_CHARGE, "quick_charge");
+    }
+
+    public static float getSwiftSneakSpeed(EntityPlayer player) {
+        int level = getEnchantmentLevel(player.getItemStackFromSlot(
+                EntityEquipmentSlot.LEGS), "swift_sneak");
+        return MathHelper.clamp(0.3F + 0.15F * level,
+                0.0F, 1.0F);
+    }
+
+    public static int getEnchantmentLevel(ItemStack stack, String path) {
+        if (stack.isEmpty()) {
+            return 0;
+        }
+        int result = 0;
+        for (Map.Entry<Enchantment, Integer> entry
+                : EnchantmentHelper.getEnchantments(stack).entrySet()) {
+            Enchantment enchantment = entry.getKey();
+            ResourceLocation id = enchantment == null
+                    ? null : enchantment.getRegistryName();
+            if (id != null && path.equals(id.getPath())) {
+                result = Math.max(result, entry.getValue());
+            }
+        }
+        return result;
     }
 
     public static int getMultishot(ItemStack stack) {
@@ -381,4 +407,5 @@ public final class RFCEnchantments {
                     && (enchantment == MULTISHOT || hasPath(enchantment, "multishot")));
         }
     }
+
 }

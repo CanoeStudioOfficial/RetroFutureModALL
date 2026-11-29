@@ -1,4 +1,81 @@
 {
+  "block.crop.break": {
+    "sounds": [
+      {
+        "name": "retrofuturecore:block/crop/sapling_place1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturecore:block/crop/sapling_place2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturecore:block/crop/sapling_place3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturecore:block/crop/sapling_place4",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturecore:block/crop/sapling_place5",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturecore:block/crop/sapling_place6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.spawner.break": {
+    "sounds": [
+      "retrofuturecore:block/spawner/break1",
+      "retrofuturecore:block/spawner/break2",
+      "retrofuturecore:block/spawner/break3",
+      "retrofuturecore:block/spawner/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.spawner.step": {
+    "sounds": [
+      "retrofuturecore:block/spawner/step1",
+      "retrofuturecore:block/spawner/step2",
+      "retrofuturecore:block/spawner/step3",
+      "retrofuturecore:block/spawner/step4",
+      "retrofuturecore:block/spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.spawner.place": {
+    "sounds": [
+      "retrofuturecore:block/spawner/break1",
+      "retrofuturecore:block/spawner/break2",
+      "retrofuturecore:block/spawner/break3",
+      "retrofuturecore:block/spawner/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.spawner.hit": {
+    "sounds": [
+      "retrofuturecore:block/spawner/step1",
+      "retrofuturecore:block/spawner/step2",
+      "retrofuturecore:block/spawner/step3",
+      "retrofuturecore:block/spawner/step4",
+      "retrofuturecore:block/spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.spawner.fall": {
+    "sounds": [
+      "retrofuturecore:block/spawner/step1",
+      "retrofuturecore:block/spawner/step2",
+      "retrofuturecore:block/spawner/step3",
+      "retrofuturecore:block/spawner/step4",
+      "retrofuturecore:block/spawner/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
   "item.crop.plant": {
     "sounds": [
       {
@@ -263,21 +340,53 @@
   },
   "item.bone_meal.use": {
     "sounds": [
-      "retrofuturecore:item/dye/dye",
+      "retrofuturecore:item/bonemeal/bonemeal1",
       {
-        "name": "retrofuturecore:item/dye/dye",
+        "name": "retrofuturecore:item/bonemeal/bonemeal1",
         "pitch": 0.9
       },
       {
-        "name": "retrofuturecore:item/dye/dye",
-        "pitch": 0.95
+        "name": "retrofuturecore:item/bonemeal/bonemeal1",
+        "pitch": 1.1
+      },
+      "retrofuturecore:item/bonemeal/bonemeal2",
+      {
+        "name": "retrofuturecore:item/bonemeal/bonemeal2",
+        "pitch": 0.9
       },
       {
-        "name": "retrofuturecore:item/dye/dye",
+        "name": "retrofuturecore:item/bonemeal/bonemeal2",
+        "pitch": 1.1
+      },
+      "retrofuturecore:item/bonemeal/bonemeal3",
+      {
+        "name": "retrofuturecore:item/bonemeal/bonemeal3",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturecore:item/bonemeal/bonemeal3",
+        "pitch": 1.1
+      },
+      "retrofuturecore:item/bonemeal/bonemeal4",
+      {
+        "name": "retrofuturecore:item/bonemeal/bonemeal4",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturecore:item/bonemeal/bonemeal4",
+        "pitch": 1.1
+      },
+      "retrofuturecore:item/bonemeal/bonemeal5",
+      {
+        "name": "retrofuturecore:item/bonemeal/bonemeal5",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturecore:item/bonemeal/bonemeal5",
         "pitch": 1.1
       }
     ],
-    "subtitle": "subtitles.item.dye.use"
+    "subtitle": "subtitles.item.bone_meal.use"
   },
   "music.caves_and_cliffs": {
     "sounds": []

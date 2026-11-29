@@ -3419,19 +3419,19 @@
   "block.chain.break": {
     "sounds": [
       {
-        "name": "retrofuturecore:block/chain/break1",
+        "name": "retrofuturenetherupdate:block/chain/break1",
         "volume": 0.5
       },
       {
-        "name": "retrofuturecore:block/chain/break2",
+        "name": "retrofuturenetherupdate:block/chain/break2",
         "volume": 0.5
       },
       {
-        "name": "retrofuturecore:block/chain/break3",
+        "name": "retrofuturenetherupdate:block/chain/break3",
         "volume": 0.5
       },
       {
-        "name": "retrofuturecore:block/chain/break4",
+        "name": "retrofuturenetherupdate:block/chain/break4",
         "volume": 0.5
       }
     ],
@@ -3439,31 +3439,31 @@
   },
   "block.chain.step": {
     "sounds": [
-      "retrofuturecore:block/chain/step1",
-      "retrofuturecore:block/chain/step2",
-      "retrofuturecore:block/chain/step3",
-      "retrofuturecore:block/chain/step4",
-      "retrofuturecore:block/chain/step5",
-      "retrofuturecore:block/chain/step6"
+      "retrofuturenetherupdate:block/chain/step1",
+      "retrofuturenetherupdate:block/chain/step2",
+      "retrofuturenetherupdate:block/chain/step3",
+      "retrofuturenetherupdate:block/chain/step4",
+      "retrofuturenetherupdate:block/chain/step5",
+      "retrofuturenetherupdate:block/chain/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.chain.place": {
     "sounds": [
       {
-        "name": "retrofuturecore:block/chain/break1",
+        "name": "retrofuturenetherupdate:block/chain/break1",
         "volume": 0.5
       },
       {
-        "name": "retrofuturecore:block/chain/break2",
+        "name": "retrofuturenetherupdate:block/chain/break2",
         "volume": 0.5
       },
       {
-        "name": "retrofuturecore:block/chain/break3",
+        "name": "retrofuturenetherupdate:block/chain/break3",
         "volume": 0.5
       },
       {
-        "name": "retrofuturecore:block/chain/break4",
+        "name": "retrofuturenetherupdate:block/chain/break4",
         "volume": 0.5
       }
     ],
@@ -3472,27 +3472,27 @@
   "block.chain.hit": {
     "sounds": [
       {
-        "name": "retrofuturecore:block/chain/step1",
+        "name": "retrofuturenetherupdate:block/chain/step1",
         "volume": 0.8
       },
       {
-        "name": "retrofuturecore:block/chain/step2",
+        "name": "retrofuturenetherupdate:block/chain/step2",
         "volume": 0.8
       },
       {
-        "name": "retrofuturecore:block/chain/step3",
+        "name": "retrofuturenetherupdate:block/chain/step3",
         "volume": 0.8
       },
       {
-        "name": "retrofuturecore:block/chain/step4",
+        "name": "retrofuturenetherupdate:block/chain/step4",
         "volume": 0.8
       },
       {
-        "name": "retrofuturecore:block/chain/step5",
+        "name": "retrofuturenetherupdate:block/chain/step5",
         "volume": 0.8
       },
       {
-        "name": "retrofuturecore:block/chain/step6",
+        "name": "retrofuturenetherupdate:block/chain/step6",
         "volume": 0.8
       }
     ],
@@ -3500,12 +3500,12 @@
   },
   "block.chain.fall": {
     "sounds": [
-      "retrofuturecore:block/chain/step1",
-      "retrofuturecore:block/chain/step2",
-      "retrofuturecore:block/chain/step3",
-      "retrofuturecore:block/chain/step4",
-      "retrofuturecore:block/chain/step5",
-      "retrofuturecore:block/chain/step6"
+      "retrofuturenetherupdate:block/chain/step1",
+      "retrofuturenetherupdate:block/chain/step2",
+      "retrofuturenetherupdate:block/chain/step3",
+      "retrofuturenetherupdate:block/chain/step4",
+      "retrofuturenetherupdate:block/chain/step5",
+      "retrofuturenetherupdate:block/chain/step6"
     ],
     "subtitle": "subtitles.block.generic.fall"
   }

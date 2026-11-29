@@ -25,6 +25,7 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.Explosion;
 import net.minecraftforge.common.property.ExtendedBlockState;
 
 public final class WildSculkShriekerBlock extends Block
@@ -35,7 +36,7 @@ public final class WildSculkShriekerBlock extends Block
             new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.5D, 1.0D);
 
     public WildSculkShriekerBlock() {
-        super(Material.ROCK, MapColor.PURPLE);
+        super(Material.GROUND, MapColor.CYAN);
         setHardness(3.0F);
         setResistance(5.0F);
         setLightOpacity(0);
@@ -132,6 +133,14 @@ public final class WildSculkShriekerBlock extends Block
         onBlockHarvested(world, pos, state, player);
         return WaterloggedBlockApi.restoreFluid(world, pos, state,
                 world.isRemote ? 11 : 3);
+    }
+
+    @Override
+    public void onBlockExploded(World world, BlockPos pos,
+                                Explosion explosion) {
+        WaterloggedBlockApi.restoreFluid(world, pos,
+                world.getBlockState(pos), 3);
+        onExplosionDestroy(world, pos, explosion);
     }
 
     @Override

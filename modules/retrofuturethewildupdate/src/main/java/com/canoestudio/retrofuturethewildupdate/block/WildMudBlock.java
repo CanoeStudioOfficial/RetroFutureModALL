@@ -5,6 +5,7 @@ import com.canoestudio.retrofuturethewildupdate.WildBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDirt;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -26,7 +27,7 @@ public final class WildMudBlock extends Block {
             new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.875D, 1.0D);
 
     public WildMudBlock() {
-        super(Material.GROUND);
+        super(Material.GROUND, MapColor.CYAN);
         setHardness(0.5F);
         setResistance(0.16666667F);
         setSoundType(SoundType.GROUND);
@@ -41,7 +42,7 @@ public final class WildMudBlock extends Block {
     }
 
     @Override
-    public boolean isFullCube(IBlockState state) {
+    public boolean causesSuffocation(IBlockState state) {
         return false;
     }
 

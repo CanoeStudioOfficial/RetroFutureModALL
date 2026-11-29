@@ -7,6 +7,10 @@ import java.util.Random;
 import java.util.Set;
 
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
+import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
+import com.canoestudio.retrofuturecore.common.registry.RFCItems;
+import com.canoestudio.retrofuturecore.common.worldgen.BeeNestTreeGeneration;
+import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 import com.canoestudio.retrofuturethewildupdate.WildBlocks;
 import com.canoestudio.retrofuturethewildupdate.block.WildMangroveLeaves;
 import com.canoestudio.retrofuturethewildupdate.block.WildMangrovePropagule;
@@ -35,7 +39,9 @@ public final class WildMangroveTree extends WorldGenerator {
 
     public static boolean generate(World world, Random random, BlockPos base,
                                    boolean tall) {
-        return (tall ? TALL_TREE : SHORT_TREE).generate(world, random, base);
+        return BeeNestTreeGeneration.generate(
+                tall ? TALL_TREE : SHORT_TREE,
+                world, random, base, 0.01F);
     }
 
     @Override
@@ -71,7 +77,8 @@ public final class WildMangroveTree extends WorldGenerator {
             }
             roots.addAll(branch);
         }
-        if (!roots.contains(base)) {
+        if (baseState.getBlock() == WildBlocks.MANGROVE_PROPAGULE
+                && !roots.contains(base)) {
             WaterloggedBlockApi.restoreFluid(world, base, baseState, FLAGS);
         }
         for (BlockPos root : roots) {
@@ -83,6 +90,7 @@ public final class WildMangroveTree extends WorldGenerator {
         for (int layer = 0; layer < height; layer++) {
             BlockPos current = trunk.up(layer);
             world.setBlockState(current, log, FLAGS);
+            BeeNestTreeGeneration.recordPlacement(world, current, log);
             if (layer < height - 1 && random.nextFloat() < 0.5F) {
                 placeBranch(world, random, current,
                         EnumFacing.byHorizontalIndex(random.nextInt(4)),
@@ -157,6 +165,14 @@ public final class WildMangroveTree extends WorldGenerator {
                 .withProperty(WildMangroveRoots.WATERLOGGED,
                         WaterloggedBlockApi.isWaterSource(world, pos));
         world.setBlockState(pos, roots, FLAGS);
+        BlockPos above = pos.up();
+        if (random.nextBoolean()
+                && RFCItems.isBlockRegistered(RFCBlocks.MOSS_CARPET)
+                && world.isAirBlock(above)
+                && RFCBlocks.MOSS_CARPET.canPlaceBlockAt(world, above)) {
+            world.setBlockState(above,
+                    RFCBlocks.MOSS_CARPET.getDefaultState(), FLAGS);
+        }
     }
 
     private static void placeBranch(World world, Random random, BlockPos base,
@@ -172,6 +188,7 @@ public final class WildMangroveTree extends WorldGenerator {
             placed = canGrow(world, tip, false);
             if (placed) {
                 world.setBlockState(tip, log, FLAGS);
+                BeeNestTreeGeneration.recordPlacement(world, tip, log);
             }
             foliage.add(tip);
         }
@@ -198,6 +215,7 @@ public final class WildMangroveTree extends WorldGenerator {
                         WildMangroveLeaves.WATERLOGGED,
                         WaterloggedBlockApi.isWaterSource(world, pos));
                 world.setBlockState(pos, leaf, FLAGS);
+                BeeNestTreeGeneration.recordPlacement(world, pos, leaf);
             }
         }
         return leaves;
@@ -257,9 +275,10 @@ public final class WildMangroveTree extends WorldGenerator {
         }
         IBlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
-        return state.getMaterial().isReplaceable()
+        return world.isAirBlock(pos)
                 || block == Blocks.WATER || block == Blocks.FLOWING_WATER
                 || block == Blocks.VINE || block == Blocks.TALLGRASS
+                || block == RFCBlocks.MOSS_CARPET
                 || block == WildBlocks.MANGROVE_PROPAGULE
                 || block == WildBlocks.MANGROVE_ROOTS
                 || block == WildBlocks.MUD
@@ -275,12 +294,12 @@ public final class WildMangroveTree extends WorldGenerator {
         }
         IBlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
-        return state.getMaterial().isReplaceable()
+        return world.isAirBlock(pos)
                 || block == Blocks.VINE || block == Blocks.WATER
                 || block == Blocks.FLOWING_WATER;
     }
 
     private static boolean outsideHeight(World world, BlockPos pos) {
-        return pos.getY() < 0 || pos.getY() >= world.getHeight();
+        return RFCHeightHooks.isOutsideBuildHeight(world, pos);
     }
 }

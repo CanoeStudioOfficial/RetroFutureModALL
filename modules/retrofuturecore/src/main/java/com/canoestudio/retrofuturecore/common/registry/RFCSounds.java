@@ -44,6 +44,13 @@ public final class RFCSounds {
     public static final SoundEvent OCELOT_HURT = sound("entity.ocelot.hurt");
     public static final SoundEvent OCELOT_DEATH = sound("entity.ocelot.death");
     public static final SoundEvent CROP_PLANT = sound("item.crop.plant");
+    public static final SoundEvent CROP_BREAK = sound("block.crop.break");
+    public static final SoundType CROP = new SoundType(1.0F, 1.0F, CROP_BREAK,
+            SoundEvents.BLOCK_GRASS_STEP, CROP_PLANT,
+            SoundEvents.BLOCK_GRASS_HIT, SoundEvents.BLOCK_GRASS_FALL);
+    public static final SoundType HARD_CROP = new SoundType(1.0F, 1.0F,
+            SoundEvents.BLOCK_WOOD_BREAK, SoundEvents.BLOCK_WOOD_STEP, CROP_PLANT,
+            SoundEvents.BLOCK_WOOD_HIT, SoundEvents.BLOCK_WOOD_FALL);
     public static final SoundEvent VILLAGER_WORK_ARMORER = sound("entity.villager.work_armorer");
     public static final SoundEvent VILLAGER_WORK_BUTCHER = sound("entity.villager.work_butcher");
     public static final SoundEvent VILLAGER_WORK_CARTOGRAPHER = sound("entity.villager.work_cartographer");
@@ -434,6 +441,7 @@ public final class RFCSounds {
     public static final SoundEvent SOUL_ESCAPE = sound("particle.soul_escape");
     public static final SoundType BAMBOO = blockSoundType("bamboo");
     public static final SoundType SCAFFOLDING = blockSoundType("scaffolding");
+    public static final SoundType SPAWNER = blockSoundType("spawner");
     public static final SoundType BAMBOO_SAPLING = new SoundType(1.0F, 1.0F,
             sound("block.bamboo_sapling.break"), BAMBOO.getStepSound(),
             sound("block.bamboo_sapling.place"), sound("block.bamboo_sapling.hit"), BAMBOO.getFallSound());

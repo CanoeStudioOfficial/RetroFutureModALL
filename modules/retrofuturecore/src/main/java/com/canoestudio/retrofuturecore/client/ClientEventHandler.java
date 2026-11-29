@@ -323,22 +323,23 @@ public final class ClientEventHandler {
                         new SpyglassBakedModel(flat, hand));
             }
         }
-        String[] woods = {"spruce", "birch", "jungle", "acacia", "dark_oak", "crimson", "warped"};
-        for (String wood : woods) {
-            TextureAtlasSprite particle = event.getModelManager().getTextureMap().getAtlasSprite(
-                    (wood.equals("crimson") || wood.equals("warped")
-                            ? new ResourceLocation(RetrofutureCore.MODID, "block/" + wood + "_planks")
-                            : new ResourceLocation("minecraft", "blocks/planks_"
-                                    + (wood.equals("dark_oak") ? "big_oak" : wood))).toString());
-            for (String suffix : new String[] {"_sign", "_wall_sign"}) {
-                ResourceLocation id = new ResourceLocation(RetrofutureCore.MODID, wood + suffix);
-                for (ModelResourceLocation location : event.getModelRegistry().getKeys()) {
-                    if (!location.getNamespace().equals(id.getNamespace())
-                            || !location.getPath().equals(id.getPath())) continue;
-                    IBakedModel model = event.getModelRegistry().getObject(location);
-                    if (model != null) event.getModelRegistry().putObject(location,
-                            new SignParticleBakedModel(model, particle));
-                }
+        for (net.minecraft.block.Block block : ForgeRegistries.BLOCKS) {
+            ResourceLocation id = block.getRegistryName();
+            if (id == null) continue;
+            if (!id.getNamespace().startsWith("retrofuture")) continue;
+            String path = id.getPath();
+            if (!path.endsWith("_sign") || path.endsWith("_hanging_sign")) continue;
+            String wood = RFCSignAssets.woodName(block);
+            ResourceLocation particleId = new ResourceLocation(id.getNamespace(),
+                    "block/" + wood + "_planks");
+            TextureAtlasSprite particle = event.getModelManager().getTextureMap()
+                    .getAtlasSprite(particleId.toString());
+            for (ModelResourceLocation location : event.getModelRegistry().getKeys()) {
+                if (!location.getNamespace().equals(id.getNamespace())
+                        || !location.getPath().equals(path)) continue;
+                IBakedModel model = event.getModelRegistry().getObject(location);
+                if (model != null) event.getModelRegistry().putObject(location,
+                        new SignParticleBakedModel(model, particle));
             }
         }
         if (com.canoestudio.retrofuturecore.common.registry.RFCEntities

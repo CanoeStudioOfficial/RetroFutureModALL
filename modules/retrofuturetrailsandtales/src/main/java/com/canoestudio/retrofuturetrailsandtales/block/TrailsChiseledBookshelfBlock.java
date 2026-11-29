@@ -1,5 +1,9 @@
 package com.canoestudio.retrofuturetrailsandtales.block;
 
+import java.util.Random;
+
+import javax.annotation.Nullable;
+
 import com.canoestudio.retrofuturetrailsandtales.TrailsSounds;
 import com.canoestudio.retrofuturetrailsandtales.tile.TrailsChiseledBookshelfTileEntity;
 import net.minecraft.block.BlockContainer;
@@ -14,12 +18,18 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.InventoryHelper;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.stats.StatList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumBlockRenderType;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.Mirror;
+import net.minecraft.util.Rotation;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -93,6 +103,19 @@ public final class TrailsChiseledBookshelfBlock extends BlockContainer {
     }
 
     @Override
+    public IBlockState withRotation(IBlockState state,
+                                    Rotation rotation) {
+        return state.withProperty(FACING,
+                rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public IBlockState withMirror(IBlockState state, Mirror mirror) {
+        return withRotation(state,
+                mirror.toRotation(state.getValue(FACING)));
+    }
+
+    @Override
     public TileEntity createNewTileEntity(World world, int meta) {
         return new TrailsChiseledBookshelfTileEntity();
     }
@@ -132,30 +155,44 @@ public final class TrailsChiseledBookshelfBlock extends BlockContainer {
         TrailsChiseledBookshelfTileEntity shelf =
                 (TrailsChiseledBookshelfTileEntity) tile;
         ItemStack held = player.getHeldItem(hand);
-        if (world.isRemote) {
-            return true;
+        boolean occupied = shelf.isOccupied(slot);
+        if (!occupied && hand == EnumHand.MAIN_HAND
+                && !TrailsChiseledBookshelfTileEntity.isBook(held)
+                && TrailsChiseledBookshelfTileEntity.isBook(
+                player.getHeldItemOffhand())) {
+            return false;
         }
-        if (shelf.isOccupied(slot)) {
+        if (!world.isRemote) {
+            if (occupied) {
             ItemStack book = shelf.take(slot);
             boolean enchanted = book.getItem() == Items.ENCHANTED_BOOK;
-            if (!player.inventory.addItemStackToInventory(book)) {
+                if (!player.inventory.addItemStackToInventory(book)
+                        && !book.isEmpty()) {
                 player.dropItem(book, false);
             }
-            world.playSound(null, pos, enchanted
-                    ? TrailsSounds.BOOKSHELF_PICKUP_ENCHANTED
-                    : TrailsSounds.BOOKSHELF_PICKUP,
-                    SoundCategory.BLOCKS, 1.0F, 1.0F);
-        } else if (shelf.insert(slot, held)) {
+                play(world, pos, enchanted
+                        ? TrailsSounds.BOOKSHELF_PICKUP_ENCHANTED
+                        : TrailsSounds.BOOKSHELF_PICKUP);
+            } else if (TrailsChiseledBookshelfTileEntity.isBook(held)
+                    && shelf.insert(slot, held)) {
             boolean enchanted = held.getItem() == Items.ENCHANTED_BOOK;
-            world.playSound(null, pos, enchanted
-                    ? TrailsSounds.BOOKSHELF_INSERT_ENCHANTED
-                    : TrailsSounds.BOOKSHELF_INSERT,
-                    SoundCategory.BLOCKS, 1.0F, 1.0F);
+                player.addStat(StatList.getObjectUseStats(
+                        held.getItem()));
+                play(world, pos, enchanted
+                        ? TrailsSounds.BOOKSHELF_INSERT_ENCHANTED
+                        : TrailsSounds.BOOKSHELF_INSERT);
             if (!player.capabilities.isCreativeMode) {
                 held.shrink(1);
             }
         }
+        }
         return true;
+    }
+
+    private static void play(World world, BlockPos pos,
+                             SoundEvent sound) {
+        world.playSound(null, pos, sound,
+                SoundCategory.BLOCKS, 1.0F, 1.0F);
     }
 
     @Override
@@ -168,17 +205,51 @@ public final class TrailsChiseledBookshelfBlock extends BlockContainer {
                                           BlockPos pos) {
         TileEntity tile = world.getTileEntity(pos);
         return tile instanceof TrailsChiseledBookshelfTileEntity
+                && !world.isRemote
                 ? ((TrailsChiseledBookshelfTileEntity) tile)
                         .comparatorPower() : 0;
+    }
+
+    @Override
+    public Item getItemDropped(IBlockState state, Random random,
+                               int fortune) {
+        return Items.AIR;
+    }
+
+    @Override
+    protected boolean canSilkHarvest() {
+        return true;
+    }
+
+    @Override
+    protected ItemStack getSilkTouchDrop(IBlockState state) {
+        return new ItemStack(this);
     }
 
     @Override
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
         TileEntity tile = world.getTileEntity(pos);
         if (!world.isRemote && tile instanceof TrailsChiseledBookshelfTileEntity) {
-            ((TrailsChiseledBookshelfTileEntity) tile).dropAll(world, pos);
+            TrailsChiseledBookshelfTileEntity shelf =
+                    (TrailsChiseledBookshelfTileEntity) tile;
+            for (int slot = 0; slot < 6; slot++) {
+                ItemStack book = shelf.take(slot);
+                if (!book.isEmpty()) {
+                    InventoryHelper.spawnItemStack(world,
+                            pos.getX(), pos.getY(), pos.getZ(), book);
+                }
+            }
+            world.notifyNeighborsOfStateChange(pos, this, false);
         }
         super.breakBlock(world, pos, state);
+    }
+
+    @Nullable
+    private static TrailsChiseledBookshelfTileEntity shelfAt(
+            IBlockAccess world, BlockPos pos) {
+        TileEntity tile = world.getTileEntity(pos);
+        return tile instanceof TrailsChiseledBookshelfTileEntity
+                ? (TrailsChiseledBookshelfTileEntity) tile : null;
     }
 
     @Override

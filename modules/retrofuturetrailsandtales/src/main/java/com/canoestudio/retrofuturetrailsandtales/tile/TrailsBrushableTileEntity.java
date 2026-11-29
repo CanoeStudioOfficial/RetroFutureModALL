@@ -1,32 +1,60 @@
 package com.canoestudio.retrofuturetrailsandtales.tile;
 
+import java.util.List;
 import java.util.Random;
 
-import com.canoestudio.retrofuturetrailsandtales.TrailsItems;
-import com.canoestudio.retrofuturetrailsandtales.block.TrailsSuspiciousBlock;
+import javax.annotation.Nullable;
+
+import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.storage.loot.LootContext;
 
-public final class TrailsBrushableTileEntity extends net.minecraft.tileentity.TileEntity {
+import com.canoestudio.retrofuturecore.api.IArchaeologyLoot;
+import com.canoestudio.retrofuturetrailsandtales.TrailsAdvancements;
+import com.canoestudio.retrofuturetrailsandtales.block
+        .TrailsSuspiciousBlock;
+
+public final class TrailsBrushableTileEntity extends TileEntity
+        implements IArchaeologyLoot {
+    private static final int BRUSH_COOLDOWN = 10;
+    private static final int RESET_DELAY = 40;
+    private static final int RETRACTION_INTERVAL = 4;
     private static final int STROKES_TO_COMPLETE = 10;
     private int strokes;
     private long nextStroke;
     private long retractAt;
-    private ItemStack loot = ItemStack.EMPTY;
+    private ItemStack item = ItemStack.EMPTY;
+    @Nullable
+    private ResourceLocation lootTable;
+    private long lootSeed;
+    @Nullable
     private EnumFacing face;
 
+    @Override
+    public void setLootTable(ResourceLocation table, long seed) {
+        lootTable = table;
+        lootSeed = seed;
+        item = ItemStack.EMPTY;
+        markDirty();
+    }
+
     public boolean brush(EntityPlayer player, EnumFacing hitFace) {
-        if (world == null || world.isRemote || isInvalid()) {
+        if (!(world instanceof WorldServer)) {
             return false;
         }
         IBlockState state = world.getBlockState(pos);
@@ -34,147 +62,186 @@ public final class TrailsBrushableTileEntity extends net.minecraft.tileentity.Ti
             return false;
         }
         long now = world.getTotalWorldTime();
-        retractAt = now + 40L;
+        retractAt = now + RESET_DELAY;
         if (now < nextStroke) {
             return false;
         }
-        nextStroke = now + 10L;
-        if (face == null) {
+        nextStroke = now + BRUSH_COOLDOWN;
+        boolean firstStroke = face == null;
+        if (firstStroke) {
             face = hitFace;
         }
-        ensureLoot();
+        unpackLoot((WorldServer) world, player);
         if (++strokes >= STROKES_TO_COMPLETE) {
-            finish((TrailsSuspiciousBlock) state.getBlock(), state);
+            finish((WorldServer) world,
+                    (TrailsSuspiciousBlock) state.getBlock(), state);
             return true;
         }
-        updateDust(state);
+        if (!updateDust(state) && firstStroke) {
+            world.notifyBlockUpdate(pos, state, state, 2);
+        }
         world.scheduleUpdate(pos, state.getBlock(), 2);
-        markDirty();
         return false;
     }
 
-    public boolean retract() {
-        if (world == null || strokes == 0) {
-            return false;
-        }
-        long now = world.getTotalWorldTime();
-        if (now < retractAt) {
-            return true;
-        }
-        strokes = Math.max(0, strokes - 2);
-        retractAt = now + 4L;
-        if (strokes == 0) {
-            face = null;
-            nextStroke = 0L;
-            retractAt = 0L;
-        }
-        IBlockState state = world.getBlockState(pos);
-        if (state.getBlock() instanceof TrailsSuspiciousBlock) {
-            updateDust(state);
-        }
-        markDirty();
-        return strokes > 0;
-    }
-
-    private void ensureLoot() {
-        if (!loot.isEmpty()) {
+    private void unpackLoot(WorldServer server, EntityPlayer player) {
+        ResourceLocation table = lootTable;
+        if (table == null) {
             return;
         }
-        Random random = new Random(pos.toLong() ^ world.getSeed());
-        int roll = random.nextInt(24);
-        if (roll < TrailsItems.POTTERY_SHERDS.length) {
-            loot = new ItemStack(TrailsItems.POTTERY_SHERDS[roll]);
-        } else if (roll == 20) {
-            loot = new ItemStack(TrailsItems.TORCHFLOWER_SEEDS);
-        } else if (roll == 21) {
-            loot = new ItemStack(TrailsItems.PITCHER_POD);
-        } else if (roll == 22) {
-            loot = new ItemStack(net.minecraft.init.Items.DIAMOND);
-        } else {
-            loot = new ItemStack(net.minecraft.init.Items.EMERALD);
+        Random random = lootSeed == 0L
+                ? server.rand : new Random(lootSeed);
+        LootContext context = new LootContext.Builder(server)
+                .withPlayer(player)
+                .withLuck(player.getLuck())
+                .build();
+        List<ItemStack> drops = server.getLootTableManager()
+                .getLootTableFromLocation(table)
+                .generateLootForPools(random, context);
+        item = drops.isEmpty() ? ItemStack.EMPTY
+                : drops.get(0);
+        lootTable = null;
+        lootSeed = 0L;
+        markDirty();
+        if (player instanceof EntityPlayerMP
+                && !player.isSpectator()) {
+            TrailsAdvancements.BRUSH_LOOT.trigger(
+                    (EntityPlayerMP) player, table.toString());
         }
     }
 
-    private void finish(TrailsSuspiciousBlock block, IBlockState state) {
-        ensureLoot();
-        EnumFacing exit = face == null ? EnumFacing.UP : face;
-        BlockPos dropPos = pos.offset(exit);
-        if (!loot.isEmpty()) {
-            ItemStack drop = loot.copy();
-            drop.setCount(1);
-            EntityItem item = new EntityItem(world, dropPos.getX() + 0.5D,
-                    dropPos.getY() + 0.5D, dropPos.getZ() + 0.5D, drop);
-            item.setDefaultPickupDelay();
-            world.spawnEntity(item);
+    private void finish(WorldServer server,
+                        TrailsSuspiciousBlock block,
+                        IBlockState state) {
+        if (!item.isEmpty()) {
+            BlockPos exit = pos.offset(face == null
+                    ? EnumFacing.UP : face);
+            ItemStack drop = item.splitStack(
+                    10 + server.rand.nextInt(21));
+            item = ItemStack.EMPTY;
+            EntityItem found = new EntityItem(server,
+                    exit.getX() + 0.5D, exit.getY() + 0.625D,
+                    exit.getZ() + 0.5D, drop);
+            found.motionX = 0.0D;
+            found.motionY = 0.0D;
+            found.motionZ = 0.0D;
+            server.spawnEntity(found);
         }
-        world.playSound(null, pos, block.getCompleteSound(),
+        server.playSound(null, pos, block.completedSound(),
                 SoundCategory.BLOCKS, 1.0F, 1.0F);
-        for (int particle = 0; particle < 32; ++particle) {
-            world.spawnParticle(EnumParticleTypes.BLOCK_CRACK,
-                    pos.getX() + 0.5D, pos.getY() + 0.5D,
-                    pos.getZ() + 0.5D,
-                    (world.rand.nextDouble() - 0.5D) * 0.4D,
-                    (world.rand.nextDouble() - 0.5D) * 0.4D,
-                    (world.rand.nextDouble() - 0.5D) * 0.4D,
-                    net.minecraft.block.Block.getStateId(state));
-        }
-        world.setBlockState(pos, block.finishedState(), 3);
+        server.spawnParticle(EnumParticleTypes.BLOCK_CRACK,
+                pos.getX() + 0.5D, pos.getY() + 0.5D,
+                pos.getZ() + 0.5D, 32,
+                0.4D, 0.4D, 0.4D, 0.1D,
+                Block.getStateId(state));
+        server.setBlockState(pos, block.finishedState(), 3);
     }
 
-    private void updateDust(IBlockState state) {
-        int dusted = strokes == 0 ? 0 : strokes < 3 ? 1 : strokes < 6 ? 2 : 3;
+    public void retract() {
+        if (strokes == 0) {
+            return;
+        }
+        IBlockState state = world.getBlockState(pos);
+        if (!(state.getBlock() instanceof TrailsSuspiciousBlock)) {
+            return;
+        }
+        long now = world.getTotalWorldTime();
+        if (now >= retractAt) {
+            strokes = Math.max(0, strokes - 2);
+            retractAt = now + RETRACTION_INTERVAL;
+            if (strokes == 0) {
+                face = null;
+                nextStroke = 0L;
+                retractAt = 0L;
+            }
+            updateDust(state);
+        }
+        if (strokes != 0) {
+            world.scheduleUpdate(pos, state.getBlock(), 2);
+        }
+    }
+
+    private boolean updateDust(IBlockState state) {
+        int dusted = strokes == 0 ? 0
+                : strokes < 3 ? 1 : strokes < 6 ? 2 : 3;
         if (state.getValue(TrailsSuspiciousBlock.DUSTED) != dusted) {
-            world.setBlockState(pos, state.withProperty(
-                    TrailsSuspiciousBlock.DUSTED, dusted), 3);
+            return world.setBlockState(pos,
+                    state.withProperty(
+                            TrailsSuspiciousBlock.DUSTED, dusted), 3);
         }
+        return false;
     }
 
-    public EnumFacing getVisibleFace() {
+    @Override
+    public boolean shouldRefresh(World world, BlockPos pos,
+                                 IBlockState oldState,
+                                 IBlockState newState) {
+        return oldState.getBlock() != newState.getBlock();
+    }
+
+    @Nullable
+    public EnumFacing visibleFace() {
         return face;
     }
 
+    public ItemStack visibleItem() {
+        return item;
+    }
+
+    public EnumFacing getVisibleFace() {
+        return visibleFace();
+    }
+
     public ItemStack getVisibleItem() {
-        return loot;
+        return visibleItem();
     }
 
     @Override
-    public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-        super.writeToNBT(compound);
-        compound.setInteger("Strokes", strokes);
-        compound.setLong("NextStroke", nextStroke);
-        compound.setLong("RetractAt", retractAt);
-        if (!loot.isEmpty()) {
-            compound.setTag("Loot", loot.writeToNBT(new NBTTagCompound()));
-        }
-        if (face != null) {
-            compound.setByte("Face", (byte) face.getIndex());
-        }
-        return compound;
-    }
-
-    @Override
-    public void readFromNBT(NBTTagCompound compound) {
-        super.readFromNBT(compound);
-        strokes = compound.getInteger("Strokes");
-        nextStroke = compound.getLong("NextStroke");
-        retractAt = compound.getLong("RetractAt");
-        loot = compound.hasKey("Loot")
-                ? new ItemStack(compound.getCompoundTag("Loot"))
+    public void readFromNBT(NBTTagCompound tag) {
+        super.readFromNBT(tag);
+        lootTable = tag.hasKey("LootTable", 8)
+                ? new ResourceLocation(tag.getString("LootTable"))
+                : null;
+        lootSeed = tag.getLong("LootTableSeed");
+        item = lootTable == null
+                ? new ItemStack(tag.getCompoundTag("item"))
                 : ItemStack.EMPTY;
-        face = compound.hasKey("Face")
-                ? EnumFacing.byIndex(compound.getByte("Face")) : null;
+    }
+
+    @Override
+    public NBTTagCompound writeToNBT(NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        if (lootTable != null) {
+            tag.setString("LootTable", lootTable.toString());
+            if (lootSeed != 0L) {
+                tag.setLong("LootTableSeed", lootSeed);
+            }
+        } else if (!item.isEmpty()) {
+            tag.setTag("item",
+                    item.writeToNBT(new NBTTagCompound()));
+        }
+        return tag;
     }
 
     @Override
     public NBTTagCompound getUpdateTag() {
-        NBTTagCompound tag = super.getUpdateTag();
+        NBTTagCompound tag = super.writeToNBT(new NBTTagCompound());
         if (face != null) {
-            tag.setByte("Face", (byte) face.getIndex());
-        }
-        if (!loot.isEmpty()) {
-            tag.setTag("Loot", loot.writeToNBT(new NBTTagCompound()));
+            tag.setByte("hit_direction", (byte) face.getIndex());
+            if (!item.isEmpty()) {
+                tag.setTag("item",
+                        item.writeToNBT(new NBTTagCompound()));
+            }
         }
         return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(NBTTagCompound tag) {
+        readFromNBT(tag);
+        face = tag.hasKey("hit_direction", 99)
+                ? EnumFacing.byIndex(tag.getByte("hit_direction"))
+                : null;
     }
 
     @Override
@@ -185,16 +252,6 @@ public final class TrailsBrushableTileEntity extends net.minecraft.tileentity.Ti
     @Override
     public void onDataPacket(NetworkManager network,
                              SPacketUpdateTileEntity packet) {
-        NBTTagCompound tag = packet.getNbtCompound();
-        face = tag.hasKey("Face")
-                ? EnumFacing.byIndex(tag.getByte("Face")) : null;
-        loot = tag.hasKey("Loot")
-                ? new ItemStack(tag.getCompoundTag("Loot")) : ItemStack.EMPTY;
-    }
-
-    @Override
-    public boolean shouldRefresh(World world, BlockPos pos,
-                                 IBlockState oldState, IBlockState newState) {
-        return oldState.getBlock() != newState.getBlock();
+        handleUpdateTag(packet.getNbtCompound());
     }
 }

@@ -874,7 +874,7 @@ public final class RFCJigsawPlacement {
     }
 
     @SuppressWarnings("unchecked")
-    private static List<Template.BlockInfo> blocks(Template template) {
+    public static List<Template.BlockInfo> blocks(Template template) {
         try {
             return (List<Template.BlockInfo>) TEMPLATE_BLOCKS.get(primary(template));
         } catch (IllegalAccessException exception) {
@@ -1119,7 +1119,7 @@ public final class RFCJigsawPlacement {
                     if (!replaced[state] || !block.hasKey("nbt", 10)) continue;
                     NBTTagCompound tile = RFCStructureBlockStates.tileData(world, states[state], block.getCompoundTag("nbt"));
                     if (tile == null) block.removeTag("nbt");
-                    else block.setTag("nbt", tile);
+                    else block.setTag("nbt", remapLegacyResources(tile));
                 }
                 LoadedTemplate template = new LoadedTemplate(data.getTagList("rfc_contained_fluids", 10));
                 template.read(data);
@@ -1131,7 +1131,8 @@ public final class RFCJigsawPlacement {
     }
 
     private static String stateString(NBTTagCompound entry) {
-        StringBuilder state = new StringBuilder(entry.getString("Name"));
+        StringBuilder state = new StringBuilder(
+                mapLegacyResource(entry.getString("Name")));
         NBTTagCompound properties = entry.getCompoundTag("Properties");
         if (!properties.isEmpty()) {
             state.append('[');
@@ -1144,6 +1145,55 @@ public final class RFCJigsawPlacement {
             state.append(']');
         }
         return state.toString();
+    }
+
+    private static NBTTagCompound remapLegacyResources(
+            NBTTagCompound source) {
+        NBTTagCompound result = source.copy();
+        for (String key : new ArrayList<>(result.getKeySet())) {
+            byte type = result.getTagId(key);
+            if (type == 8) {
+                result.setString(key,
+                        mapLegacyResource(result.getString(key)));
+            } else if (type == 10) {
+                result.setTag(key, remapLegacyResources(
+                        result.getCompoundTag(key)));
+            } else if (type == 9) {
+                NBTTagList list = result.getTagList(key, 10);
+                for (int index = 0; index < list.tagCount(); index++) {
+                    list.set(index, remapLegacyResources(
+                            list.getCompoundTagAt(index)));
+                }
+            }
+        }
+        return result;
+    }
+
+    private static String mapLegacyResource(String value) {
+        if (!value.startsWith("farmers_future_delight:")) {
+            return value;
+        }
+        String path = value.substring(
+                "farmers_future_delight:".length());
+        if (path.startsWith("archaeology/")) {
+            return "retrofuturetrailsandtales:" + path;
+        }
+        String[] namespaces = {
+                "minecraft", "retrofuturecore",
+                "retrofuturetrailsandtales", "retrofuturelushcave",
+                "retrofuturenetherupdate", "retrofutureupdateaquatic",
+                "retrofuturevillageandpillage", "retrofuturethewildupdate",
+                "retrofuturebuzzybees"
+        };
+        for (String namespace : namespaces) {
+            String candidate = namespace + ":" + path;
+            if (Block.getBlockFromName(candidate) != null
+                    || net.minecraft.item.Item.getByNameOrId(candidate)
+                    != null) {
+                return candidate;
+            }
+        }
+        return "retrofuturetrailsandtales:" + path;
     }
 
     private static final class LoadedTemplate extends Template {

@@ -23,6 +23,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 import com.canoestudio.retrofuturecore.api.CompostingRules;
+import com.canoestudio.retrofuturecore.api.ArmorTrims;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
 import com.canoestudio.retrofuturecore.common.item.ItemBannerPattern;
 import com.canoestudio.retrofuturecore.common.registry.RFCBannerPatterns;
@@ -39,6 +40,10 @@ final class RFCJeiRecipes {
     static List<RFCJeiRecipe> workstation(WorkstationRecipes.Type type, mezz.jei.api.recipe.IStackHelper helper) {
         List<RFCJeiRecipe> result = new ArrayList<>();
         for (WorkstationRecipes.Recipe source : WorkstationRecipes.getRecipes(type)) {
+            if (isTrimRecipe(source)) {
+                trimPreviews(result, source, helper);
+                continue;
+            }
             RFCJeiRecipe display = new RFCJeiRecipe();
             List<ItemStack> representative = new ArrayList<>();
             boolean available = true;
@@ -72,6 +77,80 @@ final class RFCJeiRecipes {
             result.add(display);
         }
         return result;
+    }
+
+    private static boolean isTrimRecipe(WorkstationRecipes.Recipe source) {
+        if (source.getType() != WorkstationRecipes.Type.SMITHING
+                || source.getIngredients().size() < 3) {
+            return false;
+        }
+        for (ItemStack stack : source.getIngredients().get(0)
+                .getMatchingStacks()) {
+            if (ArmorTrims.findTemplate(stack) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void trimPreviews(List<RFCJeiRecipe> result,
+                                     WorkstationRecipes.Recipe source,
+                                     mezz.jei.api.recipe.IStackHelper helper) {
+        ArmorTrims.Template template = null;
+        for (ItemStack stack : source.getIngredients().get(0)
+                .getMatchingStacks()) {
+            template = ArmorTrims.findTemplate(stack);
+            if (template != null) {
+                break;
+            }
+        }
+        if (template == null) {
+            return;
+        }
+        List<ItemStack> bases = helper.getAllSubtypes(Arrays.asList(
+                source.getIngredients().get(1).getMatchingStacks()));
+        for (ArmorTrims.Material material : ArmorTrims.getMaterials()) {
+            List<ItemStack> additions = new ArrayList<>();
+            for (ItemStack stack : helper.getAllSubtypes(Arrays.asList(
+                    material.input.getMatchingStacks()))) {
+                if (ArmorTrims.findMaterial(stack) != material
+                        || additions.stream().anyMatch(existing ->
+                        ItemStack.areItemStacksEqual(existing, stack))) {
+                    continue;
+                }
+                additions.add(stack);
+            }
+            if (additions.isEmpty()) {
+                continue;
+            }
+            List<ItemStack> validBases = new ArrayList<>();
+            List<ItemStack> outputs = new ArrayList<>();
+            for (ItemStack base : bases) {
+                List<ItemStack> inputs = Arrays.asList(
+                        new ItemStack(template.item), base,
+                        additions.get(0));
+                if (WorkstationRecipes.find(
+                        WorkstationRecipes.Type.SMITHING, inputs) != source) {
+                    continue;
+                }
+                ItemStack output = source.assemble(inputs);
+                if (output.isEmpty()) {
+                    continue;
+                }
+                validBases.add(base);
+                outputs.add(output);
+            }
+            if (outputs.isEmpty()) {
+                continue;
+            }
+            RFCJeiRecipe display = new RFCJeiRecipe()
+                    .input(new ItemStack(template.item));
+            display.inputs.add(validBases);
+            display.inputs.add(additions);
+            display.outputs.add(outputs);
+            display.armorTrim = true;
+            result.add(display);
+        }
     }
 
     static List<RFCJeiRecipe> composting() {

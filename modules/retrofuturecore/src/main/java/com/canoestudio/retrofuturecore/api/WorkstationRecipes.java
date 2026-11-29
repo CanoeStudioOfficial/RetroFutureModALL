@@ -7,7 +7,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.Nullable;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.nbt.NBTTagCompound;
@@ -33,9 +35,15 @@ public final class WorkstationRecipes {
         ItemStack assemble(List<ItemStack> inputs);
     }
 
+    public interface CraftListener {
+        void crafted(EntityPlayer player, Recipe recipe, ItemStack output);
+    }
+
     private static final Map<Type, LinkedHashMap<ResourceLocation, Recipe>> RECIPES =
             new EnumMap<>(Type.class);
     private static final Map<Type, List<Recipe>> SNAPSHOTS = new EnumMap<>(Type.class);
+    private static final List<CraftListener> CRAFT_LISTENERS =
+            new CopyOnWriteArrayList<>();
 
     static {
         for (Type type : Type.values()) {
@@ -102,6 +110,25 @@ public final class WorkstationRecipes {
 
     public static synchronized List<Recipe> getRecipes(Type type) {
         return SNAPSHOTS.get(Objects.requireNonNull(type, "type"));
+    }
+
+    public static void addCraftListener(CraftListener listener) {
+        CRAFT_LISTENERS.add(Objects.requireNonNull(listener, "listener"));
+    }
+
+    public static void removeCraftListener(CraftListener listener) {
+        CRAFT_LISTENERS.remove(listener);
+    }
+
+    public static void fireCrafted(EntityPlayer player, Recipe recipe,
+                                   ItemStack output) {
+        if (player == null || recipe == null || output == null
+                || output.isEmpty()) {
+            return;
+        }
+        for (CraftListener listener : CRAFT_LISTENERS) {
+            listener.crafted(player, recipe, output.copy());
+        }
     }
 
     public static ItemStack copySmithingData(ItemStack input, ItemStack result) {

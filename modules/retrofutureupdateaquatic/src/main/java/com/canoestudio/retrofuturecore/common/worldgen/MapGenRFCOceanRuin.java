@@ -1,11 +1,15 @@
 package com.canoestudio.retrofuturecore.common.worldgen;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.init.Blocks;
@@ -18,6 +22,7 @@ import net.minecraft.util.Mirror;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.structure.MapGenStructure;
@@ -25,6 +30,7 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureComponentTemplate;
 import net.minecraft.world.gen.structure.StructureStart;
+import net.minecraft.world.gen.structure.template.BlockRotationProcessor;
 import net.minecraft.world.gen.structure.template.PlacementSettings;
 import net.minecraft.world.gen.structure.template.Template;
 import net.minecraft.world.gen.structure.template.TemplateManager;
@@ -212,10 +218,13 @@ public final class MapGenRFCOceanRuin extends MapGenStructure {
         private String templateName;
         private Rotation rotation;
         private float integrity;
+        private PlacementSettings settings;
         private boolean warm;
         private boolean large;
         private boolean primary;
         private boolean heightResolved;
+        private boolean archaeology;
+        private List<BlockPos> buriedFinds;
         private int variantIndex = -1;
 
         public Piece() {
@@ -233,6 +242,7 @@ public final class MapGenRFCOceanRuin extends MapGenStructure {
             this.rotation = rotation;
             this.integrity = integrity;
             this.warm = warm;
+            this.archaeology = true;
             this.large = large;
             this.primary = primary;
             this.variantIndex = variantIndex;
@@ -244,7 +254,7 @@ public final class MapGenRFCOceanRuin extends MapGenStructure {
             Template template = RFCJigsawPlacement.readTemplate(manager,
                     new ResourceLocation(Tags.MOD_ID,
                             "underwater_ruin/" + templateName));
-            PlacementSettings settings = new PlacementSettings().setIgnoreEntities(true)
+            settings = new PlacementSettings().setIgnoreEntities(true)
                     .setRotation(rotation).setMirror(Mirror.NONE).setReplacedBlock(Blocks.AIR)
                     .setIntegrity(integrity);
             setup(template, templatePosition, settings);
@@ -260,6 +270,8 @@ public final class MapGenRFCOceanRuin extends MapGenStructure {
             tag.setBoolean("Large", large);
             tag.setBoolean("Primary", primary);
             tag.setBoolean("HeightResolved", heightResolved);
+            tag.setBoolean(warm ? "WarmArchaeology" : "ColdArchaeology",
+                    archaeology);
             tag.setInteger("Variant", variantIndex);
         }
 
@@ -273,6 +285,8 @@ public final class MapGenRFCOceanRuin extends MapGenStructure {
             large = tag.getBoolean("Large");
             primary = tag.getBoolean("Primary");
             heightResolved = tag.getBoolean("HeightResolved");
+            archaeology = tag.getBoolean(
+                    warm ? "WarmArchaeology" : "ColdArchaeology");
             variantIndex = tag.getInteger("Variant");
             loadTemplate(manager);
         }
@@ -283,8 +297,64 @@ public final class MapGenRFCOceanRuin extends MapGenStructure {
                 resolveHeight(world);
             }
             boolean placed = super.addComponentParts(world, random, bounds);
+            if (placed && archaeology) {
+                placeArchaeology(world, bounds);
+            }
             RFCOceanStructures.waterlogStructureBlocks(world, boundingBox, bounds, true);
             return placed;
+        }
+
+        private void placeArchaeology(World world,
+                                      StructureBoundingBox bounds) {
+            Block sediment = warm ? Blocks.SAND : Blocks.GRAVEL;
+            Block suspiciousBlock = Block.getBlockFromName(
+                    "retrofuturetrailsandtales:suspicious_"
+                            + (warm ? "sand" : "gravel"));
+            if (suspiciousBlock == null) {
+                return;
+            }
+            long seed = world.getSeed() ^ templatePosition.toLong()
+                    ^ templateName.hashCode();
+            if (buriedFinds == null) {
+                Map<Long, BlockRotationProcessor> decayByArea =
+                        new HashMap<>();
+                List<BlockPos> candidates = new ArrayList<>();
+                for (Template.BlockInfo block
+                        : RFCJigsawPlacement.blocks(template)) {
+                    BlockPos target = templatePosition.add(
+                            Template.transformedBlockPos(
+                                    settings, block.pos));
+                    long area = ChunkPos.asLong(
+                            (target.getX() - 8) >> 4,
+                            (target.getZ() - 8) >> 4);
+                    BlockRotationProcessor decay =
+                            decayByArea.computeIfAbsent(area,
+                                    ignored -> new BlockRotationProcessor(
+                                            templatePosition,
+                                            settings));
+                    if (decay.processBlock(world, target, block) == null
+                            || block.blockState.getBlock() != sediment) {
+                        continue;
+                    }
+                    candidates.add(target);
+                }
+                Collections.shuffle(candidates, new Random(seed));
+                buriedFinds = new ArrayList<>(candidates.subList(0,
+                        Math.min(5, candidates.size())));
+            }
+            ResourceLocation table = warm
+                    ? RFCTrailsArchaeology.WARM_OCEAN_RUIN_LOOT
+                    : RFCTrailsArchaeology.COLD_OCEAN_RUIN_LOOT;
+            for (BlockPos pos : buriedFinds) {
+                if (!bounds.isVecInside(pos)
+                        || world.getBlockState(pos).getBlock()
+                        != sediment) {
+                    continue;
+                }
+                RFCTrailsArchaeology.setBuriedLoot(world, pos,
+                        suspiciousBlock.getDefaultState(), table,
+                        new Random(seed ^ pos.toLong()).nextLong());
+            }
         }
 
         @Override

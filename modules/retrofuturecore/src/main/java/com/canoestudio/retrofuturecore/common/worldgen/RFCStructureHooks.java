@@ -128,6 +128,10 @@ public final class RFCStructureHooks {
         if (module != null) return module;
         if (MapGenRFCRuinedPortal.matches(name)) return MapGenRFCRuinedPortal.locate(world, origin, unexplored);
         if (RFCNetherStructures.isBastion(name)) return RFCNetherStructures.locate(world, origin, unexplored);
+        if (RFCModernStructures.isTrailRuins(name)) {
+            return RFCModernStructures.locateTrailRuins(world, origin,
+                    unexplored);
+        }
         return RFCModernStructures.isOutpost(name) ? RFCModernStructures.locateOutpost(world, origin, unexplored) : original;
     }
 
@@ -157,6 +161,9 @@ public final class RFCStructureHooks {
         if (module != null) return module;
         if (MapGenRFCRuinedPortal.matches(name)) return MapGenRFCRuinedPortal.inside(world, position);
         if (RFCNetherStructures.isBastion(name)) return RFCNetherStructures.inside(world, position);
+        if (RFCModernStructures.isTrailRuins(name)) {
+            return RFCModernStructures.insideTrailRuins(world, position);
+        }
         return RFCModernStructures.isOutpost(name) ? RFCModernStructures.insideOutpost(world, position) : original;
     }
 

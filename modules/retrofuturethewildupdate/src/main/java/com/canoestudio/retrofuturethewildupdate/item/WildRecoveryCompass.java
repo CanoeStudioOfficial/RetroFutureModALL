@@ -18,6 +18,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -27,6 +28,13 @@ public final class WildRecoveryCompass extends Item {
     private static final String DEATH_Y = "RFC.LastDeathY";
     private static final String DEATH_Z = "RFC.LastDeathZ";
     private static final String DEATH_DIMENSION = "RFC.LastDeathDimension";
+    private static final String DEATH_DIMENSION_ID =
+            "RFC.LastDeathDimensionId";
+    private static final String CLIENT_X = "RFC.ClientLastDeathX";
+    private static final String CLIENT_Y = "RFC.ClientLastDeathY";
+    private static final String CLIENT_Z = "RFC.ClientLastDeathZ";
+    private static final String CLIENT_DIMENSION =
+            "RFC.ClientLastDeathDimension";
     private static final ResourceLocation ANGLE =
             new ResourceLocation(Tags.MOD_ID, "angle");
 
@@ -40,8 +48,12 @@ public final class WildRecoveryCompass extends Item {
             return 0.0F;
         }
         EntityPlayer player = (EntityPlayer) entity;
-        NBTTagCompound data = lastDeath(player);
-        if (data == null || !world.provider.getDimensionType().getName().equals(
+        NBTTagCompound data = lastDeath(stack, player);
+        if (data == null) {
+            return 0.0F;
+        }
+        if (data.hasKey(DEATH_DIMENSION)
+                && !world.provider.getDimensionType().getName().equals(
                 data.getString(DEATH_DIMENSION))) {
             return 0.0F;
         }
@@ -58,8 +70,10 @@ public final class WildRecoveryCompass extends Item {
     @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack stack, World world, List<String> tooltip,
                                ITooltipFlag flag) {
-        NBTTagCompound data = stack.getTagCompound();
-        if (data == null || !data.hasKey(DEATH_X)) {
+        EntityPlayer player = world == null ? null
+                : net.minecraft.client.Minecraft.getMinecraft().player;
+        NBTTagCompound data = lastDeath(stack, player);
+        if (data == null) {
             tooltip.add(TextFormatting.GRAY
                     + net.minecraft.client.resources.I18n.format(
                             "item.retrofuturethewildupdate.recovery_compass.none"));
@@ -68,8 +82,9 @@ public final class WildRecoveryCompass extends Item {
         tooltip.add(TextFormatting.GRAY
                 + net.minecraft.client.resources.I18n.format(
                         "item.retrofuturethewildupdate.recovery_compass.location",
-                        data.getInteger(DEATH_X), data.getInteger(DEATH_Y),
-                        data.getInteger(DEATH_Z)));
+                        (int) Math.floor(data.getDouble(DEATH_X)),
+                        (int) Math.floor(data.getDouble(DEATH_Y)),
+                        (int) Math.floor(data.getDouble(DEATH_Z))));
         if (world != null && !world.provider.getDimensionType().getName().equals(
                 data.getString(DEATH_DIMENSION))) {
             tooltip.add(TextFormatting.DARK_RED
@@ -92,8 +107,18 @@ public final class WildRecoveryCompass extends Item {
         data.setDouble(DEATH_Z, player.posZ);
         data.setString(DEATH_DIMENSION,
                 player.world.provider.getDimensionType().getName());
+        data.setInteger(DEATH_DIMENSION_ID,
+                player.world.provider.getDimension());
         player.getEntityData().setTag(EntityPlayer.PERSISTED_NBT_TAG, data);
         updateInventory(player, data);
+        if (player instanceof net.minecraft.entity.player.EntityPlayerMP) {
+            net.minecraft.entity.player.EntityPlayerMP serverPlayer =
+                    (net.minecraft.entity.player.EntityPlayerMP) player;
+            com.canoestudio.retrofuturethewildupdate.WildNetwork
+                    .sendLastDeath(serverPlayer,
+                            player.world.provider.getDimension(),
+                            player.getPosition());
+        }
     }
 
     private static void updateInventory(EntityPlayer player, NBTTagCompound data) {
@@ -122,9 +147,90 @@ public final class WildRecoveryCompass extends Item {
         }
     }
 
-    private static NBTTagCompound lastDeath(EntityPlayer player) {
+    private static NBTTagCompound lastDeath(ItemStack stack,
+                                            EntityPlayer player) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag != null && tag.hasKey(DEATH_X, 6)) {
+            return tag;
+        }
+        if (player == null) {
+            return null;
+        }
         NBTTagCompound persisted = player.getEntityData().getCompoundTag(
                 EntityPlayer.PERSISTED_NBT_TAG);
-        return persisted.hasKey(DEATH_X) ? persisted : null;
+        if (persisted.hasKey(DEATH_X, 6)
+                && persisted.getString(DEATH_DIMENSION).equals(
+                player.world.provider.getDimensionType().getName())) {
+            return persisted;
+        }
+        NBTTagCompound client = player.getEntityData();
+        if (!client.hasKey(CLIENT_X, 6)
+                || client.getInteger(CLIENT_DIMENSION)
+                != player.world.provider.getDimension()) {
+            return null;
+        }
+        NBTTagCompound synced = new NBTTagCompound();
+        synced.setDouble(DEATH_X, client.getDouble(CLIENT_X));
+        synced.setDouble(DEATH_Y, client.getDouble(CLIENT_Y));
+        synced.setDouble(DEATH_Z, client.getDouble(CLIENT_Z));
+        synced.setString(DEATH_DIMENSION,
+                player.world.provider.getDimensionType().getName());
+        return synced;
+    }
+
+    public static void applySyncedDeath(EntityPlayer player, int dimension,
+                                        BlockPos pos) {
+        if (player == null) {
+            return;
+        }
+        NBTTagCompound data = player.getEntityData();
+        if (pos == null) {
+            data.removeTag(CLIENT_X);
+            data.removeTag(CLIENT_Y);
+            data.removeTag(CLIENT_Z);
+            data.removeTag(CLIENT_DIMENSION);
+            return;
+        }
+        data.setInteger(CLIENT_DIMENSION, dimension);
+        data.setDouble(CLIENT_X, pos.getX() + 0.5D);
+        data.setDouble(CLIENT_Y, pos.getY());
+        data.setDouble(CLIENT_Z, pos.getZ() + 0.5D);
+    }
+
+    @SubscribeEvent
+    public static void sync(PlayerEvent.PlayerLoggedInEvent event) {
+        sync(event.player);
+    }
+
+    @SubscribeEvent
+    public static void sync(PlayerEvent.PlayerRespawnEvent event) {
+        sync(event.player);
+    }
+
+    @SubscribeEvent
+    public static void sync(PlayerEvent.PlayerChangedDimensionEvent event) {
+        sync(event.player);
+    }
+
+    private static void sync(EntityPlayer player) {
+        if (!(player instanceof net.minecraft.entity.player.EntityPlayerMP)) {
+            return;
+        }
+        NBTTagCompound persisted = player.getEntityData().getCompoundTag(
+                EntityPlayer.PERSISTED_NBT_TAG);
+        if (!persisted.hasKey(DEATH_X, 6)) {
+            com.canoestudio.retrofuturethewildupdate.WildNetwork
+                    .sendLastDeath(
+                            (net.minecraft.entity.player.EntityPlayerMP) player,
+                            0, null);
+            return;
+        }
+        BlockPos pos = new BlockPos(
+                (int) Math.floor(persisted.getDouble(DEATH_X)),
+                (int) Math.floor(persisted.getDouble(DEATH_Y)),
+                (int) Math.floor(persisted.getDouble(DEATH_Z)));
+        com.canoestudio.retrofuturethewildupdate.WildNetwork.sendLastDeath(
+                (net.minecraft.entity.player.EntityPlayerMP) player,
+                persisted.getInteger(DEATH_DIMENSION_ID), pos);
     }
 }

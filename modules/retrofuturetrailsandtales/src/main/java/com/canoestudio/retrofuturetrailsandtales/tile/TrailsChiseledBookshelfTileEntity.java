@@ -1,21 +1,57 @@
 package com.canoestudio.retrofuturetrailsandtales.tile;
 
+import javax.annotation.Nullable;
+
 import com.canoestudio.retrofuturetrailsandtales.block.TrailsChiseledBookshelfBlock;
+import com.canoestudio.retrofuturetrailsandtales.TrailsVibrations;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.ItemStackHelper;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.ItemStackHandler;
 
 public final class TrailsChiseledBookshelfTileEntity extends TileEntity {
     private final NonNullList<ItemStack> books =
             NonNullList.withSize(6, ItemStack.EMPTY);
     private int lastSlot = -1;
-    private int clientOccupied;
+    private volatile int clientOccupied;
+    private final ItemStackHandler inventory =
+            new ItemStackHandler(books) {
+                @Override
+                public int getSlotLimit(int slot) {
+                    return 1;
+                }
+
+                @Override
+                public ItemStack insertItem(int slot, ItemStack stack,
+                                            boolean simulate) {
+                    return isBook(stack)
+                            ? super.insertItem(slot, stack, simulate)
+                            : stack;
+                }
+
+                @Override
+                protected void onContentsChanged(int slot) {
+                    lastSlot = slot;
+                    markDirty();
+                    if (world != null && !world.isRemote) {
+                        IBlockState state = world.getBlockState(pos);
+                        world.notifyBlockUpdate(pos, state, state, 2);
+                        TrailsVibrations.emit(world,
+                                TrailsVibrations.Event.BLOCK_CHANGE,
+                                pos, null, state);
+                    }
+                }
+            };
 
     public static boolean isBook(ItemStack stack) {
         return !stack.isEmpty()
@@ -27,27 +63,16 @@ public final class TrailsChiseledBookshelfTileEntity extends TileEntity {
     }
 
     public boolean insert(int slot, ItemStack stack) {
-        if (slot < 0 || slot >= books.size() || !books.get(slot).isEmpty()
-                || !isBook(stack)) {
+        if (!isBook(stack)) {
             return false;
         }
         ItemStack book = stack.copy();
         book.setCount(1);
-        books.set(slot, book);
-        lastSlot = slot;
-        changed();
-        return true;
+        return inventory.insertItem(slot, book, false).isEmpty();
     }
 
     public ItemStack take(int slot) {
-        if (slot < 0 || slot >= books.size() || books.get(slot).isEmpty()) {
-            return ItemStack.EMPTY;
-        }
-        ItemStack result = books.get(slot);
-        books.set(slot, ItemStack.EMPTY);
-        lastSlot = slot;
-        changed();
-        return result;
+        return inventory.extractItem(slot, 1, false);
     }
 
     public boolean isOccupied(int slot) {
@@ -61,26 +86,10 @@ public final class TrailsChiseledBookshelfTileEntity extends TileEntity {
         return lastSlot + 1;
     }
 
-    private void changed() {
-        markDirty();
-        if (world != null && !world.isRemote) {
-            IBlockState state = world.getBlockState(pos);
-            world.notifyBlockUpdate(pos, state, state, 3);
-            world.notifyNeighborsOfStateChange(pos, getBlockType(), false);
-        }
-    }
-
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound compound) {
         super.writeToNBT(compound);
-        NBTTagCompound items = new NBTTagCompound();
-        for (int slot = 0; slot < books.size(); ++slot) {
-            if (!books.get(slot).isEmpty()) {
-                items.setTag("Slot" + slot,
-                        books.get(slot).writeToNBT(new NBTTagCompound()));
-            }
-        }
-        compound.setTag("Books", items);
+        ItemStackHelper.saveAllItems(compound, books);
         compound.setInteger("LastSlot", lastSlot);
         return compound;
     }
@@ -88,20 +97,24 @@ public final class TrailsChiseledBookshelfTileEntity extends TileEntity {
     @Override
     public void readFromNBT(NBTTagCompound compound) {
         super.readFromNBT(compound);
-        NBTTagCompound items = compound.getCompoundTag("Books");
+        books.clear();
+        ItemStackHelper.loadAllItems(compound, books);
         for (int slot = 0; slot < books.size(); ++slot) {
-            items.setTag("Slot" + slot,
-                    items.hasKey("Slot" + slot)
-                            ? items.getTag("Slot" + slot) : new NBTTagCompound());
-            ItemStack stack = new ItemStack(items.getCompoundTag("Slot" + slot));
-            books.set(slot, isBook(stack) ? stack : ItemStack.EMPTY);
+            ItemStack stack = books.get(slot);
+            if (isBook(stack)) {
+                stack.setCount(1);
+            } else {
+                books.set(slot, ItemStack.EMPTY);
+            }
         }
-        lastSlot = compound.getInteger("LastSlot");
+        int slot = compound.hasKey("LastSlot", 99)
+                ? compound.getInteger("LastSlot") : -1;
+        lastSlot = slot >= 0 && slot < 6 ? slot : -1;
     }
 
     @Override
     public NBTTagCompound getUpdateTag() {
-        NBTTagCompound tag = super.getUpdateTag();
+        NBTTagCompound tag = super.writeToNBT(new NBTTagCompound());
         int occupied = 0;
         for (int slot = 0; slot < books.size(); ++slot) {
             if (!books.get(slot).isEmpty()) {
@@ -120,10 +133,15 @@ public final class TrailsChiseledBookshelfTileEntity extends TileEntity {
     @Override
     public void onDataPacket(NetworkManager network,
                              SPacketUpdateTileEntity packet) {
-        clientOccupied = packet.getNbtCompound().getInteger("Occupied");
+        handleUpdateTag(packet.getNbtCompound());
+    }
+
+    @Override
+    public void handleUpdateTag(NBTTagCompound compound) {
+        super.readFromNBT(compound);
+        clientOccupied = compound.getInteger("Occupied");
         if (world != null) {
-            world.notifyBlockUpdate(pos, world.getBlockState(pos),
-                    world.getBlockState(pos), 3);
+            world.markBlockRangeForRenderUpdate(pos, pos);
         }
     }
 
@@ -134,5 +152,22 @@ public final class TrailsChiseledBookshelfTileEntity extends TileEntity {
                         pos.getX(), pos.getY(), pos.getZ(), book);
             }
         }
+    }
+
+    @Override
+    public boolean hasCapability(Capability<?> capability,
+                                 @Nullable EnumFacing side) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY
+                || super.hasCapability(capability, side);
+    }
+
+    @Override
+    public <T> T getCapability(Capability<T> capability,
+                               @Nullable EnumFacing side) {
+        if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+            return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(
+                    inventory);
+        }
+        return super.getCapability(capability, side);
     }
 }

@@ -10,6 +10,7 @@ import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.BlockWallSign;
 import net.minecraft.block.BlockFire;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
@@ -20,6 +21,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
+import com.canoestudio.retrofuturecore.common.block.BlockFutureStone;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturethewildupdate.block.WildSculkCatalystBlock;
 import com.canoestudio.retrofuturethewildupdate.block.WildSculkSensorBlock;
@@ -41,6 +43,9 @@ public final class WildBlocks {
     public static final WildSculkBlock SCULK = setup(
             new WildSculkBlock(1),
             "sculk", 0.2F, 0.33333334F, WildSounds.SCULK);
+    public static final Block CHISELED_SOULSHALE =
+            new BlockFutureStone(Tags.MOD_ID, "chiseled_soulshale",
+                    2.0F, 6.0F, WildSounds.CHISELED_SOULSHALE);
     public static final WildSculkVeinBlock SCULK_VEIN = setup(
             new WildSculkVeinBlock(0),
             "sculk_vein", 0.2F, 0.33333334F, WildSounds.SCULK_VEIN);
@@ -58,6 +63,7 @@ public final class WildBlocks {
     };
 
     static {
+        ALL.add(CHISELED_SOULSHALE);
         SCULK_VEIN_1.setTranslationKey(Tags.MOD_ID + ".sculk_vein");
         SCULK_VEIN_2.setTranslationKey(Tags.MOD_ID + ".sculk_vein");
         SCULK_VEIN_3.setTranslationKey(Tags.MOD_ID + ".sculk_vein");
@@ -136,8 +142,10 @@ public final class WildBlocks {
             new WildMangroveRoots(),
             "mangrove_roots", 0.7F, 0.7F, WildSounds.MANGROVE_ROOTS);
     public static final Block MUDDY_MANGROVE_ROOTS =
-            pillar("muddy_mangrove_roots", Material.GROUND, 0.7F,
-                    WildSounds.MUDDY_MANGROVE_ROOTS, 0);
+            setup(new WildBlockTypes.PillarBlock(Material.GROUND,
+                            MapColor.BROWN, WildSounds.MUDDY_MANGROVE_ROOTS),
+                    "muddy_mangrove_roots", 0.7F, 0.7F,
+                    WildSounds.MUDDY_MANGROVE_ROOTS);
     public static final Block MANGROVE_SIGN =
             setup(new BlockStandingSign(), "mangrove_sign", 1.0F, 1.0F, SoundType.WOOD);
     public static final Block MANGROVE_WALL_SIGN =

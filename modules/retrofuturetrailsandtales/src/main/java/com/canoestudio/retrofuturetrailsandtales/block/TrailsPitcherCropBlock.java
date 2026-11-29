@@ -2,6 +2,7 @@ package com.canoestudio.retrofuturetrailsandtales.block;
 
 import java.util.Random;
 
+import com.canoestudio.retrofuturetrailsandtales.TrailsBlocks;
 import com.canoestudio.retrofuturetrailsandtales.TrailsItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
@@ -10,24 +11,54 @@ import net.minecraft.block.properties.PropertyEnum;
 import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.Blocks;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.common.IPlantable;
+import net.minecraftforge.event.ForgeEventFactory;
 
 public final class TrailsPitcherCropBlock extends BlockCrops {
     public static final PropertyEnum<BlockDoublePlant.EnumBlockHalf> HALF =
-            PropertyEnum.create("half", BlockDoublePlant.EnumBlockHalf.class);
+            PropertyEnum.create("half",
+                    BlockDoublePlant.EnumBlockHalf.class);
     private static final PropertyInteger STAGE =
             PropertyInteger.create("age", 0, 4);
+    private static final int TALL_AGE = 3;
+    private static final AxisAlignedBB BULB = column(6, -1, 3);
+    private static final AxisAlignedBB STEM = column(10, -1, 5);
+    private static final AxisAlignedBB[] LOWER_SHAPES = {
+            BULB, column(10, -1, 14), column(10, -1, 16),
+            column(10, -1, 16), column(10, -1, 16)
+    };
+    private static final AxisAlignedBB[] UPPER_SHAPES = {
+            NULL_AABB, NULL_AABB, NULL_AABB,
+            column(10, 0, 11), column(10, 0, 15)
+    };
 
     public TrailsPitcherCropBlock() {
         setDefaultState(blockState.getBaseState().withProperty(STAGE, 0)
                 .withProperty(HALF, BlockDoublePlant.EnumBlockHalf.LOWER));
+    }
+
+    static AxisAlignedBB column(int width, int bottom, int top) {
+        double inset = (16.0D - width) / 32.0D;
+        return new AxisAlignedBB(inset, bottom / 16.0D, inset,
+                1.0D - inset, top / 16.0D, 1.0D - inset);
+    }
+
+    static boolean isHalf(IBlockState state, Block block,
+                          BlockDoublePlant.EnumBlockHalf half) {
+        return state.getBlock() == block && state.getValue(HALF) == half;
     }
 
     @Override
@@ -47,7 +78,7 @@ public final class TrailsPitcherCropBlock extends BlockCrops {
 
     @Override
     public IBlockState getStateFromMeta(int meta) {
-        return getDefaultState().withProperty(STAGE, Math.min(meta & 7, 4))
+        return withAge(Math.min(meta & 7, getMaxAge()))
                 .withProperty(HALF, (meta & 8) == 0
                         ? BlockDoublePlant.EnumBlockHalf.LOWER
                         : BlockDoublePlant.EnumBlockHalf.UPPER);
@@ -55,9 +86,9 @@ public final class TrailsPitcherCropBlock extends BlockCrops {
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        return state.getValue(STAGE)
-                | (state.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER
-                        ? 8 : 0);
+        return getAge(state)
+                | (state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.UPPER ? 8 : 0);
     }
 
     @Override
@@ -67,81 +98,158 @@ public final class TrailsPitcherCropBlock extends BlockCrops {
 
     @Override
     protected Item getCrop() {
-        return Item.getItemFromBlock(
-                com.canoestudio.retrofuturetrailsandtales.TrailsBlocks
-                        .PITCHER_PLANT);
+        return Item.getItemFromBlock(TrailsBlocks.PITCHER_PLANT);
     }
 
     @Override
-    public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world,
-                                        BlockPos pos) {
-        return FULL_BLOCK_AABB;
+    public AxisAlignedBB getBoundingBox(IBlockState state,
+                                        IBlockAccess world, BlockPos pos) {
+        AxisAlignedBB shape = (state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.LOWER
+                ? LOWER_SHAPES : UPPER_SHAPES)[getAge(state)];
+        return shape == NULL_AABB ? FULL_BLOCK_AABB : shape;
     }
 
     @Override
-    public boolean canBlockStay(World world, BlockPos pos, IBlockState state) {
-        if (state.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.UPPER) {
-            IBlockState below = world.getBlockState(pos.down());
-            return below.getBlock() == this
-                    && below.getValue(HALF)
-                            == BlockDoublePlant.EnumBlockHalf.LOWER;
+    public AxisAlignedBB getCollisionBoundingBox(IBlockState state,
+                                                  IBlockAccess world,
+                                                  BlockPos pos) {
+        if (state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.UPPER) {
+            return NULL_AABB;
         }
-        return super.canBlockStay(world, pos, state);
+        return getAge(state) == 0 ? BULB : STEM;
+    }
+
+    @Override
+    public boolean canBlockStay(World world, BlockPos pos,
+                                IBlockState state) {
+        if (state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.UPPER) {
+            IBlockState below = world.getBlockState(pos.down());
+            return isHalf(below, this,
+                    BlockDoublePlant.EnumBlockHalf.LOWER)
+                    && getAge(below) >= TALL_AGE;
+        }
+        IBlockState soil = world.getBlockState(pos.down());
+        return !(world.getLightFromNeighbors(pos) < 8
+                && !world.canSeeSky(pos)
+                || !soil.getBlock().canSustainPlant(soil, world,
+                pos.down(), EnumFacing.UP, (IPlantable) this)
+                || getAge(state) >= TALL_AGE
+                && !isHalf(world.getBlockState(pos.up()), this,
+                BlockDoublePlant.EnumBlockHalf.UPPER));
     }
 
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state,
                            Random random) {
-        if (state.getValue(HALF) != BlockDoublePlant.EnumBlockHalf.LOWER
-                || !canBlockStay(world, pos, state)) {
-            if (state.getValue(HALF)
-                    == BlockDoublePlant.EnumBlockHalf.LOWER) {
-                dropBlockAsItem(world, pos, state, 0);
-                world.setBlockToAir(pos);
-            }
+        if (state.getValue(HALF)
+                != BlockDoublePlant.EnumBlockHalf.LOWER) {
+            return;
+        }
+        if (!canBlockStay(world, pos, state)) {
+            world.destroyBlock(pos, true);
             return;
         }
         int age = getAge(state);
-        if (age >= getMaxAge() || world.getLightFromNeighbors(pos.up()) < 9
-                && !world.canSeeSky(pos.up())) {
+        if (!canAdvance(world, pos, age)) {
             return;
         }
-        float growth = getGrowthChance(this, world, pos);
-        if (random.nextInt((int) (25.0F / growth) + 1) != 0) {
-            return;
+        float speed = getGrowthChance(this, world, pos);
+        if (ForgeHooks.onCropsGrowPre(world, pos, state,
+                random.nextInt((int) (25.0F / speed) + 1) == 0)
+                && advance(world, pos, state)) {
+            ForgeHooks.onCropsGrowPost(world, pos, state,
+                    world.getBlockState(pos));
         }
-        int next = age + 1;
-        if (next >= 3) {
-            IBlockState above = world.getBlockState(pos.up());
-            if (above.getBlock() != Blocks.AIR && above.getBlock() != this) {
-                return;
-            }
-            world.setBlockState(pos.up(), getDefaultState()
-                    .withProperty(STAGE, next)
-                    .withProperty(HALF,
-                            BlockDoublePlant.EnumBlockHalf.UPPER), 2);
-        }
-        world.setBlockState(pos, state.withProperty(STAGE, next), 2);
     }
 
     @Override
-    public void breakBlock(World world, BlockPos pos, IBlockState state) {
-        if (state.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.LOWER) {
-            BlockPos above = pos.up();
-            if (world.getBlockState(above).getBlock() == this) {
-                world.setBlockToAir(above);
-            }
-        } else if (world.getBlockState(pos.down()).getBlock() == this) {
+    public boolean canGrow(World world, BlockPos pos, IBlockState state,
+                           boolean client) {
+        if (state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.UPPER
+                && !isHalf(state = world.getBlockState(pos = pos.down()),
+                this, BlockDoublePlant.EnumBlockHalf.LOWER)) {
+            return false;
+        }
+        return canAdvance(world, pos, getAge(state));
+    }
+
+    @Override
+    public void grow(World world, Random random, BlockPos pos,
+                     IBlockState state) {
+        if (state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.UPPER) {
+            pos = pos.down();
+            state = world.getBlockState(pos);
+        }
+        if (isHalf(state, this, BlockDoublePlant.EnumBlockHalf.LOWER)
+                && canAdvance(world, pos, getAge(state))) {
+            advance(world, pos, state);
+        }
+    }
+
+    private boolean canAdvance(World world, BlockPos pos, int age) {
+        if (age >= getMaxAge() || pos.getY() + 1 >= world.getHeight()
+                || world.getLightFromNeighbors(pos) < 8
+                && !world.canSeeSky(pos)) {
+            return false;
+        }
+        if (age + 1 < TALL_AGE) {
+            return true;
+        }
+        return world.isAirBlock(pos.up())
+                || isHalf(world.getBlockState(pos.up()), this,
+                BlockDoublePlant.EnumBlockHalf.UPPER);
+    }
+
+    private boolean advance(World world, BlockPos pos, IBlockState old) {
+        int age = getAge(old) + 1;
+        IBlockState grown = old.withProperty(STAGE, age);
+        if (!world.setBlockState(pos, grown, 2)) {
+            return false;
+        }
+        if (age >= TALL_AGE) {
+            world.setBlockState(pos.up(), grown.withProperty(HALF,
+                    BlockDoublePlant.EnumBlockHalf.UPPER), 3);
+        }
+        return true;
+    }
+
+    @Override
+    public void onBlockHarvested(World world, BlockPos pos,
+                                 IBlockState state,
+                                 EntityPlayer player) {
+        if (player.capabilities.isCreativeMode
+                && state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.UPPER
+                && isHalf(world.getBlockState(pos.down()), this,
+                BlockDoublePlant.EnumBlockHalf.LOWER)) {
             world.setBlockToAir(pos.down());
         }
-        super.breakBlock(world, pos, state);
+        super.onBlockHarvested(world, pos, state, player);
     }
 
     @Override
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world,
                          BlockPos pos, IBlockState state, int fortune) {
-        if (state.getValue(HALF) == BlockDoublePlant.EnumBlockHalf.LOWER) {
-            drops.add(new ItemStack(isMaxAge(state) ? getCrop() : getSeed()));
+        if (state.getValue(HALF)
+                == BlockDoublePlant.EnumBlockHalf.LOWER) {
+            drops.add(new ItemStack(isMaxAge(state) ? getCrop()
+                    : getSeed()));
+        }
+    }
+
+    @Override
+    public void onEntityCollision(World world, BlockPos pos,
+                                  IBlockState state, Entity entity) {
+        ResourceLocation id = EntityList.getKey(entity);
+        if (!world.isRemote && id != null
+                && "ravager".equals(id.getPath())
+                && ForgeEventFactory.getMobGriefingEvent(world, entity)) {
+            world.destroyBlock(pos, true);
         }
     }
 }

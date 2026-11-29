@@ -165,8 +165,7 @@ public final class WildMangroveLeaves extends BlockLeaves
                                 net.minecraft.world.Explosion explosion) {
         IBlockState state = world.getBlockState(pos);
         dropBlockAsItem(world, pos, state, 0);
-        WaterloggedBlockApi.restoreFluid(world, pos, state, 3);
-        onExplosionDestroy(world, pos, explosion);
+        super.onBlockExploded(world, pos, explosion);
     }
 
     @Override
@@ -176,7 +175,7 @@ public final class WildMangroveLeaves extends BlockLeaves
 
     @Override
     public Item getItemDropped(IBlockState state, Random random, int fortune) {
-        return Item.getItemFromBlock(WildBlocks.MANGROVE_PROPAGULE);
+        return Items.AIR;
     }
 
     @Override

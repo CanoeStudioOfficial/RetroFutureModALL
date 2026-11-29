@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 public class BundleCommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
+        BundleNetwork.init();
         RFCBundleHooks.setHandler(new BundleInteraction());
     }
 

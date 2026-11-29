@@ -39,6 +39,8 @@ public final class RFCHeightTransformer implements IClassTransformer {
     private static final Logger LOGGER = LogManager.getLogger("RFC Height Core");
     private static final String HOOKS = Type.getInternalName(RFCHeightHooks.class);
     private static final String GAMEPLAY_HOOKS = Type.getInternalName(RFCGameplayHooks.class);
+    private static final String TRAILS_RULES =
+            "com/canoestudio/retrofuturecore/core/RFCTrailsRules";
     private static final String FIREWORK_HOOKS =
             "com/canoestudio/retrofuturecore/core/RFCFireworkHooks";
     private static final String CROSSBOW_ARROW_HOOKS =
@@ -105,6 +107,8 @@ public final class RFCHeightTransformer implements IClassTransformer {
     private static final Set<String> SNOWY_GROUND_CLASS = names(
             "net.minecraft.block.BlockDirt", "net.minecraft.block.BlockMycelium");
     private static final Set<String> ITEM_DYE_CLASS = names("net.minecraft.item.ItemDye");
+    private static final Set<String> ITEM_SEEDS_CLASS = names(
+            "net.minecraft.item.ItemSeeds", "net.minecraft.item.ItemSeedFood");
     private static final Set<String> BLOCK_LIQUID_CLASS = names("net.minecraft.block.BlockLiquid");
     private static final Set<String> BLOCK_DYNAMIC_LIQUID_CLASS = names(
             "net.minecraft.block.BlockDynamicLiquid");
@@ -1343,6 +1347,9 @@ public final class RFCHeightTransformer implements IClassTransformer {
         if ("net.minecraft.world.storage.MapData".equals(transformedName)) {
             return transformMapDecorationData(basicClass);
         }
+        if ("net.minecraft.world.storage.MapData$MapInfo".equals(transformedName)) {
+            return transformMapViewer(basicClass);
+        }
         if ("net.minecraft.client.gui.MapItemRenderer".equals(transformedName)) {
             return transformMapDecorationRenderer(basicClass);
         }
@@ -1426,6 +1433,9 @@ public final class RFCHeightTransformer implements IClassTransformer {
         }
         if (ITEM_DYE_CLASS.contains(transformedName)) {
             return transformUnderwaterBonemeal(basicClass);
+        }
+        if (ITEM_SEEDS_CLASS.contains(transformedName)) {
+            return transformSeedPlantingSound(basicClass);
         }
         if (BLOCK_LIQUID_CLASS.contains(transformedName)) {
             return transformLiquid(basicClass);
@@ -6410,6 +6420,71 @@ public final class RFCHeightTransformer implements IClassTransformer {
             }
         }
         require(patched > 0, "Expected dye interaction returns for underwater bonemeal");
+        MethodNode bonemeal = findMethod(node, "applyBonemeal", "applyBonemeal",
+                "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;"
+                        + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/entity/player/EntityPlayer;"
+                        + "Lnet/minecraft/util/EnumHand;)Z");
+        int soundReturns = 0;
+        for (AbstractInsnNode instruction = bonemeal.instructions.getFirst(); instruction != null;
+                instruction = instruction.getNext()) {
+            if (instruction.getOpcode() != Opcodes.IRETURN) {
+                continue;
+            }
+            bonemeal.instructions.insertBefore(instruction, list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC,
+                            "com/canoestudio/retrofuturecore/common/RFCGrowthSounds",
+                            "onBonemeal",
+                            "(ZLnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z",
+                            false)));
+            soundReturns++;
+        }
+        require(soundReturns > 0, "Expected bonemeal result returns for growth sound");
+        return write(node);
+    }
+
+    private static byte[] transformSeedPlantingSound(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode method = findMethod(node, "onItemUse", "func_180614_a",
+                "(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/world/World;"
+                        + "Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/util/EnumHand;"
+                        + "Lnet/minecraft/util/EnumFacing;FFF)"
+                        + "Lnet/minecraft/util/EnumActionResult;");
+        int patched = 0;
+        for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
+                instruction = instruction.getNext()) {
+            if (!(instruction instanceof MethodInsnNode)) {
+                continue;
+            }
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            boolean setBlock = "net/minecraft/world/World".equals(call.owner)
+                    && ("setBlockState".equals(call.name) || "func_180501_a".equals(call.name))
+                    && ("(Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/block/state/IBlockState;)Z").equals(call.desc)
+                    || "net/minecraft/world/World".equals(call.owner)
+                    && ("setBlockState".equals(call.name)
+                    || "func_180501_a".equals(call.name))
+                    && ("(Lnet/minecraft/util/math/BlockPos;"
+                            + "Lnet/minecraft/block/state/IBlockState;I)Z")
+                    .equals(call.desc);
+            if (!setBlock) {
+                continue;
+            }
+            method.instructions.insert(call, list(
+                    new VarInsnNode(Opcodes.ALOAD, 2),
+                    new VarInsnNode(Opcodes.ALOAD, 3),
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC,
+                            "com/canoestudio/retrofuturecore/common/RFCGrowthSounds",
+                            "onPlant",
+                            "(ZLnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;"
+                                    + "Lnet/minecraft/entity/player/EntityPlayer;)Z",
+                            false)));
+            patched++;
+        }
+        require(patched == 1, "Expected one seed placement for planting sound, patched "
+                + patched);
         return write(node);
     }
 
@@ -8295,6 +8370,21 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 new FieldInsnNode(Opcodes.PUTFIELD, node.name, "rfc$decorations", compound),
                 new InsnNode(Opcodes.RETURN)));
         node.methods.add(setter);
+        String banners = "Lcom/canoestudio/retrofuturecore/common/item/RFCMapBanners;";
+        node.fields.add(new FieldNode(Opcodes.ACC_PRIVATE, "rfc$banners", banners, null, null));
+        MethodNode getBanners = new MethodNode(Opcodes.ACC_PUBLIC,
+                "rfc$getBanners", "()" + banners, null, null);
+        getBanners.instructions.add(list(new VarInsnNode(Opcodes.ALOAD, 0),
+                new FieldInsnNode(Opcodes.GETFIELD, node.name, "rfc$banners", banners),
+                new InsnNode(Opcodes.ARETURN)));
+        node.methods.add(getBanners);
+        MethodNode setBanners = new MethodNode(Opcodes.ACC_PUBLIC,
+                "rfc$setBanners", "(" + banners + ")V", null, null);
+        setBanners.instructions.add(list(new VarInsnNode(Opcodes.ALOAD, 0),
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new FieldInsnNode(Opcodes.PUTFIELD, node.name, "rfc$banners", banners),
+                new InsnNode(Opcodes.RETURN)));
+        node.methods.add(setBanners);
         MethodNode readData = findMethod(node, "readFromNBT", "func_76184_a", "(" + compound + ")V");
         readData.instructions.insert(list(new VarInsnNode(Opcodes.ALOAD, 0), new VarInsnNode(Opcodes.ALOAD, 1),
                 new MethodInsnNode(Opcodes.INVOKESTATIC, hooks, "read",
@@ -8338,6 +8428,56 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 new MethodInsnNode(Opcodes.INVOKESTATIC,
                         "com/canoestudio/retrofuturecore/client/RFCMapDecorationRenderer", "prepare",
                         "(Lnet/minecraft/world/storage/MapData;)V", false)));
+        for (AbstractInsnNode instruction : render.instructions.toArray()) {
+            if (instruction.getOpcode() == Opcodes.RETURN) {
+                render.instructions.insertBefore(instruction, list(
+                        new VarInsnNode(Opcodes.ALOAD, 1),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC,
+                                "com/canoestudio/retrofuturecore/client/RFCMapDecorationRenderer",
+                                "renderBannerLabels",
+                                "(Lnet/minecraft/world/storage/MapData;)V", false)));
+            }
+        }
+        return write(node);
+    }
+
+    private static byte[] transformMapViewer(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        String player = "Lnet/minecraft/entity/player/EntityPlayer;";
+        FieldNode viewer = null;
+        for (FieldNode field : node.fields) {
+            if (player.equals(field.desc)) {
+                viewer = field;
+                break;
+            }
+        }
+        require(viewer != null, "Missing map viewer field");
+        MethodNode packet = findMethod(node, "getPacket", "func_176101_a",
+                "(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/network/Packet;");
+        int patched = 0;
+        for (AbstractInsnNode instruction : packet.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if (!"java/util/Map".equals(call.owner) || !"values".equals(call.name)) continue;
+            AbstractInsnNode field = previousReal(call);
+            require(field instanceof FieldInsnNode
+                            && field.getOpcode() == Opcodes.GETFIELD,
+                    "Missing map decoration field before values");
+            packet.instructions.insertBefore(field, list(
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new FieldInsnNode(Opcodes.GETFIELD, node.name,
+                            viewer.name, viewer.desc),
+                    new MethodInsnNode(Opcodes.INVOKESTATIC,
+                            "com/canoestudio/retrofuturecore/common/item/RFCMapDecorations",
+                            "visibleDecorations",
+                            "(Lnet/minecraft/world/storage/MapData;" + player
+                                    + ")Ljava/util/Collection;", false)));
+            packet.instructions.remove(field);
+            packet.instructions.remove(call);
+            patched++;
+        }
+        require(patched == 2, "Expected two map decoration collections, patched "
+                + patched);
         return write(node);
     }
 
@@ -8385,6 +8525,29 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 new InsnNode(Opcodes.RETURN),
                 continueUpdate,
                 new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+        int samples = 0;
+        for (AbstractInsnNode instruction : update.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if (!"net/minecraft/world/chunk/Chunk".equals(call.owner)
+                    || (!"getHeightValue".equals(call.name)
+                    && !"func_76611_b".equals(call.name))
+                    || !"(II)I".equals(call.desc)) {
+                continue;
+            }
+            update.instructions.insertBefore(call, list(
+                    new VarInsnNode(Opcodes.ALOAD, 1),
+                    new VarInsnNode(Opcodes.ALOAD, 3)));
+            update.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC,
+                    "com/canoestudio/retrofuturecore/common/item/RFCMapBanners",
+                    "sampleHeight",
+                    "(Lnet/minecraft/world/chunk/Chunk;II"
+                            + "Lnet/minecraft/world/World;"
+                            + "Lnet/minecraft/world/storage/MapData;)I", false));
+            samples++;
+        }
+        require(samples == 1, "Expected one map terrain sampling hook, patched "
+                + samples);
         return write(node);
     }
 
@@ -10381,7 +10544,86 @@ public final class RFCHeightTransformer implements IClassTransformer {
         MethodNode move = findMethod(node, "move", "func_70091_d",
                 "(Lnet/minecraft/entity/MoverType;DDD)V");
         int climbingSteps = 0;
+        int wadingSteps = 0;
+        int groundedStepLocal = -1;
         for (AbstractInsnNode instruction : move.instructions.toArray()) {
+            if (instruction instanceof MethodInsnNode) {
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if (("isInWater".equals(call.name)
+                        || "func_70090_H".equals(call.name))
+                        && "()Z".equals(call.desc)
+                        && nextReal(call) instanceof JumpInsnNode
+                        && nextReal(call).getOpcode() == 153) {
+                    LabelNode dry = ((JumpInsnNode) nextReal(call)).label;
+                    AbstractInsnNode receiver = nextReal(dry);
+                    AbstractInsnNode pos = nextReal(receiver);
+                    AbstractInsnNode load = nextReal(pos);
+                    if (receiver instanceof VarInsnNode
+                            && receiver.getOpcode() == 25
+                            && ((VarInsnNode) receiver).var == 0
+                            && pos instanceof VarInsnNode
+                            && load instanceof VarInsnNode
+                            && nextReal(load)
+                            instanceof MethodInsnNode) {
+                        MethodInsnNode footstep =
+                                (MethodInsnNode) nextReal(load);
+                        if ("playStepSound".equals(footstep.name)
+                                || "func_180429_a".equals(
+                                footstep.name)) {
+                            AbstractInsnNode swimExit =
+                                    previousReal(dry);
+                            AbstractInsnNode sound =
+                                    previousReal(swimExit);
+                            if (swimExit != null
+                                    && swimExit.getOpcode() == 167
+                                    && sound
+                                    instanceof MethodInsnNode) {
+                                MethodInsnNode play =
+                                        (MethodInsnNode) sound;
+                                if (("playSound".equals(play.name)
+                                        || "func_184185_a".equals(
+                                        play.name))
+                                        && ("(Lnet/minecraft/util/"
+                                        + "SoundEvent;FF)").equals(
+                                        play.desc)) {
+                                    move.instructions.insert(sound,
+                                            list(new VarInsnNode(25, 0),
+                                                    new VarInsnNode(25,
+                                                            ((VarInsnNode)
+                                                                    pos).var),
+                                                    new MethodInsnNode(
+                                                            184,
+                                                            TRAILS_RULES,
+                                                            "playMuffledWadingStep",
+                                                            "(Lnet/minecraft/"
+                                                                    + "entity/Entity;"
+                                                                    + "Lnet/minecraft/"
+                                                                    + "util/math/BlockPos;)V",
+                                                            false)));
+                                    wadingSteps++;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (instruction instanceof FieldInsnNode
+                    && instruction.getOpcode() == 180) {
+                FieldInsnNode field = (FieldInsnNode) instruction;
+                AbstractInsnNode after = nextReal(field);
+                AbstractInsnNode store = previousReal(
+                        previousReal(field));
+                if (node.name.equals(field.owner)
+                        && ("stepHeight".equals(field.name)
+                        || "field_70138_W".equals(field.name))
+                        && "F".equals(field.desc)
+                        && after != null && after.getOpcode() == 11
+                        && store instanceof VarInsnNode
+                        && store.getOpcode() == 54) {
+                    groundedStepLocal =
+                            ((VarInsnNode) store).var;
+                }
+            }
             if (instruction instanceof FieldInsnNode && instruction.getOpcode() == Opcodes.GETSTATIC) {
                 FieldInsnNode field = (FieldInsnNode) instruction;
                 if ("net/minecraft/init/Blocks".equals(field.owner)
@@ -10399,8 +10641,58 @@ public final class RFCHeightTransformer implements IClassTransformer {
             }
         }
         require(climbingSteps == 1, "Expected one climb step comparison, patched " + climbingSteps);
+        if (wadingSteps == 0) {
+            for (AbstractInsnNode instruction
+                    : move.instructions.toArray()) {
+                if (!(instruction instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                if (!"playStepSound".equals(call.name)
+                        && !"func_180429_a".equals(call.name)) {
+                    continue;
+                }
+                AbstractInsnNode blockLoad = previousReal(call);
+                AbstractInsnNode posLoad = previousReal(blockLoad);
+                AbstractInsnNode receiver = previousReal(posLoad);
+                if (receiver instanceof VarInsnNode
+                        && receiver.getOpcode() == 25
+                        && ((VarInsnNode) receiver).var == 0
+                        && posLoad instanceof VarInsnNode
+                        && posLoad.getOpcode() == 25) {
+                    move.instructions.insertBefore(receiver, list(
+                            new VarInsnNode(25, 0),
+                            new VarInsnNode(25,
+                                    ((VarInsnNode) posLoad).var),
+                            new MethodInsnNode(184, TRAILS_RULES,
+                                    "playMuffledWadingStep",
+                                    "(Lnet/minecraft/entity/Entity;"
+                                            + "Lnet/minecraft/util/math/"
+                                            + "BlockPos;)V", false)));
+                    wadingSteps++;
+                    break;
+                }
+            }
+        }
+        if (wadingSteps != 1) {
+            LOGGER.warn("Expected one wading footstep hook, patched {}",
+                    wadingSteps);
+        }
         MethodNode step = findMethod(node, "playStepSound", "func_180429_a",
                 "(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/Block;)V");
+        LabelNode unlayered = new LabelNode();
+        step.instructions.insert(list(
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new MethodInsnNode(Opcodes.INVOKESTATIC,
+                        TRAILS_RULES, "playLayeredStep",
+                        "(Lnet/minecraft/entity/Entity;"
+                                + "Lnet/minecraft/util/math/BlockPos;)Z",
+                        false),
+                new JumpInsnNode(Opcodes.IFEQ, unlayered),
+                new InsnNode(Opcodes.RETURN),
+                unlayered,
+                new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
         for (AbstractInsnNode instruction : step.instructions.toArray()) {
             if (instruction instanceof MethodInsnNode) {
                 MethodInsnNode call = (MethodInsnNode) instruction;

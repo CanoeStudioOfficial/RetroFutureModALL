@@ -6,10 +6,8 @@ import java.util.List;
 
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
-import net.minecraft.item.ItemBoat;
 import net.minecraft.item.ItemDoor;
 import net.minecraft.item.ItemSlab;
 import net.minecraftforge.event.RegistryEvent;
@@ -20,7 +18,12 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturetrailsandtales.item.ItemTrailsDecoratedPot;
 import com.canoestudio.retrofuturetrailsandtales.item.ItemTrailsHangingSign;
+import com.canoestudio.retrofuturetrailsandtales.item.ItemTrailsFutureBoat;
 import com.canoestudio.retrofuturetrailsandtales.item.TrailsBrushItem;
+import com.canoestudio.retrofuturetrailsandtales.item
+        .ItemTrailsWoodSign;
+import com.canoestudio.retrofuturetrailsandtales.item
+        .ItemTrailsPiglinHead;
 
 @Mod.EventBusSubscriber(modid = Tags.MOD_ID)
 public final class TrailsItems {
@@ -28,6 +31,9 @@ public final class TrailsItems {
 
     public static final Item TORCHFLOWER_SEEDS = simple("torchflower_seeds");
     public static final Item PITCHER_POD = simple("pitcher_pod");
+    public static final Item MUSIC_DISC_RELIC =
+            simple(new TrailsMusicDisc("relic", TrailsSounds.MUSIC_DISC_RELIC),
+                    "music_disc_relic");
     public static final Item BRUSH = simple(new TrailsBrushItem(), "brush");
     public static final Item[] POTTERY_SHERDS = {
             sherd("angler"), sherd("archer"), sherd("arms_up"),
@@ -39,12 +45,11 @@ public final class TrailsItems {
             sherd("skull"), sherd("snort")
     };
     public static final Item SNIFFER_EGG = blockItem(TrailsBlocks.SNIFFER_EGG);
+    public static final Item PIGLIN_HEAD =
+            piglinHeadItem(TrailsBlocks.PIGLIN_HEAD);
     public static final Item DECORATED_POT =
             decoratedPotItem(TrailsBlocks.DECORATED_POT);
-    public static final Item CHERRY_BOAT =
-            simple(new ItemBoat(EntityBoat.Type.OAK), "cherry_boat");
-    public static final Item BAMBOO_RAFT =
-            simple(new ItemBoat(EntityBoat.Type.OAK), "bamboo_raft");
+    public static final Item[] FUTURE_BOATS = futureBoats();
     public static final Item OAK_HANGING_SIGN =
             hanging("oak", TrailsBlocks.OAK_HANGING_SIGNS);
     public static final Item SPRUCE_HANGING_SIGN =
@@ -67,6 +72,8 @@ public final class TrailsItems {
             hanging("crimson", TrailsBlocks.CRIMSON_HANGING_SIGNS);
     public static final Item WARPED_HANGING_SIGN =
             hanging("warped", TrailsBlocks.WARPED_HANGING_SIGNS);
+    public static final Item CHERRY_SIGN = woodSign("cherry");
+    public static final Item BAMBOO_SIGN = woodSign("bamboo");
 
     private TrailsItems() {
     }
@@ -101,12 +108,19 @@ public final class TrailsItems {
             item.setCreativeTab(CreativeTabs.MISC);
             ALL.add(item);
         }
+        for (Item item : TrailsArmorTrims.items()) {
+            item.setCreativeTab(RFCCreativeTabs.forItem(item));
+            if (!event.getRegistry().containsKey(item.getRegistryName())) {
+                event.getRegistry().register(item);
+            }
+        }
         for (Item item : ALL) {
             item.setCreativeTab(RFCCreativeTabs.forItem(item));
             if (!event.getRegistry().containsKey(item.getRegistryName())) {
                 event.getRegistry().register(item);
             }
         }
+        TrailsRecipes.registerOres();
     }
 
     public static List<Item> all() {
@@ -146,7 +160,14 @@ public final class TrailsItems {
     }
 
     private static Item decoratedPotItem(Block block) {
-        Item item = blockItem(block);
+        return blockItem(block);
+    }
+
+    private static Item piglinHeadItem(Block block) {
+        Item item = new ItemTrailsPiglinHead(block);
+        item.setRegistryName(block.getRegistryName());
+        item.setTranslationKey(block.getTranslationKey());
+        item.setCreativeTab(CreativeTabs.MISC);
         ALL.add(item);
         return item;
     }
@@ -164,6 +185,20 @@ public final class TrailsItems {
         return item;
     }
 
+    private static Item woodSign(String name) {
+        Item item = new ItemTrailsWoodSign(
+                name.equals("cherry") ? TrailsBlocks.CHERRY_SIGN
+                        : TrailsBlocks.BAMBOO_SIGN,
+                name.equals("cherry") ? TrailsBlocks.CHERRY_WALL_SIGN
+                        : TrailsBlocks.BAMBOO_WALL_SIGN);
+        item.setRegistryName(Tags.MOD_ID, name + "_sign");
+        item.setTranslationKey(Tags.MOD_ID + "." + name + "_sign");
+        item.setCreativeTab(CreativeTabs.MISC);
+        ALL.add(item);
+        return item;
+    }
+
+
     private static Item simple(String name) {
         return simple(new Item(), name);
     }
@@ -178,6 +213,16 @@ public final class TrailsItems {
 
     private static Item sherd(String name) {
         return simple(name + "_pottery_sherd");
+    }
+
+    private static Item[] futureBoats() {
+        ItemTrailsFutureBoat[] items =
+                ItemTrailsFutureBoat.createItems();
+        for (Item item : items) {
+            item.setCreativeTab(CreativeTabs.MISC);
+            ALL.add(item);
+        }
+        return items;
     }
 
     private static boolean hasItemFor(Block block) {

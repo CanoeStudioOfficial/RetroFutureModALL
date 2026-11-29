@@ -25,11 +25,14 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.IStringSerializable;
 import net.minecraft.util.BlockRenderLayer;
+import net.minecraft.util.Mirror;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.Rotation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.Explosion;
 import net.minecraftforge.common.property.ExtendedBlockState;
 
 public abstract class WildSculkSensorBlock extends Block
@@ -41,7 +44,7 @@ public abstract class WildSculkSensorBlock extends Block
     private static final AxisAlignedBB SHAPE =
             new AxisAlignedBB(0.0D, 0.0D, 0.0D, 1.0D, 0.5D, 1.0D);
     protected WildSculkSensorBlock() {
-        super(Material.ROCK, MapColor.PURPLE);
+        super(Material.GROUND, MapColor.CYAN);
         setHardness(1.5F);
         setResistance(2.5F);
         setLightOpacity(0);
@@ -96,6 +99,11 @@ public abstract class WildSculkSensorBlock extends Block
     }
 
     @Override
+    public boolean isPassable(IBlockAccess world, BlockPos pos) {
+        return false;
+    }
+
+    @Override
     public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess world,
                                         BlockPos pos) {
         return SHAPE;
@@ -118,6 +126,27 @@ public abstract class WildSculkSensorBlock extends Block
     @Override
     public boolean hasTileEntity(IBlockState state) {
         return true;
+    }
+
+    @Override
+    public int getLightValue(IBlockState state) {
+        return state.getValue(PHASE) == Phase.ACTIVE ? 1 : 0;
+    }
+
+    @Override
+    public IBlockState withRotation(IBlockState state, Rotation rotation) {
+        return isCalibrated()
+                ? state.withProperty(FACING,
+                rotation.rotate(state.getValue(FACING)))
+                : state;
+    }
+
+    @Override
+    public IBlockState withMirror(IBlockState state, Mirror mirror) {
+        return isCalibrated()
+                ? state.withProperty(FACING,
+                mirror.mirror(state.getValue(FACING)))
+                : state;
     }
 
     @Override
@@ -244,6 +273,14 @@ public abstract class WildSculkSensorBlock extends Block
         onBlockHarvested(world, pos, state, player);
         return WaterloggedBlockApi.restoreFluid(world, pos, state,
                 world.isRemote ? 11 : 3);
+    }
+
+    @Override
+    public void onBlockExploded(World world, BlockPos pos,
+                                Explosion explosion) {
+        WaterloggedBlockApi.restoreFluid(world, pos,
+                world.getBlockState(pos), 3);
+        onExplosionDestroy(world, pos, explosion);
     }
 
     @Override

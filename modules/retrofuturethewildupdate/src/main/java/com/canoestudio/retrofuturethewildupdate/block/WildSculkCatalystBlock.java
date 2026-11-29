@@ -23,7 +23,7 @@ public final class WildSculkCatalystBlock extends Block {
     public static final int BLOOM_TICKS = 8;
 
     public WildSculkCatalystBlock() {
-        super(Material.ROCK, MapColor.GRAY);
+        super(Material.GROUND, MapColor.BLACK);
         setHardness(3.0F);
         setResistance(5.0F);
         setLightLevel(0.4F);

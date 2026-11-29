@@ -499,14 +499,14 @@ public final class RFCGameplayEvents {
         EnumDyeColor dyeColor = signDyeColor(held);
         boolean dye = dyeColor != null;
         boolean honeycomb = held.getItem() == RFCItems.HONEYCOMB;
-        if ((!RFCItems.isSignTextEnabled() && !honeycomb)) {
-            return;
-        }
         if (!glowInk && !dye && !honeycomb) {
             return;
         }
         TileEntity tile = event.getWorld().getTileEntity(event.getPos());
-        if (!(tile instanceof TileEntitySign)) {
+        if (!(tile instanceof TileEntitySign)
+                || (!RFCItems.isSignTextEnabled() && !honeycomb
+                && !(tile.getBlockType() instanceof
+                com.canoestudio.retrofuturecore.common.block.IHangingSign))) {
             return;
         }
 
@@ -557,7 +557,10 @@ public final class RFCGameplayEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void preventEditingWaxedSign(PlayerInteractEvent.RightClickBlock event) {
         TileEntity tile = event.getWorld().getTileEntity(event.getPos());
-        if (tile instanceof TileEntitySign && RFCSignText.isWaxed((TileEntitySign) tile)) {
+        if (tile instanceof TileEntitySign
+                && !(tile.getBlockType() instanceof
+                com.canoestudio.retrofuturecore.common.block.IHangingSign)
+                && RFCSignText.isWaxed((TileEntitySign) tile)) {
             event.setUseBlock(Event.Result.DENY);
         }
     }

@@ -233,6 +233,34 @@ public final class RFCGameplayHooks {
         }
     }
 
+    public static boolean isBlockBreakingProjectile(Entity projectile) {
+        return projectile.world.getGameRules()
+                .getBoolean("projectilesCanBreakBlocks")
+                && (projectile instanceof EntityArrow
+                || projectile instanceof EntityFireball
+                || projectile instanceof net.minecraft.entity.projectile.EntitySnowball
+                || projectile instanceof net.minecraft.entity.projectile.EntityEgg
+                || projectile instanceof net.minecraft.entity.item.EntityFireworkRocket);
+    }
+
+    public static Entity getImpactProjectileOwner(Entity projectile) {
+        if (projectile instanceof EntityArrow) {
+            return ((EntityArrow) projectile).shootingEntity;
+        }
+        if (projectile instanceof EntityFireball) {
+            return ((EntityFireball) projectile).shootingEntity;
+        }
+        if (projectile instanceof net.minecraft.entity.item.EntityFireworkRocket) {
+            return RFCFireworkHooks.getShooter(
+                    (net.minecraft.entity.item.EntityFireworkRocket)
+                            projectile);
+        }
+        if (projectile instanceof EntityThrowable) {
+            return ((EntityThrowable) projectile).getThrower();
+        }
+        return null;
+    }
+
     public static boolean breakChorusFlowerOnProjectile(Entity projectile, RayTraceResult hit) {
         if (projectile.world.isRemote || !projectile.world.getGameRules().getBoolean("projectilesCanBreakBlocks")
                 || !(projectile instanceof EntityArrow || projectile instanceof EntityFireball
@@ -597,6 +625,12 @@ public final class RFCGameplayHooks {
         modernSound(Blocks.NETHER_BRICK_STAIRS, RFCSounds.NETHER_BRICKS);
         modernSound(Blocks.RED_NETHER_BRICK, RFCSounds.NETHER_BRICKS);
         modernSound(Blocks.NETHER_WART, RFCSounds.NETHER_WART);
+        modernSound(Blocks.CARROTS, RFCSounds.CROP);
+        modernSound(Blocks.POTATOES, RFCSounds.CROP);
+        modernSound(Blocks.BEETROOTS, RFCSounds.CROP);
+        modernSound(Blocks.WHEAT, RFCSounds.CROP);
+        modernSound(Blocks.PUMPKIN_STEM, RFCSounds.HARD_CROP);
+        modernSound(Blocks.MELON_STEM, RFCSounds.HARD_CROP);
         if (Blocks.ENCHANTING_TABLE != null) {
             Blocks.ENCHANTING_TABLE.setLightLevel(RFCConfig.enchantingTableEmitsLight
                     ? 7.0F / 15.0F : 0.0F);
@@ -681,6 +715,13 @@ public final class RFCGameplayHooks {
                                                          IBlockState removedState) {
         return setBlockStateAfterRemoval(world, pos, Blocks.AIR.getDefaultState(),
                 world.isRemote ? 11 : 3, removedState);
+    }
+
+    public static boolean setBlockToAirRestoringFluid(World world, BlockPos pos) {
+        IBlockState state = world.getBlockState(pos);
+        return WaterloggedBlockApi.isWaterlogged(world, pos)
+                ? WaterloggedBlockApi.restoreFluid(world, pos, state, 3)
+                : world.setBlockToAir(pos);
     }
 
     public static boolean setBlockStateAfterRemoval(World world, BlockPos pos,

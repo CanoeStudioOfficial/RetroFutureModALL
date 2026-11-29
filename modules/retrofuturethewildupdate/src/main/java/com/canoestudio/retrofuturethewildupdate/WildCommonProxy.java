@@ -47,4 +47,12 @@ public class WildCommonProxy {
 
     public void handleSonicBoom(int dimension, Vec3d start, Vec3d direction) {
     }
+
+    public void handleVibration(int dimension, Vec3d origin,
+                                BlockPos target, int ticks) {
+    }
+
+    public void handleLastDeathLocation(int dimension,
+                                        BlockPos pos) {
+    }
 }

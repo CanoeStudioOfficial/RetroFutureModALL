@@ -13,7 +13,7 @@ import net.minecraft.util.text.TextFormatting;
 import org.lwjgl.input.Keyboard;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCSignText;
-import com.canoestudio.retrofuturecore.common.block.IBlockWoodSign;
+import com.canoestudio.retrofuturecore.common.block.IHangingSign;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.network.PacketSignText;
 
@@ -21,6 +21,7 @@ public final class GuiSignEditor extends GuiScreen {
     private static final float TEXT_SCALE = 0.9765628F;
     private final TileEntitySign sign;
     private final boolean back;
+    private final boolean hanging;
     private final String[] text = new String[4];
     private final TextFormatting[] colors = new TextFormatting[4];
     private final GuiTextField[] fields = new GuiTextField[4];
@@ -31,6 +32,7 @@ public final class GuiSignEditor extends GuiScreen {
     public GuiSignEditor(TileEntitySign sign, boolean back) {
         this.sign = sign;
         this.back = back;
+        this.hanging = sign.getBlockType() instanceof IHangingSign;
         ITextComponent[] components = back ? RFCSignText.getBackText(sign) : sign.signText;
         for (int index = 0; index < text.length; index++) {
             ITextComponent component = components[index];
@@ -43,12 +45,15 @@ public final class GuiSignEditor extends GuiScreen {
     public void initGui() {
         Keyboard.enableRepeatEvents(true);
         buttonList.clear();
-        buttonList.add(new GuiModernButton(0, width / 2 - 100, height / 4 + 144,
-                200, I18n.format("gui.done")));
+        buttonList.add(new GuiModernButton(0, width / 2 - 75,
+                height - 26, 150, I18n.format("gui.done")));
         for (int index = 0; index < fields.length; index++) {
-            GuiTextField field = new GuiTextField(index, fontRenderer, 0, 0, 90, 10);
+            int lineWidth = hanging ? 60 : 90;
+            GuiTextField field = new GuiTextField(index, fontRenderer,
+                    0, 0, lineWidth, 10);
             field.setMaxStringLength(90);
-            field.setValidator(value -> fontRenderer.getStringWidth(value) <= 90);
+            field.setValidator(value ->
+                    fontRenderer.getStringWidth(value) <= lineWidth);
             field.setText(text[index]);
             field.setFocused(index == line);
             fields[index] = field;
@@ -102,33 +107,43 @@ public final class GuiSignEditor extends GuiScreen {
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         drawDefaultBackground();
-        drawCenteredString(fontRenderer, I18n.format("gui.retrofuturecore.sign.edit"), width / 2, 40, 0xFFFFFF);
-        String wood = sign.getBlockType() instanceof IBlockWoodSign
-                ? ((IBlockWoodSign) sign.getBlockType()).getWoodName() : "oak";
-        mc.getTextureManager().bindTexture(new ResourceLocation(
-                sign.getBlockType().getRegistryName().getNamespace(),
-                "textures/gui/signs/" + wood + ".png"));
+        drawCenteredString(fontRenderer,
+                I18n.format(hanging ? "hanging_sign.edit"
+                        : "gui.retrofuturecore.sign.edit"),
+                width / 2, 12, 0xFFFFFF);
+        mc.getTextureManager().bindTexture(
+                RFCSignAssets.guiTexture(sign.getBlockType(), hanging));
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.pushMatrix();
-        GlStateManager.translate(width / 2.0F, 117.0F, 0.0F);
-        GlStateManager.scale(3.9F, 3.9F, 1.0F);
-        drawModalRectWithCustomSizedTexture(-12, -13, 0, 0, 24,
-                sign.getBlockType() instanceof BlockWallSign ? 12 : 26, 24, 26);
+        GlStateManager.translate(width / 2.0F, height / 2.0F, 0.0F);
+        if (hanging) {
+            GlStateManager.scale(4.5F, 4.5F, 1.0F);
+            drawModalRectWithCustomSizedTexture(-8, -16, 0, 0, 16, 16,
+                    16, 16);
+        } else {
+            GlStateManager.scale(3.9F, 3.9F, 1.0F);
+            drawModalRectWithCustomSizedTexture(-12, -13, 0, 0, 24,
+                    sign.getBlockType() instanceof BlockWallSign ? 12 : 26,
+                    24, 26);
+        }
         GlStateManager.popMatrix();
         GlStateManager.pushMatrix();
-        GlStateManager.translate(width / 2.0F, 90.0F, 0.0F);
-        GlStateManager.scale(TEXT_SCALE, TEXT_SCALE, 1.0F);
+        GlStateManager.translate(width / 2.0F,
+                height / 2.0F - (hanging ? 0.0F : 26.0F), 0.0F);
+        if (!hanging) {
+            GlStateManager.scale(TEXT_SCALE, TEXT_SCALE, 1.0F);
+        }
+        boolean glowing = RFCSignText.isGlowing(sign, back);
+        int dyeColor = RFCSignText.getTextColor(sign, back);
+        int color = glowing ? dyeColor
+                : com.canoestudio.retrofuturecore.client.SignTextRendering
+                .darkColor(dyeColor, false);
         for (int index = 0; index < text.length; index++) {
             int left = -fontRenderer.getStringWidth(text[index]) / 2;
-            int top = index * 10 - 20;
-            int color = colors[index] == null ? 0
-                    : fontRenderer.getColorCode(colors[index].toString().charAt(1));
-            if (!RFCSignText.isGlowing(sign, back)) {
-                color = (int) ((color >> 16 & 255) * 0.4F) << 16
-                        | (int) ((color >> 8 & 255) * 0.4F) << 8
-                        | (int) ((color & 255) * 0.4F);
-            }
-            fontRenderer.drawString(text[index], left, top, color);
+            int top = hanging ? index * 9 - 40 : index * 10 - 20;
+            com.canoestudio.retrofuturecore.client.SignTextRendering.draw(
+                    fontRenderer, text[index], left, top, dyeColor,
+                    glowing, true);
             if (index != line) continue;
             int cursor = fields[index].getCursorPosition();
             int selection = fields[index].getSelectionEnd();

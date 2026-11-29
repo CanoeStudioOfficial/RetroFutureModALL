@@ -4,9 +4,10 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntitySign;
+import net.minecraft.block.state.IBlockState;
 
 public final class TrailsHangingSignTileEntity extends TileEntitySign {
-    private boolean attached;
+    private volatile boolean attached;
 
     public boolean isAttached() {
         return attached;
@@ -15,6 +16,10 @@ public final class TrailsHangingSignTileEntity extends TileEntitySign {
     public void setAttached(boolean attached) {
         this.attached = attached;
         markDirty();
+        if (world != null) {
+            IBlockState state = world.getBlockState(pos);
+            world.notifyBlockUpdate(pos, state, state, 2);
+        }
     }
 
     @Override
@@ -33,10 +38,9 @@ public final class TrailsHangingSignTileEntity extends TileEntitySign {
     @Override
     public void onDataPacket(NetworkManager network,
                              SPacketUpdateTileEntity packet) {
-        super.onDataPacket(network, packet);
+        handleUpdateTag(packet.getNbtCompound());
         if (world != null) {
-            world.notifyBlockUpdate(pos, world.getBlockState(pos),
-                    world.getBlockState(pos), 3);
+            world.markBlockRangeForRenderUpdate(pos, pos);
         }
     }
 }

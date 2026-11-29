@@ -4,6 +4,7 @@ import java.util.Random;
 
 import com.canoestudio.retrofuturethewildupdate.WildBiomes;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.world.biome.BiomeJungle;
 import net.minecraft.world.gen.NoiseGeneratorPerlin;
 import net.minecraft.world.gen.layer.GenLayer;
 import net.minecraft.world.gen.layer.IntCache;
@@ -35,13 +36,23 @@ public final class WildGenLayerMangroveSwamp extends GenLayer {
                 int index = row * width + column;
                 int id = original[index];
                 Biome biome = Biome.getBiome(id);
-                result[index] = biome != null
-                        && biome.getRainfall() >= 0.8F
-                        && BiomeDictionary.hasType(biome,
-                        BiomeDictionary.Type.SWAMP)
-                        && patchNoise.getValue(
+                if (biome == null || id == mangroveId) {
+                    result[index] = id;
+                    continue;
+                }
+                boolean swamp = BiomeDictionary.hasType(biome,
+                        BiomeDictionary.Type.SWAMP);
+                boolean jungle = biome instanceof BiomeJungle
+                        || BiomeDictionary.hasType(biome,
+                        BiomeDictionary.Type.JUNGLE);
+                if (!swamp && !jungle || biome.getRainfall() < 0.8F) {
+                    result[index] = id;
+                    continue;
+                }
+                double noise = patchNoise.getValue(
                         (x + column) * blockScale / 120.0D,
-                        (z + row) * blockScale / 120.0D) > 0.2D
+                        (z + row) * blockScale / 120.0D);
+                result[index] = noise > (swamp ? 0.2D : 0.6D)
                         ? mangroveId : id;
             }
         }

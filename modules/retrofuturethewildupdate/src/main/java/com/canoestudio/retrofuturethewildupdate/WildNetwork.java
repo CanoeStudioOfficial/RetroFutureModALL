@@ -3,7 +3,9 @@ package com.canoestudio.retrofuturethewildupdate;
 import com.canoestudio.retrofuturethewildupdate.network.WildChestBoatPacket;
 import com.canoestudio.retrofuturethewildupdate.network.WildSculkParticlesPacket;
 import com.canoestudio.retrofuturethewildupdate.network.WildSonicBoomPacket;
-import net.minecraft.util.EnumParticleTypes;
+import com.canoestudio.retrofuturethewildupdate.network.WildVibrationPacket;
+import com.canoestudio.retrofuturethewildupdate.network.WildLastDeathPacket;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -31,6 +33,10 @@ public final class WildNetwork {
                     WildSculkParticlesPacket.class, 1, Side.CLIENT);
             CHANNEL.registerMessage(WildSonicBoomPacket.Handler.class,
                     WildSonicBoomPacket.class, 2, Side.CLIENT);
+            CHANNEL.registerMessage(WildVibrationPacket.Handler.class,
+                    WildVibrationPacket.class, 3, Side.CLIENT);
+            CHANNEL.registerMessage(WildLastDeathPacket.Handler.class,
+                    WildLastDeathPacket.class, 4, Side.CLIENT);
         }
     }
 
@@ -66,12 +72,16 @@ public final class WildNetwork {
         if (world == null || world.isRemote || origin == null || destination == null) {
             return;
         }
-        double progress = 1.0D / Math.max(1, remaining + 1);
-        world.spawnParticle(EnumParticleTypes.END_ROD,
-                origin.x + (destination.getX() + 0.5D - origin.x) * progress,
-                origin.y + (destination.getY() + 0.5D - origin.y) * progress,
-                origin.z + (destination.getZ() + 0.5D - origin.z) * progress,
-                0.0D, 0.0D, 0.0D);
+        CHANNEL.sendToAllAround(
+                new WildVibrationPacket(
+                        world.provider.getDimension(), origin,
+                        destination, remaining),
+                target(world, origin, 64.0D));
+    }
+
+    public static void sendLastDeath(EntityPlayerMP player, int dimension,
+                                     BlockPos pos) {
+        CHANNEL.sendTo(new WildLastDeathPacket(dimension, pos), player);
     }
 
     private static NetworkRegistry.TargetPoint target(World world,

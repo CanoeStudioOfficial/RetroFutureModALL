@@ -31,20 +31,27 @@ public final class WildSculkSensorTileEntity extends TileEntity
     private Signal candidate;
     private Signal travelling;
     private int travelTicks;
+    private boolean resendParticle;
     private long phaseEnd;
     private int power;
     private int frequency;
 
     public void onStep(Entity source) {
-        WildVibrations.emit(world, WildVibrations.Event.STEP,
-                source.getPositionVector(), source,
-                world.getBlockState(pos.down()));
+        BlockPos origin = source.getPosition();
+        if (accepts(WildVibrations.Event.STEP, 1, origin, source)) {
+            Vec3d center = source.getPositionVector();
+            float distance = (float) center.distanceTo(
+                    WildVibrations.center(pos));
+            offer(WildVibrations.Event.STEP, 1, center, source, distance,
+                    world.getTotalWorldTime());
+        }
     }
 
     @Override
     public void onLoad() {
         super.onLoad();
         WildVibrations.track(world, this);
+        resendParticle = travelling != null;
     }
 
     @Override
@@ -75,6 +82,10 @@ public final class WildSculkSensorTileEntity extends TileEntity
                            BlockPos origin, @Nullable Entity source) {
         if (eventFrequency == 0 || world == null || isInvalid()
                 || travelling != null || phaseEnd != 0L) {
+            return false;
+        }
+        if (origin.equals(pos) && (event == WildVibrations.Event.BLOCK_PLACE
+                || event == WildVibrations.Event.BLOCK_DESTROY)) {
             return false;
         }
         IBlockState state = world.getBlockState(pos);
@@ -121,10 +132,19 @@ public final class WildSculkSensorTileEntity extends TileEntity
             travelling = candidate;
             candidate = null;
             travelTicks = MathHelper.ceil(travelling.distance);
+            resendParticle = true;
             markDirty();
         }
         if (travelling == null) {
             return;
+        }
+        if (resendParticle) {
+            if (travelTicks > 0) {
+                com.canoestudio.retrofuturethewildupdate.WildNetwork
+                        .sendVibration(world, travelling.origin, pos,
+                                travelTicks);
+            }
+            resendParticle = false;
         }
         if (--travelTicks <= 0) {
             Signal signal = travelling;
@@ -147,10 +167,10 @@ public final class WildSculkSensorTileEntity extends TileEntity
         phaseEnd = now + (isCalibrated() ? 10L : 30L);
         changePhase(state, WildSculkSensorBlock.Phase.ACTIVE);
         playClick(WildSounds.SCULK_SENSOR_CLICKING);
+        Entity source = resolveSource(signal.source);
         WildVibrations.emit(world, WildVibrations.Event.SENSOR_CLICK,
-                pos, null, state);
+                pos, source, state);
         resonateAmethyst(signal.source);
-        notifyShriekers(resolveSource(signal.source));
     }
 
     private void advancePhase(long now) {
@@ -180,16 +200,6 @@ public final class WildSculkSensorTileEntity extends TileEntity
                 false);
     }
 
-    private void notifyShriekers(@Nullable Entity source) {
-        for (BlockPos nearby : BlockPos.getAllInBox(pos.add(-8, -4, -8),
-                pos.add(8, 4, 8))) {
-            TileEntity tile = world.getTileEntity(nearby);
-            if (tile instanceof WildSculkShriekerTileEntity) {
-                ((WildSculkShriekerTileEntity) tile).onStep(source);
-            }
-        }
-    }
-
     private void resonateAmethyst(@Nullable UUID sourceId) {
         Entity source = resolveSource(sourceId);
         for (EnumFacing side : EnumFacing.VALUES) {
@@ -215,8 +225,11 @@ public final class WildSculkSensorTileEntity extends TileEntity
     }
 
     private void playClick(SoundEvent sound) {
-        world.playSound(null, pos, sound, SoundCategory.BLOCKS, 1.0F,
-                0.8F + world.rand.nextFloat() * 0.2F);
+        if (!com.canoestudio.retrofuturecore.api.WaterloggedBlockApi
+                .isWaterlogged(world, pos)) {
+            world.playSound(null, pos, sound, SoundCategory.BLOCKS, 1.0F,
+                    0.8F + world.rand.nextFloat() * 0.2F);
+        }
     }
 
     private boolean isCalibrated() {
@@ -301,8 +314,10 @@ public final class WildSculkSensorTileEntity extends TileEntity
             if (!tag.hasKey("Tick")) {
                 return null;
             }
-            int frequency = MathHelper.clamp(
-                    tag.getInteger("Frequency"), 1, 15);
+            int frequency = tag.getInteger("Frequency");
+            if (frequency < 1 || frequency > 15) {
+                return null;
+            }
             return new Signal(tag.getLong("Tick"), frequency,
                     new Vec3d(tag.getDouble("X"), tag.getDouble("Y"),
                             tag.getDouble("Z")),

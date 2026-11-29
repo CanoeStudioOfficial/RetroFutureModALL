@@ -170,7 +170,7 @@ public final class BlockModernWall extends BlockFutureStone implements IWaterlog
         return state.withProperty(UP, post);
     }
 
-    private static List<AxisAlignedBB> bottomShape(IBlockState state, IBlockAccess world, BlockPos pos) {
+    static List<AxisAlignedBB> bottomShape(IBlockState state, IBlockAccess world, BlockPos pos) {
         List<AxisAlignedBB> boxes = new ArrayList<>();
         if (state.getBlock() instanceof BlockModernWall) {
             return shape(state, true);
@@ -214,7 +214,7 @@ public final class BlockModernWall extends BlockFutureStone implements IWaterlog
         return boxes;
     }
 
-    private static boolean covered(List<AxisAlignedBB> boxes, AxisAlignedBB test) {
+    static boolean covered(List<AxisAlignedBB> boxes, AxisAlignedBB test) {
         List<AxisAlignedBB> remaining = new ArrayList<>();
         remaining.add(test);
         for (AxisAlignedBB box : boxes) {
@@ -242,7 +242,7 @@ public final class BlockModernWall extends BlockFutureStone implements IWaterlog
         return false;
     }
 
-    private static AxisAlignedBB arm(EnumFacing facing, double min, double max, double reach, double height) {
+    static AxisAlignedBB arm(EnumFacing facing, double min, double max, double reach, double height) {
         switch (facing) {
             case NORTH: return new AxisAlignedBB(min, 0, 0, max, height, reach);
             case SOUTH: return new AxisAlignedBB(min, 0, 1 - reach, max, height, 1);

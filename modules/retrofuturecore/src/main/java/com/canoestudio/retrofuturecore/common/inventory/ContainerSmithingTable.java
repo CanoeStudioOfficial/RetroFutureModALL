@@ -8,6 +8,7 @@ import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.inventory.IContainerListener;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -21,6 +22,7 @@ public class ContainerSmithingTable extends ContainerWorkstation {
     private final BlockPos pos;
     private final InventoryBasic inputs = new InventoryBasic("smithing", false, 3);
     private final InventoryBasic output = new InventoryBasic("smithing_result", false, 1);
+    private ResourceLocation outputRecipe;
     private boolean recipeError;
     private boolean lastRecipeError;
 
@@ -191,6 +193,7 @@ public class ContainerSmithingTable extends ContainerWorkstation {
         WorkstationRecipes.Recipe recipe = WorkstationRecipes.find(
                 WorkstationRecipes.Type.SMITHING, stacks);
         ItemStack result = recipe == null ? ItemStack.EMPTY : recipe.assemble(stacks);
+        outputRecipe = result.isEmpty() ? null : recipe.getId();
         output.setInventorySlotContents(0, result);
         recipeError = !inputs.getStackInSlot(0).isEmpty()
                 && !inputs.getStackInSlot(1).isEmpty()
@@ -218,6 +221,7 @@ public class ContainerSmithingTable extends ContainerWorkstation {
         @Override
         public ItemStack onTake(EntityPlayer player, ItemStack stack) {
             ItemStack crafted = stack.copy();
+            ResourceLocation recipeId = outputRecipe;
             if (!player.world.isRemote) {
                 for (int index = 0; index < inputs.getSizeInventory(); index++) {
                     if (!inputs.getStackInSlot(index).isEmpty()) {
@@ -227,6 +231,10 @@ public class ContainerSmithingTable extends ContainerWorkstation {
                 crafted.onCrafting(player.world, player, 1);
                 net.minecraftforge.fml.common.FMLCommonHandler.instance()
                         .firePlayerCraftingEvent(this.player, crafted, inputs);
+                WorkstationRecipes.Recipe recipe = recipeId == null ? null
+                        : WorkstationRecipes.get(
+                        WorkstationRecipes.Type.SMITHING, recipeId);
+                WorkstationRecipes.fireCrafted(this.player, recipe, crafted);
                 world.playSound(null, pos, RFCSounds.SMITHING_TABLE_USE,
                         SoundCategory.BLOCKS, 1.0F, 0.9F + world.rand.nextFloat() * 0.1F);
             }

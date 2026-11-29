@@ -2,6 +2,7 @@ package com.canoestudio.retrofuturetrailsandtales.block;
 
 import java.util.Random;
 
+import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
 import com.canoestudio.retrofuturetrailsandtales.TrailsSounds;
 import com.canoestudio.retrofuturetrailsandtales.common.entity.EntitySniffer;
 import net.minecraft.block.Block;
@@ -9,13 +10,16 @@ import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.BlockStateContainer;
+import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 public final class TrailsSnifferEggBlock extends Block {
     public static final PropertyInteger HATCH =
@@ -25,12 +29,11 @@ public final class TrailsSnifferEggBlock extends Block {
                     0.9375D, 1.0D, 0.875D);
 
     public TrailsSnifferEggBlock() {
-        super(Material.GROUND);
-        setSoundType(SoundType.GROUND);
+        super(Material.ROCK);
+        setSoundType(SoundType.METAL);
         setHardness(0.5F);
         setLightOpacity(0);
         setDefaultState(blockState.getBaseState().withProperty(HATCH, 0));
-        setTickRandomly(true);
     }
 
     @Override
@@ -51,7 +54,15 @@ public final class TrailsSnifferEggBlock extends Block {
     @Override
     public void onBlockAdded(World world, BlockPos pos, IBlockState state) {
         if (!world.isRemote) {
-            scheduleHatch(world, pos, isBoosted(world, pos));
+            boolean boosted = isBoosted(world, pos);
+            if (boosted) {
+                ((WorldServer) world).spawnParticle(
+                        EnumParticleTypes.VILLAGER_HAPPY,
+                        pos.getX() + 0.5D, pos.getY() + 0.6D,
+                        pos.getZ() + 0.5D, 10,
+                        0.4D, 0.4D, 0.4D, 0.0D);
+            }
+            scheduleHatch(world, pos, boosted);
         }
     }
 
@@ -66,22 +77,15 @@ public final class TrailsSnifferEggBlock extends Block {
         if (hatch < 2) {
             world.playSound(null, pos, TrailsSounds.SNIFFER_EGG_CRACK,
                     SoundCategory.BLOCKS, 0.7F, pitch);
-            world.setBlockState(pos, state.withProperty(HATCH, hatch + 1), 2);
-            scheduleHatch(world, pos, isBoosted(world, pos));
+            if (world.setBlockState(pos,
+                    state.withProperty(HATCH, hatch + 1), 2)) {
+                scheduleHatch(world, pos, isBoosted(world, pos));
+            }
             return;
         }
         world.playSound(null, pos, TrailsSounds.SNIFFER_EGG_HATCH,
                 SoundCategory.BLOCKS, 0.7F, pitch);
-        for (int particle = 0; particle < 20; ++particle) {
-            world.spawnParticle(EnumParticleTypes.BLOCK_CRACK,
-                    pos.getX() + 0.5D, pos.getY() + 0.5D,
-                    pos.getZ() + 0.5D,
-                    random.nextGaussian() * 0.12D,
-                    random.nextGaussian() * 0.12D,
-                    random.nextGaussian() * 0.12D,
-                    Block.getStateId(state));
-        }
-        world.setBlockToAir(pos);
+        world.destroyBlock(pos, false);
         EntitySniffer sniffer = new EntitySniffer(world);
         sniffer.setGrowingAge(-48000);
         sniffer.setLocationAndAngles(pos.getX() + 0.5D, pos.getY() + 0.5D,
@@ -90,8 +94,8 @@ public final class TrailsSnifferEggBlock extends Block {
     }
 
     private static boolean isBoosted(World world, BlockPos pos) {
-        return world.getBlockState(pos.down()).getMaterial()
-                == Material.GROUND;
+        return RFCLushCaveBlockProvider.get().isMossBlock(
+                world.getBlockState(pos.down()));
     }
 
     private void scheduleHatch(World world, BlockPos pos, boolean boosted) {
@@ -113,5 +117,12 @@ public final class TrailsSnifferEggBlock extends Block {
     @Override
     public boolean isFullCube(IBlockState state) {
         return false;
+    }
+
+    @Override
+    public BlockFaceShape getBlockFaceShape(IBlockAccess world,
+                                            IBlockState state, BlockPos pos,
+                                            EnumFacing face) {
+        return BlockFaceShape.UNDEFINED;
     }
 }

@@ -7,6 +7,7 @@ import java.util.Map;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.IModRegistry;
 import mezz.jei.api.JEIPlugin;
+import mezz.jei.api.ingredients.VanillaTypes;
 import mezz.jei.api.recipe.IRecipeCategoryRegistration;
 import mezz.jei.api.recipe.transfer.IRecipeTransferInfo;
 import net.minecraft.block.Block;
@@ -14,6 +15,7 @@ import net.minecraft.init.Items;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
+import com.canoestudio.retrofuturecore.api.ArmorTrims;
 import com.canoestudio.retrofuturecore.client.GuiLoom;
 import com.canoestudio.retrofuturecore.client.GuiSmithingTable;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerCookingFurnace;
@@ -69,6 +71,10 @@ public final class RFCJeiPlugin implements IModPlugin {
         register(registry, "loom", RFCJeiRecipes.loom(), RFCBlocks.LOOM);
         register(registry, "trades", RFCJeiRecipes.trades(), null);
         register(registry, "professions", RFCJeiRecipes.professions(), null);
+        for (ArmorTrims.Template template : ArmorTrims.getTemplates()) {
+            registry.addIngredientInfo(new ItemStack(template.item),
+                    VanillaTypes.ITEM, template.sourceTranslationKey);
+        }
         if (categories.containsKey("smoking")) {
             registry.getRecipeTransferRegistry().addRecipeTransferHandler(new CookingTransfer(true, false));
             registry.addRecipeCatalyst(new ItemStack(RFCBlocks.SMOKER), "minecraft.fuel");

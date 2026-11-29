@@ -64,6 +64,8 @@ public final class WildSounds {
     public static final SoundType SCULK_VEIN = blockSoundType("sculk_vein");
     public static final SoundType SCULK_SHRIEKER = blockSoundType("sculk_shrieker");
     public static final SoundType SCULK_SENSOR = blockSoundType("sculk_sensor");
+    public static final SoundType CHISELED_SOULSHALE =
+            blockSoundType("chiseled_soulshale");
     public static final SoundType MANGROVE_ROOTS =
             blockSoundType("mangrove_roots");
     public static final SoundType MUDDY_MANGROVE_ROOTS =

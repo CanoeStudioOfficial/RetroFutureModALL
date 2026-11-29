@@ -28,6 +28,8 @@ import com.canoestudio.retrofuturethewildupdate.client.render.RenderTadpole;
 import com.canoestudio.retrofuturethewildupdate.client.render.RenderWarden;
 import com.canoestudio.retrofuturethewildupdate.client.DarknessClientEffects;
 import com.canoestudio.retrofuturethewildupdate.client.particle.ParticleSculk;
+import com.canoestudio.retrofuturethewildupdate.client.particle
+        .ParticleWildVibration;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturethewildupdate.block.WildMangroveLeaves;
 import com.canoestudio.retrofuturethewildupdate.block.WildMangrovePropagule;
@@ -126,6 +128,7 @@ public final class WildClientProxy extends WildCommonProxy {
     public static void stitchParticles(TextureStitchEvent.Pre event) {
         TextureMap map = event.getMap();
         ParticleSculk.stitchSprites(map);
+        ParticleWildVibration.stitchSprites(map);
     }
 
     @Override
@@ -150,5 +153,31 @@ public final class WildClientProxy extends WildCommonProxy {
                 ParticleSculk.spawnSonicBoom(client, start, direction);
             }
         });
+    }
+
+    @Override
+    public void handleVibration(int dimension, Vec3d origin,
+                                BlockPos target, int ticks) {
+        Minecraft client = Minecraft.getMinecraft();
+        client.addScheduledTask(() -> {
+            if (client.world != null
+                    && client.world.provider.getDimension() == dimension) {
+                client.effectRenderer.addEffect(
+                        new ParticleWildVibration(client.world, origin,
+                                new Vec3d(target.getX() + 0.5D,
+                                        target.getY() + 0.5D,
+                                        target.getZ() + 0.5D),
+                                ticks));
+            }
+        });
+    }
+
+    @Override
+    public void handleLastDeathLocation(int dimension, BlockPos pos) {
+        Minecraft client = Minecraft.getMinecraft();
+        client.addScheduledTask(
+                () -> com.canoestudio.retrofuturethewildupdate.item
+                        .WildRecoveryCompass.applySyncedDeath(
+                                client.player, dimension, pos));
     }
 }

@@ -5,6 +5,7 @@ import java.util.Random;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
+import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
 import com.canoestudio.retrofuturethewildupdate.WildBlocks;
 import com.canoestudio.retrofuturethewildupdate.worldgen.WildMangroveTree;
 import net.minecraft.block.Block;
@@ -109,7 +110,10 @@ public final class WildMangrovePropagule extends BlockBush
                 || block == Blocks.GRASS || block == Blocks.DIRT
                 || block == WildBlocks.MUD
                 || block == WildBlocks.MUDDY_MANGROVE_ROOTS
-                || block == RFCBlocks.ROOTED_DIRT;
+                || block == Blocks.GRAVEL
+                || block == RFCBlocks.ROOTED_DIRT
+                || RFCLushCaveBlockProvider.get().isMossBlock(state)
+                || RFCLushCaveBlockProvider.get().isRootedDirt(state);
     }
 
     @Override
@@ -126,7 +130,8 @@ public final class WildMangrovePropagule extends BlockBush
     @Override
     public boolean canPlaceBlockAt(World world, BlockPos pos) {
         return canBlockStay(world, pos, getDefaultState())
-                || WaterloggedBlockApi.isWaterSource(world, pos);
+                && (super.canPlaceBlockAt(world, pos)
+                || WaterloggedBlockApi.isWaterSource(world, pos));
     }
 
     @Override
