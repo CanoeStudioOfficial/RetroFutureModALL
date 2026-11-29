@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=河豚：受伤
 subtitles.entity.puffer_fish.sting=河豚：蜇刺
 filled_map.buried_treasure=藏宝图
 subtitles.item.bucket.fill_fish=鱼：被装入桶
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=暗海晶石台阶
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=海晶石砖台阶
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=海晶石台阶

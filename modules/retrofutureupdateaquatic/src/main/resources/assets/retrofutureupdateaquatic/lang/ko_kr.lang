@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=복어가 상처를 입음
 subtitles.entity.puffer_fish.sting=복어가 쏨
 filled_map.buried_treasure=땅에 묻힌 보물 지도
 subtitles.item.bucket.fill_fish=물고기를 잡음
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=짙은 프리즈머린 반 블록
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=프리즈머린 벽돌 반 블록
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=프리즈머린 반 블록

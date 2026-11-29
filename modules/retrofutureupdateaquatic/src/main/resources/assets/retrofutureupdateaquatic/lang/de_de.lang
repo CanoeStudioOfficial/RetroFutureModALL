@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=Kugelfisch nimmt Schaden
 subtitles.entity.puffer_fish.sting=Kugelfisch sticht
 filled_map.buried_treasure=Schatzkarte
 subtitles.item.bucket.fill_fish=Fisch eingefangen
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=Dunkle Prismarinstufe
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=Prismarinziegelstufe
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=Prismarinstufe

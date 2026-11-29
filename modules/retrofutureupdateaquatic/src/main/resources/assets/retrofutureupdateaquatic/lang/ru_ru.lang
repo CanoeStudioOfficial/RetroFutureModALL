@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=Иглобрюх ранен
 subtitles.entity.puffer_fish.sting=Иглобрюх жалит
 filled_map.buried_treasure=Карта клада
 subtitles.item.bucket.fill_fish=Рыба поймана
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=Плита из тёмного призмарина
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=Плита из призмаринового кирпича
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=Призмариновая плита

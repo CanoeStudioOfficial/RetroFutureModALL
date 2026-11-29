@@ -1365,12 +1365,15 @@ tile.retrofuturevillageandpillage.warped_sign.name=诡异木告示牌
 item.retrofuturevillageandpillage.warped_sign.name=诡异木告示牌
 
 # English fallback for keys not yet translated
-subtitles.entity.horse.armor=Horse armor equips
-subtitles.entity.horse.saddle=Saddle equips
-subtitles.entity.horse.eat=Horse eats
-subtitles.entity.skeleton_horse.ambient=Skeleton Horse cries
-subtitles.entity.horse.gallop=Horse gallops
-subtitles.entity.skeleton_horse.jump_water=Skeleton Horse jumps
-subtitles.entity.skeleton_horse.swim=Skeleton Horse swims
-subtitles.entity.zombie_horse.eat=Zombie Horse eats
-subtitles.entity.zombie_horse.angry=Zombie Horse neighs
+subtitles.entity.horse.armor=马铠：装备
+subtitles.entity.horse.saddle=鞍：装备
+subtitles.entity.horse.eat=马进食
+subtitles.entity.skeleton_horse.ambient=骷髅马嘶鸣
+subtitles.entity.horse.gallop=马奔驰
+subtitles.entity.skeleton_horse.jump_water=骷髅马跳跃
+subtitles.entity.skeleton_horse.swim=骷髅马游泳
+subtitles.entity.zombie_horse.eat=僵尸马进食
+subtitles.entity.zombie_horse.angry=僵尸马嘶鸣
+
+block.minecraft.ominous_banner=不祥旗帜
+entity.retrofuturevillageandpillage.crossbow_arrow.name=弩箭

@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=Rozdymka cierpi
 subtitles.entity.puffer_fish.sting=Rozdymka kłuje
 filled_map.buried_treasure=Mapa do ukrytego skarbu
 subtitles.item.bucket.fill_fish=Złapano rybę
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=Ciemna pryzmarynowa płyta
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=Pryzmarynowa ceglana płyta
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=Pryzmarynowa płyta

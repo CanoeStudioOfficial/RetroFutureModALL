@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=フグがダメージを受ける
 subtitles.entity.puffer_fish.sting=フグが毒を刺す
 filled_map.buried_treasure=宝の地図
 subtitles.item.bucket.fill_fish=魚が捕まる
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=ダークプリズマリンのハーフブロック
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=プリズマリンレンガのハーフブロック
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=プリズマリンのハーフブロック

@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=Pez globo herido
 subtitles.entity.puffer_fish.sting=Pez globo pica
 filled_map.buried_treasure=Mapa del tesoro enterrado
 subtitles.item.bucket.fill_fish=Pez capturado
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=Losa de prismarina oscura
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=Losa de ladrillos de prismarina
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=Losa de prismarina

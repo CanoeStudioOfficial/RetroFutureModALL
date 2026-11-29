@@ -1569,3 +1569,8 @@ advancements.retrofuturethewildupdate.husbandry.froglights.title=With Our Powers
 advancements.retrofuturethewildupdate.husbandry.froglights.description=Have all Froglights in your inventory
 advancements.retrofuturethewildupdate.adventure.avoid_vibration.title=Sneak 100
 advancements.retrofuturethewildupdate.adventure.avoid_vibration.description=Sneak near a Sculk Sensor or Warden to prevent it from detecting you
+
+tile.retrofuturethewildupdate.mud_brick_double_slab.name=Mud Brick Slab
+tile.retrofuturethewildupdate.sculk_vein_1.name=Sculk Vein
+tile.retrofuturethewildupdate.sculk_vein_2.name=Sculk Vein
+tile.retrofuturethewildupdate.sculk_vein_3.name=Sculk Vein

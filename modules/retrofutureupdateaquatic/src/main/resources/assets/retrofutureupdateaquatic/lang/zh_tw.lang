@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=河豚受傷
 subtitles.entity.puffer_fish.sting=河豚螫人
 filled_map.buried_treasure=藏寶圖
 subtitles.item.bucket.fill_fish=捕獲魚
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=暗海磷石半磚
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=海磷石磚半磚
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=海磷石半磚

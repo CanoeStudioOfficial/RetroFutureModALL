@@ -1569,3 +1569,8 @@ advancements.retrofuturethewildupdate.husbandry.froglights.title=Mit vereinten K
 advancements.retrofuturethewildupdate.husbandry.froglights.description=Habe alle Froschlichter im Inventar
 advancements.retrofuturethewildupdate.adventure.avoid_vibration.title=Schleichen 100
 advancements.retrofuturethewildupdate.adventure.avoid_vibration.description=Schleiche in der Nähe eines Sculk‐Sensors oder Wärters, um zu verhindern, dass du bemerkt wirst
+
+tile.retrofuturethewildupdate.mud_brick_double_slab.name=Schlammziegelstufe
+tile.retrofuturethewildupdate.sculk_vein_1.name=Sculk-Ader
+tile.retrofuturethewildupdate.sculk_vein_2.name=Sculk-Ader
+tile.retrofuturethewildupdate.sculk_vein_3.name=Sculk-Ader

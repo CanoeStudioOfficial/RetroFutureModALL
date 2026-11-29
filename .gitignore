@@ -32,3 +32,4 @@ modules/retrofuturelushcave/humidity-reference-list.txt
 modules/retrofuturelushcave/randomsource-usage.txt
 /源码
 *.log
+/references

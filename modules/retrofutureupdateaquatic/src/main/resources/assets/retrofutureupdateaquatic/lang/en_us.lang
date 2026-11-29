@@ -209,3 +209,7 @@ subtitles.entity.cod.flop=Cod flops
 subtitles.entity.cod.hurt=Cod hurts
 filled_map.buried_treasure=Buried Treasure Map
 subtitles.item.bucket.fill_fish=Fish captured
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=Dark Prismarine Slab
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=Prismarine Brick Slab
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=Prismarine Slab

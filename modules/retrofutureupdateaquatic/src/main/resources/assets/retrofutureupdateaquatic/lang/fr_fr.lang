@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=Poisson-globe blessé
 subtitles.entity.puffer_fish.sting=Poisson-globe qui pique
 filled_map.buried_treasure=Carte au trésor
 subtitles.item.bucket.fill_fish=Poisson capturé
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=Dalle de prismarine sombre
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=Dalle de briques de prismarine
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=Dalle de prismarine

@@ -209,3 +209,7 @@ subtitles.entity.puffer_fish.hurt=Baiacu ferido
 subtitles.entity.puffer_fish.sting=Baiacu pica
 filled_map.buried_treasure=Mapa de Tesouro Enterrado
 subtitles.item.bucket.fill_fish=Peixe capturado
+
+tile.retrofutureupdateaquatic.dark_prismarine_double_slab.name=Laje de Prismarinho Escuro
+tile.retrofutureupdateaquatic.prismarine_brick_double_slab.name=Laje de Tijolos de Prismarinho
+tile.retrofutureupdateaquatic.prismarine_double_slab.name=Laje de Prismarinho
