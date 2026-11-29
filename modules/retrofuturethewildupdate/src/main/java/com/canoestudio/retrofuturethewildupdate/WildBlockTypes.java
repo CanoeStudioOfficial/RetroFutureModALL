@@ -14,7 +14,6 @@ import net.minecraft.block.BlockSlab;
 import net.minecraft.block.BlockPressurePlate;
 import net.minecraft.block.BlockStairs;
 import net.minecraft.block.BlockTrapDoor;
-import net.minecraft.block.BlockWall;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
@@ -441,10 +440,4 @@ public final class WildBlockTypes {
         }
     }
 
-    public static final class BrickWall extends BlockWall {
-        public BrickWall(Block model, SoundType sound) {
-            super(model);
-            setSoundType(sound);
-        }
-    }
 }

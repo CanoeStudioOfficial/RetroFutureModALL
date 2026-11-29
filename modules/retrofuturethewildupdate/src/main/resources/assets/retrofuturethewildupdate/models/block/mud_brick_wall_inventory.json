@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/wall_inventory",
+  "parent": "retrofuturecore:block/stone_decor_wall_inventory",
   "textures": {
-    "wall": "retrofuturethewildupdate:block/mud_bricks"
+    "wall": "retrofuturethewildupdate:blocks/mud_bricks"
   }
 }

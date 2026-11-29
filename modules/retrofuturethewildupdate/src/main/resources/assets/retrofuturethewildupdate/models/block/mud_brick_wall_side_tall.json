@@ -1,6 +1,6 @@
 {
-  "parent": "block/wall_side",
+  "parent": "retrofuturecore:block/stone_decor_wall_side_tall",
   "textures": {
-    "wall": "retrofuturethewildupdate:block/mud_bricks"
+    "wall": "retrofuturethewildupdate:blocks/mud_bricks"
   }
 }

@@ -170,7 +170,9 @@ public final class WildBlocks {
                     new WildBlockTypes.DoubleSlab(Material.ROCK, SoundType.STONE),
                     SoundType.STONE, 1.5F, 3.0F);
     public static final Block MUD_BRICK_WALL = setup(
-            new WildBlockTypes.BrickWall(MUD_BRICKS, SoundType.STONE),
+            new com.canoestudio.retrofuturecore.common.block.BlockModernWall(
+                    Tags.MOD_ID, "mud_brick_wall",
+                    MUD_BRICKS.getDefaultState(), 1.5F, 3.0F),
             "mud_brick_wall", 1.5F, 3.0F, SoundType.STONE);
 
     public static final WildReinforcedDeepslateBlock REINFORCED_DEEPSLATE =

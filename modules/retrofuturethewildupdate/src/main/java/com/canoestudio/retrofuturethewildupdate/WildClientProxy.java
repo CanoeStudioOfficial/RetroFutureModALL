@@ -77,7 +77,9 @@ public final class WildClientProxy extends WildCommonProxy {
         ModelLoader.setCustomStateMapper(WildBlocks.MUD_BRICK_SLAB,
                 new StateMap.Builder().ignore(WildBlockTypes.WildSlab.VARIANT).build());
         ModelLoader.setCustomStateMapper(WildBlocks.MUD_BRICK_WALL,
-                new StateMap.Builder().ignore(BlockWall.VARIANT).build());
+                new StateMap.Builder().ignore(
+                        com.canoestudio.retrofuturecore.common.block
+                                .BlockModernWall.WATERLOGGED).build());
         ModelLoader.setCustomStateMapper(WildBlocks.MANGROVE_LEAVES,
                 new StateMap.Builder().ignore(BlockLeaves.DECAYABLE,
                         BlockLeaves.CHECK_DECAY,

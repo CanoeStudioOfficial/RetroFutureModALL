@@ -10,80 +10,82 @@
     },
     {
       "when": {
-        "north": "true"
+        "north": "low"
       },
       "apply": {
         "model": "retrofuturethewildupdate:mud_brick_wall_side",
-        "uvlock": true
+        "uvlock": true,
+        "y": 0
       }
     },
     {
       "when": {
-        "east": "true"
+        "north": "tall"
+      },
+      "apply": {
+        "model": "retrofuturethewildupdate:mud_brick_wall_side_tall",
+        "uvlock": true,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "low"
       },
       "apply": {
         "model": "retrofuturethewildupdate:mud_brick_wall_side",
-        "y": 90,
-        "uvlock": true
+        "uvlock": true,
+        "y": 90
       }
     },
     {
       "when": {
-        "south": "true"
+        "east": "tall"
+      },
+      "apply": {
+        "model": "retrofuturethewildupdate:mud_brick_wall_side_tall",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "low"
       },
       "apply": {
         "model": "retrofuturethewildupdate:mud_brick_wall_side",
-        "y": 180,
-        "uvlock": true
+        "uvlock": true,
+        "y": 180
       }
     },
     {
       "when": {
-        "west": "true"
+        "south": "tall"
+      },
+      "apply": {
+        "model": "retrofuturethewildupdate:mud_brick_wall_side_tall",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "low"
       },
       "apply": {
         "model": "retrofuturethewildupdate:mud_brick_wall_side",
-        "y": 270,
-        "uvlock": true
+        "uvlock": true,
+        "y": 270
       }
     },
     {
       "when": {
-        "north": "true"
+        "west": "tall"
       },
       "apply": {
         "model": "retrofuturethewildupdate:mud_brick_wall_side_tall",
-        "uvlock": true
-      }
-    },
-    {
-      "when": {
-        "east": "true"
-      },
-      "apply": {
-        "model": "retrofuturethewildupdate:mud_brick_wall_side_tall",
-        "y": 90,
-        "uvlock": true
-      }
-    },
-    {
-      "when": {
-        "south": "true"
-      },
-      "apply": {
-        "model": "retrofuturethewildupdate:mud_brick_wall_side_tall",
-        "y": 180,
-        "uvlock": true
-      }
-    },
-    {
-      "when": {
-        "west": "true"
-      },
-      "apply": {
-        "model": "retrofuturethewildupdate:mud_brick_wall_side_tall",
-        "y": 270,
-        "uvlock": true
+        "uvlock": true,
+        "y": 270
       }
     }
   ]
