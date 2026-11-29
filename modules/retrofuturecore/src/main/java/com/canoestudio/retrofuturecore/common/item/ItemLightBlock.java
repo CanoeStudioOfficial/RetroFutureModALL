@@ -38,6 +38,6 @@ public class ItemLightBlock extends ItemBlock {
     @Override
     public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip,
                                ITooltipFlag flag) {
-        tooltip.add(I18n.format("item.retrofuturecore.light.level", stack.getMetadata()));
+        tooltip.add(I18n.format(stack.getTranslationKey() + ".level", stack.getMetadata()));
     }
 }

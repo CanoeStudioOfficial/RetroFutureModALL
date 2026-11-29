@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "retrofuturetrailsandtales:bamboo_block"
+    }
+  ],
+  "result": {
+    "item": "retrofuturetrailsandtales:bamboo_planks",
+    "count": 2
+  }
+}

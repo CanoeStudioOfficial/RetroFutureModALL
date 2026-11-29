@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "retrofuturetrailsandtales:block/cherry_leaves"
+  }
+}

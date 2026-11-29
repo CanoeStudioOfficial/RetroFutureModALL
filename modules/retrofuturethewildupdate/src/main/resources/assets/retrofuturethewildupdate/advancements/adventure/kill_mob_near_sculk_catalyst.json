@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:adventure/kill_a_mob",
+  "display": {
+    "description": {
+      "translate": "advancements.retrofuturethewildupdate.adventure.kill_mob_near_sculk_catalyst.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "item": "retrofuturethewildupdate:sculk_catalyst"
+    },
+    "title": {
+      "translate": "advancements.retrofuturethewildupdate.adventure.kill_mob_near_sculk_catalyst.title"
+    }
+  },
+  "criteria": {
+    "kill_mob_near_sculk_catalyst": {
+      "trigger": "retrofuturethewildupdate:kill_mob_near_sculk_catalyst"
+    }
+  },
+  "requirements": [
+    [
+      "kill_mob_near_sculk_catalyst"
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "powered=false": { "model": "retrofuturetrailsandtales:cherry_pressure_plate_up" },
+        "powered=true": { "model": "retrofuturetrailsandtales:cherry_pressure_plate_down" }
+    }
+}

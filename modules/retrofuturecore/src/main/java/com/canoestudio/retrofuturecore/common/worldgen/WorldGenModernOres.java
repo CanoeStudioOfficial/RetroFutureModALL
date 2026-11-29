@@ -502,13 +502,19 @@ public final class WorldGenModernOres {
         BADLANDS {
             @Override
             boolean matches(Biome biome) {
-                return BiomeDictionary.hasType(biome, BiomeDictionary.Type.MESA);
+                return net.minecraftforge.fml.common.registry
+                        .ForgeRegistries.BIOMES.containsValue(biome)
+                        && BiomeDictionary.hasType(biome,
+                        BiomeDictionary.Type.MESA);
             }
         },
         MOUNTAIN {
             @Override
             boolean matches(Biome biome) {
-                return BiomeDictionary.hasType(biome, BiomeDictionary.Type.MOUNTAIN);
+                return net.minecraftforge.fml.common.registry
+                        .ForgeRegistries.BIOMES.containsValue(biome)
+                        && BiomeDictionary.hasType(biome,
+                        BiomeDictionary.Type.MOUNTAIN);
             }
         };
 

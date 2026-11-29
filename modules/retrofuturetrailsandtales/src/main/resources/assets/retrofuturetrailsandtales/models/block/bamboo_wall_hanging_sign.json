@@ -1,0 +1,7 @@
+{
+  "parent": "retrofuturetrailsandtales:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "retrofuturetrailsandtales:block/bamboo_hanging_sign",
+    "particle": "retrofuturetrailsandtales:block/bamboo_planks"
+  }
+}

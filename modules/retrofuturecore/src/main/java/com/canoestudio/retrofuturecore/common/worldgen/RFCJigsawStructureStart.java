@@ -54,10 +54,41 @@ public final class RFCJigsawStructureStart extends StructureStart {
         updateBoundingBox();
     }
 
+    public static RFCJigsawStructureStart ancientCity(
+            WorldServer world, Random random, int chunkX, int chunkZ,
+            ResourceLocation pool, ResourceLocation anchor, int depth,
+            String storage, int height, int maxDistance) {
+        return new RFCJigsawStructureStart(world, random, chunkX, chunkZ,
+                pool, anchor, depth, storage, height, maxDistance);
+    }
+
+    private RFCJigsawStructureStart(WorldServer world, Random random,
+                                    int chunkX, int chunkZ,
+                                    ResourceLocation pool,
+                                    ResourceLocation anchor, int depth,
+                                    String storage, int height,
+                                    int maxDistance) {
+        super(chunkX, chunkZ);
+        this.storage = storage;
+        RFCJigsawPlacement.Plan plan = RFCJigsawPlacement.plan(world, pool,
+                anchor, depth, new BlockPos(chunkX * 16, height,
+                        chunkZ * 16), random, (blockX, blockZ) -> height,
+                false, null, maxDistance);
+        components.addAll(plan.components(random));
+        updateBoundingBox();
+    }
+
     @Override
     public void generateStructure(World world, Random random, StructureBoundingBox bounds) {
-        super.generateStructure(world, random, new StructureBoundingBox(bounds.minX, RFCHeightHooks.minY(world),
-                bounds.minZ, bounds.maxX, RFCHeightHooks.maxYExclusive(world) - 1, bounds.maxZ));
+        try (RFCHeightHooks.WorldgenHeightScope ignored =
+                     RFCHeightHooks.enterExtendedWorldgenHeight()) {
+            super.generateStructure(world, random,
+                    new StructureBoundingBox(bounds.minX,
+                            RFCHeightHooks.minY(world), bounds.minZ,
+                            bounds.maxX,
+                            RFCHeightHooks.maxYExclusive(world) - 1,
+                            bounds.maxZ));
+        }
         if (hasPending()) RFCModernStructures.defer(world, this);
     }
 
@@ -113,7 +144,7 @@ public final class RFCJigsawStructureStart extends StructureStart {
         return storage;
     }
 
-    void addTerrain(RFCStructureBeard.Builder builder) {
+    public void addTerrain(RFCStructureBeard.Builder builder) {
         for (StructureComponent component : components) {
             if (component instanceof RFCJigsawPlacement.SavedPiece) ((RFCJigsawPlacement.SavedPiece) component).addTerrain(builder);
             else builder.piece(component.getBoundingBox(), 0);

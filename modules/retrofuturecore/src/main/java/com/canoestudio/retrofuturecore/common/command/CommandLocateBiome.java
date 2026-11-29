@@ -106,6 +106,9 @@ public final class CommandLocateBiome extends CommandBase {
                 ids.add(biome.registryName().toString());
             }
         }
+        if (!ids.contains("minecraft:deep_dark")) {
+            ids.add("minecraft:deep_dark");
+        }
         Collections.sort(ids);
         return getListOfStringsMatchingLastWord(args, ids);
     }
@@ -195,6 +198,9 @@ public final class CommandLocateBiome extends CommandBase {
 
     @Nullable
     private static RFCVerticalBiome verticalTarget(String id) {
+        if ("minecraft:deep_dark".equals(id)) {
+            return RFCVerticalBiome.DEEP_DARK;
+        }
         RFCVerticalBiome biome = RFCVerticalBiome.byRegistryName(new ResourceLocation(id));
         return biome != RFCVerticalBiome.NONE
                 && (biome.isCave() || biome.definition().getSelectionRule() != null)

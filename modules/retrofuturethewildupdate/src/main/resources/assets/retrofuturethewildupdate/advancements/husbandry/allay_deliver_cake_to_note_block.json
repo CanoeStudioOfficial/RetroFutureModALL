@@ -1,0 +1,25 @@
+{
+  "parent": "retrofuturethewildupdate:husbandry/allay_deliver_item_to_player",
+  "display": {
+    "description": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.allay_deliver_cake_to_note_block.description"
+    },
+    "hidden": true,
+    "icon": {
+      "item": "minecraft:noteblock"
+    },
+    "title": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.allay_deliver_cake_to_note_block.title"
+    }
+  },
+  "criteria": {
+    "allay_deliver_cake_to_note_block": {
+      "trigger": "retrofuturethewildupdate:allay_deliver_cake_to_note_block"
+    }
+  },
+  "requirements": [
+    [
+      "allay_deliver_cake_to_note_block"
+    ]
+  ]
+}

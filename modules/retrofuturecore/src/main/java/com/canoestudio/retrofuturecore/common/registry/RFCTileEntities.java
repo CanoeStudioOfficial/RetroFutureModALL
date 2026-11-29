@@ -5,14 +5,22 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
+import com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport;
+import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityCaveVines;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityNetherVines;
+import com.canoestudio.retrofuturecore.common.tile.TileEntityJigsaw;
 
 public final class RFCTileEntities {
     private RFCTileEntities() {
     }
 
     public static void register() {
+        if (!VillageContentSupport.available()
+                && !NetherUpdateContentSupport.available()) {
+            GameRegistry.registerTileEntity(TileEntityJigsaw.class,
+                    new ResourceLocation(RetrofutureCore.MODID, "jigsaw"));
+        }
         if (!LushCavesContentSupport.available()) {
             GameRegistry.registerTileEntity(TileEntityCaveVines.class,
                     new ResourceLocation(RetrofutureCore.MODID, "cave_vines"));

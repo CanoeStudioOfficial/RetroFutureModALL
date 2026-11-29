@@ -46,6 +46,12 @@ public final class RFCVerticalBiome {
     public static final RFCVerticalBiome CRIMSON_FOREST = nether("crimson_forest", .4D, 0, 0);
     public static final RFCVerticalBiome WARPED_FOREST = nether("warped_forest", 0, .5D, .375D);
     public static final RFCVerticalBiome BASALT_DELTAS = nether("basalt_deltas", -.5D, 0, .175D);
+    public static final RFCVerticalBiome DEEP_DARK = builtin(
+            VerticalBiomeDefinition.builder(id("deep_dark"))
+                    .selectionRule(VerticalBiomeClimate.cave()
+                            .depth(1.1D, 1.1D)
+                            .erosion(-1.0D, -0.375D).build())
+                    .build());
 
     private final int id;
     private final VerticalBiomeDefinition definition;

@@ -4076,5 +4076,32 @@
       "retrofuturecore:mob/horse/zombie/angry"
     ],
     "subtitle": "subtitles.entity.zombie_horse.angry"
+  },
+  "block.bamboo_sapling.break": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo_sapling.place": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.place",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_sapling.hit": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
   }
 }

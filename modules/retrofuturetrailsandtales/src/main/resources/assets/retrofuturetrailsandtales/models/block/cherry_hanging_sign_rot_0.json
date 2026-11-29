@@ -1,0 +1,7 @@
+{
+  "parent": "retrofuturetrailsandtales:block/template_hanging_sign_rot_0",
+  "textures": {
+    "all": "retrofuturetrailsandtales:block/cherry_hanging_sign",
+    "particle": "retrofuturetrailsandtales:block/stripped_cherry_log"
+  }
+}

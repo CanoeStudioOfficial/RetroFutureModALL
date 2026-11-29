@@ -52,6 +52,7 @@ public final class RFCRegistryEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void registerBlocks(RegistryEvent.Register<net.minecraft.block.Block> event) {
         List<net.minecraft.block.Block> blocks = new ArrayList<>();
+        blocks.add(RFCBlocks.JIGSAW);
         if (RFCItems.isFlowersEnabled()) {
             Collections.addAll(blocks, RFCBlocks.CORNFLOWER, RFCBlocks.LILY_OF_THE_VALLEY, RFCBlocks.WITHER_ROSE,
                     RFCBlocks.POTTED_CORNFLOWER, RFCBlocks.POTTED_LILY_OF_THE_VALLEY, RFCBlocks.POTTED_WITHER_ROSE,

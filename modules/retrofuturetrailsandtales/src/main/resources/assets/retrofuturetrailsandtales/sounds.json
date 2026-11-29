@@ -1,0 +1,1781 @@
+{
+  "block.bamboo.break": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place5",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place6",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo/step1",
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/step2",
+        "pitch": 0.7
+      },
+      "retrofuturetrailsandtales:block/bamboo/step3",
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/step4",
+        "pitch": 0.7
+      },
+      "retrofuturetrailsandtales:block/bamboo/step5",
+      "retrofuturetrailsandtales:block/bamboo/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bamboo.place": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place5",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/place6",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo.hit": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo/step1",
+      "retrofuturetrailsandtales:block/bamboo/step2",
+      "retrofuturetrailsandtales:block/bamboo/step3",
+      "retrofuturetrailsandtales:block/bamboo/step4",
+      "retrofuturetrailsandtales:block/bamboo/step5",
+      "retrofuturetrailsandtales:block/bamboo/step6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bamboo.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo/step1",
+      "retrofuturetrailsandtales:block/bamboo/step2",
+      "retrofuturetrailsandtales:block/bamboo/step3",
+      "retrofuturetrailsandtales:block/bamboo/step4",
+      "retrofuturetrailsandtales:block/bamboo/step5",
+      "retrofuturetrailsandtales:block/bamboo/step6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.bamboo_sapling.break": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place4",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place5",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo_sapling.place": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place1",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place2",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place3",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place4",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place5",
+        "volume": 0.85
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_place6",
+        "volume": 0.85
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_sapling.hit": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_hit1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_hit2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_hit3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_hit4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo/sapling_hit5",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_wood.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood/step1",
+      "retrofuturetrailsandtales:block/cherry_wood/step2",
+      "retrofuturetrailsandtales:block/cherry_wood/step3",
+      "retrofuturetrailsandtales:block/cherry_wood/step4",
+      "retrofuturetrailsandtales:block/cherry_wood/step5",
+      "retrofuturetrailsandtales:block/cherry_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_wood.hit": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood/step1",
+      "retrofuturetrailsandtales:block/cherry_wood/step2",
+      "retrofuturetrailsandtales:block/cherry_wood/step3",
+      "retrofuturetrailsandtales:block/cherry_wood/step4",
+      "retrofuturetrailsandtales:block/cherry_wood/step5",
+      "retrofuturetrailsandtales:block/cherry_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_wood.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood/step1",
+      "retrofuturetrailsandtales:block/cherry_wood/step2",
+      "retrofuturetrailsandtales:block/cherry_wood/step3",
+      "retrofuturetrailsandtales:block/cherry_wood/step4",
+      "retrofuturetrailsandtales:block/cherry_wood/step5",
+      "retrofuturetrailsandtales:block/cherry_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.cherry_wood.place": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood/break1",
+      "retrofuturetrailsandtales:block/cherry_wood/break2",
+      "retrofuturetrailsandtales:block/cherry_wood/break3",
+      "retrofuturetrailsandtales:block/cherry_wood/break4",
+      "retrofuturetrailsandtales:block/cherry_wood/break5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_wood.break": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break4",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break5",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo_wood.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo_wood/step1",
+      "retrofuturetrailsandtales:block/bamboo_wood/step2",
+      "retrofuturetrailsandtales:block/bamboo_wood/step3",
+      "retrofuturetrailsandtales:block/bamboo_wood/step4",
+      "retrofuturetrailsandtales:block/bamboo_wood/step5",
+      "retrofuturetrailsandtales:block/bamboo_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.bamboo_wood.hit": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/step1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/step2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/step3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/step4",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/step5",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/step6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bamboo_wood.place": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break4",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood/break5",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_wood.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo_wood/step1",
+      "retrofuturetrailsandtales:block/bamboo_wood/step2",
+      "retrofuturetrailsandtales:block/bamboo_wood/step3",
+      "retrofuturetrailsandtales:block/bamboo_wood/step4",
+      "retrofuturetrailsandtales:block/bamboo_wood/step5",
+      "retrofuturetrailsandtales:block/bamboo_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bamboo_wood_button.click_off": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_button/bamboo_wood_button",
+        "pitch": 0.5,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.bamboo_wood_button.click_on": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_button/bamboo_wood_button",
+        "pitch": 0.6,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.bamboo_wood_door.close": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.bamboo_wood_door.open": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_door/toggle4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.bamboo_wood_fence_gate.close": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle1",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle2",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle3",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle4",
+        "pitch": 1.1,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.bamboo_wood_fence_gate.open": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle1",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle2",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle3",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_fence/toggle4",
+        "pitch": 1.1,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.bamboo_wood_hanging_sign.break": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo_wood_hanging_sign.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step1",
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step2",
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step3",
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.bamboo_wood_hanging_sign.hit": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step1",
+        "pitch": 1.1,
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step2",
+        "pitch": 1.1,
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step3",
+        "pitch": 1.1,
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step4",
+        "pitch": 1.1,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bamboo_wood_hanging_sign.place": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/break4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_wood_hanging_sign.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step1",
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step2",
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step3",
+      "retrofuturetrailsandtales:block/bamboo_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bamboo_wood_pressure_plate.click_off": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_pressure_plate/click",
+        "pitch": 0.7,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.bamboo_wood_pressure_plate.click_on": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/bamboo_wood_pressure_plate/click",
+        "pitch": 0.8,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.bamboo_wood_trapdoor.close": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle1",
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle2",
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle3",
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle4"
+    ],
+    "subtitle": "subtitles.block.trapdoor.close"
+  },
+  "block.bamboo_wood_trapdoor.open": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle1",
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle2",
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle3",
+      "retrofuturetrailsandtales:block/bamboo_wood_trapdoor/toggle4"
+    ],
+    "subtitle": "subtitles.block.trapdoor.open"
+  },
+  "block.cherry_wood.break": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood/break1",
+      "retrofuturetrailsandtales:block/cherry_wood/break2",
+      "retrofuturetrailsandtales:block/cherry_wood/break3",
+      "retrofuturetrailsandtales:block/cherry_wood/break4",
+      "retrofuturetrailsandtales:block/cherry_wood/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cherry_leaves.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_leaves/step1",
+      "retrofuturetrailsandtales:block/cherry_leaves/step2",
+      "retrofuturetrailsandtales:block/cherry_leaves/step3",
+      "retrofuturetrailsandtales:block/cherry_leaves/step4",
+      "retrofuturetrailsandtales:block/cherry_leaves/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_leaves.hit": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/cherry_leaves/step1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/cherry_leaves/step2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/cherry_leaves/step3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/cherry_leaves/step4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/cherry_leaves/step5",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_leaves.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_leaves/step1",
+      "retrofuturetrailsandtales:block/cherry_leaves/step2",
+      "retrofuturetrailsandtales:block/cherry_leaves/step3",
+      "retrofuturetrailsandtales:block/cherry_leaves/step4",
+      "retrofuturetrailsandtales:block/cherry_leaves/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.cherry_leaves.place": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_leaves/break1",
+      "retrofuturetrailsandtales:block/cherry_leaves/break2",
+      "retrofuturetrailsandtales:block/cherry_leaves/break3",
+      "retrofuturetrailsandtales:block/cherry_leaves/break4",
+      "retrofuturetrailsandtales:block/cherry_leaves/break5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.cherry_leaves.break": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_leaves/break1",
+      "retrofuturetrailsandtales:block/cherry_leaves/break2",
+      "retrofuturetrailsandtales:block/cherry_leaves/break3",
+      "retrofuturetrailsandtales:block/cherry_leaves/break4",
+      "retrofuturetrailsandtales:block/cherry_leaves/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cherry_wood_button.click_on": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/cherrywood_button/cherrywood_click",
+        "pitch": 0.6,
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.cherry_wood_button.click_off": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/cherrywood_button/cherrywood_click",
+        "pitch": 0.5,
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.cherry_wood_door.open": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle1",
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle2",
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle3",
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle4"
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.cherry_wood_door.close": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle1",
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle2",
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle3",
+      "retrofuturetrailsandtales:block/cherrywood_door/toggle4"
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.cherry_wood_fence_gate.open": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherrywood_fence_gate/toggle1",
+      "retrofuturetrailsandtales:block/cherrywood_fence_gate/toggle2",
+      "retrofuturetrailsandtales:block/cherrywood_fence_gate/toggle3"
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.cherry_wood_fence_gate.close": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherrywood_fence_gate/toggle1",
+      "retrofuturetrailsandtales:block/cherrywood_fence_gate/toggle2",
+      "retrofuturetrailsandtales:block/cherrywood_fence_gate/toggle3"
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.cherry_wood_trapdoor.open": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherrywood_trapdoor/toggle1",
+      "retrofuturetrailsandtales:block/cherrywood_trapdoor/toggle2",
+      "retrofuturetrailsandtales:block/cherrywood_trapdoor/toggle3"
+    ],
+    "subtitle": "subtitles.block.trapdoor.open"
+  },
+  "block.cherry_wood_trapdoor.close": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherrywood_trapdoor/toggle1",
+      "retrofuturetrailsandtales:block/cherrywood_trapdoor/toggle2",
+      "retrofuturetrailsandtales:block/cherrywood_trapdoor/toggle3"
+    ],
+    "subtitle": "subtitles.block.trapdoor.close"
+  },
+  "entity.mooshroom.suspicious_milk": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/mooshroom/milk1",
+      {
+        "name": "retrofuturetrailsandtales:mob/mooshroom/milk1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/mooshroom/milk1",
+        "pitch": 1.1
+      },
+      "retrofuturetrailsandtales:mob/mooshroom/milk2",
+      {
+        "name": "retrofuturetrailsandtales:mob/mooshroom/milk2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/mooshroom/milk2",
+        "pitch": 1.1
+      },
+      "retrofuturetrailsandtales:mob/mooshroom/milk3",
+      {
+        "name": "retrofuturetrailsandtales:mob/mooshroom/milk3",
+        "pitch": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/mooshroom/milk3",
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.entity.mooshroom.suspicious_milk"
+  },
+  "block.suspicious_gravel.break": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_gravel/break1",
+      "retrofuturetrailsandtales:block/suspicious_gravel/break2",
+      "retrofuturetrailsandtales:block/suspicious_gravel/break3",
+      "retrofuturetrailsandtales:block/suspicious_gravel/break4",
+      "retrofuturetrailsandtales:block/suspicious_gravel/break5",
+      "retrofuturetrailsandtales:block/suspicious_gravel/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.suspicious_gravel.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_gravel/step1",
+      "retrofuturetrailsandtales:block/suspicious_gravel/step2",
+      "retrofuturetrailsandtales:block/suspicious_gravel/step3",
+      "retrofuturetrailsandtales:block/suspicious_gravel/step4"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.suspicious_gravel.hit": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/suspicious_gravel/step1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/suspicious_gravel/step2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/suspicious_gravel/step3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/suspicious_gravel/step4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.suspicious_gravel.place": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_gravel/place1",
+      "retrofuturetrailsandtales:block/suspicious_gravel/place2",
+      "retrofuturetrailsandtales:block/suspicious_gravel/place3",
+      "retrofuturetrailsandtales:block/suspicious_gravel/place4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.suspicious_gravel.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_gravel/step1",
+      "retrofuturetrailsandtales:block/suspicious_gravel/step2",
+      "retrofuturetrailsandtales:block/suspicious_gravel/step3",
+      "retrofuturetrailsandtales:block/suspicious_gravel/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.suspicious_sand.break": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_sand/break1",
+      "retrofuturetrailsandtales:block/suspicious_sand/break2",
+      "retrofuturetrailsandtales:block/suspicious_sand/break3",
+      "retrofuturetrailsandtales:block/suspicious_sand/break4",
+      "retrofuturetrailsandtales:block/suspicious_sand/break5",
+      "retrofuturetrailsandtales:block/suspicious_sand/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.suspicious_sand.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_sand/step1",
+      "retrofuturetrailsandtales:block/suspicious_sand/step2",
+      "retrofuturetrailsandtales:block/suspicious_sand/step3",
+      "retrofuturetrailsandtales:block/suspicious_sand/step4",
+      "retrofuturetrailsandtales:block/suspicious_sand/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.suspicious_sand.hit": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_sand/step1",
+      "retrofuturetrailsandtales:block/suspicious_sand/step2",
+      "retrofuturetrailsandtales:block/suspicious_sand/step3",
+      "retrofuturetrailsandtales:block/suspicious_sand/step4",
+      "retrofuturetrailsandtales:block/suspicious_sand/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.suspicious_sand.place": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_sand/place1",
+      "retrofuturetrailsandtales:block/suspicious_sand/place2",
+      "retrofuturetrailsandtales:block/suspicious_sand/place3",
+      "retrofuturetrailsandtales:block/suspicious_sand/place4",
+      "retrofuturetrailsandtales:block/suspicious_sand/place5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.suspicious_sand.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/suspicious_sand/step1",
+      "retrofuturetrailsandtales:block/suspicious_sand/step2",
+      "retrofuturetrailsandtales:block/suspicious_sand/step3",
+      "retrofuturetrailsandtales:block/suspicious_sand/step4",
+      "retrofuturetrailsandtales:block/suspicious_sand/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "item.brush.brushing.generic": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_generic1",
+        "pitch": 0.8,
+        "volume": 0.4
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_generic2",
+        "pitch": 0.8,
+        "volume": 0.4
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_generic3",
+        "pitch": 0.8,
+        "volume": 0.4
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_generic4",
+        "pitch": 0.8,
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.item.brush.brushing.generic"
+  },
+  "item.brush.brushing.gravel": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_gravel1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_gravel2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_gravel3",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_gravel4",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.item.brush.brushing.gravel"
+  },
+  "item.brush.brushing.gravel.complete": {
+    "sounds": [
+      "retrofuturetrailsandtales:item/brush/brushing_gravel_complete1",
+      "retrofuturetrailsandtales:item/brush/brushing_gravel_complete2",
+      "retrofuturetrailsandtales:item/brush/brushing_gravel_complete3",
+      "retrofuturetrailsandtales:item/brush/brushing_gravel_complete4"
+    ],
+    "subtitle": "subtitles.item.brush.brushing.gravel.complete"
+  },
+  "item.brush.brushing.sand": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_sand1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_sand2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_sand3",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturetrailsandtales:item/brush/brushing_sand4",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.item.brush.brushing.sand"
+  },
+  "item.brush.brushing.sand.complete": {
+    "sounds": [
+      "retrofuturetrailsandtales:item/brush/brush_sand_complete1",
+      "retrofuturetrailsandtales:item/brush/brush_sand_complete2",
+      "retrofuturetrailsandtales:item/brush/brush_sand_complete3",
+      "retrofuturetrailsandtales:item/brush/brush_sand_complete4",
+      "retrofuturetrailsandtales:item/brush/brush_sand_complete5"
+    ],
+    "subtitle": "subtitles.item.brush.brushing.sand.complete"
+  },
+  "block.decorated_pot.break": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/decorated_pot/break1",
+      "retrofuturetrailsandtales:block/decorated_pot/break2",
+      "retrofuturetrailsandtales:block/decorated_pot/break3",
+      "retrofuturetrailsandtales:block/decorated_pot/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.decorated_pot.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/decorated_pot/step1",
+      "retrofuturetrailsandtales:block/decorated_pot/step2",
+      "retrofuturetrailsandtales:block/decorated_pot/step3",
+      "retrofuturetrailsandtales:block/decorated_pot/step4",
+      "retrofuturetrailsandtales:block/decorated_pot/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.decorated_pot.hit": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/decorated_pot/step1",
+      "retrofuturetrailsandtales:block/decorated_pot/step2",
+      "retrofuturetrailsandtales:block/decorated_pot/step3",
+      "retrofuturetrailsandtales:block/decorated_pot/step4",
+      "retrofuturetrailsandtales:block/decorated_pot/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.decorated_pot.insert": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.decorated_pot.insert"
+  },
+  "block.decorated_pot.insert_fail": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert_fail1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert_fail2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert_fail3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert_fail4",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/decorated_pot/insert_fail5",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.decorated_pot.insert_fail"
+  },
+  "block.decorated_pot.place": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/decorated_pot/break1",
+      "retrofuturetrailsandtales:block/decorated_pot/break2",
+      "retrofuturetrailsandtales:block/decorated_pot/break3",
+      "retrofuturetrailsandtales:block/decorated_pot/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.decorated_pot.shatter": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/decorated_pot/shatter1",
+      "retrofuturetrailsandtales:block/decorated_pot/shatter2",
+      "retrofuturetrailsandtales:block/decorated_pot/shatter3",
+      "retrofuturetrailsandtales:block/decorated_pot/shatter4",
+      "retrofuturetrailsandtales:block/decorated_pot/shatter5"
+    ],
+    "subtitle": "subtitles.block.decorated_pot.shatter"
+  },
+  "block.decorated_pot.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/decorated_pot/step1",
+      "retrofuturetrailsandtales:block/decorated_pot/step2",
+      "retrofuturetrailsandtales:block/decorated_pot/step3",
+      "retrofuturetrailsandtales:block/decorated_pot/step4",
+      "retrofuturetrailsandtales:block/decorated_pot/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.sniffer_egg.crack": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/turtle/egg/egg_crack1",
+        "pitch": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/turtle/egg/egg_crack2",
+        "pitch": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/turtle/egg/egg_crack3",
+        "pitch": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/turtle/egg/egg_crack4",
+        "pitch": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/turtle/egg/egg_crack5",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.sniffer_egg.crack"
+  },
+  "block.sniffer_egg.hatch": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/turtle/egg/egg_break1",
+        "pitch": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/turtle/egg/egg_break2",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.sniffer_egg.hatch"
+  },
+  "block.sniffer_egg.plop": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/chicken/plop",
+        "pitch": 0.6
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/chicken/plop",
+        "pitch": 0.7
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/chicken/plop",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.sniffer_egg.plop"
+  },
+  "entity.sniffer.death": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/death1",
+      "retrofuturetrailsandtales:mob/sniffer/death2"
+    ],
+    "subtitle": "subtitles.entity.sniffer.death"
+  },
+  "entity.sniffer.digging": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/longdig1",
+      "retrofuturetrailsandtales:mob/sniffer/longdig2"
+    ],
+    "subtitle": "subtitles.entity.sniffer.digging"
+  },
+  "entity.sniffer.digging_stop": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/digging_stop1",
+      "retrofuturetrailsandtales:mob/sniffer/digging_stop2"
+    ],
+    "subtitle": "subtitles.entity.sniffer.digging_stop"
+  },
+  "entity.sniffer.drop_seed": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:random/pop",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:random/pop",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:random/pop",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.sniffer.drop_seed"
+  },
+  "entity.sniffer.eat": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/eat1",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/eat2",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/eat3",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.entity.sniffer.eat"
+  },
+  "entity.sniffer.happy": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/happy1",
+      "retrofuturetrailsandtales:mob/sniffer/happy2",
+      "retrofuturetrailsandtales:mob/sniffer/happy3",
+      "retrofuturetrailsandtales:mob/sniffer/happy4",
+      "retrofuturetrailsandtales:mob/sniffer/happy5"
+    ],
+    "subtitle": "subtitles.entity.sniffer.happy"
+  },
+  "entity.sniffer.hurt": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/hurt1",
+      "retrofuturetrailsandtales:mob/sniffer/hurt2",
+      "retrofuturetrailsandtales:mob/sniffer/hurt3"
+    ],
+    "subtitle": "subtitles.entity.sniffer.hurt"
+  },
+  "entity.sniffer.idle": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/idle1",
+      "retrofuturetrailsandtales:mob/sniffer/idle2",
+      "retrofuturetrailsandtales:mob/sniffer/idle3",
+      "retrofuturetrailsandtales:mob/sniffer/idle4",
+      "retrofuturetrailsandtales:mob/sniffer/idle5",
+      "retrofuturetrailsandtales:mob/sniffer/idle6",
+      "retrofuturetrailsandtales:mob/sniffer/idle7",
+      "retrofuturetrailsandtales:mob/sniffer/idle8",
+      "retrofuturetrailsandtales:mob/sniffer/idle9",
+      "retrofuturetrailsandtales:mob/sniffer/idle10",
+      "retrofuturetrailsandtales:mob/sniffer/idle11"
+    ],
+    "subtitle": "subtitles.entity.sniffer.idle"
+  },
+  "entity.sniffer.scenting": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/scenting1",
+      "retrofuturetrailsandtales:mob/sniffer/scenting2",
+      "retrofuturetrailsandtales:mob/sniffer/scenting3"
+    ],
+    "subtitle": "subtitles.entity.sniffer.scenting"
+  },
+  "entity.sniffer.searching": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/searching1",
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/searching1",
+        "volume": 0.8
+      },
+      "retrofuturetrailsandtales:mob/sniffer/searching2",
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/searching2",
+        "volume": 0.8
+      },
+      "retrofuturetrailsandtales:mob/sniffer/searching3",
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/searching3",
+        "volume": 0.8
+      },
+      "retrofuturetrailsandtales:mob/sniffer/searching4",
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/searching4",
+        "volume": 0.8
+      },
+      "retrofuturetrailsandtales:mob/sniffer/searching5",
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/searching5",
+        "volume": 0.8
+      },
+      "retrofuturetrailsandtales:mob/sniffer/searching6",
+      {
+        "name": "retrofuturetrailsandtales:mob/sniffer/searching6",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.sniffer.searching"
+  },
+  "entity.sniffer.sniffing": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/sniffing1",
+      "retrofuturetrailsandtales:mob/sniffer/sniffing2",
+      "retrofuturetrailsandtales:mob/sniffer/sniffing3"
+    ],
+    "subtitle": "subtitles.entity.sniffer.sniffing"
+  },
+  "entity.sniffer.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/sniffer/step1",
+      "retrofuturetrailsandtales:mob/sniffer/step2",
+      "retrofuturetrailsandtales:mob/sniffer/step3",
+      "retrofuturetrailsandtales:mob/sniffer/step4",
+      "retrofuturetrailsandtales:mob/sniffer/step5",
+      "retrofuturetrailsandtales:mob/sniffer/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.camel.ambient": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient1",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient2",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient3",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient4",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient5",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient6",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient7",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/ambient8",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.ambient"
+  },
+  "entity.camel.hurt": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/camel/hurt1",
+      "retrofuturetrailsandtales:mob/camel/hurt2",
+      "retrofuturetrailsandtales:mob/camel/hurt3",
+      "retrofuturetrailsandtales:mob/camel/hurt4"
+    ],
+    "subtitle": "subtitles.entity.camel.hurt"
+  },
+  "entity.camel.death": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/camel/death1",
+      "retrofuturetrailsandtales:mob/camel/death2"
+    ],
+    "subtitle": "subtitles.entity.camel.death"
+  },
+  "entity.camel.eat": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/eat1",
+        "volume": 0.2
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/eat2",
+        "volume": 0.2
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/eat3",
+        "volume": 0.2
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/eat4",
+        "volume": 0.2
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/eat5",
+        "volume": 0.2
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.eat"
+  },
+  "entity.camel.step": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step1",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step2",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step3",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step4",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step5",
+        "volume": 0.5
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step6",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.camel.step_sand": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step_sand1",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step_sand2",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step_sand3",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step_sand4",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step_sand5",
+        "volume": 0.45
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/step_sand6",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.camel.saddle": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:entity.horse.saddle",
+        "pitch": 0.8,
+        "type": "event",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.saddle"
+  },
+  "entity.camel.sit": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/sit1",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/sit2",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/sit3",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/sit4",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.sit"
+  },
+  "entity.camel.stand": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/stand1",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/stand2",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/stand3",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/stand4",
+        "volume": 0.3
+      },
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/stand5",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.stand"
+  },
+  "entity.camel.dash": {
+    "sounds": [
+      "retrofuturetrailsandtales:mob/camel/dash1",
+      "retrofuturetrailsandtales:mob/camel/dash2",
+      "retrofuturetrailsandtales:mob/camel/dash3",
+      "retrofuturetrailsandtales:mob/camel/dash4",
+      "retrofuturetrailsandtales:mob/camel/dash5",
+      "retrofuturetrailsandtales:mob/camel/dash6"
+    ],
+    "subtitle": "subtitles.entity.camel.dash"
+  },
+  "entity.camel.dash_ready": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:mob/camel/dash_ready1",
+        "volume": 0.25
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.dash_ready"
+  },
+  "block.chiseled_bookshelf.break": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break1",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break2",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break3",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break4",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break5",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.chiseled_bookshelf.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step1",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step2",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step3",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step4",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step5"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.chiseled_bookshelf.hit": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step1",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step2",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step3",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step4",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.chiseled_bookshelf.place": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break1",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break2",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break3",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break4",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break5",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/break6"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.chiseled_bookshelf.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step1",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step2",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step3",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step4",
+      "retrofuturetrailsandtales:block/chiseled_bookshelf/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_wood_hanging_sign.break": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break1",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break2",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break3",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cherry_wood_hanging_sign.fall": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step1",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step2",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step3",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.cherry_wood_hanging_sign.hit": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step1",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step2",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step3",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_wood_hanging_sign.place": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break1",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break2",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break3",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.cherry_wood_hanging_sign.step": {
+    "sounds": [
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step1",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step2",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step3",
+      "retrofuturetrailsandtales:block/cherry_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.chiseled_bookshelf.insert": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert1",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert2",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert3",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert3",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert4",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert4",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.insert"
+  },
+  "block.chiseled_bookshelf.insert.enchanted": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted1",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted2",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted3",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted3",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted4",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/insert_enchanted4",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.insert_enchanted"
+  },
+  "block.chiseled_bookshelf.pickup": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup2",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup3",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup3",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.take"
+  },
+  "block.chiseled_bookshelf.pickup.enchanted": {
+    "sounds": [
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted2",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted3",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturetrailsandtales:block/chiseled_bookshelf/pickup_enchanted3",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.take_enchanted"
+  }
+}

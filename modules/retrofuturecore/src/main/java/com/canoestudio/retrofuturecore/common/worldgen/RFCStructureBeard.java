@@ -60,7 +60,7 @@ public final class RFCStructureBeard {
         return value * KERNEL[kernelZ * 24 * 24 + kernelX * 24 + kernelY];
     }
 
-    static final class Builder {
+    public static final class Builder {
         private final int startX;
         private final int startZ;
         private final int worldMinY;
@@ -71,14 +71,15 @@ public final class RFCStructureBeard {
         private int minY = Integer.MAX_VALUE;
         private int maxY = Integer.MIN_VALUE;
 
-        Builder(int chunkX, int chunkZ, int worldMinY, int worldMaxY) {
+        public Builder(int chunkX, int chunkZ, int worldMinY,
+                       int worldMaxY) {
             this.startX = chunkX * 16;
             this.startZ = chunkZ * 16;
             this.worldMinY = worldMinY;
             this.worldMaxY = worldMaxY;
         }
 
-        void piece(StructureBoundingBox bounds, int groundDelta) {
+        public void piece(StructureBoundingBox bounds, int groundDelta) {
             if (!bounds.intersectsWith(startX - 11, startZ - 11, startX + 26, startZ + 26)) return;
             int ground = bounds.minY + groundDelta;
             pieces.add(bounds);
@@ -86,7 +87,7 @@ public final class RFCStructureBeard {
             include(ground);
         }
 
-        void junction(BlockPos position) {
+        public void junction(BlockPos position) {
             if (position.getX() < startX - 11 || position.getX() > startX + 26
                     || position.getZ() < startZ - 11 || position.getZ() > startZ + 26) return;
             junctions.add(position);

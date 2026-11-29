@@ -23,6 +23,8 @@ import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.world.noise.RFCFlowerNoise;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
+import com.canoestudio.retrofuturecore.api.worldgen.RFCStructureProvider;
+import com.canoestudio.retrofuturecore.api.worldgen.RFCStructureRegistry;
 
 final class RFCJigsawFeatures {
     private static final Set<String> FEATURES = new HashSet<>(Arrays.asList("acacia", "oak", "pine", "spruce",
@@ -37,19 +39,40 @@ final class RFCJigsawFeatures {
     }
 
     static void requireSupported(ResourceLocation feature) {
-        if (!"minecraft".equals(feature.getNamespace()) || !FEATURES.contains(feature.getPath())) {
+        if (!"minecraft".equals(feature.getNamespace())
+                || !FEATURES.contains(feature.getPath())
+                && featureProvider(feature) == null) {
             throw new IllegalArgumentException("Unsupported jigsaw feature " + feature);
         }
     }
 
-    static boolean isAreaLoaded(World world, BlockPos position) {
-        return world.isAreaLoaded(new BlockPos(position.getX() - 8, RFCHeightHooks.minY(world), position.getZ() - 8),
-                new BlockPos(position.getX() + 8, RFCHeightHooks.maxYExclusive(world) - 1, position.getZ() + 8));
+    static boolean isAreaLoaded(World world, ResourceLocation feature,
+                                BlockPos position) {
+        RFCStructureProvider provider = featureProvider(feature);
+        int radius = provider == null ? 8
+                : provider.jigsawFeatureRadius(feature);
+        return world.isAreaLoaded(new BlockPos(position.getX() - radius,
+                        RFCHeightHooks.minY(world), position.getZ() - radius),
+                new BlockPos(position.getX() + radius,
+                        RFCHeightHooks.maxYExclusive(world) - 1,
+                        position.getZ() + radius));
     }
 
     static boolean place(World world, ResourceLocation feature, BlockPos origin, Random random) {
         requireSupported(feature);
-        if (!isAreaLoaded(world, origin)) throw new IllegalArgumentException("Jigsaw feature requires loaded chunks");
+        RFCStructureProvider provider = featureProvider(feature);
+        if (provider != null) {
+            if (!isAreaLoaded(world, feature, origin)) {
+                throw new IllegalArgumentException(
+                        "Jigsaw feature requires loaded chunks");
+            }
+            return provider.placeJigsawFeature(world, feature, origin,
+                    random);
+        }
+        if (!isAreaLoaded(world, feature, origin)) {
+            throw new IllegalArgumentException(
+                    "Jigsaw feature requires loaded chunks");
+        }
         String name = feature.getPath();
         if (name.startsWith("pile_")) return pile(world, origin, random, name);
         if (name.equals("oak") || name.equals("acacia") || name.equals("spruce") || name.equals("pine")) {
@@ -91,6 +114,17 @@ final class RFCJigsawFeatures {
             placed = true;
         }
         return placed;
+    }
+
+    private static RFCStructureProvider featureProvider(
+            ResourceLocation feature) {
+        for (RFCStructureProvider provider
+                : RFCStructureRegistry.providers()) {
+            if (provider.supportsJigsawFeature(feature)) {
+                return provider;
+            }
+        }
+        return null;
     }
 
     private static int offset(Random random, int spread) {

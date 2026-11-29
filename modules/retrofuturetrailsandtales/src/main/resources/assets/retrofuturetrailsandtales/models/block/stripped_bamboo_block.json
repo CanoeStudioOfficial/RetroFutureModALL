@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "side": "retrofuturetrailsandtales:block/stripped_bamboo_block",
+    "end": "retrofuturetrailsandtales:block/stripped_bamboo_block_top"
+  }
+}

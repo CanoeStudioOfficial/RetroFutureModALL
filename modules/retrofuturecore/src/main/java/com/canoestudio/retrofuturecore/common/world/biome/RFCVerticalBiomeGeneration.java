@@ -10,6 +10,7 @@ import net.minecraft.init.Blocks;
 
 import com.canoestudio.retrofuturecore.api.biome.VerticalBiomeDefinition;
 import com.canoestudio.retrofuturecore.api.biome.VerticalBiomeGenerationContext;
+import com.canoestudio.retrofuturecore.api.biome.VerticalBiomeFeatureRegistry;
 import com.canoestudio.retrofuturecore.common.world.terrain.RFCModernWorldgenData;
 import com.canoestudio.retrofuturecore.common.worldgen.WorldGenVerticalCaveBiomes;
 
@@ -50,13 +51,28 @@ public final class RFCVerticalBiomeGeneration implements VerticalBiomeGeneration
                                 int chunkX, int chunkZ, RFCVerticalBiomeData biomes,
                                 WorldGenVerticalCaveBiomes.Access access,
                                 VerticalBiomeDefinition.Stage stage) {
-        for (RFCVerticalBiome entry : RFCVerticalBiome.featureEntries()) {
+        for (RFCVerticalBiome entry : RFCVerticalBiome.values()) {
             VerticalBiomeDefinition definition = entry.definition();
             Consumer<VerticalBiomeGenerationContext> feature = definition == null ? null
                     : definition.getFeature(stage);
+            RFCVerticalBiomeGeneration context = null;
             if (feature != null) {
-                feature.accept(new RFCVerticalBiomeGeneration(generator, worldSeed,
-                        chunkX, chunkZ, biomes, access, definition, stage));
+                context = new RFCVerticalBiomeGeneration(generator,
+                        worldSeed, chunkX, chunkZ, biomes, access,
+                        definition, stage);
+                feature.accept(context);
+            }
+            if (definition != null) {
+                for (Consumer<VerticalBiomeGenerationContext> registered
+                        : VerticalBiomeFeatureRegistry.get(
+                                definition.getRegistryName(), stage)) {
+                    if (context == null) {
+                        context = new RFCVerticalBiomeGeneration(generator,
+                                worldSeed, chunkX, chunkZ, biomes, access,
+                                definition, stage);
+                    }
+                    registered.accept(context);
+                }
             }
         }
     }

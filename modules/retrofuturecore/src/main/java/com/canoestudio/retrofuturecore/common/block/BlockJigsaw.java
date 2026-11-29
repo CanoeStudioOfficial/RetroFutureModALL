@@ -23,8 +23,7 @@ public final class BlockJigsaw extends Block {
     public static final PropertyEnum<Orientation> ORIENTATION = PropertyEnum.create("orientation", Orientation.class);
 
     public BlockJigsaw() {
-        this(com.canoestudio.retrofuturecore.api.village
-                .VillageContentSupport.MODID);
+        this(RetrofutureCore.MODID);
     }
 
     public BlockJigsaw(String namespace) {

@@ -123,7 +123,36 @@ public final class RFCJigsawPlacement {
                 }
             }
         }
-        if (target != null && anchor == null) throw new IllegalArgumentException("Missing start connector " + target + " in " + rootElement.location);
+        if (target != null && anchor == null) {
+            StringBuilder available = new StringBuilder();
+            for (Connector candidate : root.connectors(random)) {
+                if (available.length() > 0) available.append(',');
+                available.append(candidate.name);
+            }
+            int blockCount = blocks(rootTemplate).size();
+            int jigsawStates = 0;
+            StringBuilder jigsawNamed = new StringBuilder();
+            for (Template.BlockInfo block : blocks(rootTemplate)) {
+                if (block.blockState.getBlock() instanceof BlockJigsaw) {
+                    jigsawStates++;
+                }
+                ResourceLocation blockName =
+                        block.blockState.getBlock().getRegistryName();
+                if (blockName != null
+                        && "jigsaw".equals(blockName.getPath())) {
+                    if (jigsawNamed.length() > 0) {
+                        jigsawNamed.append(';');
+                    }
+                    jigsawNamed.append(block.blockState.getBlock()
+                            .getClass().getName());
+                }
+            }
+            throw new IllegalArgumentException("Missing start connector "
+                    + target + " in " + rootElement.location
+                    + " (available " + available + ", blocks "
+                    + blockCount + ", jigsaw states " + jigsawStates
+                    + ", jigsaw blocks " + jigsawNamed + ")");
+        }
         root = new Piece(rootElement, rootTemplate, rotation,
                 anchor == null ? position : position.subtract(anchor.position.subtract(position)));
         if (projectStart) {
@@ -359,7 +388,9 @@ public final class RFCJigsawPlacement {
             for (Piece piece : pieces) {
                 StructureBoundingBox bounds = piece.bounds;
                 if (piece.template instanceof FeatureTemplate) {
-                    if (!RFCJigsawFeatures.isAreaLoaded(world, piece.origin)) {
+                    if (!RFCJigsawFeatures.isAreaLoaded(world,
+                            ((FeatureTemplate) piece.template).feature,
+                            piece.origin)) {
                         throw new IllegalArgumentException("Jigsaw feature requires loaded neighboring chunks");
                     }
                 }
@@ -385,7 +416,10 @@ public final class RFCJigsawPlacement {
 
     private static boolean placePiece(WorldServer world, Piece piece, StructureBoundingBox bounds,
                                       boolean keepJigsaws, long seed, Map<BlockPos, Template.BlockInfo> beds) {
-        if (piece.template instanceof FeatureTemplate && !RFCJigsawFeatures.isAreaLoaded(world, piece.origin)) return false;
+        if (piece.template instanceof FeatureTemplate
+                && !RFCJigsawFeatures.isAreaLoaded(world,
+                ((FeatureTemplate) piece.template).feature,
+                piece.origin)) return false;
         PlacementSettings settings = new BedPlacement(beds).setRotation(piece.rotation)
                 .setIgnoreEntities(false).setBoundingBox(bounds).setSeed(seed);
         piece.template.addBlocksToWorld(world, piece.origin, (level, position, block) -> {

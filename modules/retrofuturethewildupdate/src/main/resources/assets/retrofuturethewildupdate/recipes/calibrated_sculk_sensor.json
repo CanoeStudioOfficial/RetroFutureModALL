@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " # ",
+    "#X#"
+  ],
+  "key": {
+    "#": {
+      "type": "forge:ore_dict",
+      "ore": "gemAmethyst"
+    },
+    "X": {
+      "item": "retrofuturethewildupdate:sculk_sensor"
+    }
+  },
+  "result": {
+    "item": "retrofuturethewildupdate:calibrated_sculk_sensor"
+  }
+}

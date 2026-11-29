@@ -28,17 +28,15 @@ The current Core tree contains 741 Java source files and 5,588 resource files.
 
 ## Source record
 
-- Source project: Farmer's Future Delight 1.6.0
+- Source project: legacy RetroFuture Core baseline
 - Source Minecraft target: 1.12.2
-- Author: xy177 (from source `mcmod.info`)
-- Source directory: `源码/Farmers-Future-Delight-main`
+- Source directory: `源码` engineering snapshot
 - Upstream URL: not supplied by the source build or metadata
 - Migration date: 2026-11-23
 - Migrated files: all `api`, `bootstrap`, `client`, `compat`, `core`, and
   `proxy` sources plus shared `common` systems and resources
-- Original CoreMod entry: `xy177.farmersfuturedelight.core.FFDLoadingPlugin`
-- Original tweakers: `xy177.farmersfuturedelight.bootstrap.FFDEarlyTweaker`,
-  `xy177.farmersfuturedelight.bootstrap.FFDLateTweaker`
+- CoreMod entry and bootstrap tweakers are maintained under the
+  `com.canoestudio.retrofuturecore` namespace.
 
 ## Build
 

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/trapdoor_open",
+  "textures": {
+    "texture": "retrofuturetrailsandtales:block/bamboo_trapdoor"
+  }
+}

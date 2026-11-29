@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "retrofuturethewildupdate:block/mangrove_planks"
+  }
+}

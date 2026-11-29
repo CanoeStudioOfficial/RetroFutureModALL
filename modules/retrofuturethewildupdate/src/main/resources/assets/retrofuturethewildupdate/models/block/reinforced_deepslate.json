@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "retrofuturethewildupdate:block/reinforced_deepslate_top",
+    "north": "retrofuturethewildupdate:block/reinforced_deepslate_side",
+    "south": "retrofuturethewildupdate:block/reinforced_deepslate_side",
+    "east": "retrofuturethewildupdate:block/reinforced_deepslate_side",
+    "west": "retrofuturethewildupdate:block/reinforced_deepslate_side",
+    "up": "retrofuturethewildupdate:block/reinforced_deepslate_top",
+    "down": "retrofuturethewildupdate:block/reinforced_deepslate_bottom"
+  }
+}

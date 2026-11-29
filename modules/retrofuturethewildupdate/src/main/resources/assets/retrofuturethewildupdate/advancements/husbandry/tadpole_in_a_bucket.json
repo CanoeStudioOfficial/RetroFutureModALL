@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "description": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.tadpole_in_a_bucket.description"
+    },
+    "icon": {
+      "item": "retrofuturethewildupdate:tadpole_bucket"
+    },
+    "title": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.tadpole_in_a_bucket.title"
+    }
+  },
+  "criteria": {
+    "tadpole_bucket": {
+      "trigger": "retrofuturethewildupdate:tadpole_in_a_bucket"
+    }
+  },
+  "requirements": [
+    [
+      "tadpole_bucket"
+    ]
+  ]
+}

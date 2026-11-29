@@ -26,6 +26,8 @@ import org.apache.logging.log4j.Logger;
 import com.canoestudio.retrofuturecore.common.world.ChunkGeneratorExtended;
 import com.canoestudio.retrofuturecore.common.world.RFCWorldgenTerrain;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
+import com.canoestudio.retrofuturecore.api.worldgen.RFCStructureProvider;
+import com.canoestudio.retrofuturecore.api.worldgen.RFCStructureRegistry;
 
 public final class RFCStructureHooks {
     private static final Logger LOGGER = LogManager.getLogger("RFC Structure Hooks");
@@ -121,22 +123,38 @@ public final class RFCStructureHooks {
     }
 
     public static BlockPos locate(BlockPos original, World world, String name, BlockPos origin, boolean unexplored) {
+        BlockPos module = RFCStructureRegistry.locate(world, name, origin,
+                unexplored);
+        if (module != null) return module;
         if (MapGenRFCRuinedPortal.matches(name)) return MapGenRFCRuinedPortal.locate(world, origin, unexplored);
         if (RFCNetherStructures.isBastion(name)) return RFCNetherStructures.locate(world, origin, unexplored);
         return RFCModernStructures.isOutpost(name) ? RFCModernStructures.locateOutpost(world, origin, unexplored) : original;
     }
 
     public static java.util.List<String> completeLocate(java.util.List<String> original, String[] arguments) {
-        if (arguments.length != 1) return original;
+        if (arguments.length > 2) return original;
         java.util.List<String> result = new java.util.ArrayList<>(original);
-        for (String name : net.minecraft.command.CommandBase.getListOfStringsMatchingLastWord(
-                arguments, "Pillager_Outpost", "Bastion_Remnant", "Ruined_Portal")) {
-            if (!result.contains(name)) result.add(name);
+        java.util.List<String> names = new java.util.ArrayList<>();
+        names.add("Pillager_Outpost");
+        names.add("Bastion_Remnant");
+        names.add("Ruined_Portal");
+        for (RFCStructureProvider provider
+                : RFCStructureRegistry.providers()) {
+            names.addAll(provider.locateNames());
+        }
+        for (String name : net.minecraft.command.CommandBase
+                .getListOfStringsMatchingLastWord(arguments,
+                        names.toArray(new String[0]))) {
+            if (!result.contains(name)) {
+                result.add(name);
+            }
         }
         return result;
     }
 
     public static boolean isInside(boolean original, World world, String name, BlockPos position) {
+        Boolean module = RFCStructureRegistry.isInside(world, name, position);
+        if (module != null) return module;
         if (MapGenRFCRuinedPortal.matches(name)) return MapGenRFCRuinedPortal.inside(world, position);
         if (RFCNetherStructures.isBastion(name)) return RFCNetherStructures.inside(world, position);
         return RFCModernStructures.isOutpost(name) ? RFCModernStructures.insideOutpost(world, position) : original;

@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.function.BiPredicate;
+import java.util.function.Predicate;
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
@@ -62,9 +63,25 @@ final class RFCStructureProcessors {
             String type = processor.get("processor_type").getAsString();
             if ("minecraft:block_rot".equals(type)) {
                 float integrity = processor.get("integrity").getAsFloat();
-                if (!Float.isFinite(integrity) || integrity < 0.0F || integrity > 1.0F
-                        || processor.has("rottable_blocks")) throw new IllegalArgumentException("Unsupported block rot definition");
-                result.add((level, position, block) -> random(position).nextFloat() <= integrity ? block : null);
+                if (!Float.isFinite(integrity) || integrity < 0.0F
+                        || integrity > 1.0F) {
+                    throw new IllegalArgumentException(
+                            "Invalid block rot integrity");
+                }
+                Predicate<IBlockState> rottable = processor.has(
+                        "rottable_blocks")
+                        ? blockSet(processor.get("rottable_blocks"))
+                        : state -> true;
+                result.add((level, position, block) ->
+                        rottable.test(block.blockState)
+                                && random(position).nextFloat() > integrity
+                                ? null : block);
+            } else if ("minecraft:protected_blocks".equals(type)) {
+                Predicate<IBlockState> protectedBlocks = blockSet(
+                        processor.get("value"));
+                result.add((level, position, block) ->
+                        protectedBlocks.test(level.getBlockState(position))
+                                ? null : block);
             } else if ("minecraft:rule".equals(type)) {
                 JsonArray rules = processor.getAsJsonArray("rules");
                 if (rules == null || rules.size() > 1024) throw new IllegalArgumentException("Invalid structure rules");
@@ -86,6 +103,99 @@ final class RFCStructureProcessors {
             } else throw new IllegalArgumentException("Unsupported structure processor " + type);
         }
         return result;
+    }
+
+    private static Predicate<IBlockState> blockSet(JsonElement selector) {
+        if (selector == null) {
+            throw new IllegalArgumentException(
+                    "Missing structure block set");
+        }
+        if (!selector.isJsonArray()) {
+            return blockSet(selector.getAsString());
+        }
+        JsonArray entries = selector.getAsJsonArray();
+        if (entries.size() > 1024) {
+            throw new IllegalArgumentException(
+                    "Oversized structure block set");
+        }
+        List<Predicate<IBlockState>> matches = new ArrayList<>();
+        for (JsonElement entry : entries) {
+            matches.add(blockSet(entry.getAsString()));
+        }
+        return anyBlock(matches);
+    }
+
+    private static Predicate<IBlockState> blockSet(String selector) {
+        if ("#minecraft:doors".equals(selector)) {
+            return state -> state.getBlock() instanceof BlockDoor;
+        }
+        if ("#minecraft:features_cannot_replace".equals(selector)) {
+            return blockSet("minecraft:bedrock",
+                    "minecraft:mob_spawner", "minecraft:chest",
+                    "minecraft:end_portal_frame",
+                    "minecraft:reinforced_deepslate");
+        }
+        if ("#minecraft:ancient_city_replaceable".equals(selector)) {
+            return blockSet("minecraft:deepslate",
+                    "minecraft:deepslate_bricks",
+                    "minecraft:deepslate_tiles",
+                    "minecraft:deepslate_brick_slab",
+                    "minecraft:deepslate_tile_slab",
+                    "minecraft:deepslate_brick_stairs",
+                    "minecraft:deepslate_brick_wall",
+                    "minecraft:deepslate_tile_wall",
+                    "minecraft:cobbled_deepslate",
+                    "minecraft:cracked_deepslate_bricks",
+                    "minecraft:cracked_deepslate_tiles",
+                    "minecraft:gray_wool");
+        }
+        if ("#minecraft:trail_ruins_replaceable".equals(selector)) {
+            return blockSet("minecraft:gravel");
+        }
+        if (selector.startsWith("#")) {
+            throw new IllegalArgumentException(
+                    "Unsupported structure block tag " + selector);
+        }
+        return blockMatch(selector);
+    }
+
+    private static Predicate<IBlockState> blockSet(String... selectors) {
+        List<Predicate<IBlockState>> matches = new ArrayList<>();
+        for (String selector : selectors) {
+            matches.add(blockMatch(selector));
+        }
+        return anyBlock(matches);
+    }
+
+    private static Predicate<IBlockState> anyBlock(
+            List<Predicate<IBlockState>> matches) {
+        return state -> {
+            for (Predicate<IBlockState> match : matches) {
+                if (match.test(state)) return true;
+            }
+            return false;
+        };
+    }
+
+    private static Predicate<IBlockState> blockMatch(String encoded) {
+        IBlockState expected = RFCJigsawPlacement.parseFinalState(encoded);
+        java.util.Set<IProperty<?>> properties =
+                RFCStructureBlockStates.matchedProperties(encoded, expected);
+        return state -> {
+            if (state.getBlock() != expected.getBlock()
+                    && !(state.getBlock() == net.minecraft.init.Blocks
+                    .FLOWING_WATER && expected.getBlock()
+                    == net.minecraft.init.Blocks.WATER)) {
+                return false;
+            }
+            for (IProperty<?> property : properties) {
+                if (!state.getValue(property)
+                        .equals(expected.getValue(property))) {
+                    return false;
+                }
+            }
+            return true;
+        };
     }
 
     private static Random random(BlockPos position) {

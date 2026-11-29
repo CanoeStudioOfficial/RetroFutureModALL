@@ -1,0 +1,12 @@
+{
+  "parent": "retrofuturecore:block/template_cube_directional",
+  "textures": {
+    "down": "retrofuturecore:blocks/jigsaw_side",
+    "east": "retrofuturecore:blocks/jigsaw_side",
+    "north": "retrofuturecore:blocks/jigsaw_top",
+    "particle": "retrofuturecore:blocks/jigsaw_top",
+    "south": "retrofuturecore:blocks/jigsaw_bottom",
+    "up": "retrofuturecore:blocks/jigsaw_lock",
+    "west": "retrofuturecore:blocks/jigsaw_side"
+  }
+}

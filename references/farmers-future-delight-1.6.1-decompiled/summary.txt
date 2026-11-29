@@ -1,0 +1,44 @@
+Summary for C:/Users/CHB/Downloads/farmers-future-delight-1.6.1.jar
+Decompiled with CFR 0.152
+
+
+xy177.farmersfuturedelight.client.ArmorTrimTextures
+----------------------------
+
+read(net.minecraft.client.resources.IResourceManager net.minecraft.util.ResourceLocation )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Tried to end blocks [1[TRYBLOCK]], but top level block is 7[TRYBLOCK]
+
+
+xy177.farmersfuturedelight.common.command.FFDCommandPredicates
+----------------------------
+
+readPredicate(net.minecraft.world.WorldServer net.minecraft.util.ResourceLocation )
+  Loose catch block
+
+
+xy177.farmersfuturedelight.common.entity.EntityHoglin
+----------------------------
+
+func_70652_k(net.minecraft.entity.Entity )
+  Unable to fully structure code
+
+
+xy177.farmersfuturedelight.common.entity.EntityWarden
+----------------------------
+
+func_70652_k(net.minecraft.entity.Entity )
+  Unable to fully structure code
+
+
+xy177.farmersfuturedelight.common.worldgen.FFDJigsawPlacement
+----------------------------
+
+readTemplate(net.minecraft.world.WorldServer java.io.File net.minecraft.util.ResourceLocation )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 3 blocks at once
+
+
+xy177.farmersfuturedelight.common.worldgen.MapGenFFDRuinedPortal
+----------------------------
+
+<init>(net.minecraft.world.WorldServer int int )
+  Unable to fully structure code

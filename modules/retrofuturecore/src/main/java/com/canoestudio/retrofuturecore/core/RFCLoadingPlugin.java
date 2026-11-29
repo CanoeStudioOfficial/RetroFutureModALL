@@ -16,9 +16,13 @@ public final class RFCLoadingPlugin implements IFMLLoadingPlugin {
                     RFCSoulFireTransformer.class.getName(),
                     RFCRabbitJumpTransformer.class.getName(),
                     RFCCreativeInventoryTransformer.class.getName(),
+                    RFCBlockRayTraceTransformer.class.getName(),
+                    RFCBundleTransformer.class.getName(),
+                    RFCLightmapTransformer.class.getName(),
                     RFCMenuTransformer.class.getName(),
                     RFCFunctionPermissionTransformer.class.getName(),
                     RFCCommandPermissionTransformer.class.getName(),
+                    RFCMansionAllayTransformer.class.getName(),
                     RFCVanillaAdvancementTransformer.class.getName()
             };
         }
@@ -27,9 +31,13 @@ public final class RFCLoadingPlugin implements IFMLLoadingPlugin {
                 RFCHeightTransformer.class.getName(),
                 RFCRabbitJumpTransformer.class.getName(),
                 RFCCreativeInventoryTransformer.class.getName(),
+                RFCBlockRayTraceTransformer.class.getName(),
+                RFCBundleTransformer.class.getName(),
+                RFCLightmapTransformer.class.getName(),
                 RFCMenuTransformer.class.getName(),
                 RFCFunctionPermissionTransformer.class.getName(),
                 RFCCommandPermissionTransformer.class.getName(),
+                RFCMansionAllayTransformer.class.getName(),
                 RFCVanillaAdvancementTransformer.class.getName()
         };
     }

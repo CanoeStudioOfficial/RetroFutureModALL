@@ -1,0 +1,83 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  net.minecraft.util.ResourceLocation
+ *  net.minecraft.world.biome.Biome
+ */
+package xy177.farmersfuturedelight.client;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.biome.Biome;
+import xy177.farmersfuturedelight.client.ModernWaterRendering;
+import xy177.farmersfuturedelight.common.FFDConfig;
+import xy177.farmersfuturedelight.common.biome.ModernWaterBiome;
+import xy177.farmersfuturedelight.common.registry.FFDBiomes;
+
+public final class AquaAcrobaticsWaterCompat {
+    private AquaAcrobaticsWaterCompat() {
+    }
+
+    public static boolean isEnabled() {
+        return FFDConfig.isAquaAcrobaticsCompatibilityEnabled() && AquaAcrobaticsWaterCompat.resolve();
+    }
+
+    public static String stillTexture() {
+        return AquaAcrobaticsWaterCompat.isEnabled() ? "aquaacrobatics:blocks/water_still" : ModernWaterRendering.waterTexture("minecraft:blocks/water_still");
+    }
+
+    public static String flowingTexture() {
+        return AquaAcrobaticsWaterCompat.isEnabled() ? "aquaacrobatics:blocks/water_flow" : ModernWaterRendering.waterTexture("minecraft:blocks/water_flow");
+    }
+
+    public static void registerBiomeColors() {
+        if (!AquaAcrobaticsWaterCompat.isEnabled()) {
+            return;
+        }
+        try {
+            Class<?> config = Class.forName("com.fuzs.aquaacrobatics.config.ConfigHandler$MiscellaneousConfig", false, AquaAcrobaticsWaterCompat.class.getClassLoader());
+            Field field = config.getField("customBiomeWaterColors");
+            String[] configured = (String[])field.get(null);
+            ArrayList<String> colors = new ArrayList<String>(configured == null ? Collections.emptyList() : Arrays.asList(configured));
+            for (Biome biome : FFDBiomes.MODERN_WATER_BIOMES) {
+                ResourceLocation registryName = biome.getRegistryName();
+                if (registryName == null || AquaAcrobaticsWaterCompat.contains(colors, registryName.toString())) continue;
+                int color = ((ModernWaterBiome)biome).getModernWaterColor();
+                colors.add(registryName + ",0x" + String.format("%06X", color) + ",");
+            }
+            field.set(null, colors.toArray(new String[0]));
+        }
+        catch (LinkageError | ReflectiveOperationException exception) {
+            return;
+        }
+    }
+
+    private static boolean contains(List<String> colors, String registryName) {
+        String prefix = registryName + ",";
+        for (String color : colors) {
+            if (color == null || !color.startsWith(prefix)) continue;
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean resolve() {
+        if (!FFDConfig.isAquaAcrobaticsCompatibilityEnabled()) {
+            return false;
+        }
+        try {
+            Class<?> config = Class.forName("com.fuzs.aquaacrobatics.config.ConfigHandler$BlocksConfig", false, AquaAcrobaticsWaterCompat.class.getClassLoader());
+            Field field = config.getField("newWaterColors");
+            return field.getBoolean(null);
+        }
+        catch (LinkageError | ReflectiveOperationException exception) {
+            return true;
+        }
+    }
+}
+

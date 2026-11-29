@@ -98,6 +98,8 @@ public class RetrofutureCore {
                 com.canoestudio.retrofuturecore.common.scheduler.RFCFunctionScheduler.class);
         MinecraftForge.TERRAIN_GEN_BUS.register(com.canoestudio.retrofuturecore.common.worldgen.RFCWorldgenEvents.class);
         MinecraftForge.ORE_GEN_BUS.register(com.canoestudio.retrofuturecore.common.worldgen.RFCWorldgenEvents.class);
+        com.canoestudio.retrofuturecore.common.worldgen.RFCModernStructures
+                .init();
         proxy.preInit(event);
         GameRegistry.registerWorldGenerator(new RFCWorldGenerator(), 0);
     }

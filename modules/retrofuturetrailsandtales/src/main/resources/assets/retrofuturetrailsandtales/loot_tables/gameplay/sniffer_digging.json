@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "name": "seeds",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "retrofuturetrailsandtales:torchflower_seeds"
+        }
+      ]
+    }
+  ]
+}

@@ -35,6 +35,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
+import com.canoestudio.retrofuturecore.api.worldgen.RFCStructureRegistry;
 import com.canoestudio.retrofuturecore.common.entity.EntityPillager;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration;
@@ -108,6 +109,7 @@ public final class RFCModernStructures {
             outposts.generate(world, chunkX, chunkZ, null);
             outposts.addTerrain(chunkX, chunkZ, builder);
         }
+        RFCStructureRegistry.addTerrain(world, chunkX, chunkZ, builder);
         return builder.build();
     }
 

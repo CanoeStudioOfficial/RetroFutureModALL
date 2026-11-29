@@ -1,0 +1,7 @@
+{
+  "parent": "retrofuturetrailsandtales:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "retrofuturetrailsandtales:block/oak_hanging_sign",
+    "particle": "retrofuturetrailsandtales:block/stripped_oak_log"
+  }
+}

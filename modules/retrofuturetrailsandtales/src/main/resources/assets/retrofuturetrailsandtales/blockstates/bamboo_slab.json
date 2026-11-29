@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom,variant=default": {
+      "model": "retrofuturetrailsandtales:bamboo_slab"
+    },
+    "half=top,variant=default": {
+      "model": "retrofuturetrailsandtales:bamboo_slab_top"
+    }
+  }
+}

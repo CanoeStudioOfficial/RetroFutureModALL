@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "development=0": {
+      "model": "retrofuturethewildupdate:mangrove_propagule_hanging_0"
+    },
+    "development=1": {
+      "model": "retrofuturethewildupdate:mangrove_propagule_hanging_1"
+    },
+    "development=2": {
+      "model": "retrofuturethewildupdate:mangrove_propagule_hanging_2"
+    },
+    "development=3": {
+      "model": "retrofuturethewildupdate:mangrove_propagule_hanging_3"
+    },
+    "development=4": {
+      "model": "retrofuturethewildupdate:mangrove_propagule_hanging_4"
+    },
+    "development=5": {
+      "model": "retrofuturethewildupdate:mangrove_propagule"
+    },
+    "development=6": {
+      "model": "retrofuturethewildupdate:mangrove_propagule"
+    }
+  }
+}

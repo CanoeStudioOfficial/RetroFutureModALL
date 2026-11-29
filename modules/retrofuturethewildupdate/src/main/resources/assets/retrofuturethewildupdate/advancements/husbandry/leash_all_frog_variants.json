@@ -1,0 +1,45 @@
+{
+  "parent": "retrofuturethewildupdate:husbandry/tadpole_in_a_bucket",
+  "display": {
+    "description": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.leash_all_frog_variants.description"
+    },
+    "icon": {
+      "item": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.leash_all_frog_variants.title"
+    }
+  },
+  "criteria": {
+    "minecraft:cold": {
+      "trigger": "retrofuturethewildupdate:leash_frog_variant",
+      "conditions": {
+        "value": "cold"
+      }
+    },
+    "minecraft:temperate": {
+      "trigger": "retrofuturethewildupdate:leash_frog_variant",
+      "conditions": {
+        "value": "temperate"
+      }
+    },
+    "minecraft:warm": {
+      "trigger": "retrofuturethewildupdate:leash_frog_variant",
+      "conditions": {
+        "value": "warm"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecraft:cold"
+    ],
+    [
+      "minecraft:temperate"
+    ],
+    [
+      "minecraft:warm"
+    ]
+  ]
+}
