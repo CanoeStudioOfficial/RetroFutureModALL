@@ -4212,5 +4212,11 @@
       }
     ],
     "subtitle": "subtitles.block.generic.hit"
+  },
+  "ui.air_bubble.pop": {
+    "sounds": [
+      "retrofuturecore:ui/hud/hud_bubble"
+    ],
+    "subtitle": "subtitles.ui.hud.bubble_pop"
   }
 }

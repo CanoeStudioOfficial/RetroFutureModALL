@@ -3,6 +3,7 @@ package com.canoestudio.retrofuturecore.common.registry;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.EnumDyeColor;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.Ingredient;
@@ -61,12 +62,41 @@ public final class RFCRecipeLegacyDyeGate extends IForgeRegistryEntry.Impl<IReci
     }
 
     private static boolean allowsLegacyDyes(InventoryCrafting inventory) {
-        if (RFCConfig.legacyDyeCompatibility) return true;
         for (int slot = 0; slot < inventory.getSizeInventory(); slot++) {
-            ItemStack stack = inventory.getStackInSlot(slot);
-            if (stack.getItem() == Items.DYE && isSeparatedColor(stack.getMetadata())) return false;
+            if (!allowsDye(inventory.getStackInSlot(slot))) return false;
         }
         return true;
+    }
+
+    public static boolean allowsDye(ItemStack stack) {
+        return RFCConfig.legacyDyeCompatibility
+                || stack.getItem() != Items.DYE
+                || !isSeparatedColor(stack.getMetadata());
+    }
+
+    public static Ingredient dyeIngredient(EnumDyeColor color) {
+        return Ingredient.fromStacks(dyeStack(color), legacyDyeStack(color));
+    }
+
+    private static ItemStack dyeStack(EnumDyeColor color) {
+        Item item = separatedDyeItem(color);
+        return item == null
+                ? new ItemStack(Items.DYE, 1, color.getDyeDamage())
+                : new ItemStack(item);
+    }
+
+    private static ItemStack legacyDyeStack(EnumDyeColor color) {
+        return RFCConfig.legacyDyeCompatibility
+                ? new ItemStack(Items.DYE, 1, color.getDyeDamage())
+                : ItemStack.EMPTY;
+    }
+
+    private static Item separatedDyeItem(EnumDyeColor color) {
+        if (color == EnumDyeColor.WHITE) return RFCItems.WHITE_DYE;
+        if (color == EnumDyeColor.BLACK) return RFCItems.BLACK_DYE;
+        if (color == EnumDyeColor.BLUE) return RFCItems.BLUE_DYE;
+        if (color == EnumDyeColor.BROWN) return RFCItems.BROWN_DYE;
+        return null;
     }
 
     private boolean isEnabled() {

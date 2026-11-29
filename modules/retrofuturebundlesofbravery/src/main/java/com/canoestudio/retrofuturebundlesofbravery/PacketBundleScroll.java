@@ -50,7 +50,7 @@ public final class PacketBundleScroll implements IMessage {
                 if (player.isSpectator()
                         || container.windowId != message.window
                         || !container.canInteractWith(player)
-                        || !container.canInteractWith(player)
+                        || !container.getCanCraft(player)
                         || message.slot < 0
                         || message.slot >= container.inventorySlots.size()) {
                     return;

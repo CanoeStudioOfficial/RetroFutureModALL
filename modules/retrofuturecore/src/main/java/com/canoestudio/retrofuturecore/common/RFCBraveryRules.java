@@ -127,6 +127,9 @@ public final class RFCBraveryRules {
                             ? EnumRarity.UNCOMMON : original;
             }
         }
+        if (!name.getNamespace().startsWith("retrofuture")) {
+            return original;
+        }
         switch (path) {
             case "trident":
             case "music_disc_otherside":

@@ -6,7 +6,6 @@ import javax.annotation.Nullable;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.properties.PropertyDirection;
@@ -76,7 +75,7 @@ public final class TrailsDecoratedPotBlock extends BlockContainer
 
     public TrailsDecoratedPotBlock() {
         super(Material.ROCK);
-        setSoundType(SoundType.STONE);
+        setSoundType(TrailsSounds.DECORATED_POT);
         setHardness(0.0F);
         setLightOpacity(0);
         setDefaultState(blockState.getBaseState()
@@ -211,8 +210,7 @@ public final class TrailsDecoratedPotBlock extends BlockContainer
     public boolean removedByPlayer(IBlockState state, World world,
                                    BlockPos pos, EntityPlayer player,
                                    boolean willHarvest) {
-        harvestBlock(world, player, pos, state,
-                world.getTileEntity(pos), player.getHeldItemMainhand());
+        onBlockHarvested(world, pos, state, player);
         return willHarvest || WaterloggedBlockApi.restoreFluid(
                 world, pos, state, world.isRemote ? 11 : 3);
     }

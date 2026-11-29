@@ -22,7 +22,6 @@ import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
@@ -364,35 +363,39 @@ public final class BundleClientEvents {
         } else {
             int horizontalBorder = Math.min(border, width / 2);
             int verticalBorder = Math.min(border, height / 2);
-            int innerWidth = width - 2 * horizontalBorder;
-            int innerHeight = height - 2 * verticalBorder;
-            spriteQuad(buffer, left, top, horizontalBorder,
-                    verticalBorder, 0, 0, size);
-            spriteQuad(buffer, left + horizontalBorder, top,
-                    innerWidth, verticalBorder, border, 0, size);
-            spriteQuad(buffer, left + width - horizontalBorder,
-                    top, horizontalBorder, verticalBorder,
-                    size - horizontalBorder, 0, size);
-            spriteQuad(buffer, left, top + verticalBorder,
-                    horizontalBorder, innerHeight, 0, border, size);
-            spriteQuad(buffer, left + horizontalBorder,
-                    top + verticalBorder, innerWidth, innerHeight,
-                    border, border, size);
-            spriteQuad(buffer, left + width - horizontalBorder,
-                    top + verticalBorder, horizontalBorder,
-                    innerHeight, size - horizontalBorder, border,
-                    size);
-            spriteQuad(buffer, left, top + height - verticalBorder,
-                    horizontalBorder, verticalBorder, 0,
-                    size - verticalBorder, size);
-            spriteQuad(buffer, left + horizontalBorder,
-                    top + height - verticalBorder, innerWidth,
-                    verticalBorder, border, size - verticalBorder,
-                    size);
-            spriteQuad(buffer, left + width - horizontalBorder,
-                    top + height - verticalBorder, horizontalBorder,
-                    verticalBorder, size - horizontalBorder,
-                    size - verticalBorder, size);
+            int inner = size - 2 * border;
+            int[] columns = new int[]{
+                    horizontalBorder,
+                    width - 2 * horizontalBorder,
+                    horizontalBorder};
+            int[] rows = new int[]{
+                    verticalBorder,
+                    height - 2 * verticalBorder,
+                    verticalBorder};
+            int[] u = new int[]{0, border, size - horizontalBorder};
+            int[] v = new int[]{0, border, size - verticalBorder};
+            int y = top;
+            for (int row = 0; row < rows.length; row++) {
+                int x = left;
+                int tileHeight = row == 1 ? inner : verticalBorder;
+                for (int column = 0; column < columns.length; column++) {
+                    int tileWidth = column == 1 ? inner : horizontalBorder;
+                    for (int dy = 0; dy < rows[row]; dy += tileHeight) {
+                        for (int dx = 0; dx < columns[column];
+                             dx += tileWidth) {
+                            spriteQuad(buffer,
+                                    x + dx, y + dy,
+                                    Math.min(tileWidth,
+                                            columns[column] - dx),
+                                    Math.min(tileHeight,
+                                            rows[row] - dy),
+                                    u[column], v[row], size);
+                        }
+                    }
+                    x += columns[column];
+                }
+                y += rows[row];
+            }
         }
         tessellator.draw();
         GlStateManager.disableBlend();
@@ -434,10 +437,7 @@ public final class BundleClientEvents {
                 && slot != null
                 && ItemBundle.isBundle(slot.getStack())) {
             GuiUtils.drawHoveringText(slot.getStack(),
-                    slot.getStack().getTooltip(client.player,
-                            client.gameSettings.advancedItemTooltips
-                                    ? ITooltipFlag.TooltipFlags.ADVANCED
-                                    : ITooltipFlag.TooltipFlags.NORMAL),
+                    gui.getItemToolTip(slot.getStack()),
                     event.getMouseX(), event.getMouseY(),
                     gui.width, gui.height, -1,
                     client.fontRenderer);

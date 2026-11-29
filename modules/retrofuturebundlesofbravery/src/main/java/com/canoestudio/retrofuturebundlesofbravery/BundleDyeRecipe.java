@@ -1,8 +1,8 @@
 package com.canoestudio.retrofuturebundlesofbravery;
 
 import com.canoestudio.retrofuturebundlesofbravery.item.ItemBundle;
+import com.canoestudio.retrofuturecore.common.registry.RFCRecipeLegacyDyeGate;
 import net.minecraft.inventory.InventoryCrafting;
-import net.minecraft.init.Items;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -10,7 +10,6 @@ import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.NonNullList;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.oredict.DyeUtils;
 import net.minecraftforge.registries.IForgeRegistryEntry;
 
 public final class BundleDyeRecipe
@@ -39,8 +38,9 @@ public final class BundleDyeRecipe
             }
             if (ItemBundle.isBundle(stack) && bundle.isEmpty()) {
                 bundle = stack;
-            } else if (dye == null && DyeUtils.isDye(stack)) {
-                dye = DyeUtils.colorFromStack(stack).orElse(null);
+            } else if (dye == null && RFCRecipeLegacyDyeGate.allowsDye(stack)) {
+                dye = net.minecraftforge.oredict.DyeUtils.colorFromStack(stack)
+                        .orElse(null);
                 if (dye == null) {
                     return ItemStack.EMPTY;
                 }
@@ -80,8 +80,7 @@ public final class BundleDyeRecipe
             }
         }
         ingredients.add(Ingredient.fromStacks(bundles));
-        ingredients.add(Ingredient.fromStacks(new ItemStack(Items.DYE, 1,
-                color.getDyeDamage())));
+        ingredients.add(RFCRecipeLegacyDyeGate.dyeIngredient(color));
         return ingredients;
     }
 

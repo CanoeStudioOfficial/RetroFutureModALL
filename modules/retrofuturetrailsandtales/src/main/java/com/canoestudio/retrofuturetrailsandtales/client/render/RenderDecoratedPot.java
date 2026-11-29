@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.canoestudio.retrofuturetrailsandtales.block.TrailsDecoratedPotBlock;
 import com.canoestudio.retrofuturetrailsandtales.Tags;
 import com.canoestudio.retrofuturetrailsandtales.tile.TrailsDecoratedPotTileEntity;
 import net.minecraft.client.Minecraft;
@@ -38,6 +39,11 @@ public final class RenderDecoratedPot
         GlStateManager.pushMatrix();
         try {
             GlStateManager.translate(x + 0.5D, y, z + 0.5D);
+            GlStateManager.rotate(180.0F
+                            - tile.getWorld().getBlockState(tile.getPos())
+                            .getValue(TrailsDecoratedPotBlock.FACING)
+                            .getHorizontalAngle(),
+                    0.0F, 1.0F, 0.0F);
             tilt(tile.wobbleProgress(partialTicks),
                     tile.lastInsertionSucceeded());
             drawPot(tile.getDecorations());

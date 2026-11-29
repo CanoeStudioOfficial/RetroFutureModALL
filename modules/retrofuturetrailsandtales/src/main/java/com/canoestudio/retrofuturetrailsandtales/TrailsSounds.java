@@ -79,6 +79,19 @@ public final class TrailsSounds {
             sound("item.brush.brushing.gravel");
     public static final SoundEvent BRUSH_GRAVEL_COMPLETE =
             sound("item.brush.brushing.gravel.complete");
+    public static final SoundEvent DECORATED_POT_BREAK =
+            sound("block.decorated_pot.break");
+    public static final SoundEvent DECORATED_POT_STEP =
+            sound("block.decorated_pot.step");
+    public static final SoundEvent DECORATED_POT_PLACE =
+            sound("block.decorated_pot.place");
+    public static final SoundEvent DECORATED_POT_HIT =
+            sound("block.decorated_pot.hit");
+    public static final SoundEvent DECORATED_POT_FALL =
+            sound("block.decorated_pot.fall");
+    public static final SoundType DECORATED_POT = new SoundType(
+            1.0F, 1.0F, DECORATED_POT_BREAK, DECORATED_POT_STEP,
+            DECORATED_POT_PLACE, DECORATED_POT_HIT, DECORATED_POT_FALL);
     public static final SoundEvent DECORATED_POT_INSERT =
             sound("block.decorated_pot.insert");
     public static final SoundEvent DECORATED_POT_INSERT_FAIL =

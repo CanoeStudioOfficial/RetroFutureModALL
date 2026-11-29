@@ -279,7 +279,14 @@ public final class WildBlocks {
 
     private static <T extends Block> T setup(T block, String name, float hardness,
                                              float resistance, SoundType sound) {
-        block.setRegistryName(Tags.MOD_ID, name);
+        net.minecraft.util.ResourceLocation id =
+                new net.minecraft.util.ResourceLocation(Tags.MOD_ID, name);
+        if (block.getRegistryName() == null) {
+            block.setRegistryName(id);
+        } else if (!id.equals(block.getRegistryName())) {
+            throw new IllegalStateException("Block registry mismatch for "
+                    + block.getRegistryName() + " and " + id);
+        }
         block.setTranslationKey(Tags.MOD_ID + "." + name);
         block.setCreativeTab(CreativeTabs.MISC);
         block.setHardness(hardness);

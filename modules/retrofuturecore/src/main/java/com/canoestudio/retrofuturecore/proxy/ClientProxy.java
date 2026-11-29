@@ -733,6 +733,10 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
+        if (RFCThemeAvailability.bundlesOfBravery()) {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(
+                    com.canoestudio.retrofuturecore.client.RFCBraveryClient.class);
+        }
         ModernWaterRendering.installResourcePack(event.getSourceFile());
         if (RFCThemeAvailability.lushCaves()) {
             ModelLoaderRegistry.registerLoader(CustomRawOreModelLoader.INSTANCE);

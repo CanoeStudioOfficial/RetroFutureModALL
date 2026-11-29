@@ -17,9 +17,12 @@ import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.renderer.texture.TextureMap;
+import net.minecraft.world.biome.BiomeColorHelper;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraftforge.client.event.ColorHandlerEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.relauncher.Side;
 import com.canoestudio.retrofuturethewildupdate.client.render.RenderAllay;
 import com.canoestudio.retrofuturethewildupdate.client.render.RenderFrog;
@@ -45,6 +48,8 @@ import com.canoestudio.retrofuturethewildupdate.common.entity.EntityWarden;
 
 @Mod.EventBusSubscriber(modid = Tags.MOD_ID, value = Side.CLIENT)
 public final class WildClientProxy extends WildCommonProxy {
+    private static final int MANGROVE_LEAVES_COLOR = 9619016;
+
     public WildClientProxy() {
     }
 
@@ -131,6 +136,29 @@ public final class WildClientProxy extends WildCommonProxy {
         TextureMap map = event.getMap();
         ParticleSculk.stitchSprites(map);
         ParticleWildVibration.stitchSprites(map);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void registerBlockColors(ColorHandlerEvent.Block event) {
+        event.getBlockColors().registerBlockColorHandler(
+                (state, world, pos, tintIndex) -> {
+                    if (tintIndex != 0) return 0xFFFFFF;
+                    return world == null || pos == null
+                            ? MANGROVE_LEAVES_COLOR
+                            : BiomeColorHelper.getFoliageColorAtPos(
+                                    world, pos);
+                }, WildBlocks.MANGROVE_LEAVES);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void registerItemColors(ColorHandlerEvent.Item event) {
+        Item leaves = Item.getItemFromBlock(WildBlocks.MANGROVE_LEAVES);
+        if (leaves != null) {
+            event.getItemColors().registerItemColorHandler(
+                    (stack, tintIndex) -> tintIndex == 0
+                            ? MANGROVE_LEAVES_COLOR : 0xFFFFFF,
+                    leaves);
+        }
     }
 
     @Override

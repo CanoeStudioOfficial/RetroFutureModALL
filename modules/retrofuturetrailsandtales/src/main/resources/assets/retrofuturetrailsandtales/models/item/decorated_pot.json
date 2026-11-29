@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "minecraft:blocks/hardened_clay"
+    "particle": "retrofuturetrailsandtales:block/terracotta"
   },
   "display": {
     "thirdperson_righthand": {

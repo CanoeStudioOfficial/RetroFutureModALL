@@ -33,6 +33,10 @@ public final class RFCThemeAvailability {
         return LushCavesContentSupport.available();
     }
 
+    public static boolean bundlesOfBravery() {
+        return Loader.isModLoaded("retrofuturebundlesofbravery");
+    }
+
     public static boolean loaded(String modid) {
         return RetrofutureCore.MODID.equals(modid)
                 || "minecraft".equals(modid)

@@ -92,6 +92,7 @@ public final class RFCSounds {
     public static final SoundEvent LOOM_TAKE_RESULT = sound("ui.loom.take_result");
     public static final SoundEvent BOOK_PAGE_TURN = sound("item.book.page_turn");
     public static final SoundEvent BOOK_PUT = sound("item.book.put");
+    public static final SoundEvent AIR_BUBBLE_POP = sound("ui.air_bubble.pop");
     public static final SoundEvent WET_SPONGE_DRIES = sound("block.wet_sponge.dries");
     public static final SoundEvent CROSSBOW_LOADING_START = sound("item.crossbow.loading_start");
     public static final SoundEvent CROSSBOW_LOADING_MIDDLE = sound("item.crossbow.loading_middle");
