@@ -6459,11 +6459,14 @@ public final class RFCHeightTransformer implements IClassTransformer {
             }
             MethodInsnNode call = (MethodInsnNode) instruction;
             boolean setBlock = "net/minecraft/world/World".equals(call.owner)
-                    && ("setBlockState".equals(call.name) || "func_180501_a".equals(call.name))
+                    && ("setBlockState".equals(call.name)
+                    || "func_175656_a".equals(call.name)
+                    || "func_180501_a".equals(call.name))
                     && ("(Lnet/minecraft/util/math/BlockPos;"
                             + "Lnet/minecraft/block/state/IBlockState;)Z").equals(call.desc)
                     || "net/minecraft/world/World".equals(call.owner)
                     && ("setBlockState".equals(call.name)
+                    || "func_175656_a".equals(call.name)
                     || "func_180501_a".equals(call.name))
                     && ("(Lnet/minecraft/util/math/BlockPos;"
                             + "Lnet/minecraft/block/state/IBlockState;I)Z")
