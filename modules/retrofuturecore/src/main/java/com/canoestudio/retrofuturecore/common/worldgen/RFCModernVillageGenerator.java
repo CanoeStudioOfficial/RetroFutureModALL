@@ -135,13 +135,14 @@ public final class RFCModernVillageGenerator extends MapGenVillage {
         return placementSpacing;
     }
 
-    void addTerrain(int chunkX, int chunkZ, RFCStructureBeard.Builder builder) {
+    int addTerrain(int chunkX, int chunkZ, RFCStructureBeard.Builder builder) {
         for (int nearbyX = chunkX - range; nearbyX <= chunkX + range; nearbyX++) {
             for (int nearbyZ = chunkZ - range; nearbyZ <= chunkZ + range; nearbyZ++) {
                 StructureStart start = structureMap.get(ChunkPos.asLong(nearbyX, nearbyZ));
                 if (start instanceof RFCJigsawStructureStart) ((RFCJigsawStructureStart) start).addTerrain(builder);
             }
         }
+        return range;
     }
 
     static boolean isPlacementChunk(long seed, int chunkX, int chunkZ) {

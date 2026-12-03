@@ -4213,6 +4213,110 @@
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
+  "block.note_block.imitate.skeleton": {
+    "sounds": [
+      {
+        "name": "retrofuturecore:entity.skeleton.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton.ambient"
+  },
+  "entity.skeleton.ambient": {
+    "sounds": [
+      "retrofuturecore:mob/skeleton/say1",
+      "retrofuturecore:mob/skeleton/say2",
+      "retrofuturecore:mob/skeleton/say3"
+    ],
+    "subtitle": "subtitles.entity.skeleton.ambient"
+  },
+  "block.note_block.imitate.wither_skeleton": {
+    "sounds": [
+      {
+        "name": "retrofuturecore:entity.wither_skeleton.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.wither_skeleton.ambient"
+  },
+  "entity.wither_skeleton.ambient": {
+    "sounds": [
+      "retrofuturecore:mob/wither_skeleton/idle1",
+      "retrofuturecore:mob/wither_skeleton/idle2",
+      "retrofuturecore:mob/wither_skeleton/idle3"
+    ],
+    "subtitle": "subtitles.entity.wither_skeleton.ambient"
+  },
+  "block.note_block.imitate.zombie": {
+    "sounds": [
+      {
+        "name": "retrofuturecore:entity.zombie.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.zombie.ambient"
+  },
+  "entity.zombie.ambient": {
+    "sounds": [
+      "retrofuturecore:mob/zombie/say1",
+      "retrofuturecore:mob/zombie/say2",
+      "retrofuturecore:mob/zombie/say3"
+    ],
+    "subtitle": "subtitles.entity.zombie.ambient"
+  },
+  "block.note_block.imitate.creeper": {
+    "sounds": [
+      {
+        "name": "retrofuturecore:entity.creeper.primed",
+        "pitch": 0.5,
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.creeper.primed"
+  },
+  "entity.creeper.primed": {
+    "sounds": [
+      "retrofuturecore:random/fuse"
+    ],
+    "subtitle": "subtitles.entity.creeper.primed"
+  },
+  "block.note_block.imitate.ender_dragon": {
+    "sounds": [
+      {
+        "name": "retrofuturecore:entity.ender_dragon.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.ender_dragon.ambient"
+  },
+  "entity.ender_dragon.ambient": {
+    "sounds": [
+      "retrofuturecore:mob/enderdragon/growl1",
+      "retrofuturecore:mob/enderdragon/growl2",
+      "retrofuturecore:mob/enderdragon/growl3",
+      "retrofuturecore:mob/enderdragon/growl4"
+    ],
+    "subtitle": "subtitles.entity.ender_dragon.ambient"
+  },
+  "block.note_block.imitate.piglin": {
+    "sounds": [
+      {
+        "name": "retrofuturecore:entity.piglin.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.ambient"
+  },
+  "entity.piglin.ambient": {
+    "sounds": [
+      "retrofuturecore:mob/piglin/idle1",
+      "retrofuturecore:mob/piglin/idle2",
+      "retrofuturecore:mob/piglin/idle3",
+      "retrofuturecore:mob/piglin/idle4",
+      "retrofuturecore:mob/piglin/idle5"
+    ],
+    "subtitle": "subtitles.entity.piglin.ambient"
+  },
   "ui.air_bubble.pop": {
     "sounds": [
       "retrofuturecore:ui/hud/hud_bubble"

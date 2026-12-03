@@ -91,7 +91,8 @@ public final class ModernTerrainPipeline {
         biomeZoomSeed = RFCVerticalBiomeZoomer.obfuscateSeed(seed);
     }
 
-    void finish(ModernProtoChunk prepared, ModernGenerationInput input, boolean skylight) {
+    void finish(ModernProtoChunk prepared, ModernGenerationInput input, boolean skylight,
+                RFCChunkLoadProgress progress, int progressIndex) {
         long stageStart = beginStage();
         int chunkX = input.chunkX;
         int chunkZ = input.chunkZ;
@@ -107,7 +108,13 @@ public final class ModernTerrainPipeline {
         for (int packed : prepared.fluidUpdates()) fluidUpdates.add(packed);
         biomes = input.biomes();
         RFCVerticalBiomeData verticalBiomes = verticalBiomeSampler.sampleChunk(chunkX, chunkZ);
-        surfaceRules.apply(chunk, biomes, verticalBiomes, terrainBridge, startX, startZ);
+        if (progressIndex >= 0) {
+            progress.advance(progressIndex, RFCChunkLoadProgress.BIOMES);
+        }
+        if (!noiseContext.deepCaves) {
+            surfaceRules.apply(chunk, biomes, verticalBiomes, terrainBridge,
+                    startX, startZ, progress);
+        }
         ModernTerrainProfiler.record(0, System.nanoTime() - stageStart);
         stageStart = beginStage();
         BitSet carvedPositions = modernCarvers.generate(chunkX, chunkZ, new WorldGenModernCarvers.Access() {
@@ -117,6 +124,11 @@ public final class ModernTerrainPipeline {
             public void setState(int localX, int blockY, int localZ, IBlockState state) { chunk.setState(localX, blockY, localZ, state); }
             @Override
             public IBlockState carveState(int localX, int blockY, int localZ) {
+                if (noiseContext.deepCaves
+                        && blockY >= noiseContext.preliminaryHeight(
+                                startX + localX, startZ + localZ)) {
+                    return null;
+                }
                 return aquifer.computeSubstance(startX + localX, blockY, startZ + localZ, 0.0D);
             }
             @Override
@@ -129,12 +141,18 @@ public final class ModernTerrainPipeline {
             public int surfaceY(int localX, int localZ) { return oceanFloorY[localZ * 16 + localX]; }
         });
         ModernTerrainProfiler.record(1, System.nanoTime() - stageStart);
+        if (progressIndex >= 0) {
+            progress.advance(progressIndex, RFCChunkLoadProgress.TERRAIN);
+        }
         stageStart = beginStage();
         recomputeOceanFloor(chunk, oceanFloorY);
-        clearLegacyBedrock(chunk, prepared.noise, aquifer, startX, startZ, fluidUpdates);
+        if (!noiseContext.deepCaves) {
+            clearLegacyBedrock(
+                    chunk, prepared.noise, aquifer, startX, startZ, fluidUpdates);
+        }
         Set<Integer> generatedGlowLichen = new HashSet<>();
         NeighborAwareCaveAccess caveAccess = caveBiomeAccess(chunk, chunkX, chunkZ, verticalBiomes,
-                fluidUpdates, oceanFloorY, generationRegion, generatedGlowLichen);
+                fluidUpdates, oceanFloorY, generationRegion, generatedGlowLichen, progress);
         chunk.setNeighborReader(caveAccess::getState);
         applyPostCarverCaveSurfaces(carvedPositions, caveAccess, chunkX, chunkZ, generationRegion);
         ModernTerrainProfiler.record(2, System.nanoTime() - stageStart);
@@ -155,6 +173,9 @@ public final class ModernTerrainPipeline {
         caveAccess.setPostCarverNeighbors(true);
         validateGeneratedGlowLichen(chunk, caveAccess, generatedGlowLichen, chunkX, chunkZ);
         ModernTerrainProfiler.record(6, System.nanoTime() - stageStart);
+        if (progressIndex >= 0) {
+            progress.advance(progressIndex, RFCChunkLoadProgress.FEATURES);
+        }
         prepared.completeTerrain(verticalBiomes, fluidUpdates);
     }
 
@@ -314,7 +335,8 @@ public final class ModernTerrainPipeline {
                                                     List<Integer> fluidUpdates,
                                                     int[] oceanFloorY,
                                                     GenerationRegion generationRegion,
-                                                    Set<Integer> generatedGlowLichen) {
+                                                    Set<Integer> generatedGlowLichen,
+                                                    RFCChunkLoadProgress progress) {
         Long2ObjectOpenHashMap<IBlockState> decorationOverlay = new Long2ObjectOpenHashMap<>();
         Long2ObjectOpenHashMap<RFCVerticalBiomeData> verticalBiomeCache = new Long2ObjectOpenHashMap<>();
         verticalBiomeCache.put(chunkKey(chunkX, chunkZ), verticalBiomes);
@@ -325,6 +347,9 @@ public final class ModernTerrainPipeline {
             RFCVerticalBiomeData data = verticalBiomeCache.get(key);
             if (data == null) {
                 data = verticalBiomeSampler.sampleChunk(sampleChunkX, sampleChunkZ);
+                if (progress != null) {
+                    progress.recordNoiseBiomes(sampleChunkX, sampleChunkZ);
+                }
                 verticalBiomeCache.put(key, data);
             }
             return data.get(quartX * RFCVerticalBiomeData.CELL_SIZE,
@@ -399,7 +424,10 @@ public final class ModernTerrainPipeline {
             @Override
             public void setState(int blockX, int blockY, int blockZ, IBlockState state) {
                 if (blockY < RFCModernWorldgenData.MIN_Y
-                        || blockY >= RFCModernWorldgenData.MIN_Y + RFCModernWorldgenData.HEIGHT) {
+                        || blockY >= RFCModernWorldgenData.MIN_Y + RFCModernWorldgenData.HEIGHT
+                        || noiseContext.deepCaves
+                        && noiseContext.deepCavesBoundary(
+                                blockX, blockY, blockZ) != null) {
                     return;
                 }
                 decorationOverlay.put(blockKey(blockX, blockY, blockZ), state);
@@ -843,6 +871,14 @@ public final class ModernTerrainPipeline {
 
         private IBlockState baseStateForDensity(int worldX, int blockY, int worldZ, double density,
                                                ModernSurfaceStage surfaceRules) {
+            if (context.deepCaves) {
+                IBlockState boundary =
+                        context.deepCavesBoundary(worldX, blockY, worldZ);
+                if (boundary != null) return boundary;
+                if (blockY >= context.preliminaryHeight(worldX, worldZ)) {
+                    return context.stoneAt(worldX, blockY, worldZ);
+                }
+            }
             IBlockState substance = aquifer().computeSubstance(worldX, blockY, worldZ, density);
             return substance == null
                     ? surfaceRules.stoneStateAt(worldX, blockY, worldZ) : substance;
@@ -863,7 +899,10 @@ public final class ModernTerrainPipeline {
         private IBlockState carvedStateAt(int localX, int blockY, int localZ,
                                           int worldX, int worldZ,
                                           ModernSurfaceStage surfaceRules) {
-            if (!carvingMask().contains(localX, blockY, localZ)
+            if (context.deepCaves
+                    && (context.deepCavesBoundary(worldX, blockY, worldZ) != null
+                            || blockY >= context.preliminaryHeight(worldX, worldZ))
+                    || !carvingMask().contains(localX, blockY, localZ)
                     || blockY > surfaceY(localX, localZ, surfaceRules) - 4) {
                 return null;
             }
@@ -944,7 +983,12 @@ public final class ModernTerrainPipeline {
         }
     }
 
-    private static void setDirect(ModernTerrainBuffer chunk, int localX, int blockY, int localZ, IBlockState state) {
+    private void setDirect(ModernTerrainBuffer chunk, int localX, int blockY, int localZ, IBlockState state) {
+        if (noiseContext.deepCaves
+                && (blockY >= ModernProtoChunk.DEEP_CAVES_ROOF
+                        || chunk.stateAt(localX, blockY, localZ).getBlock() == Blocks.BEDROCK)) {
+            return;
+        }
         chunk.setState(localX, blockY, localZ, state);
     }
 }

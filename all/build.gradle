@@ -154,6 +154,7 @@ tasks.named('jar') {
         }
         if (!coremodPlugins.isEmpty()) {
             attributes['FMLCorePlugin'] = coremodPlugins.first()
+            attributes['FMLCorePluginContainsFMLMod'] = 'true'
         }
         if (!accessTransformers.isEmpty()) {
             attributes['FMLAT'] = accessTransformers.join(' ')

@@ -109,6 +109,147 @@ public final class RFCGameplayHooks {
     private RFCGameplayHooks() {
     }
 
+    public static boolean canControlMountJump(net.minecraft.entity.IJumpingMount mount,
+                                              EntityPlayer rider) {
+        boolean camel = "EntityCamel".equals(mount.getClass().getSimpleName())
+                || mount.getClass().getName().endsWith(".EntityCamel");
+        return (!camel || ((Entity) mount).getControllingPassenger() == rider)
+                && mount.canJump();
+    }
+
+    public static void applyLavaCurrent(Entity entity) {
+        if (!entity.isPushedByWater()) return;
+        World world = entity.world;
+        AxisAlignedBB box = entity.getEntityBoundingBox().shrink(0.001D);
+        Entity vehicle = entity.getRidingEntity();
+        if (vehicle instanceof net.minecraft.entity.item.EntityBoat
+                && !vehicle.isInWater()) {
+            double minimumY = Math.max(box.minY, vehicle.getEntityBoundingBox().maxY);
+            if (minimumY >= box.maxY) return;
+            box = new AxisAlignedBB(box.minX, minimumY, box.minZ,
+                    box.maxX, box.maxY, box.maxZ);
+        }
+        int minX = MathHelper.floor(box.minX);
+        int maxX = MathHelper.ceil(box.maxX) - 1;
+        int minY = MathHelper.floor(box.minY);
+        int maxY = MathHelper.ceil(box.maxY) - 1;
+        int minZ = MathHelper.floor(box.minZ);
+        int maxZ = MathHelper.ceil(box.maxZ) - 1;
+        if (!world.isAreaLoaded(new BlockPos(minX - 1, minY - 1, minZ - 1),
+                new BlockPos(maxX + 1, maxY + 1, maxZ + 1), true)) {
+            return;
+        }
+        Vec3d current = Vec3d.ZERO;
+        double depth = 0.0D;
+        int count = 0;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int blockX = minX; blockX <= maxX; blockX++) {
+            for (int blockY = minY; blockY <= maxY; blockY++) {
+                for (int blockZ = minZ; blockZ <= maxZ; blockZ++) {
+                    pos.setPos(blockX, blockY, blockZ);
+                    IBlockState state = lavaCurrentState(world, pos);
+                    if (!(state.getBlock() instanceof BlockLiquid)
+                            || state.getMaterial() != Material.LAVA) {
+                        continue;
+                    }
+                    double surface = blockY
+                            + (lavaCurrentState(world, pos.up()).getMaterial()
+                                    == Material.LAVA ? 1.0D
+                                    : 1.0F - BlockLiquid.getLiquidHeightPercent(
+                                            state.getValue(BlockLiquid.LEVEL)));
+                    if (surface < box.minY) continue;
+                    depth = Math.max(depth,
+                            surface - entity.getEntityBoundingBox().minY);
+                    Vec3d flow = lavaCurrentFlow(world, pos, state, entity);
+                    current = current.add(depth < 0.4D ? flow.scale(depth) : flow);
+                    count++;
+                }
+            }
+        }
+        if (count == 0 || current.lengthSquared() < (double) 1.0E-5F) return;
+        Vec3d impulse = (entity instanceof EntityPlayer
+                ? current.scale(1.0D / count) : current.normalize())
+                .scale(world.provider.doesWaterVaporize()
+                        ? 0.007D : 0.007D / 3.0D);
+        if (Math.abs(entity.motionX) < 0.003D
+                && Math.abs(entity.motionZ) < 0.003D
+                && impulse.length() < 0.0045D) {
+            impulse = impulse.normalize().scale(0.0045D);
+        }
+        entity.motionX += impulse.x;
+        entity.motionY += impulse.y;
+        entity.motionZ += impulse.z;
+    }
+
+    private static IBlockState lavaCurrentState(World world, BlockPos pos) {
+        IBlockState state = world.getBlockState(pos);
+        if (state.getMaterial() == Material.LAVA
+                || state.getMaterial() == Material.WATER
+                || state.getMaterial() == Material.AIR) {
+            return state;
+        }
+        IBlockState contained =
+                WaterloggedBlockApi.getFluidState(world, pos);
+        if (contained.getMaterial() == Material.LAVA) return contained;
+        IBlockState external =
+                com.canoestudio.retrofuturecore.common.fluid
+                        .RFCFluidloggedApiAccess.getState(world, pos);
+        return external != null && external.getMaterial() == Material.LAVA
+                ? external : state;
+    }
+
+    private static Vec3d lavaCurrentFlow(World world, BlockPos pos,
+                                         IBlockState state, Entity entity) {
+        if (world.getBlockState(pos).getBlock() instanceof BlockLiquid
+                || state.equals(com.canoestudio.retrofuturecore.common.fluid
+                        .RFCFluidloggedApiAccess.getState(world, pos))) {
+            return state.getBlock().modifyAcceleration(
+                    world, pos, entity, Vec3d.ZERO);
+        }
+        int level = state.getValue(BlockLiquid.LEVEL);
+        int depth = level >= 8 ? 0 : level;
+        double flowX = 0.0D;
+        double flowZ = 0.0D;
+        for (EnumFacing facing : EnumFacing.Plane.HORIZONTAL) {
+            BlockPos neighbor = pos.offset(facing);
+            IBlockState target = lavaCurrentState(world, neighbor);
+            if (target.getMaterial() == Material.LAVA
+                    && target.getBlock() instanceof BlockLiquid) {
+                int targetLevel = target.getValue(BlockLiquid.LEVEL);
+                int difference = (targetLevel >= 8 ? 0 : targetLevel) - depth;
+                flowX += facing.getXOffset() * difference;
+                flowZ += facing.getZOffset() * difference;
+            } else if (!target.getMaterial().blocksMovement()) {
+                IBlockState below =
+                        lavaCurrentState(world, neighbor.down());
+                if (below.getMaterial() != Material.LAVA
+                        || !(below.getBlock() instanceof BlockLiquid)) {
+                    continue;
+                }
+                int belowLevel = below.getValue(BlockLiquid.LEVEL);
+                int difference = (belowLevel >= 8 ? 0 : belowLevel)
+                        - depth + 8;
+                flowX += facing.getXOffset() * difference;
+                flowZ += facing.getZOffset() * difference;
+            }
+        }
+        Vec3d flow = new Vec3d(flowX, 0.0D, flowZ);
+        if (level >= 8) {
+            for (EnumFacing facing : EnumFacing.Plane.HORIZONTAL) {
+                BlockPos neighbor = pos.offset(facing);
+                if (world.getBlockState(neighbor).isSideSolid(
+                        world, neighbor, facing)
+                        || world.getBlockState(neighbor.up()).isSideSolid(
+                                world, neighbor.up(), facing)) {
+                    flow = flow.normalize().add(
+                            0.0D, -6.0D, 0.0D);
+                    break;
+                }
+            }
+        }
+        return flow.normalize();
+    }
+
     public static boolean isWritableBookEditValid(NBTTagCompound tag) {
         return ItemWritableBook.isNBTValid(tag) && isBookPageContentValid(tag);
     }
@@ -724,6 +865,15 @@ public final class RFCGameplayHooks {
                 : world.setBlockToAir(pos);
     }
 
+    public static Integer plantWaterLevel(IBlockState state, IBlockAccess world,
+                                          BlockPos pos, boolean aboveSupport) {
+        if (state.getPropertyKeys().contains(BlockLiquid.LEVEL)) {
+            return state.getValue(BlockLiquid.LEVEL);
+        }
+        return WaterloggedBlockApi.isWaterSource(
+                world, aboveSupport ? pos.down() : pos) ? 0 : 1;
+    }
+
     public static boolean setBlockStateAfterRemoval(World world, BlockPos pos,
                                                      IBlockState replacement, int flags,
                                                      IBlockState removedState) {
@@ -1251,6 +1401,12 @@ public final class RFCGameplayHooks {
     public static boolean hasSwimmingPose(EntityPlayer player) {
         return isSwimmingSystemEnabled() && player.height == 0.6F
                 && !player.isElytraFlying() && !player.isPlayerSleeping();
+    }
+
+    public static boolean shouldUseElytraPose(EntityLivingBase entity) {
+        return entity.isElytraFlying()
+                && (!(entity instanceof EntityPlayer)
+                        || !isSwimming((EntityPlayer) entity));
     }
 
     public static float crouchingHeight(float original) {

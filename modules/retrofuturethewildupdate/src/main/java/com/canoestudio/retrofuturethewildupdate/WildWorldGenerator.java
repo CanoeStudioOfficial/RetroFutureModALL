@@ -67,9 +67,9 @@ public final class WildWorldGenerator {
             return;
         }
         applyBiomeLayers(world.getBiomeProvider(),
-                world.getSeed(), 4, "genBiomes");
+                world.getSeed(), 4, "field_76944_d");
         applyBiomeLayers(world.getBiomeProvider(),
-                world.getSeed(), 1, "biomeIndexLayer");
+                world.getSeed(), 1, "field_76945_e");
     }
 
     private static void applyBiomeLayers(BiomeProvider provider,

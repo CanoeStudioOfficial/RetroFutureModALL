@@ -119,6 +119,18 @@ public final class RFCSounds {
     public static final SoundEvent NOTE_BIT = sound("block.note_block.bit");
     public static final SoundEvent NOTE_BANJO = sound("block.note_block.banjo");
     public static final SoundEvent NOTE_PLING = sound("block.note_block.pling");
+    public static final SoundEvent NOTE_IMITATE_SKELETON =
+            sound("block.note_block.imitate.skeleton");
+    public static final SoundEvent NOTE_IMITATE_WITHER_SKELETON =
+            sound("block.note_block.imitate.wither_skeleton");
+    public static final SoundEvent NOTE_IMITATE_ZOMBIE =
+            sound("block.note_block.imitate.zombie");
+    public static final SoundEvent NOTE_IMITATE_CREEPER =
+            sound("block.note_block.imitate.creeper");
+    public static final SoundEvent NOTE_IMITATE_DRAGON =
+            sound("block.note_block.imitate.ender_dragon");
+    public static final SoundEvent NOTE_IMITATE_PIGLIN =
+            sound("block.note_block.imitate.piglin");
     public static final SoundEvent GLOW_SQUID_AMBIENT = sound("entity.glow_squid.ambient");
     public static final SoundEvent GLOW_SQUID_HURT = sound("entity.glow_squid.hurt");
     public static final SoundEvent GLOW_SQUID_DEATH = sound("entity.glow_squid.death");
@@ -587,6 +599,9 @@ public final class RFCSounds {
     }
 
     private static boolean isVillageSound(String name) {
+        if (name.startsWith("block.note_block.imitate.")) {
+            return false;
+        }
         return name.matches("block\\.(bamboo|barrel|bell|blastfurnace|campfire|"
                 + "composter|grindstone|lantern|note_block|scaffolding|smithing_table|"
                 + "smoker|sweet_berry_bush)(\\..*)?")

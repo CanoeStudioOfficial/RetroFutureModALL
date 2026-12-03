@@ -211,7 +211,8 @@ public final class ChunkGeneratorModern extends ChunkGeneratorOverworld implemen
         GenerationRegion generationRegion = new GenerationRegion();
         int startX = chunkX << 4;
         int startZ = chunkZ << 4;
-        RFCStructureBeard structureBeard = RFCModernStructures.prepareTerrain(world, this, chunkX, chunkZ);
+        RFCStructureBeard structureBeard = RFCModernStructures.prepareTerrain(
+                world, this, chunkX, chunkZ, scheduler.loadingProgress());
         if (!structureBeard.isEmpty()) structureTerrainChunks++;
         if (RFCWorldgenProfiler.ENABLED) {
             profileStages[0] = System.nanoTime() - profileStageStart;
@@ -951,7 +952,8 @@ public final class ChunkGeneratorModern extends ChunkGeneratorOverworld implemen
         TerrainSample terrainSample = terrainSample(chunkX, chunkZ);
         ModernNoiseChunk densitySampler = terrainSample.densitySampler;
         RFCModernAquifer aquifer = terrainSample.aquifer;
-        RFCStructureBeard structureBeard = RFCModernStructures.prepareTerrain(world, this, chunkX, chunkZ);
+        RFCStructureBeard structureBeard = RFCModernStructures.prepareTerrain(
+                world, this, chunkX, chunkZ, scheduler.loadingProgress());
         clearLegacyBedrockLayer(chunk, densitySampler, aquifer, structureBeard, startX, startZ, fluidUpdates);
         chunk.markDirty();
         return fluidUpdates;

@@ -76,7 +76,7 @@ implements IWorldEventListener {
     private static final Map<World, WildAllayJukeboxes> WORLDS = new WeakHashMap<World, WildAllayJukeboxes>();
     private static final Map<String, Integer> SONG_LENGTHS = WildAllayJukeboxes.createSongLengths();
     private static final String REMAINING_TICKS = "retrofuturethewildupdate:jukebox_song_ticks";
-    private static final Field RECORD_SOUND = ObfuscationReflectionHelper.findField(ItemRecord.class, (String)"sound");
+    private static final Field RECORD_SOUND = ObfuscationReflectionHelper.findField(ItemRecord.class, "field_185076_b");
     private final WorldServer world;
     private final Map<BlockPos, BlockJukebox.TileEntityJukebox> playing = new HashMap<BlockPos, BlockJukebox.TileEntityJukebox>();
 

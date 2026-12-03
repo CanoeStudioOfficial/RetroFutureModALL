@@ -885,10 +885,22 @@
   },
   "item.trident.hit_ground": {
     "sounds": [
-      "retrofutureupdateaquatic:item/trident/impact1",
-      "retrofutureupdateaquatic:item/trident/impact2",
-      "retrofutureupdateaquatic:item/trident/impact3",
-      "retrofutureupdateaquatic:item/trident/impact4"
+      {
+        "name": "retrofutureupdateaquatic:item/trident/ground_impact1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofutureupdateaquatic:item/trident/ground_impact2",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofutureupdateaquatic:item/trident/ground_impact3",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofutureupdateaquatic:item/trident/ground_impact4",
+        "volume": 0.9
+      }
     ],
     "subtitle": "subtitles.item.trident.hit_ground"
   },

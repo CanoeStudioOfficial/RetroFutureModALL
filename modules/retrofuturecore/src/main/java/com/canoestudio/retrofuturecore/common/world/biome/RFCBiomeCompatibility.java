@@ -21,7 +21,10 @@ public final class RFCBiomeCompatibility {
     }
 
     public static boolean matches(World world, BlockPos position, ResourceLocation biomeId) {
-        if (RFCHeightHooks.isExtended(world)
+        boolean verticalCaves = RFCHeightHooks.isExtended(world)
+                || com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport
+                        .isDeepCaves(world);
+        if (verticalCaves
                 && RFCVerticalBiome.byRegistryName(biomeId) != RFCVerticalBiome.NONE) {
             RFCVerticalBiome vertical = RFCVerticalBiomeManager.getBiome(world, position);
             if (biomeId.equals(vertical.registryName())) {
@@ -33,8 +36,7 @@ public final class RFCBiomeCompatibility {
         if (biomeId.equals(actualId) || matchesLegacyBiome(biomeId, actual)) {
             return true;
         }
-        if (!"minecraft".equals(biomeId.getNamespace())
-                || !RFCHeightHooks.isExtended(world)) {
+        if (!"minecraft".equals(biomeId.getNamespace()) || !verticalCaves) {
             return false;
         }
         RFCVerticalBiome vertical = RFCVerticalBiomeManager.getBiome(world, position);

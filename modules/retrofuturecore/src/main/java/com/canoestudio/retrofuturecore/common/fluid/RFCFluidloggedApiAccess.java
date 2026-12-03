@@ -3,6 +3,7 @@ package com.canoestudio.retrofuturecore.common.fluid;
 import java.lang.reflect.Method;
 import javax.annotation.Nullable;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fml.common.Loader;
@@ -27,6 +28,22 @@ public final class RFCFluidloggedApiAccess {
             getFluidState = null;
             LogManager.getLogger("RFC Fluidlogged Compatibility")
                     .warn("Could not read external fluid state at {}", pos, exception);
+            return null;
+        }
+    }
+
+    @Nullable
+    public static IBlockState getState(IBlockAccess world, BlockPos pos) {
+        if (!initialized) initialize();
+        Method reader = getFluidState;
+        if (reader == null) return null;
+        try {
+            return (IBlockState) reader.invoke(null, world, pos);
+        } catch (ReflectiveOperationException | LinkageError exception) {
+            getFluidState = null;
+            LogManager.getLogger("RFC Fluidlogged Compatibility")
+                    .warn("Could not read external fluid state at {}", pos,
+                            exception);
             return null;
         }
     }

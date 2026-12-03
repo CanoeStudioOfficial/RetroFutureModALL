@@ -163,10 +163,23 @@ public final class ClientEventHandler {
             return;
         }
         Minecraft minecraft = Minecraft.getMinecraft();
-        if (event.getGui() != null && (event.getGui().getClass()
-                == net.minecraft.client.gui.GuiDownloadTerrain.class
-                || (event.getGui().getClass() == net.minecraft.client.gui.GuiScreenWorking.class
-                && minecraft.loadingScreen instanceof RFCLoadingScreenRenderer))) {
+        GuiScreen next = event.getGui();
+        if (next != null
+                && next.getClass() == net.minecraft.client.gui.GuiScreenWorking.class
+                && minecraft.loadingScreen instanceof RFCLoadingScreenRenderer) {
+            RFCLoadingScreenRenderer renderer =
+                    (RFCLoadingScreenRenderer) minecraft.loadingScreen;
+            event.setGui(renderer.createTerrainScreen());
+            return;
+        }
+        if (next != null
+                && next.getClass() == net.minecraft.client.gui.GuiDownloadTerrain.class) {
+            if (minecraft.currentScreen instanceof RFCDownloadTerrainScreen
+                    && ((RFCDownloadTerrainScreen) minecraft.currentScreen)
+                            .beginTerrainWait()) {
+                event.setCanceled(true);
+                return;
+            }
             event.setGui(new RFCDownloadTerrainScreen());
             return;
         }
@@ -736,6 +749,22 @@ public final class ClientEventHandler {
         if (event.getType() != RenderGameOverlayEvent.ElementType.ALL) {
             return;
         }
+        drawSpyglassScope(event.getResolution());
+    }
+
+    public static void renderSpyglassAfterCachedHud() {
+        if (!Loader.isModLoaded("gnetum")) return;
+        Minecraft minecraft = Minecraft.getMinecraft();
+        if (minecraft.currentScreen instanceof GuiSignEditor
+                || minecraft.currentScreen instanceof
+                        net.minecraft.client.gui.GuiDownloadTerrain) {
+            scopeScale = 0.5F;
+            return;
+        }
+        drawSpyglassScope(null);
+    }
+
+    private static void drawSpyglassScope(ScaledResolution resolution) {
         if (!isUsingSpyglass() || Minecraft.getMinecraft().gameSettings.thirdPersonView != 0) {
             scopeScale = 0.5F;
             return;
@@ -745,7 +774,9 @@ public final class ClientEventHandler {
                 Minecraft.getMinecraft(), "timer", "field_71428_T");
         scopeScale += (1.125F - scopeScale)
                 * MathHelper.clamp(0.5F * timer.elapsedPartialTicks, 0.0F, 1.0F);
-        ScaledResolution resolution = event.getResolution();
+        if (resolution == null) {
+            resolution = new ScaledResolution(Minecraft.getMinecraft());
+        }
         int screenWidth = resolution.getScaledWidth();
         int screenHeight = resolution.getScaledHeight();
         int size = (int) (Math.min(screenWidth, screenHeight) * scopeScale);

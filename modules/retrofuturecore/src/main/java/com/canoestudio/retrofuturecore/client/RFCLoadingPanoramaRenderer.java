@@ -20,8 +20,6 @@ import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 final class RFCLoadingPanoramaRenderer {
     private static final Logger LOGGER = LogManager.getLogger();
-    private static final ResourceLocation PANORAMA_OVERLAY = id(
-            "textures/gui/title/background/panorama_overlay.png");
     private static final ResourceLocation BLUR_SHADER = id("shaders/post/loading_blur.json");
     private static final java.lang.reflect.Field SHADER_PASSES = net.minecraftforge.fml.common.ObfuscationReflectionHelper
             .findField(ShaderGroup.class, "field_148031_d");
@@ -51,7 +49,6 @@ final class RFCLoadingPanoramaRenderer {
         GlStateManager.viewport(0, 0, target.framebufferWidth, target.framebufferHeight);
         drawCube(minecraft, target.framebufferWidth, target.framebufferHeight);
         setupGuiProjection(width, height);
-        drawPanoramaOverlay(minecraft, width, height);
         if (blur) applyBlur(minecraft, target);
         setupGuiProjection(width, height);
         if (darken) Gui.drawRect(0, 0, width, height, 0x40000000);
@@ -183,15 +180,6 @@ final class RFCLoadingPanoramaRenderer {
     private static void vertex(BufferBuilder buffer, double x, double y, double z,
                                double u, double v, int alpha) {
         buffer.pos(x, y, z).tex(u, v).color(255, 255, 255, alpha).endVertex();
-    }
-
-    private void drawPanoramaOverlay(Minecraft minecraft, int width, int height) {
-        GlStateManager.enableBlend();
-        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        minecraft.getTextureManager().bindTexture(PANORAMA_OVERLAY);
-        Gui.drawScaledCustomSizeModalRect(0, 0, 0.0F, 0.0F, 16, 128,
-                width, height, 16.0F, 128.0F);
-        GlStateManager.disableBlend();
     }
 
     private void applyBlur(Minecraft minecraft, Framebuffer target) {

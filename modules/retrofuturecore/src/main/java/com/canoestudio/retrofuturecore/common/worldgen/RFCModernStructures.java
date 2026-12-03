@@ -39,6 +39,7 @@ import com.canoestudio.retrofuturecore.api.worldgen.RFCStructureRegistry;
 import com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration;
 import com.canoestudio.retrofuturecore.common.world.RFCWorldgenTerrain;
 import com.canoestudio.retrofuturecore.common.world.RFCWorldTypes;
+import com.canoestudio.retrofuturecore.common.world.modern.RFCChunkLoadProgress;
 
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCModernStructures {
@@ -95,24 +96,39 @@ public final class RFCModernStructures {
     }
 
     public static RFCStructureBeard prepareTerrain(World world, ChunkGeneratorOverworld generator, int chunkX, int chunkZ) {
+        return prepareTerrain(world, generator, chunkX, chunkZ, null);
+    }
+
+    public static RFCStructureBeard prepareTerrain(World world, ChunkGeneratorOverworld generator,
+                                                   int chunkX, int chunkZ,
+                                                   RFCChunkLoadProgress progress) {
         if (!supported(world, generator)) return RFCStructureBeard.EMPTY;
         RFCStructureBeard.Builder builder = new RFCStructureBeard.Builder(chunkX, chunkZ,
                 RFCHeightHooks.minY(world), RFCHeightHooks.maxYExclusive(world));
+        int scanRadius = -1;
         RFCModernVillageGenerator villages = RFCStructureHooks.villages(generator);
         if (villages != null) {
             villages.generate(world, chunkX, chunkZ, null);
-            villages.addTerrain(chunkX, chunkZ, builder);
+            scanRadius = villages.addTerrain(chunkX, chunkZ, builder);
         }
         if (pillagerType() != null) {
             MapGenRFCPillagerOutpost outposts = OUTPOSTS.computeIfAbsent(world, ignored -> new MapGenRFCPillagerOutpost());
             outposts.generate(world, chunkX, chunkZ, null);
-            outposts.addTerrain(chunkX, chunkZ, builder);
+            scanRadius = Math.max(scanRadius, outposts.addTerrain(chunkX, chunkZ, builder));
         }
         MapGenRFCTrailRuins ruins = TRAIL_RUINS.computeIfAbsent(world,
                 ignored -> new MapGenRFCTrailRuins());
         ruins.generate(world, chunkX, chunkZ, null);
-        ruins.addTerrain(chunkX, chunkZ, builder);
-        RFCStructureRegistry.addTerrain(world, chunkX, chunkZ, builder);
+        scanRadius = Math.max(scanRadius, ruins.addTerrain(chunkX, chunkZ, builder));
+        scanRadius = Math.max(scanRadius,
+                RFCStructureRegistry.addTerrain(world, chunkX, chunkZ, builder));
+        if (progress != null) {
+            progress.recordStructureStarts(chunkX, chunkZ, Math.max(0, scanRadius));
+            int index = progress.index(chunkX, chunkZ);
+            if (index >= 0) {
+                progress.advance(index, RFCChunkLoadProgress.STRUCTURE_REFERENCES);
+            }
+        }
         return builder.build();
     }
 

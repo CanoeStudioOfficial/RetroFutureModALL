@@ -33,12 +33,17 @@ public final class ModernGenerationLifecycle {
     }
 
     public static boolean isActive(World world) {
-        return !world.isRemote && SCHEDULERS.containsKey(world);
+        return schedulerFor(world) != null;
+    }
+
+    public static ModernGenerationScheduler schedulerFor(World world) {
+        if (!(world instanceof WorldServer)) return null;
+        return SCHEDULERS.get(world);
     }
 
     public static void beginPlayerTick(WorldServer world, List<PlayerChunkMapEntry> missing,
                                        List<PlayerChunkMapEntry> sending) {
-        ModernGenerationScheduler scheduler = SCHEDULERS.get(world);
+        ModernGenerationScheduler scheduler = schedulerFor(world);
         if (scheduler == null) {
             NetherGeneration.beginPlayerTick(world);
             return;
@@ -63,25 +68,32 @@ public final class ModernGenerationLifecycle {
     }
 
     public static Chunk providePlayerChunk(ChunkProviderServer provider, int chunkX, int chunkZ) {
-        ModernGenerationScheduler scheduler = SCHEDULERS.get(provider.world);
+        ModernGenerationScheduler scheduler = schedulerFor(provider.world);
         if (scheduler == null) {
             return NetherGeneration.canPreparePlayerChunk(provider.world) ? provider.provideChunk(chunkX, chunkZ)
                     : provider.getLoadedChunk(chunkX, chunkZ);
         }
-        Chunk loaded = provider.getLoadedChunk(chunkX, chunkZ);
-        if (loaded != null) return loaded;
-        if (!scheduler.canPreparePlayerChunk()) return null;
-        if (!provider.isChunkGeneratedAt(chunkX, chunkZ) && !scheduler.requestReady(chunkX, chunkZ)) return null;
-        scheduler.beginPlayerGeneration();
-        try {
-            return provider.provideChunk(chunkX, chunkZ);
-        } finally {
-            scheduler.endPlayerGeneration();
+        Chunk chunk = provider.getLoadedChunk(chunkX, chunkZ);
+        if (chunk == null) {
+            if (!scheduler.canPreparePlayerChunk()) return null;
+            if (!provider.isChunkGeneratedAt(chunkX, chunkZ)
+                    && !scheduler.requestReady(chunkX, chunkZ)) {
+                return null;
+            }
+            scheduler.beginExplicitGeneration();
+            try {
+                chunk = provider.provideChunk(chunkX, chunkZ);
+            } finally {
+                scheduler.endExplicitGeneration();
+            }
         }
+        RFCChunkLoadProgress progress = scheduler.loadingProgress();
+        if (progress != null) progress.recordLoadedChunk(chunk);
+        return chunk;
     }
 
     public static boolean deferFluidTick(World world, BlockPos pos, Block block) {
-        if (!SCHEDULERS.containsKey(world)
+        if (!isActive(world)
                 || world.isAreaLoaded(pos.add(-1, 0, -1), pos.add(1, 0, 1))) return false;
         world.scheduleUpdate(pos, block, Math.max(1, block.tickRate(world)));
         return true;
@@ -93,7 +105,7 @@ public final class ModernGenerationLifecycle {
     }
 
     public static void requestChunk(WorldServer world, int chunkX, int chunkZ) {
-        ModernGenerationScheduler scheduler = SCHEDULERS.get(world);
+        ModernGenerationScheduler scheduler = schedulerFor(world);
         if (scheduler != null && !world.getChunkProvider().isChunkGeneratedAt(chunkX, chunkZ)) {
             scheduler.requestReady(chunkX, chunkZ);
         }

@@ -135,6 +135,18 @@ public final class RFCStructureHooks {
         return RFCModernStructures.isOutpost(name) ? RFCModernStructures.locateOutpost(world, origin, unexplored) : original;
     }
 
+    public static String[] locateArguments(String[] arguments) {
+        return arguments.length == 2 && "structure".equals(arguments[0])
+                ? new String[] {arguments[1]} : arguments;
+    }
+
+    public static BlockPos locateFromCommand(World world, String name,
+                                             BlockPos origin, boolean unexplored) {
+        BlockPos located = locate(null, world, name, origin, unexplored);
+        return located != null ? located
+                : world.findNearestStructure(name, origin, unexplored);
+    }
+
     public static java.util.List<String> completeLocate(java.util.List<String> original, String[] arguments) {
         if (arguments.length > 2) return original;
         java.util.List<String> result = new java.util.ArrayList<>(original);

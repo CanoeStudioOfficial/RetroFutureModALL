@@ -19,6 +19,7 @@ import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeManage
 import com.canoestudio.retrofuturecore.common.worldgen.RFCJigsawStructureStart;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCStructureBeard;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
+import com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport;
 import com.canoestudio.retrofuturethewildupdate.Tags;
 import com.canoestudio.retrofuturethewildupdate.WildBlocks;
 import com.canoestudio.retrofuturethewildupdate.block.WildSculkShriekerBlock;
@@ -79,9 +80,10 @@ public final class MapGenWildAncientCity extends MapGenStructure {
     @Nullable
     public static MapGenWildAncientCity forWorld(World world) {
         if (!(world instanceof WorldServer)
-                || world.provider.getDimension() != 0
-                || !world.getWorldInfo().isMapFeaturesEnabled()
-                || !RFCHeightHooks.isExtended(world)) {
+                || !(world.provider.getDimension() == 0
+                        && RFCHeightHooks.isExtended(world)
+                        || RFCDeepCavesSupport.isDeepCaves(world))
+                || !world.getWorldInfo().isMapFeaturesEnabled()) {
             return null;
         }
         return GENERATORS.computeIfAbsent(world,
@@ -215,7 +217,10 @@ public final class MapGenWildAncientCity extends MapGenStructure {
     }
 
     public static BlockPos anchor(World world, int chunkX, int chunkZ) {
-        return new BlockPos(chunkX << 4, ANCHOR_Y, chunkZ << 4);
+        return new BlockPos(chunkX << 4,
+                ANCHOR_Y + (RFCDeepCavesSupport.isDeepCaves(world)
+                        ? RFCDeepCavesSupport.OFFSET : 0),
+                chunkZ << 4);
     }
 
     private static final class AncientCityProvider
@@ -234,6 +239,16 @@ public final class MapGenWildAncientCity extends MapGenStructure {
         public void addTerrain(World world, int chunkX, int chunkZ,
                                RFCStructureBeard.Builder builder) {
             MapGenWildAncientCity.addTerrain(world, chunkX, chunkZ, builder);
+        }
+
+        @Override
+        public void populate(World world, int chunkX, int chunkZ) {
+            MapGenWildAncientCity.populate(world, chunkX, chunkZ);
+        }
+
+        @Override
+        public int terrainRadius() {
+            return 14;
         }
 
         @Nullable

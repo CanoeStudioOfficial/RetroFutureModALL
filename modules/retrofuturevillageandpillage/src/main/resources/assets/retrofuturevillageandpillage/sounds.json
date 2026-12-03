@@ -1381,11 +1381,44 @@
     ],
     "subtitle": "subtitles.ui.loom.take_result"
   },
+  "ui.loom.select_pattern": {
+    "sounds": [
+      "retrofuturevillageandpillage:ui/loom/select_pattern1",
+      "retrofuturevillageandpillage:ui/loom/select_pattern2",
+      "retrofuturevillageandpillage:ui/loom/select_pattern3",
+      "retrofuturevillageandpillage:ui/loom/select_pattern4",
+      "retrofuturevillageandpillage:ui/loom/select_pattern5"
+    ]
+  },
   "entity.fox.aggro": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.growl",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/aggro1",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/aggro2",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/aggro3",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/aggro4",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/aggro5",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/aggro6",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/aggro7",
+        "volume": 0.65
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.aggro"
@@ -1393,17 +1426,33 @@
   "entity.fox.ambient": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.panting",
-        "type": "event"
-      }
+        "name": "retrofuturevillageandpillage:mob/fox/idle1",
+        "volume": 0.8
+      },
+      "retrofuturevillageandpillage:mob/fox/idle2",
+      "retrofuturevillageandpillage:mob/fox/idle3",
+      "retrofuturevillageandpillage:mob/fox/idle4",
+      "retrofuturevillageandpillage:mob/fox/idle5",
+      "retrofuturevillageandpillage:mob/fox/idle6"
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.ambient"
   },
   "entity.fox.bite": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.bark",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/bite1",
+        "pitch": 1.1,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/bite2",
+        "pitch": 1.1,
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/bite3",
+        "pitch": 1.1,
+        "volume": 0.6
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.bite"
@@ -1411,8 +1460,12 @@
   "entity.fox.death": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.death",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/death1",
+        "volume": 0.9
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/death2",
+        "volume": 0.9
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.death"
@@ -1420,8 +1473,16 @@
   "entity.fox.eat": {
     "sounds": [
       {
-        "name": "minecraft:entity.generic.eat",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/eat1",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/eat2",
+        "volume": 0.65
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/eat3",
+        "volume": 0.65
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.eat"
@@ -1429,8 +1490,20 @@
   "entity.fox.hurt": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.hurt",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/hurt1",
+        "volume": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/hurt2",
+        "volume": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/hurt3",
+        "volume": 0.75
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/hurt4",
+        "volume": 0.75
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.hurt"
@@ -1438,8 +1511,24 @@
   "entity.fox.screech": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.growl",
-        "type": "event"
+        "attenuation_distance": 32,
+        "name": "retrofuturevillageandpillage:mob/fox/screech1",
+        "volume": 0.45
+      },
+      {
+        "attenuation_distance": 32,
+        "name": "retrofuturevillageandpillage:mob/fox/screech2",
+        "volume": 0.45
+      },
+      {
+        "attenuation_distance": 32,
+        "name": "retrofuturevillageandpillage:mob/fox/screech3",
+        "volume": 0.45
+      },
+      {
+        "attenuation_distance": 32,
+        "name": "retrofuturevillageandpillage:mob/fox/screech4",
+        "volume": 0.4
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.screech"
@@ -1447,8 +1536,24 @@
   "entity.fox.sleep": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.whine",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/sleep1",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/sleep2",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/sleep3",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/sleep4",
+        "volume": 0.8
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/sleep5",
+        "volume": 0.8
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.sleep"
@@ -1456,8 +1561,20 @@
   "entity.fox.sniff": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.panting",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/sniff1",
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/sniff2",
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/sniff3",
+        "volume": 0.6
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/sniff4",
+        "volume": 0.6
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.sniff"
@@ -1465,8 +1582,16 @@
   "entity.fox.spit": {
     "sounds": [
       {
-        "name": "minecraft:mob.wolf.bark",
-        "type": "event"
+        "name": "retrofuturevillageandpillage:mob/fox/spit1",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/spit2",
+        "volume": 0.7
+      },
+      {
+        "name": "retrofuturevillageandpillage:mob/fox/spit3",
+        "volume": 0.7
       }
     ],
     "subtitle": "subtitles.retrofuturevillageandpillage.entity.fox.spit"

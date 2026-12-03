@@ -36,14 +36,20 @@ public final class RFCVerticalBiomeManager {
     }
 
     private static boolean supported(World world) {
-        return RFCHeightHooks.isExtended(world) || NetherGeneration.isModern(world);
+        return RFCHeightHooks.isExtended(world) || NetherGeneration.isModern(world)
+                || com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport
+                        .isDeepCaves(world);
     }
 
     public static void put(World world, int chunkX, int chunkZ,
                            RFCVerticalBiomeData data) {
         synchronized (LOCK) {
             if (world.isRemote && data.getZoomSeed() != null) ZOOM_SEEDS.put(world, data.getZoomSeed());
-            else if (!world.isRemote && NetherGeneration.isModern(world)) data.setZoomSeed(zoomSeed(world));
+            else if (!world.isRemote && (NetherGeneration.isModern(world)
+                    || com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport
+                            .isDeepCaves(world))) {
+                data.setZoomSeed(zoomSeed(world));
+            }
             dataFor(world, true).put(chunkKey(chunkX, chunkZ), data);
         }
     }
@@ -52,8 +58,18 @@ public final class RFCVerticalBiomeManager {
         if (!supported(world)) {
             return RFCVerticalBiome.NONE;
         }
+        int height = pos.getY();
+        if (com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport
+                .isDeepCaves(world)) {
+            if (height < 0
+                    || height >= com.canoestudio.retrofuturecore.api.world
+                            .RFCDeepCavesSupport.ROOF) {
+                return RFCVerticalBiome.NONE;
+            }
+            height -= com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport.OFFSET;
+        }
         return RFCVerticalBiomeZoomer.getBiome(zoomSeed(world),
-                pos.getX(), pos.getY(), pos.getZ(),
+                pos.getX(), height, pos.getZ(),
                 (quartX, quartY, quartZ) -> rawBiome(world, quartX, quartY, quartZ));
     }
 
@@ -175,6 +191,10 @@ public final class RFCVerticalBiomeManager {
                 SAMPLERS.put(world, sampler);
             }
             RFCVerticalBiomeData generated = sampler.sampleChunk(chunkX, chunkZ);
+            if (com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport
+                    .isDeepCaves(world)) {
+                generated.setZoomSeed(zoomSeed(world));
+            }
             worldData.put(key, generated);
             return generated;
         }

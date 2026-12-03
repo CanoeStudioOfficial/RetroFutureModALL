@@ -11,9 +11,13 @@ import com.canoestudio.retrofuturecore.common.world.terrain.RFCModernAquifer;
 import com.canoestudio.retrofuturecore.common.world.terrain.RFCModernWorldgenData;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeData;
 import com.canoestudio.retrofuturecore.common.worldgen.WorldGenModernOreVeins;
+import com.canoestudio.retrofuturecore.common.worldgen.RFCStructureBeard;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 
 public final class ModernProtoChunk {
+    public static final int DEEP_CAVES_ROOF = 62;
+    public static final int DEEP_CAVES_TOP = 64;
+    public static final int DEEP_CAVES_OFFSET = -RFCModernWorldgenData.MIN_Y;
     public final ModernNoiseChunk noise;
     private final ExtendedBlockStorage[] sections;
     private final int[] surfaceHeights;
@@ -29,7 +33,8 @@ public final class ModernProtoChunk {
         this.fluidUpdates = fluidUpdates;
     }
 
-    static ModernProtoChunk generate(ModernNoiseContext context, int chunkX, int chunkZ, boolean skylight) {
+    static ModernProtoChunk generate(ModernNoiseContext context, int chunkX, int chunkZ,
+                                     boolean skylight, RFCStructureBeard structureTerrain) {
         ModernNoiseChunk noise = context.sample(chunkX, chunkZ);
         ExtendedBlockStorage[] sections = new ExtendedBlockStorage[RFCModernWorldgenData.HEIGHT >> 4];
         int[] surfaces = new int[256];
@@ -38,6 +43,8 @@ public final class ModernProtoChunk {
         RFCModernAquifer aquifer = context.aquifer(chunkX, chunkZ);
         int startX = chunkX << 4;
         int startZ = chunkZ << 4;
+        boolean adaptTerrain = !structureTerrain.isEmpty();
+        int structureYOffset = context.deepCaves ? DEEP_CAVES_OFFSET : 0;
         WorldGenModernOreVeins.Sampler veins = context.veins.sampler(startX, startZ);
         for (int localX = 0; localX < 16; localX++) {
             if (Thread.currentThread().isInterrupted()) throw new CancellationException("Modern generation interrupted");
@@ -45,15 +52,30 @@ public final class ModernProtoChunk {
                 int blockX = startX + localX;
                 int blockZ = startZ + localZ;
                 ModernNoiseChunk.Column density = noise.column(localX, localZ);
-                for (int blockY = RFCModernWorldgenData.MIN_Y;
-                     blockY < RFCModernWorldgenData.MIN_Y + RFCModernWorldgenData.HEIGHT; blockY++) {
-                    IBlockState state = aquifer.computeSubstance(blockX, blockY, blockZ, density.sample(blockY));
+                int endY = context.deepCaves ? DEEP_CAVES_TOP + 1
+                        : RFCModernWorldgenData.MIN_Y + RFCModernWorldgenData.HEIGHT;
+                int naturalSurface = context.deepCaves
+                        ? context.preliminaryHeight(blockX, blockZ) : endY;
+                for (int blockY = RFCModernWorldgenData.MIN_Y; blockY < endY; blockY++) {
+                    IBlockState state = context.deepCaves
+                            ? context.deepCavesBoundary(blockX, blockY, blockZ) : null;
+                    if (state == null && blockY < naturalSurface) {
+                        double rockDensity = density.sample(blockY);
+                        if (adaptTerrain) {
+                            rockDensity += structureTerrain.sample(
+                                    blockX, blockY + structureYOffset, blockZ);
+                        }
+                        state = aquifer.computeSubstance(
+                                blockX, blockY, blockZ, rockDensity);
+                        if (aquifer.shouldScheduleFluidUpdate()
+                                && state != null && isFluid(state)) {
+                            fluids.add(RFCHeightHooks.packLocalBlockChange(
+                                    localX, blockY, localZ));
+                        }
+                    }
                     if (state == null) state = veins.stateAt(blockX, blockY, blockZ);
                     if (state == null) state = blockY < 0 ? context.stoneAt(blockX, blockY, blockZ) : Blocks.STONE.getDefaultState();
                     if (state.getMaterial().isSolid()) surfaces[localZ * 16 + localX] = blockY;
-                    if (aquifer.shouldScheduleFluidUpdate() && isFluid(state)) {
-                        fluids.add(RFCHeightHooks.packLocalBlockChange(localX, blockY, localZ));
-                    }
                     if (state.getMaterial() == net.minecraft.block.material.Material.AIR) continue;
                     int sectionIndex = (blockY - RFCModernWorldgenData.MIN_Y) >> 4;
                     ExtendedBlockStorage section = sections[sectionIndex];
@@ -110,6 +132,28 @@ public final class ModernProtoChunk {
             target[storage] = sections[logical];
         }
         committed = true;
+    }
+
+    public void commitDeepCaves(Chunk chunk) {
+        ExtendedBlockStorage[] target = chunk.getBlockStorageArray();
+        int lastSection = (DEEP_CAVES_TOP + DEEP_CAVES_OFFSET) >> 4;
+        for (int index = 0; index <= lastSection; index++) {
+            ExtendedBlockStorage source = sections[index];
+            if (source == null) continue;
+            ExtendedBlockStorage section =
+                    new ExtendedBlockStorage(index << 4, false);
+            int maximumLayer = index == lastSection
+                    ? (DEEP_CAVES_TOP & 15) : 15;
+            for (int layer = 0; layer <= maximumLayer; layer++) {
+                for (int localZ = 0; localZ < 16; localZ++) {
+                    for (int localX = 0; localX < 16; localX++) {
+                        section.set(localX, layer, localZ,
+                                source.get(localX, layer, localZ));
+                    }
+                }
+            }
+            target[index] = section;
+        }
     }
 
     private static boolean isFluid(IBlockState state) {

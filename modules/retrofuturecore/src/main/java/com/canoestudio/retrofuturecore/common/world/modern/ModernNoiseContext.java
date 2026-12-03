@@ -14,6 +14,7 @@ public final class ModernNoiseContext {
     final RFCModernWorldgenData data;
     final WorldGenModernOreVeins veins;
     private final long seed;
+    final boolean deepCaves;
     private final RFCModernStoneProvider stones;
     final ModernGenerationCache cache;
     private ModernTerrainPipeline pipeline;
@@ -22,22 +23,27 @@ public final class ModernNoiseContext {
     private final IBlockState deepslate;
     private final int transitionMinimum;
     private final int transitionMaximum;
+    private final RFCXoroshiroRandom.PositionalFactory bedrockRandom;
     private final Long2ObjectLinkedOpenHashMap<double[]> nodes = new Long2ObjectLinkedOpenHashMap<>(32768);
 
     public ModernNoiseContext(long seed, RFCModernStoneProvider stones) {
-        this(seed, stones, new ModernGenerationCache());
+        this(seed, stones, new ModernGenerationCache(), false);
     }
 
-    ModernNoiseContext(long seed, RFCModernStoneProvider stones, ModernGenerationCache cache) {
+    ModernNoiseContext(long seed, RFCModernStoneProvider stones,
+                       ModernGenerationCache cache, boolean deepCaves) {
         this.seed = seed;
         this.stones = stones;
         this.cache = cache;
+        this.deepCaves = deepCaves;
         data = new RFCModernWorldgenData(seed, 32768);
         veins = new WorldGenModernOreVeins(data, stones);
         RFCModernWorldgenData.FinalDensityComponents components = data.finalDensityComponents();
         fields = new RFCDensityFunction[] {components.main(), components.noodleToggle(),
                 components.noodleThickness(), components.noodleRidgeA(), components.noodleRidgeB()};
         deepslateRandom = data.positionalFactory("minecraft:deepslate");
+        bedrockRandom = deepCaves
+                ? data.positionalFactory("minecraft:bedrock_floor") : null;
         deepslate = stones.deepslate();
         transitionMinimum = RFCConfig.deepslateTransitionMinY;
         transitionMaximum = RFCConfig.deepslateTransitionMaxY;
@@ -67,9 +73,22 @@ public final class ModernNoiseContext {
         return cache.noise(this, chunkX, chunkZ);
     }
 
-    void finish(ModernProtoChunk prepared, ModernGenerationInput input, boolean skylight) {
+    void finish(ModernProtoChunk prepared, ModernGenerationInput input, boolean skylight,
+                RFCChunkLoadProgress progress, int progressIndex) {
         if (pipeline == null) pipeline = new ModernTerrainPipeline(seed, this, stones);
-        pipeline.finish(prepared, input, skylight);
+        pipeline.finish(prepared, input, skylight, progress, progressIndex);
+    }
+
+    IBlockState deepCavesBoundary(int blockX, int blockY, int blockZ) {
+        if (blockY >= ModernProtoChunk.DEEP_CAVES_ROOF) {
+            return blockY <= ModernProtoChunk.DEEP_CAVES_TOP
+                    ? Blocks.BEDROCK.getDefaultState() : Blocks.AIR.getDefaultState();
+        }
+        int floorDepth = blockY - RFCModernWorldgenData.MIN_Y;
+        return floorDepth == 0 || floorDepth > 0 && floorDepth < 5
+                && bedrockRandom.at(blockX, blockY, blockZ).nextFloat()
+                        < (5 - floorDepth) / 5.0D
+                ? Blocks.BEDROCK.getDefaultState() : null;
     }
 
     int preliminaryHeight(int blockX, int blockZ) {

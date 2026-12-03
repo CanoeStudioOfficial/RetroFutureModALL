@@ -34,10 +34,19 @@ public final class RFCStructureRegistry {
         return Collections.unmodifiableList(PROVIDERS);
     }
 
-    public static void addTerrain(World world, int chunkX, int chunkZ,
-                                  RFCStructureBeard.Builder builder) {
+    public static int addTerrain(World world, int chunkX, int chunkZ,
+                                 RFCStructureBeard.Builder builder) {
+        int radius = 0;
         for (RFCStructureProvider provider : PROVIDERS) {
             provider.addTerrain(world, chunkX, chunkZ, builder);
+            radius = Math.max(radius, provider.terrainRadius());
+        }
+        return radius;
+    }
+
+    public static void populate(World world, int chunkX, int chunkZ) {
+        for (RFCStructureProvider provider : PROVIDERS) {
+            provider.populate(world, chunkX, chunkZ);
         }
     }
 

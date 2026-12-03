@@ -99,7 +99,7 @@ public final class RFCStructureBeard {
             maxY = Math.max(maxY, Math.min(worldMaxY - 1, ground + 11));
         }
 
-        RFCStructureBeard build() {
+        public RFCStructureBeard build() {
             if (minY > maxY) return EMPTY;
             int height = maxY - minY + 1;
             float[] result = new float[256 * height];

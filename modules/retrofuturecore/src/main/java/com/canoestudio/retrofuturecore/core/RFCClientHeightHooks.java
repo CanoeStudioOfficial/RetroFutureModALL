@@ -159,6 +159,20 @@ public final class RFCClientHeightHooks {
                 && WaterloggedBlockApi.containsFluid(world, pos.offset(side), fluid));
     }
 
+    public static boolean waterTopFaceVisible(boolean original,
+            net.minecraft.world.IBlockAccess world, IBlockState state,
+            BlockPos pos, float northWest, float southWest,
+            float southEast, float northEast) {
+        if (!original || northWest < 1.0F || southWest < 1.0F
+                || southEast < 1.0F || northEast < 1.0F
+                || state.getMaterial() != Material.WATER) {
+            return original;
+        }
+        BlockPos above = pos.up();
+        return !world.getBlockState(above).doesSideBlockRendering(
+                world, above, EnumFacing.DOWN);
+    }
+
     private static Fluid containedFluid(IBlockState state) {
         if (state instanceof IExtendedBlockState) {
             String name = ((IExtendedBlockState) state)
@@ -332,14 +346,14 @@ public final class RFCClientHeightHooks {
         preparation.start();
     }
 
-    public static void beginIntegratedWorldLoad(Minecraft minecraft) {
+    public static void beginIntegratedWorldLoad(Minecraft minecraft, WorldSettings settings) {
         if (!RFCConfig.modernWorldLoadingScreen
                 || minecraft.loadingScreen instanceof RFCLoadingScreenRenderer) {
             return;
         }
         previousIntegratedWorldLoadingScreen = minecraft.loadingScreen;
-        integratedWorldLoadingScreen = new RFCLoadingScreenRenderer(minecraft);
-        RFCLoadingScreenRenderer.beginWorldLoad();
+        integratedWorldLoadingScreen =
+                new RFCLoadingScreenRenderer(minecraft, settings != null);
         minecraft.loadingScreen = integratedWorldLoadingScreen;
     }
 
@@ -365,7 +379,6 @@ public final class RFCClientHeightHooks {
         }
         integratedWorldLoadingScreen = null;
         previousIntegratedWorldLoadingScreen = null;
-        RFCLoadingScreenRenderer.endWorldLoad();
         renderer.close();
     }
 

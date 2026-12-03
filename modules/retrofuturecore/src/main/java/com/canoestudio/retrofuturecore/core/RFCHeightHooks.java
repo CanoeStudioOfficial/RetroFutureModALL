@@ -232,6 +232,10 @@ public final class RFCHeightHooks {
     }
 
     public static int maxYExclusive(World world) {
+        if (com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport
+                .isDeepCaves(world)) {
+            return com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport.TOP + 1;
+        }
         return usesExtendedHeight(world) && !usesLegacyWorldgenHeight() ? MAX_Y_EXCLUSIVE : 256;
     }
 
@@ -399,6 +403,11 @@ public final class RFCHeightHooks {
 
     public static boolean isOutsideBuildHeight(World world, BlockPos pos) {
         int y = pos.getY();
+        if (y > com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport.TOP
+                && com.canoestudio.retrofuturecore.api.world.RFCDeepCavesSupport
+                        .isDeepCaves(world)) {
+            return true;
+        }
         return (y < 0 || y >= 256) && (y < MIN_Y || y >= MAX_Y_EXCLUSIVE
                 || !usesExtendedHeight(world) || usesLegacyWorldgenHeight());
     }

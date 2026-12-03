@@ -86,8 +86,8 @@ public final class MapGenRFCTrailRuins extends MapGenStructure {
                 false, 100, unexplored);
     }
 
-    void addTerrain(int chunkX, int chunkZ,
-                    RFCStructureBeard.Builder builder) {
+    int addTerrain(int chunkX, int chunkZ,
+                   RFCStructureBeard.Builder builder) {
         for (int nearbyX = chunkX - range;
                 nearbyX <= chunkX + range; nearbyX++) {
             for (int nearbyZ = chunkZ - range;
@@ -101,5 +101,6 @@ public final class MapGenRFCTrailRuins extends MapGenStructure {
                 }
             }
         }
+        return range;
     }
 }

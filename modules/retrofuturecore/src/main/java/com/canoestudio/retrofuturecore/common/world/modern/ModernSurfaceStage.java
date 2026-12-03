@@ -98,12 +98,13 @@ public final class ModernSurfaceStage {
     }
 
     public void apply(ModernTerrainBuffer chunk, Biome[] biomes, RFCVerticalBiomeData verticalBiomes,
-                      RFCBiomeTerrainBridge terrainBridge, int startX, int startZ) {
+                      RFCBiomeTerrainBridge terrainBridge, int startX, int startZ,
+                      RFCChunkLoadProgress progress) {
         SurfaceStateReader stateReader = new SurfaceStateReader(chunk);
         int[] heights = worldSurfaceHeights(stateReader);
         applyFrozenOceanTerrain(chunk, stateReader, terrainBridge, heights, startX, startZ);
         Context context = new Context(chunk, biomes, verticalBiomes, terrainBridge,
-                heights, startX, startZ);
+                heights, startX, startZ, progress);
 
         for (int localX = 0; localX < 16; localX++) {
             for (int localZ = 0; localZ < 16; localZ++) {
@@ -738,6 +739,7 @@ public final class ModernSurfaceStage {
         private final int[] preliminarySurfaceCache = new int[4];
         private final Map<Long, RFCVerticalBiomeData> verticalBiomeChunks = new HashMap<>();
         private final RFCVerticalBiomeZoomer.Source verticalBiomeSource;
+        private final RFCChunkLoadProgress progress;
         private final int startX;
         private final int startZ;
         private final Map<String, Double> noise2d = new HashMap<>();
@@ -763,8 +765,9 @@ public final class ModernSurfaceStage {
 
         private Context(ModernTerrainBuffer chunk, Biome[] biomes, RFCVerticalBiomeData verticalBiomes,
                         RFCBiomeTerrainBridge terrainBridge, int[] heights,
-                        int startX, int startZ) {
+                        int startX, int startZ, RFCChunkLoadProgress progress) {
             this.chunk = chunk;
+            this.progress = progress;
             this.biomes = biomes;
             this.verticalBiomes = verticalBiomes;
             this.terrainBridge = terrainBridge;
@@ -818,6 +821,7 @@ public final class ModernSurfaceStage {
             RFCVerticalBiomeData data = verticalBiomeChunks.get(key);
             if (data == null) {
                 data = verticalBiomeSampler.sampleChunk(chunkX, chunkZ);
+                if (progress != null) progress.recordNoiseBiomes(chunkX, chunkZ);
                 verticalBiomeChunks.put(key, data);
             }
             return data.get(quartX * RFCVerticalBiomeData.CELL_SIZE,

@@ -15,6 +15,8 @@ public final class RFCVanillaAdvancementTransformer implements IClassTransformer
     private static final Logger LOGGER = LogManager.getLogger("RFC Advancement Core");
     private static final String COOKING_HOOKS =
             "com/canoestudio/retrofuturecore/common/advancement/RFCCookingRecipeAdvancements";
+    private static final String ADVANCEMENTS =
+            "com/canoestudio/retrofuturecore/common/advancement/RFCAdvancements";
     private static final String RECIPE_LOOKUP =
             "(Lnet/minecraft/util/ResourceLocation;)Lnet/minecraft/item/crafting/IRecipe;";
     private static final String RECIPE_UNLOCK = "([Lnet/minecraft/util/ResourceLocation;)V";
@@ -46,6 +48,12 @@ public final class RFCVanillaAdvancementTransformer implements IClassTransformer
         reader.accept(node, 0);
         boolean patched = false;
         for (MethodNode method : node.methods) {
+            if ("<init>".equals(method.name)) {
+                method.instructions.insert(new MethodInsnNode(
+                        Opcodes.INVOKESTATIC, ADVANCEMENTS, "init", "()V",
+                        false));
+                patched = true;
+            }
             for (AbstractInsnNode instruction : method.instructions.toArray()) {
                 if (!(instruction instanceof MethodInsnNode)) continue;
                 MethodInsnNode call = (MethodInsnNode) instruction;

@@ -5,6 +5,7 @@ import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import com.canoestudio.retrofuturelushcave.world.deep.RFCDeepCaves;
 
 @Mod(modid = Tags.MOD_ID, name = Tags.MOD_NAME, version = Tags.VERSION,
         acceptedMinecraftVersions = "[1.12.2]",
@@ -17,6 +18,7 @@ public final class RetroFutureLushCaves {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        RFCDeepCaves.register(event.getModConfigurationDirectory());
         proxy.preInit(event);
     }
 

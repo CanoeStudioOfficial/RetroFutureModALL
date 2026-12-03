@@ -43,6 +43,8 @@ import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.RFCDeferredCreativeTab;
+import com.canoestudio.retrofuturecore.common.raid.RFCRaidCaptains;
+import com.canoestudio.retrofuturecore.common.worldgen.RFCStructureBanners;
 
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class RFCCreativeInventory {
@@ -89,7 +91,7 @@ public final class RFCCreativeInventory {
                 public ItemStack createIcon() {
                     ItemStack egg = new ItemStack(Items.SPAWN_EGG);
                     ItemMonsterPlacer.applyEntityIdToItemStack(egg,
-                            new ResourceLocation("minecraft", "pig"));
+                            new ResourceLocation("minecraft", "creeper"));
                     return egg;
                 }
 
@@ -232,6 +234,12 @@ public final class RFCCreativeInventory {
         items.add(stack);
     }
 
+    public static void addOminousBanner(CreativeTabs tab, NonNullList<ItemStack> items) {
+        if (tab == CreativeTabs.DECORATIONS || tab == CreativeTabs.SEARCH) {
+            addUnique(items, RFCRaidCaptains.createBanner());
+        }
+    }
+
     private static void insertClassic(CreativeTabs tab, NonNullList<ItemStack> items, List<ItemStack> additions) {
         List<String> order = CLASSIC_ORDER.getOrDefault(CLASSIC_NAMES[Arrays.asList(ORIGINALS).indexOf(tab)], Collections.emptyList());
         additions.sort(Comparator.comparingInt(stack -> classicRank(stack, order)));
@@ -273,11 +281,11 @@ public final class RFCCreativeInventory {
                 || id.equals("trident") || id.equals("crossbow") || id.endsWith("_horse_armor")) return CreativeTabs.COMBAT;
         if (item instanceof ItemFood || categories(stack).contains("food_and_drinks")) return CreativeTabs.FOOD;
         if (item instanceof ItemMonsterPlacer || id.endsWith("_spawn_egg")) return CreativeTabs.MISC;
-        if (id.endsWith("_boat")) return CreativeTabs.TRANSPORTATION;
+        if (id.endsWith("_boat") || id.endsWith("_raft")) return CreativeTabs.TRANSPORTATION;
         if (id.endsWith("_door") || id.endsWith("_trapdoor") || id.endsWith("_button")
                 || id.endsWith("_pressure_plate") || id.endsWith("_fence_gate") || id.equals("target")
                 || id.equals("lightning_rod") || id.equals("lectern")) return CreativeTabs.REDSTONE;
-        if (item instanceof ItemTool || id.endsWith("_hoe") || id.equals("spyglass") || id.equals("goat_horn") || id.equals("warped_fungus_on_a_stick")
+        if (item instanceof ItemTool || id.endsWith("_hoe") || id.equals("spyglass") || id.equals("goat_horn") || id.equals("brush") || id.equals("warped_fungus_on_a_stick")
                 || id.endsWith("_bucket") || id.endsWith("_sign") || id.endsWith("_music_disc") || id.startsWith("music_disc_")) return CreativeTabs.TOOLS;
         if (item instanceof ItemBlock) {
             Block block = ((ItemBlock)item).getBlock();
@@ -306,7 +314,7 @@ public final class RFCCreativeInventory {
             if (id.contains("deepslate") && id.endsWith("_ore") || id.startsWith("raw_") && id.endsWith("_block")) result.add("natural_blocks");
             else if (id.startsWith("raw_")) result.add("ingredients");
             else if (id.endsWith("_banner_pattern")) result.add("ingredients");
-            else if (id.equals("goat_horn")) result.add("tools_and_utilities");
+            else if (id.equals("goat_horn") || id.equals("brush")) result.add("tools_and_utilities");
             else if (id.endsWith("_spawn_egg")) result.add("spawn_eggs");
         }
         return result;
@@ -360,7 +368,8 @@ public final class RFCCreativeInventory {
             case "cobblestone_wall": return meta == 1 ? "mossy_cobblestone_wall" : "cobblestone_wall";
             case "wool": case "stained_glass": case "stained_glass_pane": case "carpet": case "concrete": case "concrete_powder": case "bed": return COLORS[meta & 15] + "_" + id;
             case "stained_hardened_clay": return COLORS[meta & 15] + "_terracotta";
-            case "banner": return COLORS[15 - (meta & 15)] + "_banner";
+            case "banner": return RFCStructureBanners.isOminous(stack)
+                    ? "ominous_banner" : COLORS[15 - (meta & 15)] + "_banner";
             case "dye": return variant(meta, "ink_sac", "red_dye", "green_dye", "cocoa_beans", "lapis_lazuli", "purple_dye", "cyan_dye", "light_gray_dye", "gray_dye", "pink_dye", "lime_dye", "yellow_dye", "light_blue_dye", "magenta_dye", "orange_dye", "bone_meal");
             case "red_flower": return variant(meta, "poppy", "blue_orchid", "allium", "azure_bluet", "red_tulip", "orange_tulip", "white_tulip", "pink_tulip", "oxeye_daisy");
             case "double_plant": return variant(meta, "sunflower", "lilac", "tall_grass", "large_fern", "rose_bush", "peony");

@@ -52,6 +52,8 @@ public final class RFCHeightTransformer implements IClassTransformer {
     private static final String CLIENT_HOOKS = Type.getInternalName(RFCClientHeightHooks.class);
     private static final String CLIENT_SWIMMING_HOOKS =
             "com/canoestudio/retrofuturecore/client/RFCClientSwimmingHooks";
+    private static final String MO_BENDS_COMPAT =
+            "com/canoestudio/retrofuturecore/client/RFCMoBendsCompat";
     private static final String CLIENT_OPTIONS =
             "com/canoestudio/retrofuturecore/client/RFCClientOptions";
     private static final String CLIENT_BUBBLE_COLUMN_HOOKS =
@@ -1241,6 +1243,10 @@ public final class RFCHeightTransformer implements IClassTransformer {
         if (GUI_SCREEN_BOOK_CLASS.contains(transformedName)) {
             return transformGuiScreenBook(basicClass);
         }
+        if ("net.minecraft.client.gui.GuiScreenBook$NextPageButton"
+                .equals(transformedName)) {
+            return transformBookPageButton(basicClass);
+        }
         if (BLOCK_FLUID_RENDERER_CLASS.contains(transformedName)) {
             return transformBlockFluidRenderer(basicClass);
         }
@@ -1284,16 +1290,62 @@ public final class RFCHeightTransformer implements IClassTransformer {
             return transformHudTextBackground(basicClass);
         }
         if (ENTITY_RENDERER_CLASS.contains(transformedName)) {
-            return transformEntityRendererSwimmingCamera(basicClass);
+            try {
+                return transformEntityRendererSwimmingCamera(basicClass);
+            } catch (Throwable failure) {
+                LOGGER.error("Failed to transform {} under the active "
+                        + "classloader", transformedName, failure);
+                throw failure;
+            }
         }
         if (MODEL_BIPED_CLASS.contains(transformedName)) {
             return transformModelBiped(basicClass);
+        }
+        if ("goblinbob.mobends.standard.animation.bit.biped.item."
+                .concat("BipedActionController").equals(transformedName)) {
+            return transformOptionalCompat(transformedName, basicClass,
+                    new OptionalTransformer() {
+                        @Override
+                        public byte[] transform(byte[] bytes) {
+                            return transformMoBendsItemActions(bytes);
+                        }
+                    });
+        }
+        if ("goblinbob.mobends.core.data.LivingEntityData"
+                .equals(transformedName)) {
+            return transformOptionalCompat(transformedName, basicClass,
+                    new OptionalTransformer() {
+                        @Override
+                        public byte[] transform(byte[] bytes) {
+                            return transformMoBendsBowChecks(bytes);
+                        }
+                    });
+        }
+        if ("goblinbob.mobends.core.mutators.Mutator"
+                .equals(transformedName)) {
+            return transformOptionalCompat(transformedName, basicClass,
+                    new OptionalTransformer() {
+                        @Override
+                        public byte[] transform(byte[] bytes) {
+                            return transformMoBendsAnimations(bytes);
+                        }
+                    });
         }
         if (RENDER_PLAYER_CLASS.contains(transformedName)) {
             return transformRenderPlayerSwimming(basicClass);
         }
         if (LAYER_HELD_ITEM_CLASS.contains(transformedName)) {
             return transformHeldSpyglass(basicClass);
+        }
+        if ("goblinbob.mobends.standard.animation.controller.PlayerController"
+                .equals(transformedName)) {
+            return transformOptionalCompat(transformedName, basicClass,
+                    new OptionalTransformer() {
+                        @Override
+                        public byte[] transform(byte[] bytes) {
+                            return transformMoBendsSwimming(bytes);
+                        }
+                    });
         }
         if (COMMAND_BASE_CLASS.contains(transformedName)) {
             return transformCommandBase(basicClass);
@@ -1303,7 +1355,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
                     "net.minecraft.command.CommandFill".equals(transformedName) ? 1 : 2);
         }
         if ("net.minecraft.server.MinecraftServer".equals(transformedName)) {
-            return transformModernSpawnPreparation(basicClass);
+            return transformMinecraftServer(basicClass);
         }
         if (NET_HANDLER_PLAY_SERVER_CLASS.contains(transformedName)) {
             return transformNetHandlerPlayServer(basicClass);
@@ -1329,11 +1381,17 @@ public final class RFCHeightTransformer implements IClassTransformer {
         if ("net.minecraft.block.BlockNote".equals(transformedName)) {
             return transformNoteBlock(basicClass);
         }
+        if ("net.minecraft.tileentity.TileEntityNote".equals(transformedName)) {
+            return transformNoteTile(basicClass);
+        }
         if (BLOCK_FENCE_CLASS.contains(transformedName)) {
             return transformBlockFence(basicClass);
         }
         if (ITEM_BLOCK_CLASS.contains(transformedName)) {
             return transformItemBlock(basicClass);
+        }
+        if ("net.minecraft.item.ItemLilyPad".equals(transformedName)) {
+            return transformLilyPadItem(basicClass);
         }
         if ("net.minecraft.item.ItemFood".equals(transformedName)) {
             return transformItemFood(basicClass);
@@ -1360,7 +1418,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
             return transformStructureBannerTile(basicClass);
         }
         if ("net.minecraft.command.CommandLocate".equals(transformedName)) {
-            return transformLocateCompletion(basicClass);
+            return transformLocateCommand(basicClass);
         }
         if ("net.minecraft.entity.item.EntityFireworkRocket".equals(transformedName)) {
             return transformFireworkRocket(basicClass);
@@ -1374,6 +1432,9 @@ public final class RFCHeightTransformer implements IClassTransformer {
         }
         if ("net.minecraft.item.ItemShears".equals(transformedName)) {
             return transformItemShears(basicClass);
+        }
+        if ("net.minecraft.block.BlockLeaves".equals(transformedName)) {
+            return transformBlockLeaves(basicClass);
         }
         if (BLOCK_STATE_CONTAINER_CLASS.contains(transformedName)) {
             return transformBlockStateContainer(basicClass);
@@ -1481,6 +1542,12 @@ public final class RFCHeightTransformer implements IClassTransformer {
         }
         if (WALK_NODE_PROCESSOR_CLASS.contains(transformedName)) {
             return transformWalkNodeProcessor(basicClass);
+        }
+        if ("net.minecraft.entity.EntityLiving".equals(transformedName)) {
+            return transformEntityLiving(basicClass);
+        }
+        if ("net.minecraft.entity.ai.EntityAITarget".equals(transformedName)) {
+            return transformAITarget(basicClass);
         }
         if (ENTITY_LIVING_BASE_CLASS.contains(transformedName)) {
             return transformEntityLivingBase(basicClass);
@@ -4863,6 +4930,14 @@ public final class RFCHeightTransformer implements IClassTransformer {
                         + ", use=" + usePatched);
         require(bookEditPatched == 2,
                 "Expected two book page validations, patched " + bookEditPatched);
+        String playerType = "Lnet/minecraft/entity/player/EntityPlayerMP;";
+        MethodNode entityAction = findMethod(node, "processEntityAction",
+                "func_147357_a",
+                "(Lnet/minecraft/network/play/client/CPacketEntityAction;)V");
+        patchMountJumpControl(entityAction, list(
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new FieldInsnNode(Opcodes.GETFIELD, node.name,
+                        findField(node, playerType), playerType)));
         LOGGER.info("Patched player block digging and placement build limits");
         LOGGER.info("Patched server book edit validation for the 100-page limit");
         return write(node);
@@ -4925,6 +5000,23 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 "Unexpected book editor limits: pageCount=" + pageCountPatched
                         + ", pageLength=" + pageLengthPatched);
         LOGGER.info("Raised writable-book editor limits to 100 pages and 1024 characters per page");
+        return write(node);
+    }
+
+    private static byte[] transformBookPageButton(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        boolean mapped = node.methods.stream()
+                .anyMatch(method -> method.name.startsWith("func_"));
+        MethodNode sound = new MethodNode(Opcodes.ACC_PUBLIC,
+                mapped ? "func_146113_a" : "playPressSound",
+                "(Lnet/minecraft/client/audio/SoundHandler;)V", null, null);
+        sound.instructions.add(new VarInsnNode(Opcodes.ALOAD, 1));
+        sound.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
+                "com/canoestudio/retrofuturecore/client/GuiWritableBookEditor",
+                "playPageTurn",
+                "(Lnet/minecraft/client/audio/SoundHandler;)V", false));
+        sound.instructions.add(new InsnNode(Opcodes.RETURN));
+        node.methods.add(sound);
         return write(node);
     }
 
@@ -5335,6 +5427,38 @@ public final class RFCHeightTransformer implements IClassTransformer {
         }
         require(patched == 1, "Expected one shears removal hook, patched " + patched);
         return write(node);
+    }
+
+    private static byte[] transformBlockLeaves(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode destroy = findMethod(node, "destroy", "func_176235_d",
+                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)V");
+        int decay = redirectSetBlockToAir(destroy);
+        require(decay == 1,
+                "Expected one BlockLeaves decay state change, patched " + decay);
+        return write(node);
+    }
+
+    private static int redirectSetBlockToAir(MethodNode method) {
+        int patched = 0;
+        for (AbstractInsnNode instruction = method.instructions.getFirst();
+                instruction != null; instruction = instruction.getNext()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ("net/minecraft/world/World".equals(call.owner)
+                    && ("setBlockToAir".equals(call.name)
+                            || "func_175698_g".equals(call.name))
+                    && "(Lnet/minecraft/util/math/BlockPos;)Z".equals(call.desc)) {
+                call.setOpcode(Opcodes.INVOKESTATIC);
+                call.owner = GAMEPLAY_HOOKS;
+                call.name = "setBlockToAirRestoringFluid";
+                call.desc = "(Lnet/minecraft/world/World;"
+                        + "Lnet/minecraft/util/math/BlockPos;)Z";
+                call.itf = false;
+                patched++;
+            }
+        }
+        return patched;
     }
 
     private static byte[] transformItemBlock(byte[] basicClass) {
@@ -6096,8 +6220,83 @@ public final class RFCHeightTransformer implements IClassTransformer {
         int[] patched = patchDynamicWorldBounds(method, 1);
         require(patched[0] == 1 && patched[1] == 1,
                 "Expected lily-pad min/max bounds, patched " + patched[0] + "/" + patched[1]);
-        LOGGER.info("Patched lily-pad build-height bounds");
+        patchPlantWaterLevel(method, 1, 2, true);
+        LOGGER.info("Patched lily-pad build-height bounds and fluid support");
         return write(node);
+    }
+
+    private static byte[] transformLilyPadItem(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode method = findMethod(node, "onItemRightClick", "func_77659_a",
+                "(Lnet/minecraft/world/World;"
+                        + "Lnet/minecraft/entity/player/EntityPlayer;"
+                        + "Lnet/minecraft/util/EnumHand;)Lnet/minecraft/util/ActionResult;");
+        patchPlantWaterLevel(method, 1, 6, false);
+        return write(node);
+    }
+
+    private static void patchPlantWaterLevel(MethodNode method, int worldLocal,
+                                             int posLocal, boolean aboveSupport) {
+        int patched = 0;
+        int external = 0;
+        String fluidState =
+                "git/jbredwards/fluidlogged_api/api/util/FluidState";
+        for (AbstractInsnNode instruction = method.instructions.getFirst();
+                instruction != null; instruction = instruction.getNext()) {
+            if (instruction instanceof MethodInsnNode
+                    && instruction.getOpcode() == Opcodes.INVOKESTATIC) {
+                MethodInsnNode lookup = (MethodInsnNode) instruction;
+                AbstractInsnNode next = nextReal(lookup);
+                if (fluidState.equals(lookup.owner) && "of".equals(lookup.name)
+                        && ("(Lnet/minecraft/block/state/IBlockState;)L"
+                                + fluidState + ";").equals(lookup.desc)
+                        && next instanceof MethodInsnNode
+                        && next.getOpcode() == Opcodes.INVOKEVIRTUAL) {
+                    MethodInsnNode level = (MethodInsnNode) next;
+                    if (fluidState.equals(level.owner)
+                            && "getLevel".equals(level.name)
+                            && "()I".equals(level.desc)) {
+                        external++;
+                    }
+                }
+            }
+            if (!(instruction instanceof FieldInsnNode)
+                    || instruction.getOpcode() != Opcodes.GETSTATIC) {
+                continue;
+            }
+            FieldInsnNode level = (FieldInsnNode) instruction;
+            if (!"net/minecraft/block/BlockLiquid".equals(level.owner)
+                    || !("LEVEL".equals(level.name)
+                            || "field_176367_b".equals(level.name))) {
+                continue;
+            }
+            AbstractInsnNode lookup = nextReal(level);
+            if (!(lookup instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) lookup;
+            if (!"net/minecraft/block/state/IBlockState".equals(call.owner)
+                    || !"(Lnet/minecraft/block/properties/IProperty;)"
+                            .concat("Ljava/lang/Comparable;").equals(call.desc)) {
+                continue;
+            }
+            method.instructions.insertBefore(level, list(
+                    new VarInsnNode(Opcodes.ALOAD, worldLocal),
+                    new VarInsnNode(Opcodes.ALOAD, posLocal),
+                    new InsnNode(aboveSupport ? Opcodes.ICONST_1 : Opcodes.ICONST_0)));
+            method.instructions.remove(level);
+            call.setOpcode(Opcodes.INVOKESTATIC);
+            call.owner = GAMEPLAY_HOOKS;
+            call.name = "plantWaterLevel";
+            call.desc = "(Lnet/minecraft/block/state/IBlockState;"
+                    + "Lnet/minecraft/world/IBlockAccess;"
+                    + "Lnet/minecraft/util/math/BlockPos;Z)Ljava/lang/Integer;";
+            call.itf = false;
+            instruction = call;
+            patched++;
+        }
+        require(patched + external == 1,
+                "Expected one plant water-level lookup in " + method.name
+                        + ", patched " + patched
+                        + ", handled by Fluidlogged API " + external);
     }
 
     private static int[] patchDynamicWorldBounds(MethodNode method, int worldLocal) {
@@ -6486,8 +6685,40 @@ public final class RFCHeightTransformer implements IClassTransformer {
                             false)));
             patched++;
         }
-        require(patched == 1, "Expected one seed placement for planting sound, patched "
-                + patched);
+        if (patched == 0) {
+            int returnPatched = 0;
+            for (AbstractInsnNode instruction = method.instructions.getFirst();
+                    instruction != null; instruction = instruction.getNext()) {
+                if (instruction.getOpcode() != Opcodes.ARETURN) {
+                    continue;
+                }
+                method.instructions.insertBefore(instruction, list(
+                        new VarInsnNode(Opcodes.ALOAD, 2),
+                        new VarInsnNode(Opcodes.ALOAD, 3),
+                        new VarInsnNode(Opcodes.ALOAD, 1),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC,
+                                "com/canoestudio/retrofuturecore/common/RFCGrowthSounds",
+                                "onPlantResult",
+                                "(Lnet/minecraft/util/EnumActionResult;"
+                                        + "Lnet/minecraft/world/World;"
+                                        + "Lnet/minecraft/util/math/BlockPos;"
+                                        + "Lnet/minecraft/entity/player/EntityPlayer;)"
+                                        + "Lnet/minecraft/util/EnumActionResult;",
+                                false)));
+                returnPatched++;
+            }
+            if (returnPatched == 0) {
+                LOGGER.warn("Skipped seed planting sound: no compatible set-block "
+                        + "or return instruction in {}", node.name);
+                return basicClass;
+            }
+            LOGGER.info("Patched seed planting sound through {} result returns in {}",
+                    returnPatched, node.name);
+            return write(node);
+        }
+        if (patched != 1) {
+            LOGGER.warn("Patched {} seed placement instructions in {}", patched, node.name);
+        }
         return write(node);
     }
 
@@ -7378,6 +7609,77 @@ public final class RFCHeightTransformer implements IClassTransformer {
         return write(node);
     }
 
+    private static byte[] transformEntityLiving(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode despawn = findMethod(node, "despawnEntity", "func_70623_bb", "()V");
+        LabelNode natural = new LabelNode();
+        despawn.instructions.insert(list(
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new MethodInsnNode(Opcodes.INVOKESTATIC,
+                        "com/canoestudio/retrofuturecore/common/raid/RFCRaidManager",
+                        "isParticipant",
+                        "(Lnet/minecraft/entity/EntityLivingBase;)Z", false),
+                new JumpInsnNode(Opcodes.IFEQ, natural),
+                new InsnNode(Opcodes.RETURN),
+                natural,
+                new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+        LOGGER.info("Patched raid participants against natural distance despawning");
+
+        MethodNode setAttackTarget = findMethod(node, "setAttackTarget",
+                "func_70624_b",
+                "(Lnet/minecraft/entity/EntityLivingBase;)V");
+        insertIllagerTargetGuard(setAttackTarget, "ignores", Opcodes.RETURN,
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new VarInsnNode(Opcodes.ALOAD, 1));
+        return write(node);
+    }
+
+    private static byte[] transformAITarget(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode suitable = findMethod(node, "isSuitableTarget",
+                "func_179445_a",
+                "(Lnet/minecraft/entity/EntityLiving;"
+                        + "Lnet/minecraft/entity/EntityLivingBase;ZZ)Z");
+        insertIllagerTargetGuard(suitable, "ignores", Opcodes.IRETURN,
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new VarInsnNode(Opcodes.ALOAD, 1));
+
+        MethodNode continuation = findMethod(node, "shouldContinueExecuting",
+                "func_75253_b", "()Z");
+        String creature = "Lnet/minecraft/entity/EntityCreature;";
+        String living = "Lnet/minecraft/entity/EntityLivingBase;";
+        insertIllagerTargetGuard(continuation, "ignoresCurrent",
+                Opcodes.IRETURN,
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new FieldInsnNode(Opcodes.GETFIELD, node.name,
+                        findField(node, creature), creature),
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new FieldInsnNode(Opcodes.GETFIELD, node.name,
+                        findField(node, living), living));
+        return write(node);
+    }
+
+    private static void insertIllagerTargetGuard(MethodNode method, String hook,
+                                                 int returnOpcode,
+                                                 AbstractInsnNode... arguments) {
+        LabelNode allowed = new LabelNode();
+        InsnList guard = list(arguments);
+        guard.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
+                "com/canoestudio/retrofuturecore/common/entity/ai/RFCIllagerTargets",
+                hook,
+                "(Lnet/minecraft/entity/EntityLiving;"
+                        + "Lnet/minecraft/entity/EntityLivingBase;)Z",
+                false));
+        guard.add(new JumpInsnNode(Opcodes.IFEQ, allowed));
+        if (returnOpcode == Opcodes.IRETURN) {
+            guard.add(new InsnNode(Opcodes.ICONST_0));
+        }
+        guard.add(new InsnNode(returnOpcode));
+        guard.add(allowed);
+        guard.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+        method.instructions.insert(guard);
+    }
+
     private static byte[] transformEntityLivingBase(byte[] basicClass) {
         ClassNode node = read(basicClass);
         MethodNode method = findMethod(node, "attemptTeleport", "func_184595_k",
@@ -8085,9 +8387,51 @@ public final class RFCHeightTransformer implements IClassTransformer {
 
     private static byte[] transformNoteBlock(byte[] basicClass) {
         ClassNode node = read(basicClass);
+        String hooks = "com/canoestudio/retrofuturecore/core/RFCNoteBlockHooks";
         MethodNode received = findMethod(node, "eventReceived", "func_189539_a",
                 "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;"
                         + "Lnet/minecraft/util/math/BlockPos;II)Z");
+        LabelNode normal = new LabelNode();
+        received.instructions.insert(list(
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new VarInsnNode(Opcodes.ALOAD, 2),
+                new VarInsnNode(Opcodes.ALOAD, 3),
+                new VarInsnNode(Opcodes.ILOAD, 4),
+                new VarInsnNode(Opcodes.ILOAD, 5),
+                new MethodInsnNode(Opcodes.INVOKESTATIC, hooks, "playHead",
+                        "(Lnet/minecraft/block/state/IBlockState;"
+                                + "Lnet/minecraft/world/World;"
+                                + "Lnet/minecraft/util/math/BlockPos;II)I",
+                        false),
+                new InsnNode(Opcodes.DUP),
+                new JumpInsnNode(Opcodes.IFLT, normal),
+                new InsnNode(Opcodes.IRETURN),
+                normal,
+                new FrameNode(Opcodes.F_SAME1, 0, null, 1,
+                        new Object[] {Opcodes.INTEGER}),
+                new InsnNode(Opcodes.POP)));
+        MethodNode activate = findMethod(node, "onBlockActivated", "func_180639_a",
+                "(Lnet/minecraft/world/World;"
+                        + "Lnet/minecraft/util/math/BlockPos;"
+                        + "Lnet/minecraft/block/state/IBlockState;"
+                        + "Lnet/minecraft/entity/player/EntityPlayer;"
+                        + "Lnet/minecraft/util/EnumHand;"
+                        + "Lnet/minecraft/util/EnumFacing;FFF)Z");
+        LabelNode tune = new LabelNode();
+        activate.instructions.insert(list(
+                new VarInsnNode(Opcodes.ALOAD, 4),
+                new VarInsnNode(Opcodes.ALOAD, 5),
+                new VarInsnNode(Opcodes.ALOAD, 6),
+                new MethodInsnNode(Opcodes.INVOKESTATIC, hooks, "placeHead",
+                        "(Lnet/minecraft/entity/player/EntityPlayer;"
+                                + "Lnet/minecraft/util/EnumHand;"
+                                + "Lnet/minecraft/util/EnumFacing;)Z",
+                        false),
+                new JumpInsnNode(Opcodes.IFEQ, tune),
+                new InsnNode(Opcodes.ICONST_0),
+                new InsnNode(Opcodes.IRETURN),
+                tune,
+                new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
         int patched = 0;
         for (AbstractInsnNode instruction : received.instructions.toArray()) {
             if (!(instruction instanceof MethodInsnNode)) {
@@ -8098,7 +8442,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 received.instructions.insert(call, list(new VarInsnNode(Opcodes.ALOAD, 2),
                         new VarInsnNode(Opcodes.ALOAD, 3), new VarInsnNode(Opcodes.ILOAD, 4),
                         new MethodInsnNode(Opcodes.INVOKESTATIC,
-                                "com/canoestudio/retrofuturecore/core/RFCNoteBlockHooks", "instrument",
+                                hooks, "instrument",
                                 "(Lnet/minecraft/util/SoundEvent;Lnet/minecraft/world/World;"
                                         + "Lnet/minecraft/util/math/BlockPos;I)Lnet/minecraft/util/SoundEvent;",
                                 false)));
@@ -8108,6 +8452,28 @@ public final class RFCHeightTransformer implements IClassTransformer {
         require(patched == 1, "Unexpected note block instrument calls " + patched);
         LOGGER.info("Patched six modern note block instruments preserving Forge play events");
         return write(node);
+    }
+
+    private static byte[] transformNoteTile(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode trigger = findMethod(node, "triggerNote", "func_175108_a",
+                "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)V");
+        for (AbstractInsnNode instruction : trigger.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ("net/minecraft/block/state/IBlockState".equals(call.owner)
+                    && "()Lnet/minecraft/block/material/Material;".equals(call.desc)) {
+                trigger.instructions.set(call, new MethodInsnNode(
+                        Opcodes.INVOKESTATIC,
+                        "com/canoestudio/retrofuturecore/core/RFCNoteBlockHooks",
+                        "topMaterial",
+                        "(Lnet/minecraft/block/state/IBlockState;)"
+                                + "Lnet/minecraft/block/material/Material;",
+                        false));
+                return write(node);
+            }
+        }
+        return basicClass;
     }
 
     private static byte[] transformFireworkRocket(byte[] basicClass) {
@@ -8484,9 +8850,36 @@ public final class RFCHeightTransformer implements IClassTransformer {
         return write(node);
     }
 
-    private static byte[] transformLocateCompletion(byte[] basicClass) {
+    private static byte[] transformLocateCommand(byte[] basicClass) {
         ClassNode node = new ClassNode(Opcodes.ASM5);
         new ClassReader(basicClass).accept(node, ClassReader.EXPAND_FRAMES);
+        String hooks =
+                "com/canoestudio/retrofuturecore/common/worldgen/RFCStructureHooks";
+        MethodNode execute = findMethod(node, "execute", "func_184881_a",
+                "(Lnet/minecraft/server/MinecraftServer;"
+                        + "Lnet/minecraft/command/ICommandSender;"
+                        + "[Ljava/lang/String;)V");
+        execute.instructions.insert(list(
+                new VarInsnNode(Opcodes.ALOAD, 3),
+                new MethodInsnNode(Opcodes.INVOKESTATIC, hooks,
+                        "locateArguments",
+                        "([Ljava/lang/String;)[Ljava/lang/String;", false),
+                new VarInsnNode(Opcodes.ASTORE, 3)));
+        String lookup = "(Ljava/lang/String;"
+                + "Lnet/minecraft/util/math/BlockPos;Z)"
+                + "Lnet/minecraft/util/math/BlockPos;";
+        for (AbstractInsnNode instruction : execute.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ((call.name.equals("findNearestStructure")
+                    || call.name.equals("func_190528_a"))
+                    && lookup.equals(call.desc)) {
+                execute.instructions.set(call, new MethodInsnNode(
+                        Opcodes.INVOKESTATIC, hooks, "locateFromCommand",
+                        "(Lnet/minecraft/world/World;" + lookup.substring(1),
+                        false));
+            }
+        }
         MethodNode complete = findMethod(node, "getTabCompletions", "func_184883_a",
                 "(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/command/ICommandSender;"
                         + "[Ljava/lang/String;Lnet/minecraft/util/math/BlockPos;)Ljava/util/List;");
@@ -8504,7 +8897,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
             }
             if (instruction.getOpcode() == Opcodes.ARETURN) complete.instructions.insertBefore(instruction, list(
                     new VarInsnNode(Opcodes.ALOAD, 3), new MethodInsnNode(Opcodes.INVOKESTATIC,
-                            "com/canoestudio/retrofuturecore/common/worldgen/RFCStructureHooks", "completeLocate",
+                            hooks, "completeLocate",
                             "(Ljava/util/List;[Ljava/lang/String;)Ljava/util/List;", false)));
         }
         return write(node);
@@ -8621,6 +9014,9 @@ public final class RFCHeightTransformer implements IClassTransformer {
 
     private static byte[] transformEntityPlayerSP(byte[] basicClass) {
         ClassNode node = read(basicClass);
+        patchMountJumpControl(
+                findMethod(node, "isRidingHorse", "func_110317_t", "()Z"),
+                list(new VarInsnNode(Opcodes.ALOAD, 0)));
         MethodNode method = findMethod(node, "onLivingUpdate", "func_70636_d", "()V");
         require(patchToggleKeys(method) > 0, "Missing local player key checks");
         int patched = insertBeforeReturns(method, list(
@@ -8788,6 +9184,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
         }
         require(fovReturns > 0, "Missing camera FOV return");
         patchConduitLightmap(node);
+        patchLiveSpyglassOverlay(node);
         LOGGER.info("Patched first-person swimming camera transition");
         return writeWithFrames(node);
     }
@@ -8839,6 +9236,30 @@ public final class RFCHeightTransformer implements IClassTransformer {
         LOGGER.info("Patched conduit-power lightmap vision");
     }
 
+    private static void patchLiveSpyglassOverlay(ClassNode node) {
+        if (!RFCCoreCompat.isGnetumPresent()) return;
+        MethodNode render = findMethod(node, "updateCameraAndRender",
+                "func_181560_a", "(FJ)V");
+        for (AbstractInsnNode instruction : render.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ("net/minecraft/client/gui/GuiIngame".equals(call.owner)
+                    && ("renderGameOverlay".equals(call.name)
+                            || "func_175180_a".equals(call.name))
+                    && "(F)V".equals(call.desc)) {
+                render.instructions.insert(call, new MethodInsnNode(
+                        Opcodes.INVOKESTATIC,
+                        "com/canoestudio/retrofuturecore/client/"
+                                + "ClientEventHandler",
+                        "renderSpyglassAfterCachedHud", "()V", false));
+                LOGGER.info("Patched live spyglass overlay for Gnetum");
+                return;
+            }
+        }
+        LOGGER.warn("Skipped live spyglass overlay: EntityRenderer "
+                + "has no HUD render call");
+    }
+
     private static byte[] transformModelBiped(byte[] basicClass) {
         ClassNode node = read(basicClass);
         MethodNode method = findMethod(node, "setRotationAngles", "func_78087_a",
@@ -8881,6 +9302,137 @@ public final class RFCHeightTransformer implements IClassTransformer {
         require(patched > 0, "Missing ModelBiped setRotationAngles return");
         LOGGER.info("Patched player swimming model animation");
         return writeWithFrames(node);
+    }
+
+    private static byte[] transformMoBendsItemActions(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode action = findMethod(node, "getAction", "getAction",
+                "(Lnet/minecraft/entity/EntityLivingBase;"
+                        + "Lnet/minecraft/item/ItemStack;)"
+                        + "Lnet/minecraft/client/model/ModelBiped$ArmPose;");
+        replaceMoBendsItemUseActions(action);
+        MethodNode method = findMethod(node, "perform", "perform",
+                "(Lgoblinbob/mobends/standard/data/BipedEntityData;"
+                        + "Lnet/minecraft/util/EnumHandSide;"
+                        + "Lnet/minecraft/item/ItemStack;"
+                        + "Lnet/minecraft/item/ItemStack;"
+                        + "Lnet/minecraft/item/Item;)V");
+        LabelNode original = new LabelNode();
+        InsnList hook = list(
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new MethodInsnNode(Opcodes.INVOKEVIRTUAL,
+                        "goblinbob/mobends/standard/data/BipedEntityData",
+                        "getEntity",
+                        "()Lnet/minecraft/entity/EntityLivingBase;", false),
+                new MethodInsnNode(Opcodes.INVOKESTATIC, MO_BENDS_COMPAT,
+                        "hasCustomPose",
+                        "(Ljava/lang/Object;"
+                                + "Lnet/minecraft/entity/EntityLivingBase;)Z",
+                        false),
+                new JumpInsnNode(Opcodes.IFEQ, original),
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new MethodInsnNode(Opcodes.INVOKEVIRTUAL, node.name,
+                        "clearAction", "()V", false));
+        String[] fields = {"currentUseActionType",
+                "currentAttackActionType", "actionBit"};
+        for (String name : fields) {
+            FieldNode field = node.fields.stream()
+                    .filter(candidate -> name.equals(candidate.name))
+                    .findFirst().orElseThrow(() -> new IllegalStateException(
+                            "Missing Mo' Bends field " + name));
+            hook.add(list(
+                    new VarInsnNode(Opcodes.ALOAD, 0),
+                    new InsnNode(Opcodes.ACONST_NULL),
+                    new FieldInsnNode(Opcodes.PUTFIELD, node.name,
+                            field.name, field.desc)));
+        }
+        hook.add(new InsnNode(Opcodes.RETURN));
+        hook.add(original);
+        method.instructions.insert(hook);
+        LOGGER.info("Patched Mo' Bends modern item actions");
+        return writeWithFrames(node);
+    }
+
+    private static byte[] transformMoBendsBowChecks(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode method = findMethod(node, "isDrawingBow", "isDrawingBow", "()Z");
+        replaceMoBendsItemUseActions(method);
+        LOGGER.info("Patched Mo' Bends modern item bow checks");
+        return write(node);
+    }
+
+    private static void replaceMoBendsItemUseActions(MethodNode method) {
+        int patched = 0;
+        for (AbstractInsnNode instruction : method.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ("net/minecraft/item/ItemStack".equals(call.owner)
+                    && ("getItemUseAction".equals(call.name)
+                            || "func_77975_n".equals(call.name))
+                    && "()Lnet/minecraft/item/EnumAction;".equals(call.desc)) {
+                call.setOpcode(Opcodes.INVOKESTATIC);
+                call.owner = MO_BENDS_COMPAT;
+                call.name = "getItemUseAction";
+                call.desc = "(Lnet/minecraft/item/ItemStack;)"
+                        + "Lnet/minecraft/item/EnumAction;";
+                call.itf = false;
+                patched++;
+            }
+        }
+        require(patched > 0,
+                "Missing Mo' Bends item use action in " + method.name);
+    }
+
+    private static byte[] transformMoBendsAnimations(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode method = findMethod(node, "performAnimations",
+                "performAnimations",
+                "(Lgoblinbob/mobends/core/data/LivingEntityData;"
+                        + "Ljava/lang/String;"
+                        + "Lnet/minecraft/client/renderer/entity/RenderLivingBase;F)V");
+        int patched = insertBeforeReturns(method, list(
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new VarInsnNode(Opcodes.ALOAD, 1),
+                new MethodInsnNode(Opcodes.INVOKEVIRTUAL,
+                        "goblinbob/mobends/core/data/LivingEntityData",
+                        "getEntity",
+                        "()Lnet/minecraft/entity/EntityLivingBase;", false),
+                new VarInsnNode(Opcodes.FLOAD, 4),
+                new MethodInsnNode(Opcodes.INVOKESTATIC, MO_BENDS_COMPAT,
+                        "applyPose",
+                        "(Ljava/lang/Object;"
+                                + "Lnet/minecraft/entity/EntityLivingBase;F)V",
+                        false)));
+        require(patched > 0, "Missing Mo' Bends animation return");
+        LOGGER.info("Patched Mo' Bends player pose integration");
+        return write(node);
+    }
+
+    private static byte[] transformMoBendsSwimming(byte[] basicClass) {
+        ClassNode node = read(basicClass);
+        MethodNode method = findMethod(node, "perform", "perform",
+                "(Lgoblinbob/mobends/standard/data/PlayerData;)"
+                        + "Ljava/util/Collection;");
+        int patched = 0;
+        for (AbstractInsnNode instruction : method.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if (("getTicksElytraFlying".equals(call.name)
+                    || "func_184599_cB".equals(call.name))
+                    && "()I".equals(call.desc)) {
+                call.setOpcode(Opcodes.INVOKESTATIC);
+                call.owner = MO_BENDS_COMPAT;
+                call.name = "getElytraFlyingTicks";
+                call.desc = "(Lnet/minecraft/entity/EntityLivingBase;)I";
+                call.itf = false;
+                patched++;
+            }
+        }
+        require(patched == 1,
+                "Expected one Mo' Bends elytra check, patched " + patched);
+        LOGGER.info("Patched Mo' Bends swimming pose priority");
+        return write(node);
     }
 
     private static byte[] transformRenderPlayerSwimming(byte[] basicClass) {
@@ -10113,6 +10665,21 @@ public final class RFCHeightTransformer implements IClassTransformer {
         return write(node);
     }
 
+    private static byte[] transformMinecraftServer(byte[] basicClass) {
+        byte[] prepared = transformModernSpawnPreparation(basicClass);
+        ClassNode node = read(prepared);
+        MethodNode stop = findMethod(node, "stopServer", "func_71260_j", "()V");
+        stop.instructions.insert(list(
+                new VarInsnNode(Opcodes.ALOAD, 0),
+                new MethodInsnNode(Opcodes.INVOKESTATIC,
+                        "com/canoestudio/retrofuturecore/common/compat/"
+                                + "RFCMekanismQIOCompat",
+                        "stopRemainingServices",
+                        "(Lnet/minecraft/server/MinecraftServer;)V",
+                        false)));
+        return write(node);
+    }
+
     private static byte[] transformModernStrongholdPreparation(byte[] basicClass) {
         ClassNode node = read(basicClass);
         MethodNode spawn = findMethod(node, "canSpawnStructureAtCoords", "func_75047_a", "(II)Z");
@@ -10522,6 +11089,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
     private static byte[] transformEntity(byte[] basicClass) {
         ClassNode node = read(basicClass);
         patchPowderSnowMovement(node);
+        patchLavaCurrent(node);
         patchEntityDoubleConstant(findMethod(node, "onEntityUpdate", "func_70030_z", "()V"),
                 -64.0D, "outOfWorldThreshold");
         MethodNode prepareSpawn = findMethodOptional(node, "preparePlayerToSpawn", "func_70065_x", "()V");
@@ -10536,11 +11104,115 @@ public final class RFCHeightTransformer implements IClassTransformer {
         return write(node);
     }
 
+    public static void repairMixedHeightOverrides(Object target) {
+        ClassNode node = (ClassNode) target;
+        if ("net/minecraft/world/World".equals(node.name)) {
+            MethodNode method = findMethodOptional(node, "isOutsideBuildHeight",
+                    "func_189509_E",
+                    "(Lnet/minecraft/util/math/BlockPos;)Z");
+            if (method != null && isMergedFrom(method,
+                    "github.kasuminova.stellarcore.mixin.minecraft."
+                            + "world_pos_judgement.MixinWorld")) {
+                replace(method, list(
+                        new VarInsnNode(Opcodes.ALOAD, 0),
+                        new VarInsnNode(Opcodes.ALOAD, 1),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS,
+                                "isOutsideBuildHeight",
+                                "(Lnet/minecraft/world/World;"
+                                        + "Lnet/minecraft/util/math/BlockPos;)Z",
+                                false),
+                        new InsnNode(Opcodes.IRETURN)));
+                LOGGER.info("Restored extended-height bounds after "
+                        + "StellarCore mixins");
+            }
+        } else if ("net/minecraft/world/chunk/Chunk".equals(node.name)) {
+            MethodNode method = findMethodOptional(node, "getBlockState",
+                    "func_186032_a",
+                    "(III)Lnet/minecraft/block/state/IBlockState;");
+            if (method != null && isMergedFrom(method,
+                    "org.embeddedt.vintagefix.mixin.chunk_access.ChunkMixin")) {
+                replace(method, list(
+                        new VarInsnNode(Opcodes.ALOAD, 0),
+                        new VarInsnNode(Opcodes.ILOAD, 1),
+                        new VarInsnNode(Opcodes.ILOAD, 2),
+                        new VarInsnNode(Opcodes.ILOAD, 3),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS,
+                                "getBlockState",
+                                "(Lnet/minecraft/world/chunk/Chunk;III)"
+                                        + "Lnet/minecraft/block/state/IBlockState;",
+                                false),
+                        new InsnNode(Opcodes.ARETURN)));
+                LOGGER.info("Restored extended-height block access after "
+                        + "VintageFix mixins");
+            }
+        }
+    }
+
+    private static boolean isMergedFrom(MethodNode method, String mixin) {
+        AnnotationNode annotation = findAnnotation(
+                method.visibleAnnotations,
+                "Lorg/spongepowered/asm/mixin/transformer/meta/MixinMerged;");
+        if (annotation == null) {
+            annotation = findAnnotation(method.invisibleAnnotations,
+                    "Lorg/spongepowered/asm/mixin/transformer/meta/MixinMerged;");
+        }
+        if (annotation == null || annotation.values == null) return false;
+        for (int index = 0; index + 1 < annotation.values.size(); index += 2) {
+            if ("mixin".equals(annotation.values.get(index))) {
+                return mixin.equals(annotation.values.get(index + 1));
+            }
+        }
+        return false;
+    }
+
     private static byte[] transformEntityGameplayOnly(byte[] basicClass) {
         ClassNode node = read(basicClass);
         patchPowderSnowMovement(node);
+        patchLavaCurrent(node);
         LOGGER.info("Patched Entity powder-snow movement while external height core owns bounds");
         return write(node);
+    }
+
+    private static void patchMountJumpControl(MethodNode method, InsnList rider) {
+        for (AbstractInsnNode instruction : method.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if ("net/minecraft/entity/IJumpingMount".equals(call.owner)
+                    && "()Z".equals(call.desc)) {
+                method.instructions.insertBefore(call, rider);
+                method.instructions.set(call, new MethodInsnNode(
+                        Opcodes.INVOKESTATIC, GAMEPLAY_HOOKS,
+                        "canControlMountJump",
+                        "(Lnet/minecraft/entity/IJumpingMount;"
+                                + "Lnet/minecraft/entity/player/EntityPlayer;)Z",
+                        false));
+                return;
+            }
+        }
+        LOGGER.warn("Mount jump control call absent in {}", method.name);
+    }
+
+    private static void patchLavaCurrent(ClassNode node) {
+        MethodNode method = findMethod(node, "onEntityUpdate", "func_70030_z", "()V");
+        int patched = 0;
+        for (AbstractInsnNode instruction : method.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) continue;
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if (("handleWaterMovement".equals(call.name)
+                    || "func_70072_I".equals(call.name))
+                    && "()Z".equals(call.desc)) {
+                method.instructions.insert(call, list(
+                        new VarInsnNode(Opcodes.ALOAD, 0),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC,
+                                GAMEPLAY_HOOKS, "applyLavaCurrent",
+                                "(Lnet/minecraft/entity/Entity;)V", false)));
+                patched++;
+            }
+        }
+        require(patched == 1,
+                "Expected one water-movement call for lava current, patched "
+                        + patched);
+        LOGGER.info("Patched lava-current entity movement");
     }
 
     private static void patchPowderSnowMovement(ClassNode node) {
@@ -11700,15 +12372,22 @@ public final class RFCHeightTransformer implements IClassTransformer {
     private static void patchLegacyWorldGeneratorHeight(ClassNode node) {
         String descriptor = "(IILnet/minecraft/world/World;Lnet/minecraft/world/gen/IChunkGenerator;"
                 + "Lnet/minecraft/world/chunk/IChunkProvider;)V";
+        boolean preserveForgeCall = RFCCoreCompat.hasBetterEndLakePopulationMixin();
         int patched = 0;
         int alreadyBridged = 0;
         for (MethodNode method : node.methods) {
+            boolean scoped = false;
             for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
                     instruction = instruction.getNext()) {
                 if (!(instruction instanceof MethodInsnNode)) {
                     continue;
                 }
                 MethodInsnNode call = (MethodInsnNode) instruction;
+                if (call.getOpcode() == Opcodes.INVOKESTATIC
+                        && HOOKS.equals(call.owner)
+                        && "enterLegacyWorldgenHeight".equals(call.name)) {
+                    scoped = true;
+                }
                 if (call.getOpcode() == Opcodes.INVOKESTATIC
                         && HOOKS.equals(call.owner) && "generateLegacyWorld".equals(call.name)
                         && descriptor.equals(call.desc)) {
@@ -11720,9 +12399,17 @@ public final class RFCHeightTransformer implements IClassTransformer {
                         || !"generateWorld".equals(call.name) || !descriptor.equals(call.desc)) {
                     continue;
                 }
-                call.owner = HOOKS;
-                call.name = "generateLegacyWorld";
-                call.itf = false;
+                if (scoped) {
+                    alreadyBridged++;
+                    continue;
+                }
+                if (preserveForgeCall) {
+                    scopeLegacyWorldGeneratorCall(method, call);
+                } else {
+                    call.owner = HOOKS;
+                    call.name = "generateLegacyWorld";
+                    call.itf = false;
+                }
                 patched++;
             }
         }
@@ -11730,12 +12417,50 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 "Expected at most one Forge world-generator bridge in Chunk, found "
                         + (patched + alreadyBridged));
         if (patched == 1) {
-            LOGGER.info("Patched legacy worldgen bridge for Depths Update");
+            LOGGER.info(preserveForgeCall
+                    ? "Scoped the Forge worldgen call for Better End lake "
+                            + "population compatibility"
+                    : "Patched legacy worldgen bridge for Depths Update");
         } else if (alreadyBridged > 0) {
             LOGGER.info("Preserved existing legacy worldgen bridge for Depths Update");
         } else {
             LOGGER.warn("Skipped legacy worldgen bridge for Depths Update because the Chunk class has no canonical Forge world-generator call");
         }
+    }
+
+    private static void scopeLegacyWorldGeneratorCall(MethodNode method,
+                                                      MethodInsnNode call) {
+        String scopeType =
+                Type.getInternalName(RFCHeightHooks.WorldgenHeightScope.class);
+        int scopeLocal = method.maxLocals++;
+        LabelNode start = new LabelNode();
+        LabelNode end = new LabelNode();
+        LabelNode handler = new LabelNode();
+        method.instructions.insertBefore(call, list(
+                new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS,
+                        "enterLegacyWorldgenHeight",
+                        "()L" + scopeType + ";", false),
+                new VarInsnNode(Opcodes.ASTORE, scopeLocal),
+                start));
+        method.instructions.insert(call, list(
+                end,
+                new VarInsnNode(Opcodes.ALOAD, scopeLocal),
+                new MethodInsnNode(Opcodes.INVOKEVIRTUAL, scopeType,
+                        "close", "()V", false)));
+        Object[] handlerLocals = new Object[scopeLocal + 1];
+        Arrays.fill(handlerLocals, Opcodes.TOP);
+        handlerLocals[scopeLocal] = scopeType;
+        method.instructions.add(list(
+                handler,
+                new FrameNode(Opcodes.F_FULL, handlerLocals.length,
+                        handlerLocals, 1,
+                        new Object[] {"java/lang/Throwable"}),
+                new VarInsnNode(Opcodes.ALOAD, scopeLocal),
+                new MethodInsnNode(Opcodes.INVOKEVIRTUAL, scopeType,
+                        "close", "()V", false),
+                new InsnNode(Opcodes.ATHROW)));
+        method.tryCatchBlocks.add(new TryCatchBlockNode(
+                start, end, handler, null));
     }
 
     private static byte[] transformViewFrustum(byte[] basicClass) {
@@ -11826,6 +12551,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
         patchRenderGlobalEntityHeightBounds(renderEntities, node.name, worldField);
         patchRenderGlobalFallbackLayers(node, worldField);
         patchWorldBorderHeight(node, worldField);
+        patchSkyOcclusion(node);
         MethodNode playEvent = findMethod(node, "playEvent", "func_180439_a",
                 "(Lnet/minecraft/entity/player/EntityPlayer;I"
                         + "Lnet/minecraft/util/math/BlockPos;I)V");
@@ -12018,8 +12744,11 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS, "prepareIntegratedConnection",
                         "(Lnet/minecraft/world/WorldSettings;)V", false),
                 new VarInsnNode(Opcodes.ALOAD, 0),
+                new VarInsnNode(Opcodes.ALOAD, 3),
                 new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS, "beginIntegratedWorldLoad",
-                        "(Lnet/minecraft/client/Minecraft;)V", false), loadStart));
+                        "(Lnet/minecraft/client/Minecraft;"
+                                + "Lnet/minecraft/world/WorldSettings;)V", false),
+                loadStart));
         int returns = 0;
         for (AbstractInsnNode instruction = launchIntegratedServer.instructions.getFirst(); instruction != null;) {
             AbstractInsnNode next = instruction.getNext();
@@ -12199,6 +12928,7 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 "(Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/block/state/IBlockState;"
                         + "Lnet/minecraft/util/math/BlockPos;"
                         + "Lnet/minecraft/client/renderer/BufferBuilder;)Z");
+        patchWaterTopFaceOcclusion(node, renderFluid);
         int colorLocal = -1;
         boolean optiFineFluidColor = false;
         for (AbstractInsnNode instruction = renderFluid.instructions.getFirst(); instruction != null;
@@ -12292,6 +13022,69 @@ public final class RFCHeightTransformer implements IClassTransformer {
                 new MethodInsnNode(Opcodes.INVOKESTATIC, CLIENT_HOOKS,
                         "fluidBottomColorComponent",
                         "(FIILnet/minecraft/block/state/IBlockState;)F", false));
+    }
+
+    private static void patchWaterTopFaceOcclusion(ClassNode node,
+                                                   MethodNode renderFluid) {
+        int topFaceLocal = -1;
+        int[] cornerHeights = new int[4];
+        int cornerCount = 0;
+        for (AbstractInsnNode instruction : renderFluid.instructions.toArray()) {
+            if (instruction instanceof MethodInsnNode) {
+                MethodInsnNode call = (MethodInsnNode) instruction;
+                AbstractInsnNode store = nextReal(call);
+                if (("shouldSideBeRendered".equals(call.name)
+                        || "func_185894_c".equals(call.name))
+                        && previousReal(call) instanceof FieldInsnNode
+                        && store instanceof VarInsnNode
+                        && store.getOpcode() == Opcodes.ISTORE) {
+                    FieldInsnNode face = (FieldInsnNode) previousReal(call);
+                    if ("net/minecraft/util/EnumFacing".equals(face.owner)
+                            && "UP".equals(face.name)) {
+                        topFaceLocal = ((VarInsnNode) store).var;
+                    }
+                } else if (node.name.equals(call.owner)
+                        && ("getFluidHeight".equals(call.name)
+                                || "func_178269_a".equals(call.name))
+                        && store instanceof VarInsnNode
+                        && store.getOpcode() == Opcodes.FSTORE
+                        && cornerCount < cornerHeights.length) {
+                    cornerHeights[cornerCount++] =
+                            ((VarInsnNode) store).var;
+                }
+            } else if (instruction.getOpcode() == Opcodes.IFEQ
+                    && topFaceLocal >= 0
+                    && cornerCount == cornerHeights.length) {
+                AbstractInsnNode load = previousReal(instruction);
+                if (!(load instanceof VarInsnNode)
+                        || load.getOpcode() != Opcodes.ILOAD
+                        || ((VarInsnNode) load).var != topFaceLocal) {
+                    continue;
+                }
+                InsnList occlusion = list(
+                        new VarInsnNode(Opcodes.ALOAD, 1),
+                        new VarInsnNode(Opcodes.ALOAD, 2),
+                        new VarInsnNode(Opcodes.ALOAD, 3));
+                for (int cornerHeight : cornerHeights) {
+                    occlusion.add(new VarInsnNode(
+                            Opcodes.FLOAD, cornerHeight));
+                }
+                occlusion.add(new MethodInsnNode(
+                        Opcodes.INVOKESTATIC, CLIENT_HOOKS,
+                        "waterTopFaceVisible",
+                        "(ZLnet/minecraft/world/IBlockAccess;"
+                                + "Lnet/minecraft/block/state/IBlockState;"
+                                + "Lnet/minecraft/util/math/BlockPos;"
+                                + "FFFF)Z",
+                        false));
+                renderFluid.instructions.insertBefore(
+                        instruction, occlusion);
+                LOGGER.info("Patched water top-face occlusion");
+                return;
+            }
+        }
+        LOGGER.warn("Could not locate the water top-face branch in "
+                + "the active fluid renderer");
     }
 
     private static byte[] transformOptiFineClearWater(byte[] basicClass) {
@@ -12627,6 +13420,76 @@ public final class RFCHeightTransformer implements IClassTransformer {
         require(topPatched == 8 && bottomPatched == 8 && texturePatched == 9,
                 "Unexpected world-border height constants: top=" + topPatched + ", bottom="
                         + bottomPatched + ", texture=" + texturePatched);
+    }
+
+    private static void patchSkyOcclusion(ClassNode node) {
+        MethodNode renderSky = findMethodOptional(node, "renderSky", "func_174976_a", "(FI)V");
+        if (renderSky == null) {
+            return;
+        }
+        for (AbstractInsnNode instruction : renderSky.instructions.toArray()) {
+            if (!(instruction instanceof MethodInsnNode)) {
+                continue;
+            }
+            MethodInsnNode call = (MethodInsnNode) instruction;
+            if (!"()D".equals(call.desc)
+                    || !("getHorizon".equals(call.name) || "func_72919_O".equals(call.name))) {
+                continue;
+            }
+            AbstractInsnNode difference = nextReal(call);
+            AbstractInsnNode store = nextReal(difference);
+            AbstractInsnNode load = nextReal(store);
+            AbstractInsnNode zero = nextReal(load);
+            AbstractInsnNode compare = nextReal(zero);
+            AbstractInsnNode branch = nextReal(compare);
+            if (difference == null || difference.getOpcode() != Opcodes.DSUB
+                    || !(store instanceof VarInsnNode)
+                    || store.getOpcode() != Opcodes.DSTORE
+                    || !(load instanceof VarInsnNode)
+                    || load.getOpcode() != Opcodes.DLOAD
+                    || ((VarInsnNode) store).var != ((VarInsnNode) load).var
+                    || zero == null || zero.getOpcode() != Opcodes.DCONST_0
+                    || compare == null || compare.getOpcode() != Opcodes.DCMPG
+                    || !(branch instanceof JumpInsnNode)
+                    || branch.getOpcode() != Opcodes.IFGE) {
+                continue;
+            }
+            renderSky.instructions.insert(branch, list(
+                    new MethodInsnNode(Opcodes.INVOKESTATIC,
+                            "com/canoestudio/retrofuturecore/client/ModernWaterRendering",
+                            "isThirdPersonCameraUnderwater", "()Z", false),
+                    new JumpInsnNode(Opcodes.IFNE, ((JumpInsnNode) branch).label)));
+            for (AbstractInsnNode tail = ((JumpInsnNode) branch).label;
+                    tail != null; tail = tail.getNext()) {
+                if (!(tail instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode texture = (MethodInsnNode) tail;
+                if (texture.getOpcode() != Opcodes.INVOKESTATIC
+                        || !"net/minecraft/client/renderer/GlStateManager".equals(texture.owner)
+                        || !"()V".equals(texture.desc)
+                        || !("enableTexture2D".equals(texture.name)
+                                || "func_179098_w".equals(texture.name))) {
+                    continue;
+                }
+                LabelNode restoreState = new LabelNode();
+                renderSky.instructions.insertBefore(texture, list(restoreState,
+                        new FrameNode(Opcodes.F_SAME, 0, null, 0, null)));
+                renderSky.instructions.insert(store, list(
+                        new VarInsnNode(Opcodes.FLOAD, 1),
+                        new MethodInsnNode(Opcodes.INVOKESTATIC,
+                                "com/canoestudio/retrofuturecore/client/RFCModernSkyOcclusion",
+                                "render", "(F)Z", false),
+                        new JumpInsnNode(Opcodes.IFNE, restoreState)));
+                LOGGER.info("Patched Overworld sky occlusion and underwater "
+                        + "third-person sky darkening");
+                return;
+            }
+            LOGGER.warn("Patched underwater sky darkening; no compatible sky "
+                    + "cleanup for modern occlusion");
+            return;
+        }
+        LOGGER.warn("Skipped underwater sky patch: no compatible RenderGlobal horizon branch");
     }
 
     private static InsnList clientWorldHook(String owner, String worldField, String hookName,

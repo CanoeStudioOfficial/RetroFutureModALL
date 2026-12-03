@@ -16,6 +16,29 @@ public final class ModernGenerationSettings {
         this.capacity = capacity;
     }
 
+    static ModernGenerationSettings deepCavesDefaults() {
+        int workers = Math.max(1,
+                Math.min(2, Runtime.getRuntime().availableProcessors() - 2));
+        return new ModernGenerationSettings(workers, workers, 8);
+    }
+
+    public static String withDefaultEngine(String options) {
+        if (options == null || options.trim().isEmpty()) {
+            return "{\"rfcGenerator\":\"" + ENGINE + "\"}";
+        }
+        JsonElement parsed;
+        try {
+            parsed = new JsonParser().parse(options);
+        } catch (com.google.gson.JsonParseException exception) {
+            return options;
+        }
+        if (!parsed.isJsonObject()) return options;
+        JsonObject json = parsed.getAsJsonObject();
+        if (json.has("rfcGenerator")) return options;
+        json.addProperty("rfcGenerator", ENGINE);
+        return json.toString();
+    }
+
     public static ModernGenerationSettings read(String options) {
         if (options == null || options.trim().isEmpty()) return null;
         JsonElement parsed;

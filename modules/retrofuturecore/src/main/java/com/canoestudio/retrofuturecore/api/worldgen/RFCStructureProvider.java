@@ -20,6 +20,13 @@ public interface RFCStructureProvider {
     void addTerrain(World world, int chunkX, int chunkZ,
                     RFCStructureBeard.Builder builder);
 
+    default void populate(World world, int chunkX, int chunkZ) {
+    }
+
+    default int terrainRadius() {
+        return 0;
+    }
+
     @Nullable
     BlockPos locate(World world, BlockPos origin, boolean unexplored);
 

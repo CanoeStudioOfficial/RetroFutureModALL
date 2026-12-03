@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCModernStoneProvider;
+import com.canoestudio.retrofuturecore.common.worldgen.RFCStructureBeard;
 
 public final class ModernGenerationScheduler implements AutoCloseable {
     private final ModernGenerationSettings settings;
@@ -32,6 +33,7 @@ public final class ModernGenerationScheduler implements AutoCloseable {
             return size() > 4096;
         }
     };
+    private volatile RFCChunkLoadProgress loadingProgress;
     private final AtomicLong completed = new AtomicLong();
     private final AtomicLong calculationNanos = new AtomicLong();
     private final AtomicLong calculationCpuNanos = new AtomicLong();
@@ -60,12 +62,30 @@ public final class ModernGenerationScheduler implements AutoCloseable {
     public ModernGenerationScheduler(long seed, boolean skylight, RFCModernStoneProvider stones,
                                      ModernGenerationSettings settings,
                                      java.util.function.BiFunction<Integer, Integer, ModernGenerationInput> inputs) {
+        this(seed, skylight, stones, settings, inputs, false);
+    }
+
+    public static ModernGenerationScheduler deepCaves(long seed, RFCModernStoneProvider stones,
+            java.util.function.BiFunction<Integer, Integer, RFCStructureBeard> terrain) {
+        return new ModernGenerationScheduler(seed, false, stones,
+                ModernGenerationSettings.deepCavesDefaults(),
+                (chunkX, chunkZ) -> new ModernGenerationInput(chunkX, chunkZ,
+                        net.minecraft.init.Biomes.PLAINS, terrain.apply(chunkX, chunkZ)),
+                true);
+    }
+
+    private ModernGenerationScheduler(long seed, boolean skylight, RFCModernStoneProvider stones,
+                                     ModernGenerationSettings settings,
+                                     java.util.function.BiFunction<Integer, Integer, ModernGenerationInput> inputs,
+                                     boolean deepCaves) {
         this.seed = seed;
         this.inputs = inputs;
         this.skylight = skylight;
         this.settings = settings;
-        synchronousContext = settings.workers == 0 ? new ModernNoiseContext(seed, stones, cache) : null;
-        contexts = ThreadLocal.withInitial(() -> new ModernNoiseContext(seed, stones, cache));
+        synchronousContext = settings.workers == 0
+                ? new ModernNoiseContext(seed, stones, cache, deepCaves) : null;
+        contexts = ThreadLocal.withInitial(
+                () -> new ModernNoiseContext(seed, stones, cache, deepCaves));
         if (settings.workers == 0) {
             executor = null;
         } else {
@@ -132,12 +152,12 @@ public final class ModernGenerationScheduler implements AutoCloseable {
         return System.nanoTime() < playerDeadline;
     }
 
-    public void beginPlayerGeneration() {
+    public void beginExplicitGeneration() {
         checkOwner();
         playerPreparationDepth++;
     }
 
-    public void endPlayerGeneration() {
+    public void endExplicitGeneration() {
         checkOwner();
         playerPreparationDepth--;
     }
@@ -270,6 +290,18 @@ public final class ModernGenerationScheduler implements AutoCloseable {
         return result;
     }
 
+    public void setLoadingProgress(RFCChunkLoadProgress progress) {
+        loadingProgress = progress;
+    }
+
+    public RFCChunkLoadProgress loadingProgress() {
+        return loadingProgress;
+    }
+
+    boolean isClosed() {
+        return closed;
+    }
+
     @Override
     public void close() {
         if (closed) return;
@@ -292,6 +324,11 @@ public final class ModernGenerationScheduler implements AutoCloseable {
     }
 
     private Task createTask(int chunkX, int chunkZ, int priority) {
+        RFCChunkLoadProgress progress = loadingProgress;
+        int progressIndex = progress == null ? -1 : progress.index(chunkX, chunkZ);
+        if (progressIndex >= 0) {
+            progress.advance(progressIndex, RFCChunkLoadProgress.QUEUED);
+        }
         long inputStart = System.nanoTime();
         ModernGenerationInput input = inputs == null ? null : inputs.apply(chunkX, chunkZ);
         inputNanos += System.nanoTime() - inputStart;
@@ -300,9 +337,14 @@ public final class ModernGenerationScheduler implements AutoCloseable {
             long cpuStart = threadMetrics.isCurrentThreadCpuTimeSupported()
                     && threadMetrics.isThreadCpuTimeEnabled() ? threadMetrics.getCurrentThreadCpuTime() : -1L;
             ModernNoiseContext context = executor == null ? synchronousContext : contexts.get();
-            ModernProtoChunk result = ModernProtoChunk.generate(context, chunkX, chunkZ, skylight);
+            RFCStructureBeard terrain = input == null
+                    ? RFCStructureBeard.EMPTY : input.structureTerrain;
+            ModernProtoChunk result = ModernProtoChunk.generate(
+                    context, chunkX, chunkZ, skylight, terrain);
             baseNanos.addAndGet(System.nanoTime() - start);
-            if (input != null) context.finish(result, input, skylight);
+            if (input != null) {
+                context.finish(result, input, skylight, progress, progressIndex);
+            }
             calculationNanos.addAndGet(System.nanoTime() - start);
             if (cpuStart >= 0L) calculationCpuNanos.addAndGet(threadMetrics.getCurrentThreadCpuTime() - cpuStart);
             completed.incrementAndGet();

@@ -53,6 +53,15 @@ public final class RFCCoreCompat {
         return isFutureMcCorePresent() && !detect("org/vivecraft/main/VivecraftMain.class");
     }
 
+    public static boolean hasBetterEndLakePopulationMixin() {
+        return detect("mod/beethoven92/betterendforge/mixin/minecraft/"
+                + "LakePopulationMixin.class");
+    }
+
+    public static boolean isGnetumPresent() {
+        return detect("me/decce/gnetum/Gnetum.class");
+    }
+
     public static void validateCaveBiomesHeightRange(int expectedMinY, int expectedMaxY) {
         if (!CAVE_BIOMES_API_PRESENT) {
             return;

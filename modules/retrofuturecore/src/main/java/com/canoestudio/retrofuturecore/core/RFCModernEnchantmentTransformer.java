@@ -62,9 +62,9 @@ public final class RFCModernEnchantmentTransformer
                         || !original.equals(call.desc)) {
                     continue;
                 }
-                AbstractInsnNode receiver = call.getPrevious();
-                while (receiver != null && receiver.getOpcode() < 0) {
-                    receiver = receiver.getPrevious();
+                AbstractInsnNode receiver = previousReal(call);
+                if (trade) {
+                    receiver = previousReal(receiver);
                 }
                 if (!(receiver instanceof FieldInsnNode)
                         || receiver.getOpcode() != 178
@@ -82,6 +82,15 @@ public final class RFCModernEnchantmentTransformer
             }
         }
         return bytes;
+    }
+
+    private static AbstractInsnNode previousReal(AbstractInsnNode instruction) {
+        AbstractInsnNode previous = instruction == null
+                ? null : instruction.getPrevious();
+        while (previous != null && previous.getOpcode() < 0) {
+            previous = previous.getPrevious();
+        }
+        return previous;
     }
 
     private static boolean handles(String target) {

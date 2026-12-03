@@ -253,6 +253,7 @@ public final class RFCConfig {
     public static boolean hostileMobsRequireZeroBlockLight;
     public static CloudHeightMode cloudHeightMode;
     public static boolean smoothBiomeSkyColors;
+    public static boolean modernSkyOcclusion;
     public static CreativeInventoryMode creativeInventoryMode = CreativeInventoryMode.MODERN;
     public static WaterVisualMode waterVisualMode;
     public static boolean modernWorldLoadingScreen;
@@ -376,6 +377,7 @@ public final class RFCConfig {
     public static float amethystGeodeBuddingChance;
     public static float amethystGeodeBudPlacementChance;
     public static int deepslateTransitionMinY;
+    public static int deepCavesDimensionId;
     public static int deepslateTransitionMaxY;
     public static int modernOreVeinSizePercent;
     public static int modernFossilRarity;
@@ -801,6 +803,8 @@ public final class RFCConfig {
                 new String[]{"DISABLED", "CAVES_CLIFFS_ONLY", "ALL_WORLDS"}));
         smoothBiomeSkyColors = config.getBoolean("smoothBiomeSkyColors", CATEGORY_GAMEPLAY,
                 true, "是否在群系边界平滑混合天空颜色。关闭时直接使用玩家所在位置群系的天空颜色。仅影响客户端显示。");
+        modernSkyOcclusion = config.getBoolean("modernSkyOcclusion", CATEGORY_GAMEPLAY,
+                true, "是否使用新版主世界雾色天空遮罩。仅影响客户端显示，修改后需重启游戏。");
         creativeInventoryMode = CreativeInventoryMode.parse(config.getString("creativeInventoryMode",
                 CATEGORY_GAMEPLAY, "MODERN",
                 "创造模式物品栏分类。MOD_TAB 使用未世之乐专属页签；CLASSIC 按旧版原版分类放入对应页签；MODERN 使用新版分类与排列。特殊内容保留在未世之乐页签。修改后需重启游戏。",
@@ -1160,6 +1164,8 @@ public final class RFCConfig {
 
         deepslateTransitionMinY = config.getInt("deepslateTransitionMinY", CATEGORY_WORLDGEN,
                 0, -64, 319, "石头完全替换为深板岩的最高高度；默认在 Y=0 及以下全部使用深板岩。");
+        deepCavesDimensionId = config.getInt("deepCavesDimensionId", CATEGORY_WORLDGEN,
+                7452, 2, 32767, "深洞的维度 ID。客户端和服务端使用相同值，重启后生效。");
         deepslateTransitionMaxY = config.getInt("deepslateTransitionMaxY", CATEGORY_WORLDGEN,
                 8, -64, 319, "石头与深板岩渐变过渡的最高高度；默认 Y=0 至 Y=8 逐渐减少深板岩。");
         deepslateTransitionMaxY = Math.max(deepslateTransitionMinY, deepslateTransitionMaxY);
@@ -1928,6 +1934,9 @@ public final class RFCConfig {
         }
         if ("smoothBiomeSkyColors".equals(key)) {
             return "Smoothly blend sky colors across biome borders. When disabled, use the sky color of the biome at the player's position. Client-side display only.";
+        }
+        if ("modernSkyOcclusion".equals(key)) {
+            return "Use modern fog-colored sky occlusion in the Overworld. Client-side only. Restart required.";
         }
         if ("creativeInventoryMode".equals(key)) {
             return "Creative inventory categories. MOD_TAB uses the RetrofutureCore tab; CLASSIC places items in the classic vanilla categories; MODERN uses modern categories and ordering. Special content appears in the RetrofutureCore tab. Restart required.";

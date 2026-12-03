@@ -3,6 +3,7 @@ package com.canoestudio.retrofuturecore.client;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiScreenBook;
@@ -19,6 +20,15 @@ import org.lwjgl.input.Keyboard;
 import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class GuiWritableBookEditor extends GuiScreenBook {
+    public static void playPageTurn(net.minecraft.client.audio.SoundHandler handler) {
+        if (Minecraft.getMinecraft().currentScreen instanceof GuiLecternBook) {
+            return;
+        }
+        handler.playSound(net.minecraft.client.audio.PositionedSoundRecord
+                .getMasterRecord(com.canoestudio.retrofuturecore.common.registry
+                        .RFCSounds.BOOK_PAGE_TURN, 1.0F));
+    }
+
     private static final int MAX_PAGE_LENGTH = 1024;
     private static final int TEXT_X = 35;
     private static final int TEXT_Y = 30;
