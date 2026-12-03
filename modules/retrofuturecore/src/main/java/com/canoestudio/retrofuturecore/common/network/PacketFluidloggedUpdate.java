@@ -6,7 +6,7 @@ import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketFluidloggedUpdate implements IMessage {
     private int dimension;
@@ -39,7 +39,7 @@ public final class PacketFluidloggedUpdate implements IMessage {
     public static final class Handler implements IMessageHandler<PacketFluidloggedUpdate, IMessage> {
         @Override
         public IMessage onMessage(PacketFluidloggedUpdate message, MessageContext context) {
-            RetrofutureCore.proxy.handleFluidloggedUpdate(message.dimension,
+            RetroFutureCore.proxy.handleFluidloggedUpdate(message.dimension,
                     BlockPos.fromLong(message.position), message.fluidName);
             return null;
         }

@@ -19,7 +19,7 @@ import net.minecraftforge.client.event.DrawBlockHighlightEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.block.BlockScaffolding;
 import com.canoestudio.retrofuturecore.core.RFCSoulFireHooks;
 
@@ -50,7 +50,7 @@ public final class ScaffoldingOutline {
         List<AxisAlignedBB> boxes = state.getBlock() instanceof BlockFire
                 ? RFCSoulFireHooks.fireOutline(state, player.world, pos)
                 : ((BlockScaffolding) state.getBlock()).outline(state, player.world,
-                        pos, RetrofutureCore.proxy.isHoldingScaffolding());
+                        pos, RetroFutureCore.proxy.isHoldingScaffolding());
         List<double[]> edges = EDGES.computeIfAbsent(boxes, ScaffoldingOutline::edges);
         double partial = event.getPartialTicks();
         double cameraX = player.lastTickPosX + (player.posX - player.lastTickPosX) * partial;

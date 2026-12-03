@@ -6,7 +6,6 @@ import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.client.model.ModelGlowSquidBaby;
 import com.canoestudio.retrofuturecore.common.entity.EntityGlowSquid;

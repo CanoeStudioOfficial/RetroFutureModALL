@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelStrider;
 import com.canoestudio.retrofuturecore.common.entity.EntityStrider;
 

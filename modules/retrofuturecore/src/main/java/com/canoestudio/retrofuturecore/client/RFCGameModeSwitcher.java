@@ -13,10 +13,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import org.lwjgl.input.Keyboard;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class RFCGameModeSwitcher {
     private static NetHandlerPlayClient connection;
     private static GameType currentMode;

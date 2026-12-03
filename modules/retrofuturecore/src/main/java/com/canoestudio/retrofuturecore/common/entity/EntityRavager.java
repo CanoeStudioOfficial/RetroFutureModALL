@@ -31,11 +31,10 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.entity.SharedMonsterAttributes;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class EntityRavager extends AbstractIllager {
@@ -335,7 +334,7 @@ public class EntityRavager extends AbstractIllager {
             setStunTick(40);
         } else if (id == 69) {
             addRoarParticles();
-            RetrofutureCore.proxy.handleRavagerRoar(this);
+            RetroFutureCore.proxy.handleRavagerRoar(this);
         }
         super.handleStatusUpdate(id);
     }

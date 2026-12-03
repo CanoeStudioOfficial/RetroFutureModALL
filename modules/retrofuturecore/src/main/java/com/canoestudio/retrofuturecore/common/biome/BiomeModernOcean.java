@@ -11,7 +11,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeOcean;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.NoiseGeneratorPerlin;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class BiomeModernOcean extends BiomeOcean implements ModernWaterBiome {
     private final Type type;
@@ -23,7 +23,7 @@ public final class BiomeModernOcean extends BiomeOcean implements ModernWaterBio
 
     public BiomeModernOcean(String registryName, String displayName, Type type,
                             int modernWaterColor, int modernWaterFogColor) {
-        this(RetrofutureCore.MODID, registryName, displayName, type,
+        this(RetroFutureCore.MODID, registryName, displayName, type,
                 modernWaterColor, modernWaterFogColor);
     }
 

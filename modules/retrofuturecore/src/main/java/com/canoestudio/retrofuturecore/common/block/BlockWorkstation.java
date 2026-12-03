@@ -3,7 +3,6 @@ package com.canoestudio.retrofuturecore.common.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public class BlockWorkstation extends Block {
     public BlockWorkstation(String name) {

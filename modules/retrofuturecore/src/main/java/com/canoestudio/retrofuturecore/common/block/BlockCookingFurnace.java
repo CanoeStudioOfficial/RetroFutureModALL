@@ -24,7 +24,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
@@ -73,7 +73,7 @@ public class BlockCookingFurnace extends BlockContainer {
                     world.playSound(null, pos, net.minecraft.init.SoundEvents.BLOCK_CHEST_LOCKED,
                             SoundCategory.BLOCKS, 1.0F, 1.0F);
                 } else {
-                    player.openGui(RetrofutureCore.instance, RFCGuiHandler.COOKING_FURNACE,
+                    player.openGui(RetroFutureCore.instance, RFCGuiHandler.COOKING_FURNACE,
                             world, pos.getX(), pos.getY(), pos.getZ());
                     player.addStat(smoking ? RFCStats.SMOKER_INTERACTION
                             : RFCStats.BLAST_FURNACE_INTERACTION);

@@ -24,7 +24,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
 public final class RFCModernMenus {
@@ -152,7 +152,7 @@ public final class RFCModernMenus {
     public static void tile(String texture, int left, int top, int right, int bottom, int tileWidth, int tileHeight) {
         Minecraft mc = Minecraft.getMinecraft();
         String prefix = mc.world != null && !texture.startsWith("tab_") ? "inworld_" : "";
-        mc.getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+        mc.getTextureManager().bindTexture(new ResourceLocation(RetroFutureCore.MODID,
                 "textures/gui/" + prefix + texture + ".png"));
         GlStateManager.enableTexture2D();
         GlStateManager.enableBlend();

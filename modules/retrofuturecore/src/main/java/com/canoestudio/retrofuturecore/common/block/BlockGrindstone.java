@@ -21,7 +21,7 @@ import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityGrindstone;
 
@@ -152,7 +152,7 @@ public class BlockGrindstone extends BlockContainer {
                                     EntityPlayer player, EnumHand hand, EnumFacing facing,
                                     float hitX, float hitY, float hitZ) {
         if (!world.isRemote) {
-            player.openGui(RetrofutureCore.instance, RFCGuiHandler.GRINDSTONE,
+            player.openGui(RetroFutureCore.instance, RFCGuiHandler.GRINDSTONE,
                     world, pos.getX(), pos.getY(), pos.getZ());
             player.addStat(RFCStats.GRINDSTONE_INTERACTION);
         }

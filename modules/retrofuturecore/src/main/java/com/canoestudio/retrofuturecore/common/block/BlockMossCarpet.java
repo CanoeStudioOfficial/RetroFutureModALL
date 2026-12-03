@@ -3,7 +3,6 @@ package com.canoestudio.retrofuturecore.common.block;
 import javax.annotation.Nullable;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
@@ -14,8 +13,6 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;

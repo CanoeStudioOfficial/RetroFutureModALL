@@ -7,9 +7,9 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class ModernRabbitAnimationState {
     private static final Map<EntityRabbit, ModernRabbitAnimationState> STATES = new WeakHashMap<>();
     private int lastTick = -1;

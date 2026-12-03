@@ -25,7 +25,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.ArmorTrims;
 import com.canoestudio.retrofuturecore.client.ArmorTrimTextures;
 
@@ -90,7 +90,7 @@ public final class ArmorTrimRenderer {
                 Pair.of(mask, palette);
         ResourceLocation id = TEXTURES.computeIfAbsent(key, pair -> {
             ResourceLocation location = new ResourceLocation(
-                    RetrofutureCore.MODID,
+                    RetroFutureCore.MODID,
                     "dynamic/armor_trims/" + TEXTURES.size());
             textures.loadTexture(location,
                     new TrimTexture(pair.getLeft(), pair.getRight()));

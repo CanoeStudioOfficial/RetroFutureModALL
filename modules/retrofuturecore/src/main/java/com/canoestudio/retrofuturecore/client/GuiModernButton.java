@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class GuiModernButton extends GuiButton {
     public GuiModernButton(int id, int left, int top, int width, String label) {
@@ -16,7 +16,7 @@ public final class GuiModernButton extends GuiButton {
         if (!visible) return;
         hovered = mouseX >= x && mouseY >= y && mouseX < x + width && mouseY < y + height;
         String suffix = !enabled ? "_disabled" : hovered ? "_highlighted" : "";
-        client.getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+        client.getTextureManager().bindTexture(new ResourceLocation(RetroFutureCore.MODID,
                 "textures/gui/sprites/widget/button" + suffix + ".png"));
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.enableBlend();

@@ -5,7 +5,7 @@ import net.minecraft.entity.passive.EntityMooshroom;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketMooshroomState implements IMessage {
     private int dimension;
@@ -38,7 +38,7 @@ public final class PacketMooshroomState implements IMessage {
     public static final class Handler implements IMessageHandler<PacketMooshroomState, IMessage> {
         @Override
         public IMessage onMessage(PacketMooshroomState message, MessageContext context) {
-            RetrofutureCore.proxy.handleMooshroomState(
+            RetroFutureCore.proxy.handleMooshroomState(
                     message.dimension, message.entityId, message.brown);
             return null;
         }

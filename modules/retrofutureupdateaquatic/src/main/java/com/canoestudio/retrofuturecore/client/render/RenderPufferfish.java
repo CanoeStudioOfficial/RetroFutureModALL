@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelPufferfish;
 import com.canoestudio.retrofuturecore.common.entity.EntityPufferfish;
 import com.canoestudio.retrofutureupdateaquatic.Tags;

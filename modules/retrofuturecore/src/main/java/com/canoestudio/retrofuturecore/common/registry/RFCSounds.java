@@ -7,7 +7,7 @@ import net.minecraft.block.SoundType;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 
 public final class RFCSounds {
@@ -559,7 +559,7 @@ public final class RFCSounds {
             namespace = com.canoestudio.retrofuturecore.api.buzzybees
                     .BuzzyBeesContentSupport.MODID;
         } else {
-            namespace = RetrofutureCore.MODID;
+            namespace = RetroFutureCore.MODID;
         }
         ResourceLocation id = new ResourceLocation(namespace, name);
         SoundEvent event = new SoundEvent(id).setRegistryName(id);

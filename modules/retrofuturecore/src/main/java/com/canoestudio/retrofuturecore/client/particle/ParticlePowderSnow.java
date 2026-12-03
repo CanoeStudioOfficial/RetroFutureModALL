@@ -7,7 +7,6 @@ import net.minecraft.client.particle.ParticleManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 
 public final class ParticlePowderSnow extends ParticleDigging {

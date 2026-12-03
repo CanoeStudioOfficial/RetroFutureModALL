@@ -32,17 +32,11 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.fml.common.registry.EntityEntry;
-
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.entity.EntityTurtle;
-import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
-import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofutureupdateaquatic.AquaticEntities;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticSounds;

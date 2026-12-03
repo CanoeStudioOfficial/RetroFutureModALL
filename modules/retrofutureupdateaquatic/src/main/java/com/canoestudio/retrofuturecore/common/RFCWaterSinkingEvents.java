@@ -9,7 +9,6 @@ import net.minecraft.pathfinding.PathNavigateGround;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.core.RFCGameplayHooks;
 import com.canoestudio.retrofutureupdateaquatic.Tags;
 

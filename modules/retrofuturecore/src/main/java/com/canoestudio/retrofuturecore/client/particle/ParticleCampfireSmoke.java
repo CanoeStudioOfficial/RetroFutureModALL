@@ -2,7 +2,6 @@ package com.canoestudio.retrofuturecore.client.particle;
 
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.Minecraft;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import net.minecraft.world.World;
 
 public final class ParticleCampfireSmoke extends Particle {

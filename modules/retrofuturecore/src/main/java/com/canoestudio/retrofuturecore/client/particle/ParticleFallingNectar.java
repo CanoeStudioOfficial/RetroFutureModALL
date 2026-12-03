@@ -4,11 +4,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class ParticleFallingNectar extends Particle {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(RetrofutureCore.MODID, "particle/drip_fall");
+            new ResourceLocation(RetroFutureCore.MODID, "particle/drip_fall");
 
     private ParticleFallingNectar(World world, double x, double y, double z) {
         super(world, x, y, z);

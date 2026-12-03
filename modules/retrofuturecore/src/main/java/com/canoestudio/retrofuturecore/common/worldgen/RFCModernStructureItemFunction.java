@@ -18,7 +18,7 @@ import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.conditions.LootCondition;
 import net.minecraft.world.storage.loot.functions.LootFunction;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCModernItemLookup;
 
 public final class RFCModernStructureItemFunction extends LootFunction {
@@ -50,7 +50,7 @@ public final class RFCModernStructureItemFunction extends LootFunction {
                 Enchantment enchantment = ForgeRegistries.ENCHANTMENTS.getValue(id);
                 if (enchantment == null && "minecraft".equals(id.getNamespace())) {
                     enchantment = ForgeRegistries.ENCHANTMENTS.getValue(
-                            new ResourceLocation(RetrofutureCore.MODID, id.getPath()));
+                            new ResourceLocation(RetroFutureCore.MODID, id.getPath()));
                 }
                 if(enchantment==null&&"soul_speed".equals(id.getPath())) {
                     for(Enchantment candidate:ForgeRegistries.ENCHANTMENTS.getValuesCollection())if(candidate.getRegistryName()!=null
@@ -74,7 +74,7 @@ public final class RFCModernStructureItemFunction extends LootFunction {
 
     public static final class Serializer extends LootFunction.Serializer<RFCModernStructureItemFunction> {
         public Serializer() {
-            super(new ResourceLocation(RetrofutureCore.MODID, "modern_structure_item"), RFCModernStructureItemFunction.class);
+            super(new ResourceLocation(RetroFutureCore.MODID, "modern_structure_item"), RFCModernStructureItemFunction.class);
         }
 
         @Override

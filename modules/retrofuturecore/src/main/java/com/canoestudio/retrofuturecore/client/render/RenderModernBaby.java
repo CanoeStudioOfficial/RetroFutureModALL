@@ -19,7 +19,6 @@ import net.minecraft.client.renderer.tileentity.TileEntitySkullRenderer;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.monster.EntityHusk;
 import net.minecraft.entity.monster.EntityPigZombie;
@@ -44,13 +43,13 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelModernBaby;
 import com.canoestudio.retrofuturecore.client.model.ModelModernBabyArmor;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.entity.RFCMooshroomData;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class RenderModernBaby extends RenderLiving<EntityLiving> {
     private static final Map<String, RenderModernBaby> RENDERERS = new HashMap<>();
     private final String kind;
@@ -198,7 +197,7 @@ public final class RenderModernBaby extends RenderLiving<EntityLiving> {
     }
 
     private static ResourceLocation texture(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/" + path + ".png");
+        return new ResourceLocation(RetroFutureCore.MODID, "textures/entity/" + path + ".png");
     }
 
     private final class BabyArmor extends LayerBipedArmor {

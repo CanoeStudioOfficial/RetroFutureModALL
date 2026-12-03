@@ -39,12 +39,12 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.RFCDeferredCreativeTab;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class RFCCreativeInventory {
     private static final CreativeTabs[] ORIGINALS = {CreativeTabs.BUILDING_BLOCKS, CreativeTabs.DECORATIONS,
             CreativeTabs.REDSTONE, CreativeTabs.TRANSPORTATION, CreativeTabs.MISC, CreativeTabs.TOOLS,
@@ -205,7 +205,7 @@ public final class RFCCreativeInventory {
 
     private static boolean managed(ItemStack stack) {
         ResourceLocation id = stack.getItem().getRegistryName();
-        return id != null && RetrofutureCore.MODID.equals(id.getNamespace())
+        return id != null && RetroFutureCore.MODID.equals(id.getNamespace())
                 || stack.getItem() == Items.ENCHANTED_BOOK;
     }
 
@@ -302,7 +302,7 @@ public final class RFCCreativeInventory {
         List<String> result = new ArrayList<>();
         for (Map.Entry<String, List<String>> entry : ORDER.entrySet()) if (entry.getValue().contains(id)) result.add(entry.getKey());
         if (result.isEmpty() && stack.getItem().getRegistryName() != null
-                && RetrofutureCore.MODID.equals(stack.getItem().getRegistryName().getNamespace())) {
+                && RetroFutureCore.MODID.equals(stack.getItem().getRegistryName().getNamespace())) {
             if (id.contains("deepslate") && id.endsWith("_ore") || id.startsWith("raw_") && id.endsWith("_block")) result.add("natural_blocks");
             else if (id.startsWith("raw_")) result.add("ingredients");
             else if (id.endsWith("_banner_pattern")) result.add("ingredients");
@@ -442,12 +442,12 @@ public final class RFCCreativeInventory {
         if (RFCConfig.creativeInventoryMode == RFCConfig.CreativeInventoryMode.MOD_TAB) return original;
         ResourceLocation id = stack.getItem().getRegistryName();
         if (id == null) return original;
-        if (!modern()) return RetrofutureCore.MODID.equals(id.getNamespace()) ? classicTab(stack) : original;
+        if (!modern()) return RetroFutureCore.MODID.equals(id.getNamespace()) ? classicTab(stack) : original;
         String shared = sharedCategory(stack);
         if (shared != null && Arrays.asList(ORIGINALS).contains(original)) {
             return "spawn_eggs".equals(shared) ? spawnEggs : CreativeTabs.TOOLS;
         }
-        if ("minecraft".equals(id.getNamespace()) || RetrofutureCore.MODID.equals(id.getNamespace())) {
+        if ("minecraft".equals(id.getNamespace()) || RetroFutureCore.MODID.equals(id.getNamespace())) {
             List<String> groups = categories(stack);
             if (!groups.isEmpty()) {
                 int index = Arrays.asList(CATEGORIES).indexOf(groups.get(0));
@@ -474,7 +474,7 @@ public final class RFCCreativeInventory {
             case 6:
                 Item sword = RFCThemeAvailability.nether()
                         ? Item.REGISTRY.getObject(new ResourceLocation(
-                        RetrofutureCore.MODID, "netherite_sword"))
+                        RetroFutureCore.MODID, "netherite_sword"))
                         : null;
                 return new ItemStack(sword == null || sword == Items.AIR
                         ? Items.DIAMOND_SWORD : sword);

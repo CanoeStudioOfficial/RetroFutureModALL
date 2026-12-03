@@ -18,7 +18,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.block.state.BlockFaceShape;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -169,7 +169,7 @@ public class BlockLectern extends BlockContainer {
             return true;
         }
         if (state.getValue(HAS_BOOK)) {
-            player.openGui(RetrofutureCore.instance, RFCGuiHandler.LECTERN,
+            player.openGui(RetroFutureCore.instance, RFCGuiHandler.LECTERN,
                     world, pos.getX(), pos.getY(), pos.getZ());
             player.addStat(RFCStats.LECTERN_INTERACTION);
             return true;

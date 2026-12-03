@@ -15,7 +15,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 import com.canoestudio.retrofuturecore.core.RFCViewFrustumAccess;
 
@@ -23,7 +23,7 @@ public final class RFCDownloadTerrainScreen extends GuiDownloadTerrain {
     private static final long MAX_WAIT_MILLIS = 30000L;
     private static final String LOADING_GLYPHS = "\u52a0\u8f7d\u5730\u5f62\u4e2d\u2026";
     private static final ResourceLocation LOADING_GLYPH_TEXTURE = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/gui/loading/chinese_1_20_6.png");
+            RetroFutureCore.MODID, "textures/gui/loading/chinese_1_20_6.png");
     private final long createdAt = Minecraft.getSystemTime();
     private final int transition = RFCMenuTransitions.consume();
     private boolean positionReceived;
@@ -36,7 +36,7 @@ public final class RFCDownloadTerrainScreen extends GuiDownloadTerrain {
     public void initGui() {
         super.initGui();
         latinFont = new FontRenderer(mc.gameSettings, new ResourceLocation(
-                RetrofutureCore.MODID, "textures/gui/loading/ascii_1_20_6.png"),
+                RetroFutureCore.MODID, "textures/gui/loading/ascii_1_20_6.png"),
                 mc.getTextureManager(), false);
         latinFont.onResourceManagerReload(mc.getResourceManager());
         latinFont.setBidiFlag(fontRenderer.getBidiFlag());

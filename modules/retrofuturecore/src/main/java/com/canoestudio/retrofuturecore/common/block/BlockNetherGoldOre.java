@@ -8,7 +8,6 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public final class BlockNetherGoldOre extends BlockOre {
     public BlockNetherGoldOre() {

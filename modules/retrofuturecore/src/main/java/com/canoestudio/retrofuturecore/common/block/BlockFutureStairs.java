@@ -1,9 +1,6 @@
 package com.canoestudio.retrofuturecore.common.block;
 
-import javax.annotation.Nullable;
-
 import net.minecraft.block.BlockStairs;
-import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyBool;
@@ -11,16 +8,14 @@ import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 
@@ -28,7 +23,7 @@ public class BlockFutureStairs extends BlockStairs implements IWaterloggableBloc
     public static final PropertyBool WATERLOGGED = PropertyBool.create("waterlogged");
 
     public BlockFutureStairs(String name, IBlockState modelState, SoundType sound) {
-        this(RetrofutureCore.MODID, name, modelState, sound);
+        this(RetroFutureCore.MODID, name, modelState, sound);
     }
 
     public BlockFutureStairs(String namespace, String name, IBlockState modelState,

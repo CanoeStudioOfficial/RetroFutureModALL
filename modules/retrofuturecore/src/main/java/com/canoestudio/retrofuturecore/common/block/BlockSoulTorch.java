@@ -7,7 +7,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class BlockSoulTorch extends BlockTorch {
     public BlockSoulTorch() {
@@ -31,6 +31,6 @@ public final class BlockSoulTorch extends BlockTorch {
             z -= facing.getZOffset() * 0.27D;
         }
         world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, x, y, z, 0.0D, 0.0D, 0.0D);
-        RetrofutureCore.proxy.spawnSoulFlameParticle(world, x, y, z);
+        RetroFutureCore.proxy.spawnSoulFlameParticle(world, x, y, z);
     }
 }

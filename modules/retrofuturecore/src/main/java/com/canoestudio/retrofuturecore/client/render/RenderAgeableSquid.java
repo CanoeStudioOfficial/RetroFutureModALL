@@ -6,12 +6,12 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderSquid;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelGlowSquidBaby;
 
 public class RenderAgeableSquid extends RenderSquid {
     private static final ResourceLocation BABY_TEXTURE = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/entity/squid_baby.png");
+            RetroFutureCore.MODID, "textures/entity/squid_baby.png");
     private final ModelBase adultModel;
     private final ModelBase babyModel = new ModelGlowSquidBaby();
 

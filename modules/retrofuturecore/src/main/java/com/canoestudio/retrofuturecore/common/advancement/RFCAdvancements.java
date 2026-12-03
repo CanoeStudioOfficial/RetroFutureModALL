@@ -22,7 +22,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
 
 public final class RFCAdvancements {
@@ -213,7 +213,7 @@ public final class RFCAdvancements {
 
     private static SimpleTrigger register(String name) {
         return CriteriaTriggers.register(new SimpleTrigger(
-                new ResourceLocation(RetrofutureCore.MODID, name)));
+                new ResourceLocation(RetroFutureCore.MODID, name)));
     }
 
     public static final class SimpleTrigger implements ICriterionTrigger<SimpleTrigger.Instance> {

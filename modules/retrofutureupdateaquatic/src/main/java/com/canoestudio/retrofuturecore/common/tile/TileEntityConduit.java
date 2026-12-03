@@ -8,12 +8,10 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
@@ -26,11 +24,9 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.registry.RFCPotions;
-import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofutureupdateaquatic.AquaticPotions;
 import com.canoestudio.retrofutureupdateaquatic.AquaticSounds;
 import net.minecraft.util.SoundEvent;
@@ -202,7 +198,7 @@ public class TileEntityConduit extends TileEntity implements ITickable {
                 double motionX = framePos.getX() - pos.getX() - 0.5D + random.nextFloat();
                 double motionY = framePos.getY() - pos.getY() - 2.0D + random.nextFloat();
                 double motionZ = framePos.getZ() - pos.getZ() - 0.5D + random.nextFloat();
-                RetrofutureCore.proxy.spawnConduitParticle(world, sourceX, sourceY, sourceZ,
+                RetroFutureCore.proxy.spawnConduitParticle(world, sourceX, sourceY, sourceZ,
                         motionX, motionY, motionZ);
             }
         }
@@ -211,7 +207,7 @@ public class TileEntityConduit extends TileEntity implements ITickable {
             double y = target.posY + target.getEyeHeight()
                     + (random.nextFloat() - 1.0F) * target.height;
             double z = target.posZ + (random.nextFloat() - 0.5F) * (3.0F + target.width);
-            RetrofutureCore.proxy.spawnConduitParticle(world, x, y, z,
+            RetroFutureCore.proxy.spawnConduitParticle(world, x, y, z,
                     random.nextFloat() - 0.5F, random.nextFloat() - 0.5F,
                     random.nextFloat() - 0.5F);
         }

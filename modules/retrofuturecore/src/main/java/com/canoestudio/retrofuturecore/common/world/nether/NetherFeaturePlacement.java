@@ -20,7 +20,7 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
 
@@ -352,7 +352,7 @@ final class NetherFeaturePlacement {
                 : com.canoestudio.retrofuturecore.api.netherupdate
                         .NetherUpdateContentSupport.block(path);
         if (block == null) {
-            block = RFCItems.localBlock(new ResourceLocation(RetrofutureCore.MODID, path));
+            block = RFCItems.localBlock(new ResourceLocation(RetroFutureCore.MODID, path));
         }
         IBlockState state = block == null ? null : RFCItems.effectiveBlockState(block);
         if (state == null || definition.isJsonPrimitive()) return state;

@@ -29,7 +29,7 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
@@ -267,7 +267,7 @@ public class BlockCampfire extends BlockContainer implements IWaterloggableBlock
                                           boolean smoking) {
         if (!world.isRemote) return;
         Random random = world.rand;
-        RetrofutureCore.proxy.spawnCampfireSmoke(world,
+        RetroFutureCore.proxy.spawnCampfireSmoke(world,
                 pos.getX() + 0.5D + random.nextDouble() / 3.0D * (random.nextBoolean() ? 1 : -1),
                 pos.getY() + random.nextDouble() + random.nextDouble(),
                 pos.getZ() + 0.5D + random.nextDouble() / 3.0D * (random.nextBoolean() ? 1 : -1),

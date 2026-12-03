@@ -33,10 +33,9 @@ import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 
 public final class RaiderSpawnConfiguration {
     private static final Logger LOGGER = LogManager.getLogger("RFC Raider Spawning");
@@ -47,7 +46,7 @@ public final class RaiderSpawnConfiguration {
     private RaiderSpawnConfiguration() { }
 
     public static void configure(File configDirectory) {
-        directory = configDirectory.toPath().resolve(RetrofutureCore.MODID).resolve("spawning");
+        directory = configDirectory.toPath().resolve(RetroFutureCore.MODID).resolve("spawning");
         for (String name : Arrays.asList("patrols.json", "pillager_outpost.json")) {
             try {
                 Files.createDirectories(directory);

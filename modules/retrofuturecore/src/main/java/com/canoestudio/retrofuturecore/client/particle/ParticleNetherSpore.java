@@ -5,11 +5,11 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class ParticleNetherSpore extends Particle {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(RetrofutureCore.MODID, "particle/generic_0");
+            new ResourceLocation(RetroFutureCore.MODID, "particle/generic_0");
 
     private ParticleNetherSpore(World world, double x, double y, double z,
                                 double motionX, double motionY, double motionZ,

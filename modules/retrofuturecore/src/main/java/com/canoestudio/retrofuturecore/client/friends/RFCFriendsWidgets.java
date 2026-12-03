@@ -12,7 +12,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class RFCFriendsWidgets {
     private static RFCFriendsFont font;
@@ -34,7 +34,7 @@ public final class RFCFriendsWidgets {
     }
 
     public static ResourceLocation texture(String key) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/gui/friends/" + key + ".png");
+        return new ResourceLocation(RetroFutureCore.MODID, "textures/gui/friends/" + key + ".png");
     }
 
     public static void sprite(String key, int x, int y, int w, int h, int sourceW, int sourceH) {

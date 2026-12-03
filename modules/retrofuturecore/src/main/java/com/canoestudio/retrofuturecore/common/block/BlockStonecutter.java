@@ -8,7 +8,6 @@ import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumBlockRenderType;
 import net.minecraft.util.BlockRenderLayer;
@@ -21,7 +20,7 @@ import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityStonecutter;
 
@@ -76,7 +75,7 @@ public class BlockStonecutter extends BlockContainer {
                                     EntityPlayer player, EnumHand hand, EnumFacing facing,
                                     float hitX, float hitY, float hitZ) {
         if (!world.isRemote) {
-            player.openGui(RetrofutureCore.instance, RFCGuiHandler.STONECUTTER,
+            player.openGui(RetroFutureCore.instance, RFCGuiHandler.STONECUTTER,
                     world, pos.getX(), pos.getY(), pos.getZ());
             player.addStat(RFCStats.STONECUTTER_INTERACTION);
         }

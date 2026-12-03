@@ -21,11 +21,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
-
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticBlocks;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.Tags;

@@ -3,8 +3,6 @@ package com.canoestudio.retrofuturecore.common.block;
 import java.util.Random;
 
 import net.minecraft.block.BlockSlab;
-import net.minecraft.block.BlockLiquid;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyBool;
@@ -24,12 +22,9 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import net.minecraft.util.math.BlockPos;
-
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
-import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
 public abstract class BlockNetherSlab extends BlockSlab implements IWaterloggableBlock {

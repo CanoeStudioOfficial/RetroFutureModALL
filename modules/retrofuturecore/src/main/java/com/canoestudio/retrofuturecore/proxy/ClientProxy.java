@@ -7,7 +7,6 @@ import net.minecraft.block.BlockLeaves;
 import net.minecraft.block.BlockDoor;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.statemap.StateMap;
@@ -27,7 +26,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
@@ -73,7 +72,6 @@ import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomRawOres;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
-import com.canoestudio.retrofuturecore.common.registry.RFCDeepslateOreCompat;
 import com.canoestudio.retrofuturecore.client.RFCDeepslateOreCompatClient;
 import com.canoestudio.retrofuturecore.client.AquaAcrobaticsWaterCompat;
 import com.canoestudio.retrofuturecore.client.ModernWaterRendering;
@@ -83,7 +81,7 @@ import com.canoestudio.retrofuturecore.common.item.ItemGoatHorn;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeManager;
 import com.canoestudio.retrofuturecore.common.fluid.RFCFluidloggedData;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public class ClientProxy extends CommonProxy {
     @Override
     public void handleCookingBook(net.minecraft.nbt.NBTTagCompound data) {
@@ -295,7 +293,7 @@ public class ClientProxy extends CommonProxy {
         }
         if (RFCItems.isItemRegistered(RFCItems.PHANTOM_MEMBRANE)) {
             ModelLoader.setCustomModelResourceLocation(RFCItems.PHANTOM_MEMBRANE, 0,
-                    new ModelResourceLocation(RetrofutureCore.MODID + ":phantom_membrane", "inventory"));
+                    new ModelResourceLocation(RetroFutureCore.MODID + ":phantom_membrane", "inventory"));
         }
         if (RFCItems.isOthersideEnabled()) {
             registerModel(RFCItems.MUSIC_DISC_OTHERSIDE, "music_disc_otherside");
@@ -637,14 +635,14 @@ public class ClientProxy extends CommonProxy {
             }
             if (entry.logItem() != null && entry.isLogRegistered()) {
                 ModelLoader.setCustomModelResourceLocation(entry.logItem(), 0,
-                        new ModelResourceLocation(RetrofutureCore.MODID
+                        new ModelResourceLocation(RetroFutureCore.MODID
                                 + ":custom_stripped_wood_log/" + entry.material(), "inventory"));
                 registerCustomStrippedWoodStateMapper(entry.logBlock(),
                         "custom_stripped_wood_log/" + entry.material());
             }
             if (entry.woodItem() != null && entry.isWoodRegistered()) {
                 ModelLoader.setCustomModelResourceLocation(entry.woodItem(), 0,
-                        new ModelResourceLocation(RetrofutureCore.MODID
+                        new ModelResourceLocation(RetroFutureCore.MODID
                                 + ":custom_stripped_wood_wood/" + entry.material(), "inventory"));
                 registerCustomStrippedWoodStateMapper(entry.woodBlock(),
                         "custom_stripped_wood_wood/" + entry.material());
@@ -663,7 +661,7 @@ public class ClientProxy extends CommonProxy {
                 String variant = "axis=" + state.getValue(
                         net.minecraft.block.BlockRotatedPillar.AXIS).getName();
                 models.put(state, new ModelResourceLocation(
-                        RetrofutureCore.MODID + ":" + modelPath, variant));
+                        RetroFutureCore.MODID + ":" + modelPath, variant));
             }
             return models;
         });

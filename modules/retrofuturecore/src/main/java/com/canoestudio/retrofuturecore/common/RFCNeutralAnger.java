@@ -24,11 +24,11 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.entity.EntityBee;
 import com.canoestudio.retrofuturecore.common.entity.EntityPiglin;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCNeutralAnger {
     private static final String DATA = "RFCNeutralAnger";
     private static final Field PIG_TIME = ReflectionHelper.findField(EntityPigZombie.class,

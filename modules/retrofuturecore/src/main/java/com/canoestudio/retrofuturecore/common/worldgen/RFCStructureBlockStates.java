@@ -36,7 +36,7 @@ import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCStoneDecor;
@@ -381,7 +381,7 @@ final class RFCStructureBlockStates {
                         || Block.REGISTRY.containsKey(local)) {
                     return local;
                 }
-                local = new ResourceLocation(RetrofutureCore.MODID, id.getPath());
+                local = new ResourceLocation(RetroFutureCore.MODID, id.getPath());
                 localBlock = RFCItems.localBlock(local);
                 if (localBlock != null && localBlock != Blocks.AIR
                         || Block.REGISTRY.containsKey(local)) {

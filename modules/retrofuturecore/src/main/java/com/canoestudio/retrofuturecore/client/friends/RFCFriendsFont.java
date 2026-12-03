@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 final class RFCFriendsFont extends FontRenderer {
     private static final ResourceLocation ASCII = resource("ascii.png");
@@ -30,7 +30,7 @@ final class RFCFriendsFont extends FontRenderer {
     }
 
     private static ResourceLocation resource(String file) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/gui/friends/font/" + file);
+        return new ResourceLocation(RetroFutureCore.MODID, "textures/gui/friends/font/" + file);
     }
 
     @Override

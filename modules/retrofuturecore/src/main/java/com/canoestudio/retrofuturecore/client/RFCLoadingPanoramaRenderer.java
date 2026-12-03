@@ -16,7 +16,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.lwjgl.util.glu.Project;
 import org.lwjgl.opengl.GL11;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 final class RFCLoadingPanoramaRenderer {
     private static final Logger LOGGER = LogManager.getLogger();
@@ -266,6 +266,6 @@ final class RFCLoadingPanoramaRenderer {
     }
 
     private static ResourceLocation id(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, path);
+        return new ResourceLocation(RetroFutureCore.MODID, path);
     }
 }

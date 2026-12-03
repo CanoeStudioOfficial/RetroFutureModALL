@@ -18,13 +18,13 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public class BlockFutureWall extends BlockWall implements IWaterloggableBlock {
     public static final PropertyBool WATERLOGGED = PropertyBool.create("waterlogged");
 
     public BlockFutureWall(String name, Block modelBlock) {
-        this(RetrofutureCore.MODID, name, modelBlock);
+        this(RetroFutureCore.MODID, name, modelBlock);
     }
 
     public BlockFutureWall(String namespace, String name, Block modelBlock) {

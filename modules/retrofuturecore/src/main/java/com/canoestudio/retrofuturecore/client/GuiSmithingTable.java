@@ -18,7 +18,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.ArmorTrims;
 import com.canoestudio.retrofuturecore.api.IArmorTrimTemplate;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerSmithingTable;
@@ -109,7 +109,7 @@ public final class GuiSmithingTable extends GuiContainer {
 
     private static ResourceLocation[] slots(String... names) {
         return java.util.Arrays.stream(names)
-                .map(name -> new ResourceLocation(RetrofutureCore.MODID,
+                .map(name -> new ResourceLocation(RetroFutureCore.MODID,
                         "textures/gui/sprites/container/slot/"
                                 + name + ".png"))
                 .toArray(ResourceLocation[]::new);

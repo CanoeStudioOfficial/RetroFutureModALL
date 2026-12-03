@@ -20,12 +20,12 @@ import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.block.BlockRespawnAnchor;
 import com.canoestudio.retrofuturecore.api.village.VillageGameplayBridge;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCBedHooks {
     private static final String ANCHOR_SPAWN = "RFCAnchorSpawn";
     private static final java.util.Map<EntityPlayerMP, net.minecraft.util.math.Vec3d> ANCHOR_POSITIONS = new java.util.WeakHashMap<>();

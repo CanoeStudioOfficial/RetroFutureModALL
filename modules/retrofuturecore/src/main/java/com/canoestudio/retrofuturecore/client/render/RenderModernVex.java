@@ -1,9 +1,8 @@
 package com.canoestudio.retrofuturecore.client.render;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelModernVex;
 import net.minecraft.client.renderer.entity.RenderLiving;
-import net.minecraft.client.renderer.entity.RenderLivingBase;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.layers.LayerHeldItem;
 import net.minecraft.entity.monster.EntityVex;
@@ -29,7 +28,7 @@ public final class RenderModernVex extends RenderLiving<EntityVex> {
     }
 
     private static ResourceLocation texture(String name) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(RetroFutureCore.MODID,
                 "textures/entity/illager/" + name);
     }
 

@@ -16,7 +16,7 @@ import net.minecraft.network.play.server.SPacketRespawn;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import org.apache.logging.log4j.LogManager;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
 public final class RFCMenuTransitions {
@@ -102,7 +102,7 @@ public final class RFCMenuTransitions {
         GlStateManager.color(1, 1, 1, 1);
         if (!shaderUnavailable && OpenGlHelper.areShadersSupported()) {
             try {
-                if (shader == null) shader = new ShaderManager(mc.getResourceManager(), RetrofutureCore.MODID + ":menu_end_portal");
+                if (shader == null) shader = new ShaderManager(mc.getResourceManager(), RetroFutureCore.MODID + ":menu_end_portal");
                 mc.getTextureManager().bindTexture(SKY);
                 shader.addSamplerTexture("Sky", mc.getTextureManager().getTexture(SKY).getGlTextureId());
                 mc.getTextureManager().bindTexture(PORTAL);
@@ -144,5 +144,5 @@ public final class RFCMenuTransitions {
         Tessellator.getInstance().draw();
     }
 
-    private static ResourceLocation resource(String path) { return new ResourceLocation(RetrofutureCore.MODID, path); }
+    private static ResourceLocation resource(String path) { return new ResourceLocation(RetroFutureCore.MODID, path); }
 }

@@ -5,7 +5,6 @@ import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelSalmon;
 import com.canoestudio.retrofuturecore.common.entity.EntitySalmon;
 import com.canoestudio.retrofutureupdateaquatic.Tags;

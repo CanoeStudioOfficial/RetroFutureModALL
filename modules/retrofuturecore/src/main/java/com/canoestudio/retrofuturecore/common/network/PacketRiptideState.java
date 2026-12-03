@@ -4,7 +4,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketRiptideState implements IMessage {
     private int entityId;
@@ -33,7 +33,7 @@ public final class PacketRiptideState implements IMessage {
     public static final class Handler implements IMessageHandler<PacketRiptideState, IMessage> {
         @Override
         public IMessage onMessage(PacketRiptideState message, MessageContext context) {
-            RetrofutureCore.proxy.handleRiptideState(message.entityId, message.ticks);
+            RetroFutureCore.proxy.handleRiptideState(message.entityId, message.ticks);
             return null;
         }
     }

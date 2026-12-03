@@ -11,11 +11,11 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.ArmorTrims;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class ArmorTrimTooltip {
     private static final int[] CHAT_RGB = {
             0x000000, 0x0000AA, 0x00AA00, 0x00AAAA,
@@ -24,7 +24,7 @@ public final class ArmorTrimTooltip {
             0xFF5555, 0xFF55FF, 0xFFFF55, 0xFFFFFF
     };
     private static final String TEXT =
-            "item." + RetrofutureCore.MODID + ".smithing_template";
+            "item." + RetroFutureCore.MODID + ".smithing_template";
 
     private ArmorTrimTooltip() {
     }

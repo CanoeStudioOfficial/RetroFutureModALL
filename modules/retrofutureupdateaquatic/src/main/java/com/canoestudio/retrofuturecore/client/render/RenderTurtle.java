@@ -5,8 +5,6 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelTurtle;
 import com.canoestudio.retrofuturecore.client.model.ModelTurtleBaby;
 import com.canoestudio.retrofuturecore.common.entity.EntityTurtle;

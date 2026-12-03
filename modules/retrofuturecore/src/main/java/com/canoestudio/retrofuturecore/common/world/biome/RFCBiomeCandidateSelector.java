@@ -27,7 +27,7 @@ import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCBiomes;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCModernBiomeResolver.ModernBiome;
@@ -533,7 +533,7 @@ final class RFCBiomeCandidateSelector {
             return false;
         }
         ResourceLocation name = biome.getRegistryName();
-        if (!RetrofutureCore.MODID.equals(name.getNamespace())) {
+        if (!RetroFutureCore.MODID.equals(name.getNamespace())) {
             return true;
         }
         for (Biome mountain : RFCBiomes.MOUNTAIN_BIOMES) {

@@ -5,7 +5,6 @@ import java.util.Random;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.block.SoundType;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.Item;
@@ -14,7 +13,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -34,12 +33,12 @@ public class BlockFutureOre extends BlockFutureStone {
     private final Drop drop;
 
     public BlockFutureOre(String name, Drop drop, int harvestLevel) {
-        this(RetrofutureCore.MODID, name, drop, harvestLevel, 4.5F, RFCSounds.DEEPSLATE);
+        this(RetroFutureCore.MODID, name, drop, harvestLevel, 4.5F, RFCSounds.DEEPSLATE);
     }
 
     public BlockFutureOre(String name, Drop drop, int harvestLevel, float hardness,
                           SoundType soundType) {
-        this(RetrofutureCore.MODID, name, drop, harvestLevel, hardness, soundType);
+        this(RetroFutureCore.MODID, name, drop, harvestLevel, hardness, soundType);
     }
 
     public BlockFutureOre(String namespace, String name, Drop drop, int harvestLevel) {

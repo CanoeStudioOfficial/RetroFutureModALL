@@ -36,9 +36,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.relauncher.Side;
 import org.apache.commons.lang3.tuple.Pair;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class ModernSpawnEggModel extends BakedModelWrapper<IBakedModel> {
     private static final Map<ResourceLocation, ModelResourceLocation> MODELS = new HashMap<>();
     private static final Map<String, ResourceLocation> DEFINITIONS = new HashMap<>();
@@ -55,7 +55,7 @@ public final class ModernSpawnEggModel extends BakedModelWrapper<IBakedModel> {
         registerModel("minecraft", "evocation_illager", "evoker");
         registerModel("minecraft", "vindication_illager", "vindicator");
         registerModel("minecraft", "zombie_pigman", "zombified_piglin");
-        registerModels(RetrofutureCore.MODID, "axolotl", "glow_squid", "goat",
+        registerModels(RetroFutureCore.MODID, "axolotl", "glow_squid", "goat",
                 "phantom", "hoglin", "zoglin", "strider", "piglin", "piglin_brute");
         registerModels(com.canoestudio.retrofuturecore.api.aquatic
                 .AquaticContentBridge.MODID, "cod", "dolphin", "drowned", "pufferfish",
@@ -76,8 +76,8 @@ public final class ModernSpawnEggModel extends BakedModelWrapper<IBakedModel> {
     private static void registerModel(String domain, String entityName, String modelName) {
         String modelPath = "optional_spawn_egg/" + modelName;
         MODELS.put(new ResourceLocation(domain, entityName), new ModelResourceLocation(
-                RetrofutureCore.MODID + ":" + modelPath, "inventory"));
-        DEFINITIONS.put(modelPath, new ResourceLocation(RetrofutureCore.MODID,
+                RetroFutureCore.MODID + ":" + modelPath, "inventory"));
+        DEFINITIONS.put(modelPath, new ResourceLocation(RetroFutureCore.MODID,
                 "models/item/" + modelName + "_spawn_egg.json"));
     }
 
@@ -100,9 +100,9 @@ public final class ModernSpawnEggModel extends BakedModelWrapper<IBakedModel> {
             if (MODELS.containsKey(entity)) continue;
             String entityPath = entity.getNamespace() + "/" + entity.getPath();
             String modelPath = "optional_spawn_egg/modded/" + entityPath;
-            MODELS.put(entity, new ModelResourceLocation(RetrofutureCore.MODID + ":" + modelPath,
+            MODELS.put(entity, new ModelResourceLocation(RetroFutureCore.MODID + ":" + modelPath,
                     "inventory"));
-            DEFINITIONS.put(modelPath, new ResourceLocation(RetrofutureCore.MODID,
+            DEFINITIONS.put(modelPath, new ResourceLocation(RetroFutureCore.MODID,
                     "models/item/mod_spawn_eggs/" + entityPath + ".json"));
         }
         ModelLoaderRegistry.registerLoader(LOADER);
@@ -147,7 +147,7 @@ public final class ModernSpawnEggModel extends BakedModelWrapper<IBakedModel> {
 
         @Override
         public boolean accepts(ResourceLocation location) {
-            return RetrofutureCore.MODID.equals(location.getNamespace())
+            return RetroFutureCore.MODID.equals(location.getNamespace())
                     && location.getPath().startsWith(PREFIX)
                     && DEFINITIONS.containsKey(location.getPath().substring(PREFIX.length()));
         }

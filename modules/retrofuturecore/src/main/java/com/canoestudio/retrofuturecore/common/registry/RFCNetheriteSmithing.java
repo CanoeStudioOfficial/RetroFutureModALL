@@ -10,7 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.oredict.OreIngredient;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
 
 public final class RFCNetheriteSmithing {
@@ -71,7 +71,7 @@ public final class RFCNetheriteSmithing {
         ItemStack scrap = RFCItems.effectiveStack(RFCItems.NETHERITE_SCRAP);
         ItemStack debris = RFCItems.effectiveStack(RFCItems.ANCIENT_DEBRIS);
         if (!scrap.isEmpty() && !debris.isEmpty()) {
-            ResourceLocation id = new ResourceLocation(RetrofutureCore.MODID,
+            ResourceLocation id = new ResourceLocation(RetroFutureCore.MODID,
                     "netherite_scrap_from_blasting");
             if (WorkstationRecipes.get(WorkstationRecipes.Type.BLASTING, id) == null) {
                 WorkstationRecipes.register(WorkstationRecipes.Type.BLASTING, id,

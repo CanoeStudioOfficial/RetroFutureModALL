@@ -8,7 +8,7 @@ import java.util.Map;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class ArmorTrimTextures {
     private static final ResourceLocation BASE =
@@ -18,7 +18,7 @@ public final class ArmorTrimTextures {
     }
 
     public static ResourceLocation texture(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(RetroFutureCore.MODID,
                 "textures/" + path + ".png");
     }
 

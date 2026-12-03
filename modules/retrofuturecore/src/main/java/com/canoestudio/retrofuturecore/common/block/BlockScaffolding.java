@@ -31,7 +31,7 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
@@ -197,7 +197,7 @@ public class BlockScaffolding extends BlockFalling implements IWaterloggableBloc
     public RayTraceResult collisionRayTrace(IBlockState state, World world, BlockPos pos, Vec3d start, Vec3d end) {
         RayTraceResult nearest = null;
         for (AxisAlignedBB box : outline(state, world, pos,
-                world.isRemote && RetrofutureCore.proxy.isHoldingScaffolding())) {
+                world.isRemote && RetroFutureCore.proxy.isHoldingScaffolding())) {
             RayTraceResult hit = rayTrace(pos, start, end, box);
             if (hit != null && (nearest == null
                     || start.squareDistanceTo(hit.hitVec) < start.squareDistanceTo(nearest.hitVec))) {

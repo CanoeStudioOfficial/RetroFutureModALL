@@ -26,7 +26,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.OreIngredient;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
@@ -1396,7 +1396,7 @@ public final class RFCRawOreCompat {
                         entry.rawOreName(), aspects);
                 if (recipe != null) {
                     invokeStatic(api, "addCrucibleRecipe", new ResourceLocation(
-                            RetrofutureCore.MODID,
+                            RetroFutureCore.MODID,
                             "custom_raw_" + entry.material() + "_cluster"), recipe);
                 }
             }

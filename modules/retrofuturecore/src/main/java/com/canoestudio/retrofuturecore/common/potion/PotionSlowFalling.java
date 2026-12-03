@@ -10,15 +10,15 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public class PotionSlowFalling extends Potion {
-    private static final ResourceLocation ICON = new ResourceLocation(RetrofutureCore.MODID,
+    private static final ResourceLocation ICON = new ResourceLocation(RetroFutureCore.MODID,
             "textures/mob_effect/slow_falling.png");
 
     public PotionSlowFalling() {
         super(false, 0xF3CFB9);
-        setPotionName("effect." + RetrofutureCore.MODID + ".slow_falling");
+        setPotionName("effect." + RetroFutureCore.MODID + ".slow_falling");
         setBeneficial();
     }
 

@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelTrident;
 import com.canoestudio.retrofuturecore.common.entity.EntityTrident;
 import com.canoestudio.retrofutureupdateaquatic.Tags;

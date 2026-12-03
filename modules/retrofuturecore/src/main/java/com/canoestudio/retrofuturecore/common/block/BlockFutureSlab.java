@@ -1,12 +1,9 @@
 package com.canoestudio.retrofuturecore.common.block;
 
-import javax.annotation.Nullable;
-
 import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSlab;
-import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MapColor;
@@ -28,7 +25,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 
@@ -49,7 +46,7 @@ public abstract class BlockFutureSlab extends BlockSlab implements IWaterloggabl
     }
 
     protected BlockFutureSlab(String name, SoundType sound, BlockSlab itemSlab) {
-        this(RetrofutureCore.MODID, name, sound, itemSlab);
+        this(RetroFutureCore.MODID, name, sound, itemSlab);
     }
 
     protected BlockFutureSlab(String namespace, String name, SoundType sound,

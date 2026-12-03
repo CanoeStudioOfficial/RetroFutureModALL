@@ -22,7 +22,6 @@ import net.minecraft.world.storage.loot.LootTableList;
 import net.minecraft.world.storage.loot.RandomValueRange;
 import net.minecraft.world.storage.loot.conditions.LootCondition;
 import net.minecraft.world.storage.loot.conditions.LootConditionManager;
-import net.minecraft.world.storage.loot.conditions.RandomChanceWithLooting;
 import net.minecraft.world.storage.loot.functions.LootFunction;
 import net.minecraft.world.storage.loot.functions.LootingEnchantBonus;
 import net.minecraft.world.storage.loot.functions.SetCount;
@@ -33,10 +32,10 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCEntityLootTables {
     private static final Field ATTACKING_PLAYER =
             ObfuscationReflectionHelper.findField(EntityLivingBase.class, "field_70717_bb");
@@ -58,12 +57,12 @@ public final class RFCEntityLootTables {
     public static final ResourceLocation RAID_CAPTAIN =
             villageTable("gameplay/raid_captain");
     public static final ResourceLocation CREEPER_MUSIC_DISCS =
-            new ResourceLocation(RetrofutureCore.MODID, "gameplay/creeper_music_discs");
+            new ResourceLocation(RetroFutureCore.MODID, "gameplay/creeper_music_discs");
 
     private RFCEntityLootTables() { }
 
     private static ResourceLocation table(String name) {
-        return new ResourceLocation(RetrofutureCore.MODID, "entities/" + name);
+        return new ResourceLocation(RetroFutureCore.MODID, "entities/" + name);
     }
 
     private static ResourceLocation villageTable(String name) {
@@ -192,7 +191,7 @@ public final class RFCEntityLootTables {
 
         private static final class Serializer extends LootCondition.Serializer<PlayerCredit> {
             private Serializer() {
-                super(new ResourceLocation(RetrofutureCore.MODID, "player_credit"), PlayerCredit.class);
+                super(new ResourceLocation(RetroFutureCore.MODID, "player_credit"), PlayerCredit.class);
             }
 
             @Override
@@ -223,7 +222,7 @@ public final class RFCEntityLootTables {
 
         private static final class Serializer extends LootCondition.Serializer<DamageType> {
             private Serializer() {
-                super(new ResourceLocation(RetrofutureCore.MODID, "damage_source"), DamageType.class);
+                super(new ResourceLocation(RetroFutureCore.MODID, "damage_source"), DamageType.class);
             }
 
             @Override

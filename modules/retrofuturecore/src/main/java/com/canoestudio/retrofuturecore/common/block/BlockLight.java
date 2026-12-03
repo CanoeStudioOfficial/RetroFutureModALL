@@ -28,9 +28,8 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
-import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
 public class BlockLight extends Block {
@@ -97,7 +96,7 @@ public class BlockLight extends Block {
     @Nullable
     public RayTraceResult collisionRayTrace(IBlockState state, World world, BlockPos pos,
                                             Vec3d start, Vec3d end) {
-        AxisAlignedBB selectionBox = RetrofutureCore.proxy.getLightSelectionBox(world, pos);
+        AxisAlignedBB selectionBox = RetroFutureCore.proxy.getLightSelectionBox(world, pos);
         return selectionBox == NULL_AABB ? null : rayTrace(pos, start, end, selectionBox);
     }
 

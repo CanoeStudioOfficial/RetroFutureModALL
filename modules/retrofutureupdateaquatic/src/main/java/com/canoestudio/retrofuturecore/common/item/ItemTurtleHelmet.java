@@ -8,9 +8,6 @@ import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
-
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.Tags;
 import net.minecraft.block.material.Material;

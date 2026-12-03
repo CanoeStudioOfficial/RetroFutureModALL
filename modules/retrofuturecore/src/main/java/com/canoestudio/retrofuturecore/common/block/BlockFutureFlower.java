@@ -17,7 +17,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
@@ -30,8 +30,8 @@ public class BlockFutureFlower extends BlockBush {
 
     public BlockFutureFlower(String name, boolean witherRose) {
         this.witherRose = witherRose;
-        setRegistryName(RetrofutureCore.MODID, name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setRegistryName(RetroFutureCore.MODID, name);
+        setTranslationKey(RetroFutureCore.MODID + "." + name);
         setHardness(0.0F);
         setSoundType(SoundType.PLANT);
         setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);

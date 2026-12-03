@@ -15,11 +15,8 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
-import net.minecraft.entity.monster.EntityBlaze;
-import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityStray;
-import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.EntityEquipmentSlot;
@@ -37,7 +34,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.block.BlockPowderSnow;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -46,16 +43,16 @@ import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 @Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.lushcave
         .LushCavesContentSupport.MODID)
 public final class RFCPowderSnowEvents {
-    public static final String FROZEN_TICKS_TAG = RetrofutureCore.MODID + ".frozenTicks";
+    public static final String FROZEN_TICKS_TAG = RetroFutureCore.MODID + ".frozenTicks";
 
     private static final String SKELETON_SNOW_TICKS_TAG =
-            RetrofutureCore.MODID + ".skeletonPowderSnowTicks";
+            RetroFutureCore.MODID + ".skeletonPowderSnowTicks";
     private static final String SKELETON_CONVERSION_TAG =
-            RetrofutureCore.MODID + ".strayConversionTicks";
+            RetroFutureCore.MODID + ".strayConversionTicks";
     private static final String TRANSFORMATION_TICKS_TAG =
-            RetrofutureCore.MODID + ".powderSnowTransformationTicks";
+            RetroFutureCore.MODID + ".powderSnowTransformationTicks";
     private static final String TRANSFORMATION_COUNTDOWN_TAG =
-            RetrofutureCore.MODID + ".powderSnowTransformationCountdown";
+            RetroFutureCore.MODID + ".powderSnowTransformationCountdown";
     private static final UUID FROST_SLOW_UUID =
             UUID.fromString("f32d8a13-c64b-49a3-9b66-07fc71f6b96a");
     private static final DamageSource FREEZE = new DamageSource("freeze").setDamageBypassesArmor();

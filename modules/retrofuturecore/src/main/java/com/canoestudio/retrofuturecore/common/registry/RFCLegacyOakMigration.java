@@ -11,10 +11,10 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import net.minecraftforge.event.world.ChunkDataEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCLegacyOakMigration {
     private RFCLegacyOakMigration() {
     }
@@ -29,8 +29,8 @@ public final class RFCLegacyOakMigration {
         int buttonId = Block.getIdFromBlock(RFCBlocks.OVERWORLD_BUTTONS[0]);
         int plateId = Block.getIdFromBlock(RFCBlocks.OVERWORLD_PRESSURE_PLATES[0]);
         int doorId = Block.getIdFromBlock(RFCBlocks.OVERWORLD_TRAPDOORS[0]);
-        ResourceLocation carrierName = new ResourceLocation(RetrofutureCore.MODID,
-                "waterlogged_state/" + RetrofutureCore.MODID + "/oak_trapdoor");
+        ResourceLocation carrierName = new ResourceLocation(RetroFutureCore.MODID,
+                "waterlogged_state/" + RetroFutureCore.MODID + "/oak_trapdoor");
         int carrierId = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.containsKey(carrierName)
                 ? Block.getIdFromBlock(net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS
                         .getValue(carrierName)) : -1;

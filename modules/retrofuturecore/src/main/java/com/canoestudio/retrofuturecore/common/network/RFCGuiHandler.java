@@ -6,7 +6,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.IGuiHandler;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerCookingFurnace;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerStonecutter;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerSmithingTable;
@@ -68,6 +68,6 @@ public class RFCGuiHandler implements IGuiHandler {
     @Override
     @Nullable
     public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
-        return RetrofutureCore.proxy.getWorkstationGui(id, player, world, new BlockPos(x, y, z));
+        return RetroFutureCore.proxy.getWorkstationGui(id, player, world, new BlockPos(x, y, z));
     }
 }

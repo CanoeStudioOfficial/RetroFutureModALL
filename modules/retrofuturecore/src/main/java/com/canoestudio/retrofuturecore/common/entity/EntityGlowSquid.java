@@ -17,11 +17,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class EntityGlowSquid extends EntitySquid {
@@ -92,7 +91,7 @@ public class EntityGlowSquid extends EntitySquid {
     public void onLivingUpdate() {
         super.onLivingUpdate();
         if (world.isRemote) {
-            RetrofutureCore.proxy.spawnGlowParticle(this);
+            RetroFutureCore.proxy.spawnGlowParticle(this);
             return;
         }
         if (isEntityAlive() && growingAge != 0 && !(growingAge < 0 && RFCAgeLock.isLocked(this))) {
@@ -116,7 +115,7 @@ public class EntityGlowSquid extends EntitySquid {
     @SideOnly(Side.CLIENT)
     public void handleStatusUpdate(byte id) {
         if (id == 20) {
-            RetrofutureCore.proxy.spawnGlowInkParticles(this);
+            RetroFutureCore.proxy.spawnGlowInkParticles(this);
         } else {
             super.handleStatusUpdate(id);
         }

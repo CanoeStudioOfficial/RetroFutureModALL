@@ -10,7 +10,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import net.minecraft.block.material.Material;
@@ -36,7 +36,6 @@ import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.inventory.ClickType;
@@ -393,7 +392,7 @@ public final class RFCBraveryClient {
                 restoreSave(main, backup);
                 entry.joinWorld();
             } catch (IOException ex) {
-                LogManager.getLogger(RetrofutureCore.NAME)
+                LogManager.getLogger(RetroFutureCore.NAME)
                         .error("Could not restore {}", main, ex);
                 client.displayGuiScreen(new GuiYesNo(
                         (closed, ignored) -> client.displayGuiScreen(parent),

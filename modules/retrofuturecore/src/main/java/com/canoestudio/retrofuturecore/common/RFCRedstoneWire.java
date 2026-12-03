@@ -26,10 +26,10 @@ import net.minecraftforge.event.world.ChunkWatchEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCRedstoneWire {
     private static final String KEY = "RFCRedstoneDots";
     private static final Map<World, Map<Long, Set<Long>>> DOTS = new WeakHashMap<>();
@@ -85,7 +85,7 @@ public final class RFCRedstoneWire {
     public static IBlockState actual(IBlockState state, IBlockAccess world, BlockPos pos) {
         boolean empty = isolated(state);
         boolean dot = world instanceof World ? isDot((World) world, pos)
-                : RetrofutureCore.proxy.isRedstoneDot(pos);
+                : RetroFutureCore.proxy.isRedstoneDot(pos);
         if (empty && dot) return state;
         boolean northSouth = connected(state, EnumFacing.NORTH)
                 || connected(state, EnumFacing.SOUTH);

@@ -8,7 +8,6 @@ import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockNetherButton extends BlockButtonWood {

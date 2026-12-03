@@ -27,13 +27,13 @@ import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelModernHorse;
 import com.canoestudio.retrofuturecore.client.model.ModelModernDonkey;
 import com.canoestudio.retrofuturecore.common.item.ItemLeatherHorseArmor;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class RenderModernHorse extends RenderLiving<AbstractHorse> {
     private static final DataParameter<ItemStack> ARMOR_STACK = ObfuscationReflectionHelper.getPrivateValue(
             EntityHorse.class, null, "HORSE_ARMOR_STACK");
@@ -108,7 +108,7 @@ public final class RenderModernHorse extends RenderLiving<AbstractHorse> {
     }
 
     private static ResourceLocation texture(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/horse/" + path + ".png");
+        return new ResourceLocation(RetroFutureCore.MODID, "textures/entity/horse/" + path + ".png");
     }
 
     @Override

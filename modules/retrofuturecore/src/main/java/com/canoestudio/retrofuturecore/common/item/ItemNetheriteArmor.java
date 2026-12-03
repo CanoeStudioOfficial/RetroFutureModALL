@@ -8,7 +8,6 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public final class ItemNetheriteArmor extends ItemArmor implements INetheriteItem {
     private static final UUID BOOTS_KNOCKBACK = UUID.fromString("d39a168a-2a7d-4a95-b3d0-879d39a00001");

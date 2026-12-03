@@ -41,12 +41,12 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.registries.IRegistryDelegate;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.biome.ModernWaterBiome;
 import com.canoestudio.retrofuturecore.common.registry.RFCPotions;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class ModernWaterRendering {
     private static final int LEGACY_DEFAULT_WATER_COLOR = 0xFFFFFF;
     private static final int MODERN_DEFAULT_WATER_COLOR = 0x3F76E4;
@@ -98,9 +98,9 @@ public final class ModernWaterRendering {
         modernWaterTextures = isModernEnabled() && !AquaAcrobaticsWaterCompat.isEnabled()
                 && isDefaultWaterResource("water_still") && isDefaultWaterResource("water_flow");
         if (modernWaterTextures) {
-            event.getMap().registerSprite(new ResourceLocation(RetrofutureCore.MODID,
+            event.getMap().registerSprite(new ResourceLocation(RetroFutureCore.MODID,
                     "blocks/modern_water_still"));
-            event.getMap().registerSprite(new ResourceLocation(RetrofutureCore.MODID,
+            event.getMap().registerSprite(new ResourceLocation(RetroFutureCore.MODID,
                     "blocks/modern_water_flow"));
         }
     }
@@ -117,10 +117,10 @@ public final class ModernWaterRendering {
     public static String waterTexture(String original) {
         if (modernWaterTextures) {
             if ("minecraft:blocks/water_still".equals(original)) {
-                return RetrofutureCore.MODID + ":blocks/modern_water_still";
+                return RetroFutureCore.MODID + ":blocks/modern_water_still";
             }
             if ("minecraft:blocks/water_flow".equals(original)) {
-                return RetrofutureCore.MODID + ":blocks/modern_water_flow";
+                return RetroFutureCore.MODID + ":blocks/modern_water_flow";
             }
         }
         return original;

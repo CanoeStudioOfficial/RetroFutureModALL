@@ -20,13 +20,13 @@ import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.RFCPortingGameRules;
 import com.canoestudio.retrofuturecore.core.RFCGameplayHooks;
 import com.canoestudio.retrofuturecore.client.gui.RFCGuiGameRules;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class RFCWorldCreation {
     private static final int FIRST_TAB = 19810;
     private static final int DIFFICULTY = 19813;
@@ -249,7 +249,7 @@ public final class RFCWorldCreation {
 
     private static void widget(String texture, int x, int y, int width, int height,
                                int sourceWidth, int sourceHeight, int left, int top, int right, int bottom) {
-        Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+        Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation(RetroFutureCore.MODID,
                 "textures/gui/create_world/" + texture + ".png"));
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);

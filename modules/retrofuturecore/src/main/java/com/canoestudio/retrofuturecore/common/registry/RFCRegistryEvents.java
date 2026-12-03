@@ -11,12 +11,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.crafting.ShapelessRecipes;
-import net.minecraft.potion.Potion;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.NonNullList;
 import net.minecraft.world.biome.Biome;
-import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
@@ -28,7 +26,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.api.netherupdate.NetherUpdateContentSupport;
@@ -38,7 +36,7 @@ import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.RFCCreativeTabs;
 import com.canoestudio.retrofuturecore.common.block.CopperWeathering;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCRegistryEvents {
     private RFCRegistryEvents() {
     }
@@ -349,7 +347,7 @@ public final class RFCRegistryEvents {
     }
 
     private static net.minecraft.block.Block legacyOakBlock(ResourceLocation key) {
-        if (!RetrofutureCore.MODID.equals(key.getNamespace())) {
+        if (!RetroFutureCore.MODID.equals(key.getNamespace())) {
             return null;
         }
         switch (key.getPath()) {
@@ -375,7 +373,7 @@ public final class RFCRegistryEvents {
     }
 
     private static boolean isLegacyNetherWartBlock(ResourceLocation key) {
-        return key != null && RetrofutureCore.MODID.equals(key.getNamespace())
+        return key != null && RetroFutureCore.MODID.equals(key.getNamespace())
                 && "nether_wart_block".equals(key.getPath());
     }
 
@@ -462,7 +460,7 @@ public final class RFCRegistryEvents {
         return EntityEntryBuilder.<E>create()
                 .entity(type)
                 .id(id, networkId)
-                .name(RetrofutureCore.MODID + "." + name)
+                .name(RetroFutureCore.MODID + "." + name)
                 .tracker(trackingRange, updateFrequency, true)
                 .build();
     }
@@ -473,7 +471,7 @@ public final class RFCRegistryEvents {
         return EntityEntryBuilder.<E>create()
                 .entity(type)
                 .id(id, networkId)
-                .name(RetrofutureCore.MODID + "." + name)
+                .name(RetroFutureCore.MODID + "." + name)
                 .tracker(trackingRange, updateFrequency, true)
                 .egg(primaryEgg, secondaryEgg)
                 .build();
@@ -1004,25 +1002,25 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(RFCItems.WARPED_FUNGUS_ON_A_STICK) && !warpedFungus.isEmpty()) {
             recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.WARPED_FUNGUS_ON_A_STICK),
                     "# ", " X", '#', new ItemStack(Items.FISHING_ROD, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE), 'X', warpedFungus)
-                    .setRegistryName(RetrofutureCore.MODID, "warped_fungus_on_a_stick"));
+                    .setRegistryName(RetroFutureCore.MODID, "warped_fungus_on_a_stick"));
         }
         recipes.add(new ShapedOreRecipe(null, new ItemStack(Items.NAME_TAG),
                 " X", "# ", '#', Items.PAPER, 'X', new RFCMetalNuggetIngredient())
-                .setRegistryName(RetrofutureCore.MODID, "name_tag"));
+                .setRegistryName(RetroFutureCore.MODID, "name_tag"));
         ItemStack goldenDandelion = RFCItems.effectiveStack(RFCItems.GOLDEN_DANDELION);
         if (!goldenDandelion.isEmpty()) {
             recipes.add(new ShapedOreRecipe(null, goldenDandelion,
                     "###", "#I#", "###", '#', "nuggetGold", 'I', Blocks.YELLOW_FLOWER)
-                    .setRegistryName(RetrofutureCore.MODID, "golden_dandelion"));
+                    .setRegistryName(RetroFutureCore.MODID, "golden_dandelion"));
             recipes.add(new ShapelessOreRecipe(null, new ItemStack(Items.DYE, 1, 11), goldenDandelion)
-                    .setRegistryName(RetrofutureCore.MODID, "yellow_dye_from_golden_dandelion"));
+                    .setRegistryName(RetroFutureCore.MODID, "yellow_dye_from_golden_dandelion"));
         }
         if (RFCItems.isNetheriteEnabled()
                 && RFCItems.isItemRegistered(RFCItems.NETHERITE_INGOT)
                 && RFCItems.isItemRegistered(RFCItems.NETHERITE_SCRAP)
                 && RFCItems.isItemRegistered(RFCItems.ANCIENT_DEBRIS)) {
             ResourceLocation netheriteGroup = new ResourceLocation(
-                    RetrofutureCore.MODID, "netherite");
+                    RetroFutureCore.MODID, "netherite");
             recipes.add(new ShapelessOreRecipe(netheriteGroup,
                     new ItemStack(RFCItems.NETHERITE_INGOT),
                     new ItemStack(RFCItems.NETHERITE_SCRAP),
@@ -1031,13 +1029,13 @@ public final class RFCRegistryEvents {
                     new ItemStack(RFCItems.NETHERITE_SCRAP),
                     new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.GOLD_INGOT),
                     new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.GOLD_INGOT))
-                    .setRegistryName(RetrofutureCore.MODID, "netherite_ingot"));
+                    .setRegistryName(RetroFutureCore.MODID, "netherite_ingot"));
             recipes.add(new ShapedOreRecipe(netheriteGroup,
                     new ItemStack(RFCItems.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 2),
                     "#S#", "#C#", "###", '#', Items.DIAMOND,
                     'S', RFCItems.NETHERITE_UPGRADE_SMITHING_TEMPLATE,
                     'C', Blocks.NETHERRACK)
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             "netherite_upgrade_smithing_template"));
             net.minecraftforge.fml.common.registry.GameRegistry.addSmelting(
                     RFCItems.ANCIENT_DEBRIS, new ItemStack(RFCItems.NETHERITE_SCRAP), 2.0F);
@@ -1045,64 +1043,64 @@ public final class RFCRegistryEvents {
                 recipes.add(new ShapedOreRecipe(netheriteGroup,
                         new ItemStack(RFCItems.NETHERITE_BLOCK),
                         "###", "###", "###", '#', "ingotNetherite")
-                        .setRegistryName(RetrofutureCore.MODID, "netherite_block"));
+                        .setRegistryName(RetroFutureCore.MODID, "netherite_block"));
                 recipes.add(new ShapelessOreRecipe(netheriteGroup,
                         new ItemStack(RFCItems.NETHERITE_INGOT, 9), RFCItems.NETHERITE_BLOCK)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 "netherite_ingot_from_netherite_block"));
             }
         }
         if (RFCItems.isMossEnabled()) {
-            ResourceLocation mossGroup = new ResourceLocation(RetrofutureCore.MODID, "moss");
+            ResourceLocation mossGroup = new ResourceLocation(RetroFutureCore.MODID, "moss");
             ItemStack moss = RFCItems.effectiveStack(RFCItems.MOSS_BLOCK);
             if (!moss.isEmpty() && RFCItems.isItemRegistered(RFCItems.MOSS_CARPET)) {
                 recipes.add(new ShapedOreRecipe(mossGroup,
                         new ItemStack(RFCItems.MOSS_CARPET, 3), "##", '#', moss)
-                        .setRegistryName(RetrofutureCore.MODID, "moss_carpet"));
+                        .setRegistryName(RetroFutureCore.MODID, "moss_carpet"));
             }
             if (!moss.isEmpty()) {
                 recipes.add(new ShapelessOreRecipe(mossGroup,
                         new ItemStack(net.minecraft.init.Blocks.MOSSY_COBBLESTONE),
                         net.minecraft.init.Blocks.COBBLESTONE, moss)
-                        .setRegistryName(RetrofutureCore.MODID, "mossy_cobblestone"));
+                        .setRegistryName(RetroFutureCore.MODID, "mossy_cobblestone"));
                 recipes.add(new ShapelessOreRecipe(mossGroup,
                         new ItemStack(net.minecraft.init.Blocks.STONEBRICK, 1, 1),
                         new ItemStack(net.minecraft.init.Blocks.STONEBRICK), moss)
-                        .setRegistryName(RetrofutureCore.MODID, "mossy_stone_bricks"));
+                        .setRegistryName(RetroFutureCore.MODID, "mossy_stone_bricks"));
             }
         }
         if (RFCItems.isAmethystEnabled()) {
-            ResourceLocation amethystGroup = new ResourceLocation(RetrofutureCore.MODID, "amethyst");
+            ResourceLocation amethystGroup = new ResourceLocation(RetroFutureCore.MODID, "amethyst");
             if (RFCItems.isItemRegistered(RFCItems.AMETHYST_BLOCK)) {
                 recipes.add(new ShapedOreRecipe(amethystGroup,
                         new ItemStack(RFCItems.AMETHYST_BLOCK), "##", "##", '#', "gemAmethyst")
-                        .setRegistryName(RetrofutureCore.MODID, "amethyst_block"));
+                        .setRegistryName(RetroFutureCore.MODID, "amethyst_block"));
             }
             if (RFCItems.isItemRegistered(RFCItems.TINTED_GLASS)) {
                 recipes.add(new ShapedOreRecipe(amethystGroup,
                         new ItemStack(RFCItems.TINTED_GLASS, 2),
                         " S ", "SGS", " S ", 'S', "gemAmethyst",
                         'G', net.minecraft.init.Blocks.GLASS)
-                        .setRegistryName(RetrofutureCore.MODID, "tinted_glass"));
+                        .setRegistryName(RetroFutureCore.MODID, "tinted_glass"));
             }
         }
         if (RFCItems.isDripstoneEnabled()) {
             ResourceLocation dripstoneGroup =
-                    new ResourceLocation(RetrofutureCore.MODID, "dripstone");
+                    new ResourceLocation(RetroFutureCore.MODID, "dripstone");
             ItemStack pointed = RFCItems.effectiveStack(RFCItems.POINTED_DRIPSTONE);
             if (RFCItems.isItemRegistered(RFCItems.DRIPSTONE_BLOCK) && !pointed.isEmpty()) {
                 recipes.add(new ShapedOreRecipe(dripstoneGroup,
                         new ItemStack(RFCItems.DRIPSTONE_BLOCK),
                         "##", "##", '#', pointed)
-                        .setRegistryName(RetrofutureCore.MODID, "dripstone_block"));
+                        .setRegistryName(RetroFutureCore.MODID, "dripstone_block"));
             }
         }
         if (RFCItems.isItemRegistered(RFCItems.IRON_CHAIN)) {
             ResourceLocation chainGroup =
-                    new ResourceLocation(RetrofutureCore.MODID, "iron_chain");
+                    new ResourceLocation(RetroFutureCore.MODID, "iron_chain");
             recipes.add(new ShapedOreRecipe(chainGroup, new ItemStack(RFCItems.IRON_CHAIN),
                     "N", "I", "N", 'N', Items.IRON_NUGGET, 'I', Items.IRON_INGOT)
-                    .setRegistryName(RetrofutureCore.MODID, "iron_chain"));
+                    .setRegistryName(RetroFutureCore.MODID, "iron_chain"));
         }
         if (RFCItems.isCandleEnabled()) {
             addCandleRecipes(recipes);
@@ -1116,7 +1114,7 @@ public final class RFCRegistryEvents {
             recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.SOUL_TORCH, 4),
                     "C", "S", "B", 'C', Ingredient.fromStacks(new ItemStack(Items.COAL, 1, 0),
                     new ItemStack(Items.COAL, 1, 1)), 'S', "stickWood", 'B', soulBase)
-                    .setRegistryName(RetrofutureCore.MODID, "soul_torch"));
+                    .setRegistryName(RetroFutureCore.MODID, "soul_torch"));
         }
         ItemStack soulTorch = RFCItems.effectiveStack(RFCItems.SOUL_TORCH);
         addBannerPatternRecipe(recipes, RFCItems.FLOWER_BANNER_PATTERN,
@@ -1137,41 +1135,41 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(RFCItems.GLOW_ITEM_FRAME)
                 && RFCCompat.hasCompatibleGlowInkSac()) {
             ResourceLocation frameGroup = new ResourceLocation(
-                    RetrofutureCore.MODID, "glow_item_frame");
+                    RetroFutureCore.MODID, "glow_item_frame");
             recipes.add(new ShapelessOreRecipe(frameGroup,
                     new ItemStack(RFCItems.GLOW_ITEM_FRAME), Items.ITEM_FRAME,
                     RFCCompat.GLOW_INK_SAC_ORE_DICTIONARY)
-                    .setRegistryName(RetrofutureCore.MODID, "glow_item_frame"));
+                    .setRegistryName(RetroFutureCore.MODID, "glow_item_frame"));
         }
         if (RFCItems.isBlackstoneEnabled()) {
             addBlackstoneRecipes(recipes);
             addBlackstoneVanillaRecipes(recipes);
         }
         if (RFCConfig.basaltMode != RFCConfig.FeatureMode.DISABLED) {
-            addTwoByTwoRecipe(recipes,new ResourceLocation(RetrofutureCore.MODID,"basalt"),"polished_basalt",RFCItems.BASALT,RFCItems.POLISHED_BASALT);
+            addTwoByTwoRecipe(recipes,new ResourceLocation(RetroFutureCore.MODID,"basalt"),"polished_basalt",RFCItems.BASALT,RFCItems.POLISHED_BASALT);
         }
         if (RFCItems.isQuartzBricksEnabled()) {
             addQuartzBricksRecipes(recipes);
         }
         if (RFCItems.isItemRegistered(RFCItems.CHISELED_NETHER_BRICKS)) {
-            recipes.add(new ShapedOreRecipe(new ResourceLocation(RetrofutureCore.MODID, "nether_bricks"),
+            recipes.add(new ShapedOreRecipe(new ResourceLocation(RetroFutureCore.MODID, "nether_bricks"),
                     new ItemStack(RFCItems.CHISELED_NETHER_BRICKS), "#", "#",
                     '#', new ItemStack(Blocks.STONE_SLAB, 1, 6))
-                    .setRegistryName(RetrofutureCore.MODID, "chiseled_nether_bricks"));
+                    .setRegistryName(RetroFutureCore.MODID, "chiseled_nether_bricks"));
         }
         if (RFCItems.isItemRegistered(RFCItems.TARGET)) {
             recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.TARGET), " R ", "RHR", " R ",
-                    'R', "dustRedstone", 'H', Blocks.HAY_BLOCK).setRegistryName(RetrofutureCore.MODID, "target"));
+                    'R', "dustRedstone", 'H', Blocks.HAY_BLOCK).setRegistryName(RetroFutureCore.MODID, "target"));
         }
         if (RFCItems.isItemRegistered(RFCItems.LODESTONE)) {
             recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.LODESTONE), "SSS", "SIS", "SSS",
                     'S', new ItemStack(Blocks.STONEBRICK, 1, 3), 'I', "ingotIron")
-                    .setRegistryName(RetrofutureCore.MODID, "lodestone"));
+                    .setRegistryName(RetroFutureCore.MODID, "lodestone"));
         }
         ItemStack cryingObsidian = RFCItems.effectiveStack(RFCItems.CRYING_OBSIDIAN);
         if (RFCItems.isItemRegistered(RFCItems.RESPAWN_ANCHOR) && !cryingObsidian.isEmpty()) {
             recipes.add(new ShapedOreRecipe(null, new ItemStack(RFCItems.RESPAWN_ANCHOR), "OOO", "GGG", "OOO",
-                    'O', cryingObsidian, 'G', Blocks.GLOWSTONE).setRegistryName(RetrofutureCore.MODID, "respawn_anchor"));
+                    'O', cryingObsidian, 'G', Blocks.GLOWSTONE).setRegistryName(RetroFutureCore.MODID, "respawn_anchor"));
         }
         if (RFCItems.isDeepslateEnabled()) {
             addDeepslateRecipes(recipes);
@@ -1186,37 +1184,37 @@ public final class RFCRegistryEvents {
         addCustomRawMaterialRecipes(recipes);
         addAquaticDecorRecipes(recipes);
         if (RFCItems.isHoneyEnabled()) {
-            ResourceLocation honeyGroup = new ResourceLocation(RetrofutureCore.MODID, "honey");
+            ResourceLocation honeyGroup = new ResourceLocation(RetroFutureCore.MODID, "honey");
             ItemStack bottle = RFCItems.effectiveStack(RFCItems.HONEY_BOTTLE);
             ItemStack honeyBlock = RFCItems.effectiveStack(RFCItems.HONEY_BLOCK);
             ItemStack honeycomb = RFCItems.effectiveStack(RFCItems.HONEYCOMB);
             if (RFCItems.isItemRegistered(RFCItems.HONEY_BLOCK) && !bottle.isEmpty()) {
                 recipes.add(new ShapedOreRecipe(honeyGroup, new ItemStack(RFCItems.HONEY_BLOCK),
                         "##", "##", '#', bottle)
-                        .setRegistryName(RetrofutureCore.MODID, "honey_block"));
+                        .setRegistryName(RetroFutureCore.MODID, "honey_block"));
             }
             if (RFCItems.isItemRegistered(RFCItems.HONEY_BOTTLE) && !honeyBlock.isEmpty()) {
                 recipes.add(new ShapelessOreRecipe(honeyGroup,
                         new ItemStack(RFCItems.HONEY_BOTTLE, 4), honeyBlock,
                         Items.GLASS_BOTTLE, Items.GLASS_BOTTLE,
                         Items.GLASS_BOTTLE, Items.GLASS_BOTTLE)
-                        .setRegistryName(RetrofutureCore.MODID, "honey_bottles"));
+                        .setRegistryName(RetroFutureCore.MODID, "honey_bottles"));
             }
             if (RFCItems.isItemRegistered(RFCItems.HONEYCOMB_BLOCK) && !honeycomb.isEmpty()) {
                 recipes.add(new ShapedOreRecipe(honeyGroup,
                         new ItemStack(RFCItems.HONEYCOMB_BLOCK),
                         "##", "##", '#', honeycomb)
-                        .setRegistryName(RetrofutureCore.MODID, "honeycomb_block"));
+                        .setRegistryName(RetroFutureCore.MODID, "honeycomb_block"));
             }
             if (!bottle.isEmpty()) {
                 recipes.add(new ShapelessOreRecipe(honeyGroup, new ItemStack(Items.SUGAR, 3),
-                        bottle).setRegistryName(RetrofutureCore.MODID,
+                        bottle).setRegistryName(RetroFutureCore.MODID,
                         "sugar_from_honey_bottle"));
             }
             if (RFCItems.isItemRegistered(RFCItems.BEEHIVE) && !honeycomb.isEmpty()) {
                 recipes.add(new ShapedOreRecipe(honeyGroup, new ItemStack(RFCItems.BEEHIVE),
                         "PPP", "HHH", "PPP", 'P', "plankWood", 'H', honeycomb)
-                        .setRegistryName(RetrofutureCore.MODID, "beehive"));
+                        .setRegistryName(RetroFutureCore.MODID, "beehive"));
             }
         }
         if (RFCItems.isCrimsonWoodEnabled()) {
@@ -1237,12 +1235,12 @@ public final class RFCRegistryEvents {
         }
         RFCStoneDecor.addRecipes(recipes);
         if (RFCItems.isItemRegistered(RFCItems.LEATHER_HORSE_ARMOR)) {
-            recipes.add(new ShapedOreRecipe(new ResourceLocation(RetrofutureCore.MODID, "leather_horse_armor"),
+            recipes.add(new ShapedOreRecipe(new ResourceLocation(RetroFutureCore.MODID, "leather_horse_armor"),
                     new ItemStack(RFCItems.LEATHER_HORSE_ARMOR),
                     "X X", "XXX", "X X", 'X', "leather")
-                    .setRegistryName(RetrofutureCore.MODID, "leather_horse_armor"));
+                    .setRegistryName(RetroFutureCore.MODID, "leather_horse_armor"));
             recipes.add(new RFCRecipeArmorDyes(true)
-                    .setRegistryName(RetrofutureCore.MODID, "leather_horse_armor_dyed"));
+                    .setRegistryName(RetroFutureCore.MODID, "leather_horse_armor_dyed"));
         }
         if (!recipes.isEmpty()) {
             event.getRegistry().registerAll(recipes.toArray(new IRecipe[0]));
@@ -1253,7 +1251,7 @@ public final class RFCRegistryEvents {
                                               String name, ItemStack ingredient) {
         if (RFCItems.isItemRegistered(output)) {
             recipes.add(new ShapelessOreRecipe(null, new ItemStack(output), Items.PAPER, ingredient)
-                    .setRegistryName(RetrofutureCore.MODID, name));
+                    .setRegistryName(RetroFutureCore.MODID, name));
         }
     }
 
@@ -1274,12 +1272,12 @@ public final class RFCRegistryEvents {
             ingredients.add(mushroom);
             ingredients.add(rule.ingredient());
             recipes.add(new ShapelessRecipes("suspicious_stew", stew, ingredients)
-                    .setRegistryName(RetrofutureCore.MODID, "suspicious_stew_from_" + rule.getRecipeName()));
+                    .setRegistryName(RetroFutureCore.MODID, "suspicious_stew_from_" + rule.getRecipeName()));
         }
     }
 
     private static void addAquaticDecorRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "aquatic_decor");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "aquatic_decor");
         for (int i = 0; i < RFCBlocks.OVERWORLD_WOOD_NAMES.length; i++) {
             ItemStack strippedLog = RFCItems.effectiveStack(RFCItems.STRIPPED_LOG_ITEMS[i]);
             ItemStack strippedWood = RFCItems.effectiveStack(RFCItems.STRIPPED_WOOD_ITEMS[i]);
@@ -1289,11 +1287,11 @@ public final class RFCRegistryEvents {
                         : net.minecraft.init.Blocks.LOG2, 1, i < 4 ? i : i - 4);
                 recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.WOOD_ITEMS[i], 3),
                         "LL", "LL", 'L', log)
-                        .setRegistryName(RetrofutureCore.MODID, wood + "_wood"));
+                        .setRegistryName(RetroFutureCore.MODID, wood + "_wood"));
                 recipes.add(new ShapelessOreRecipe(group,
                         new ItemStack(net.minecraft.init.Blocks.PLANKS, 4, i),
                         new ItemStack(RFCItems.WOOD_ITEMS[i]))
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 "planks_from_" + wood + "_wood"));
             }
             if (RFCItems.isItemRegistered(RFCItems.STRIPPED_WOOD_ITEMS[i])
@@ -1301,26 +1299,26 @@ public final class RFCRegistryEvents {
                 recipes.add(new ShapedOreRecipe(group,
                         new ItemStack(RFCItems.STRIPPED_WOOD_ITEMS[i], 3),
                         "LL", "LL", 'L', strippedLog)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 "stripped_" + wood + "_wood"));
             }
             if (!strippedLog.isEmpty()) {
                 recipes.add(new ShapelessOreRecipe(group,
                         new ItemStack(net.minecraft.init.Blocks.PLANKS, 4, i), strippedLog)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 "planks_from_stripped_" + wood + "_log"));
             }
             if (!strippedWood.isEmpty()) {
                 recipes.add(new ShapelessOreRecipe(group,
                         new ItemStack(net.minecraft.init.Blocks.PLANKS, 4, i), strippedWood)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 "planks_from_stripped_" + wood + "_wood"));
             }
         }
         addOverworldWoodRecipes(recipes);
         if (RFCItems.isItemRegistered(RFCItems.PUMPKIN)) {
             net.minecraft.init.Blocks.PUMPKIN.setTranslationKey(
-                    RetrofutureCore.MODID + ".carved_pumpkin");
+                    RetroFutureCore.MODID + ".carved_pumpkin");
             recipes.add(new ShapelessOreRecipe(null, new ItemStack(Items.PUMPKIN_SEEDS, 4),
                     new ItemStack(RFCItems.PUMPKIN)).setRegistryName("minecraft", "pumpkin_seeds"));
             recipes.add(new ShapelessOreRecipe(null, new ItemStack(Items.PUMPKIN_PIE),
@@ -1330,7 +1328,7 @@ public final class RFCRegistryEvents {
     }
 
     private static void addOverworldWoodRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID,
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID,
                 "overworld_wood");
         for (int i = 0; i < RFCBlocks.OVERWORLD_WOOD_NAMES.length; i++) {
             String prefix = RFCBlocks.OVERWORLD_WOOD_NAMES[i];
@@ -1339,18 +1337,18 @@ public final class RFCRegistryEvents {
                 recipes.add(new ShapedOreRecipe(group,
                         new ItemStack(RFCItems.OVERWORLD_TRAPDOOR_ITEMS[i], 2),
                         "PPP", "PPP", 'P', planks)
-                        .setRegistryName(RetrofutureCore.MODID, prefix + "_trapdoor"));
+                        .setRegistryName(RetroFutureCore.MODID, prefix + "_trapdoor"));
             }
             if (RFCItems.isItemRegistered(RFCItems.OVERWORLD_BUTTON_ITEMS[i])) {
                 recipes.add(new ShapelessOreRecipe(group,
                         new ItemStack(RFCItems.OVERWORLD_BUTTON_ITEMS[i]), planks)
-                        .setRegistryName(RetrofutureCore.MODID, prefix + "_button"));
+                        .setRegistryName(RetroFutureCore.MODID, prefix + "_button"));
             }
             if (RFCItems.isItemRegistered(RFCItems.OVERWORLD_PRESSURE_PLATE_ITEMS[i])) {
                 recipes.add(new ShapedOreRecipe(group,
                         new ItemStack(RFCItems.OVERWORLD_PRESSURE_PLATE_ITEMS[i]),
                         "PP", 'P', planks)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 prefix + "_pressure_plate"));
             }
         }
@@ -1362,18 +1360,18 @@ public final class RFCRegistryEvents {
                         "PPP", "PPP", " S ",
                         'P', new ItemStack(Blocks.PLANKS, 1, i + 1),
                         'S', Items.STICK)
-                        .setRegistryName(RetrofutureCore.MODID, wood + "_sign"));
+                        .setRegistryName(RetroFutureCore.MODID, wood + "_sign"));
             }
         }
     }
 
     private static void addCandleRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "candle");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "candle");
         if (RFCItems.isItemRegistered(RFCItems.CANDLE)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.CANDLE),
                     "S", "H", 'S', Items.STRING,
                     'H', RFCCompat.HONEYCOMB_ORE_DICTIONARY)
-                    .setRegistryName(RetrofutureCore.MODID, "candle"));
+                    .setRegistryName(RetroFutureCore.MODID, "candle"));
         }
 
         EnumDyeColor[] colors = {
@@ -1394,13 +1392,13 @@ public final class RFCRegistryEvents {
             recipes.add(new ShapelessOreRecipe(group,
                     new ItemStack(RFCItems.CANDLE_ITEMS[i]), candle,
                     dye)
-                    .setRegistryName(RetrofutureCore.MODID, RFCBlocks.CANDLE_NAMES[i]));
+                    .setRegistryName(RetroFutureCore.MODID, RFCBlocks.CANDLE_NAMES[i]));
             ItemStack legacyDye = legacyDyeStack(color);
             if (RFCConfig.legacyDyeCompatibility && !legacyDye.isEmpty()
                     && !ItemStack.areItemsEqual(dye, legacyDye)) {
                 recipes.add(new ShapelessOreRecipe(group,
                         new ItemStack(RFCItems.CANDLE_ITEMS[i]), candle, legacyDye)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 RFCBlocks.CANDLE_NAMES[i] + "_legacy_dye"));
             }
         }
@@ -1426,9 +1424,9 @@ public final class RFCRegistryEvents {
     private static void addDyeRecipe(List<IRecipe> recipes, String name, ItemStack input,
                                      net.minecraft.item.Item output) {
         if (input.isEmpty()) return;
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "dye");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "dye");
         recipes.add(new ShapelessOreRecipe(group, new ItemStack(output), input)
-                .setRegistryName(RetrofutureCore.MODID, name));
+                .setRegistryName(RetroFutureCore.MODID, name));
     }
 
     private static ItemStack dyeStack(EnumDyeColor color) {
@@ -1449,7 +1447,7 @@ public final class RFCRegistryEvents {
     }
 
     private static void addBlackstoneRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "blackstone");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "blackstone");
         addTwoByTwoRecipe(recipes, group, "polished_blackstone", RFCItems.BLACKSTONE, RFCItems.POLISHED_BLACKSTONE);
         addTwoByTwoRecipe(recipes, group, "polished_blackstone_bricks", RFCItems.POLISHED_BLACKSTONE, RFCItems.POLISHED_BLACKSTONE_BRICKS);
         addStoneFamilyRecipes(recipes, group, "blackstone", RFCItems.BLACKSTONE,
@@ -1461,57 +1459,57 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(RFCItems.CHISELED_POLISHED_BLACKSTONE) && !RFCItems.effectiveStack(RFCItems.POLISHED_BLACKSTONE_SLAB).isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.CHISELED_POLISHED_BLACKSTONE, 1),
                     "#", "#", '#', RFCItems.effectiveStack(RFCItems.POLISHED_BLACKSTONE_SLAB))
-                    .setRegistryName(RetrofutureCore.MODID, "chiseled_polished_blackstone"));
+                    .setRegistryName(RetroFutureCore.MODID, "chiseled_polished_blackstone"));
         }
         if (RFCItems.isItemRegistered(RFCItems.POLISHED_BLACKSTONE_BUTTON) && !RFCItems.effectiveStack(RFCItems.POLISHED_BLACKSTONE).isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.POLISHED_BLACKSTONE_BUTTON, 1),
                     "#", '#', RFCItems.effectiveStack(RFCItems.POLISHED_BLACKSTONE))
-                    .setRegistryName(RetrofutureCore.MODID, "polished_blackstone_button"));
+                    .setRegistryName(RetroFutureCore.MODID, "polished_blackstone_button"));
         }
         if (RFCItems.isItemRegistered(RFCItems.POLISHED_BLACKSTONE_PRESSURE_PLATE) && !RFCItems.effectiveStack(RFCItems.POLISHED_BLACKSTONE).isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.POLISHED_BLACKSTONE_PRESSURE_PLATE, 1),
                     "##", '#', RFCItems.effectiveStack(RFCItems.POLISHED_BLACKSTONE))
-                    .setRegistryName(RetrofutureCore.MODID, "polished_blackstone_pressure_plate"));
+                    .setRegistryName(RetroFutureCore.MODID, "polished_blackstone_pressure_plate"));
         }
     }
 
     private static void addBlackstoneVanillaRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "blackstone");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "blackstone");
         ItemStack material = RFCItems.effectiveStack(RFCItems.BLACKSTONE);
         if (material.isEmpty()) return;
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Items.STONE_SWORD),
                 "#", "#", "S", '#', material, 'S', "stickWood")
-                .setRegistryName(RetrofutureCore.MODID, "stone_sword_from_blackstone"));
+                .setRegistryName(RetroFutureCore.MODID, "stone_sword_from_blackstone"));
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Items.STONE_PICKAXE),
                 "###", " S ", " S ", '#', material, 'S', "stickWood")
-                .setRegistryName(RetrofutureCore.MODID, "stone_pickaxe_from_blackstone"));
+                .setRegistryName(RetroFutureCore.MODID, "stone_pickaxe_from_blackstone"));
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Items.STONE_AXE),
                 "##", "#S", " S", '#', material, 'S', "stickWood")
-                .setRegistryName(RetrofutureCore.MODID, "stone_axe_from_blackstone"));
+                .setRegistryName(RetroFutureCore.MODID, "stone_axe_from_blackstone"));
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Items.STONE_SHOVEL),
                 "#", "S", "S", '#', material, 'S', "stickWood")
-                .setRegistryName(RetrofutureCore.MODID, "stone_shovel_from_blackstone"));
+                .setRegistryName(RetroFutureCore.MODID, "stone_shovel_from_blackstone"));
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Items.STONE_HOE),
                 "##", " S", " S", '#', material, 'S', "stickWood")
-                .setRegistryName(RetrofutureCore.MODID, "stone_hoe_from_blackstone"));
+                .setRegistryName(RetroFutureCore.MODID, "stone_hoe_from_blackstone"));
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Blocks.FURNACE),
                 "###", "# #", "###", '#', material)
-                .setRegistryName(RetrofutureCore.MODID, "furnace_from_blackstone"));
+                .setRegistryName(RetroFutureCore.MODID, "furnace_from_blackstone"));
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Items.BREWING_STAND),
                 " B ", "###", '#', material, 'B', Items.BLAZE_ROD)
-                .setRegistryName(RetrofutureCore.MODID, "brewing_stand_from_blackstone"));
+                .setRegistryName(RetroFutureCore.MODID, "brewing_stand_from_blackstone"));
     }
 
     private static void addQuartzBricksRecipes(List<IRecipe> recipes) {
         ItemStack output = RFCItems.effectiveStack(RFCItems.QUARTZ_BRICKS, 4);
         if (output.isEmpty()) return;
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "quartz_bricks");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "quartz_bricks");
         recipes.add(new ShapedOreRecipe(group, output, "##", "##", '#', new ItemStack(Blocks.QUARTZ_BLOCK))
-                .setRegistryName(RetrofutureCore.MODID, "quartz_bricks"));
+                .setRegistryName(RetroFutureCore.MODID, "quartz_bricks"));
     }
 
     private static void addDeepslateRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "deepslate");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "deepslate");
         addTwoByTwoRecipe(recipes, group, "polished_deepslate", RFCItems.COBBLED_DEEPSLATE,
                 RFCItems.POLISHED_DEEPSLATE);
         addTwoByTwoRecipe(recipes, group, "deepslate_bricks", RFCItems.POLISHED_DEEPSLATE,
@@ -1524,7 +1522,7 @@ public final class RFCRegistryEvents {
             recipes.add(new ShapedOreRecipe(group,
                     new ItemStack(RFCItems.CHISELED_DEEPSLATE),
                     "S", "S", 'S', cobbledSlab)
-                    .setRegistryName(RetrofutureCore.MODID, "chiseled_deepslate"));
+                    .setRegistryName(RetroFutureCore.MODID, "chiseled_deepslate"));
         }
         addStoneFamilyRecipes(recipes, group, "cobbled_deepslate", RFCItems.COBBLED_DEEPSLATE,
                 RFCItems.COBBLED_DEEPSLATE_STAIRS, RFCItems.COBBLED_DEEPSLATE_SLAB,
@@ -1547,7 +1545,7 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(output) && !effectiveInput.isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(output, 4),
                     "##", "##", '#', effectiveInput)
-                    .setRegistryName(RetrofutureCore.MODID, name));
+                    .setRegistryName(RetroFutureCore.MODID, name));
         }
     }
 
@@ -1563,22 +1561,22 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(stairs)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(stairs, 4),
                     "#  ", "## ", "###", '#', effectiveMaterial)
-                    .setRegistryName(RetrofutureCore.MODID, name + "_stairs"));
+                    .setRegistryName(RetroFutureCore.MODID, name + "_stairs"));
         }
         if (RFCItems.isItemRegistered(slab)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(slab, 6),
                     "###", '#', effectiveMaterial)
-                    .setRegistryName(RetrofutureCore.MODID, name + "_slab"));
+                    .setRegistryName(RetroFutureCore.MODID, name + "_slab"));
         }
         if (RFCItems.isItemRegistered(wall)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(wall, 6),
                     "###", "###", '#', effectiveMaterial)
-                    .setRegistryName(RetrofutureCore.MODID, name + "_wall"));
+                    .setRegistryName(RetroFutureCore.MODID, name + "_wall"));
         }
     }
 
     private static void addRawMaterialRecipes(List<IRecipe> recipes, boolean copperOnly) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "raw_materials");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "raw_materials");
         for (int i = 0; i < RFCRawOres.NAMES.length; i++) {
             if (RFCRawOres.isCopper(RFCRawOres.NAMES[i]) != copperOnly) {
                 continue;
@@ -1590,19 +1588,19 @@ public final class RFCRegistryEvents {
             if (RFCItems.isItemRegistered(block) && !effectiveRaw.isEmpty()) {
                 recipes.add(new ShapedOreRecipe(group, new ItemStack(block),
                         "###", "###", "###", '#', effectiveRaw)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 RFCRawOres.rawBlockName(RFCRawOres.NAMES[i])));
             }
             if (RFCItems.isItemRegistered(raw) && !effectiveBlock.isEmpty()) {
                 recipes.add(new ShapelessOreRecipe(group, new ItemStack(raw, 9), effectiveBlock)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 RFCRawOres.rawItemName(RFCRawOres.NAMES[i])));
             }
         }
     }
 
     private static void addCustomRawMaterialRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID,
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID,
                 "custom_raw_materials");
         for (RFCCustomRawOres.Entry entry : RFCCustomRawOres.entries()) {
             ItemStack raw = entry.rawStack();
@@ -1612,10 +1610,10 @@ public final class RFCRegistryEvents {
             }
             recipes.add(new ShapedOreRecipe(group, block.copy(),
                     "###", "###", "###", '#', raw.copy())
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             "custom_raw_" + entry.material() + "_block"));
             recipes.add(new ShapelessOreRecipe(group, copyWithCount(raw, 9), block.copy())
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             "custom_raw_" + entry.material()));
         }
     }
@@ -1683,11 +1681,11 @@ public final class RFCRegistryEvents {
     }
 
     private static void addCopperRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "copper");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "copper");
         if (RFCItems.isItemRegistered(RFCItems.COPPER_BLOCK)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.COPPER_BLOCK),
                     "###", "###", "###", '#', "ingotCopper")
-                    .setRegistryName(RetrofutureCore.MODID, "copper_block"));
+                    .setRegistryName(RetroFutureCore.MODID, "copper_block"));
         }
         ItemStack copperBlock = RFCItems.effectiveStack(RFCItems.COPPER_BLOCK);
         ItemStack waxedCopperBlock = RFCItems.effectiveStack(
@@ -1695,13 +1693,13 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(RFCItems.COPPER_INGOT) && !copperBlock.isEmpty()) {
             recipes.add(new ShapelessOreRecipe(group,
                     new ItemStack(RFCItems.COPPER_INGOT, 9), copperBlock)
-                    .setRegistryName(RetrofutureCore.MODID, "copper_ingot"));
+                    .setRegistryName(RetroFutureCore.MODID, "copper_ingot"));
         }
         if (RFCItems.isItemRegistered(RFCItems.COPPER_INGOT)
                 && !waxedCopperBlock.isEmpty()) {
             recipes.add(new ShapelessOreRecipe(group,
                     new ItemStack(RFCItems.COPPER_INGOT, 9), waxedCopperBlock)
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             "copper_ingot_from_waxed_copper_block"));
         }
 
@@ -1718,12 +1716,12 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(RFCItems.LIGHTNING_ROD)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.LIGHTNING_ROD),
                     "#", "#", "#", '#', "ingotCopper")
-                    .setRegistryName(RetrofutureCore.MODID, "lightning_rod"));
+                    .setRegistryName(RetroFutureCore.MODID, "lightning_rod"));
         }
         if (RFCItems.isItemRegistered(RFCItems.SPYGLASS)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(RFCItems.SPYGLASS),
                     " A ", " C ", " C ", 'A', "gemAmethyst", 'C', "ingotCopper")
-                    .setRegistryName(RetrofutureCore.MODID, "spyglass"));
+                    .setRegistryName(RetroFutureCore.MODID, "spyglass"));
         }
 
         if (RFCCompat.hasCompatibleHoneycomb()) {
@@ -1750,19 +1748,19 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(cut) && !effectiveBlock.isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(cut, 4),
                     "##", "##", '#', effectiveBlock)
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             cut.getRegistryName().getPath()));
         }
         if (RFCItems.isItemRegistered(stairs) && !effectiveCut.isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(stairs, 4),
                     "#  ", "## ", "###", '#', effectiveCut)
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             stairs.getRegistryName().getPath()));
         }
         if (RFCItems.isItemRegistered(slab) && !effectiveCut.isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(slab, 6),
                     "###", '#', effectiveCut)
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             slab.getRegistryName().getPath()));
         }
     }
@@ -1775,7 +1773,7 @@ public final class RFCRegistryEvents {
             if (RFCItems.isItemRegistered(waxed[i]) && !effectiveUnwaxed.isEmpty()) {
                 recipes.add(new ShapelessOreRecipe(group, new ItemStack(waxed[i]),
                         effectiveUnwaxed, RFCCompat.HONEYCOMB_ORE_DICTIONARY)
-                        .setRegistryName(RetrofutureCore.MODID,
+                        .setRegistryName(RetroFutureCore.MODID,
                                 waxed[i].getRegistryName().getPath()
                                         + "_from_honeycomb"));
             }
@@ -1796,7 +1794,7 @@ public final class RFCRegistryEvents {
                                               net.minecraft.item.Item trapdoor,
                                               net.minecraft.item.Item button,
                                               net.minecraft.item.Item pressurePlate) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, prefix + "_wood");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, prefix + "_wood");
         ItemStack stemStack = RFCItems.effectiveStack(stem);
         ItemStack strippedStemStack = RFCItems.effectiveStack(strippedStem);
         ItemStack hyphaeStack = RFCItems.effectiveStack(hyphae);
@@ -1815,12 +1813,12 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(hyphae) && !stemStack.isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(hyphae, 3),
                     "SS", "SS", 'S', stemStack)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_hyphae"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_hyphae"));
         }
         if (RFCItems.isItemRegistered(strippedHyphae) && !strippedStemStack.isEmpty()) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(strippedHyphae, 3),
                     "SS", "SS", 'S', strippedStemStack)
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             "stripped_" + prefix + "_hyphae"));
         }
         if (plankStack.isEmpty()) {
@@ -1828,14 +1826,14 @@ public final class RFCRegistryEvents {
         }
         recipes.add(new ShapedOreRecipe(group, new ItemStack(Items.STICK, 4),
                 "P", "P", 'P', plankStack)
-                .setRegistryName(RetrofutureCore.MODID, prefix + "_sticks"));
+                .setRegistryName(RetroFutureCore.MODID, prefix + "_sticks"));
         addWoodShapeRecipes(recipes, group, prefix, plankStack, stairs, slab, fence,
                 fenceGate, door, trapdoor, button, pressurePlate);
         net.minecraft.item.Item sign = "crimson".equals(prefix) ? RFCItems.CRIMSON_SIGN : RFCItems.WARPED_SIGN;
         if (RFCItems.isItemRegistered(sign)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(sign, 3),
                     "PPP", "PPP", " S ", 'P', plankStack, 'S', Items.STICK)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_sign"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_sign"));
         }
     }
 
@@ -1844,7 +1842,7 @@ public final class RFCRegistryEvents {
                                                 ItemStack input, String name) {
         if (!input.isEmpty()) {
             recipes.add(new ShapelessOreRecipe(group, new ItemStack(output, count), input)
-                    .setRegistryName(RetrofutureCore.MODID, name));
+                    .setRegistryName(RetroFutureCore.MODID, name));
         }
     }
 
@@ -1861,41 +1859,41 @@ public final class RFCRegistryEvents {
         if (RFCItems.isItemRegistered(stairs)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(stairs, 4),
                     "P  ", "PP ", "PPP", 'P', planks)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_stairs"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_stairs"));
         }
         if (RFCItems.isItemRegistered(slab)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(slab, 6),
                     "PPP", 'P', planks)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_slab"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_slab"));
         }
         if (RFCItems.isItemRegistered(fence)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(fence, 3),
                     "PSP", "PSP", 'P', planks, 'S', Items.STICK)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_fence"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_fence"));
         }
         if (RFCItems.isItemRegistered(fenceGate)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(fenceGate),
                     "SPS", "SPS", 'P', planks, 'S', Items.STICK)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_fence_gate"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_fence_gate"));
         }
         if (RFCItems.isItemRegistered(door)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(door, 3),
                     "PP", "PP", "PP", 'P', planks)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_door"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_door"));
         }
         if (RFCItems.isItemRegistered(trapdoor)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(trapdoor, 2),
                     "PPP", "PPP", 'P', planks)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_trapdoor"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_trapdoor"));
         }
         if (RFCItems.isItemRegistered(button)) {
             recipes.add(new ShapelessOreRecipe(group, new ItemStack(button), planks)
-                    .setRegistryName(RetrofutureCore.MODID, prefix + "_button"));
+                    .setRegistryName(RetroFutureCore.MODID, prefix + "_button"));
         }
         if (RFCItems.isItemRegistered(pressurePlate)) {
             recipes.add(new ShapedOreRecipe(group, new ItemStack(pressurePlate),
                     "PP", 'P', planks)
-                    .setRegistryName(RetrofutureCore.MODID,
+                    .setRegistryName(RetroFutureCore.MODID,
                             prefix + "_pressure_plate"));
         }
     }

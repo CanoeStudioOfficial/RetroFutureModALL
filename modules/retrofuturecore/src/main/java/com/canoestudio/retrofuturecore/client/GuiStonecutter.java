@@ -12,7 +12,6 @@ import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.input.Mouse;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerStonecutter;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityStonecutter;

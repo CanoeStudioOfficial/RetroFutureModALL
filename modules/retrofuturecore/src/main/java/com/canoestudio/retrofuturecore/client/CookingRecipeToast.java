@@ -13,10 +13,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class CookingRecipeToast implements IToast {
-    private static final ResourceLocation BACKGROUND = new ResourceLocation(RetrofutureCore.MODID,
+    private static final ResourceLocation BACKGROUND = new ResourceLocation(RetroFutureCore.MODID,
             "textures/gui/sprites/toast/recipe.png");
     private final List<ItemStack> stations = new ArrayList<>();
     private final List<ItemStack> outputs = new ArrayList<>();

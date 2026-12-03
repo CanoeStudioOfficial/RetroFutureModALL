@@ -21,7 +21,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
 public class BlockPottedNetherPlant extends Block {
@@ -31,7 +31,7 @@ public class BlockPottedNetherPlant extends Block {
     private final Block plant;
 
     public BlockPottedNetherPlant(String name, Block plant) {
-        this(RetrofutureCore.MODID, name, plant);
+        this(RetroFutureCore.MODID, name, plant);
     }
 
     public BlockPottedNetherPlant(String namespace, String name, Block plant) {

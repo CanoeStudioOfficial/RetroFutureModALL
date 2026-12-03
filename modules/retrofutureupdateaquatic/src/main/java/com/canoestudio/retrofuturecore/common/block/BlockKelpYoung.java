@@ -3,7 +3,6 @@ package com.canoestudio.retrofuturecore.common.block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.IBlockState;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofutureupdateaquatic.Tags;
 
 public class BlockKelpYoung extends BlockKelpHead {

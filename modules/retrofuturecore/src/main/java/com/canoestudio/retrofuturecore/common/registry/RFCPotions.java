@@ -1,7 +1,6 @@
 package com.canoestudio.retrofuturecore.common.registry;
 
 import net.minecraft.init.Items;
-import net.minecraft.init.MobEffects;
 import net.minecraft.init.PotionTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
@@ -15,11 +14,11 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.potion.PotionSlowFalling;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCPotions {
     private static final ResourceLocation OE_TURTLE_MASTER =
             new ResourceLocation("oe", "turtle_master");
@@ -38,7 +37,7 @@ public final class RFCPotions {
     private static final ResourceLocation RFC_DOLPHINS_GRACE =
             new ResourceLocation("retrofutureupdateaquatic", "dolphins_grace");
     public static final Potion SLOW_FALLING = new PotionSlowFalling()
-            .setRegistryName(RetrofutureCore.MODID, "slow_falling");
+            .setRegistryName(RetroFutureCore.MODID, "slow_falling");
     public static final PotionType SLOW_FALLING_TYPE = slowFalling("slow_falling", 90 * 20);
     public static final PotionType LONG_SLOW_FALLING = slowFalling("long_slow_falling", 240 * 20);
 
@@ -121,9 +120,9 @@ public final class RFCPotions {
     }
 
     private static PotionType slowFalling(String registryName, int duration) {
-        return new PotionType(RetrofutureCore.MODID + ".slow_falling",
+        return new PotionType(RetroFutureCore.MODID + ".slow_falling",
                 new PotionEffect(SLOW_FALLING, duration))
-                .setRegistryName(RetrofutureCore.MODID, registryName);
+                .setRegistryName(RetroFutureCore.MODID, registryName);
     }
 
 }

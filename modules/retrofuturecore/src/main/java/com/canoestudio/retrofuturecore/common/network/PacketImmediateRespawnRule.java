@@ -4,7 +4,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketImmediateRespawnRule implements IMessage {
     private boolean enabled;
@@ -29,7 +29,7 @@ public final class PacketImmediateRespawnRule implements IMessage {
     public static final class Handler implements IMessageHandler<PacketImmediateRespawnRule, IMessage> {
         @Override
         public IMessage onMessage(PacketImmediateRespawnRule message, MessageContext context) {
-            RetrofutureCore.proxy.handleImmediateRespawnRule(message.enabled);
+            RetroFutureCore.proxy.handleImmediateRespawnRule(message.enabled);
             return null;
         }
     }

@@ -2,7 +2,6 @@ package com.canoestudio.retrofuturecore.common.biome;
 
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeJungle;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public final class BiomeBambooJungle extends BiomeJungle {
     public BiomeBambooJungle() {

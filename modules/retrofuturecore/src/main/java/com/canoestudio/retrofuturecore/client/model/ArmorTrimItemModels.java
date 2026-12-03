@@ -43,11 +43,11 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.ArmorTrims;
 import com.canoestudio.retrofuturecore.client.ArmorTrimTextures;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class ArmorTrimItemModels {
     private static final Logger LOGGER =
             LogManager.getLogger("RetroFuture Armor Trims");
@@ -112,7 +112,7 @@ public final class ArmorTrimItemModels {
 
     private static ResourceLocation sprite(EntityEquipmentSlot slot,
                                            ResourceLocation palette) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(RetroFutureCore.MODID,
                 "armor_trim_items/" + slot.getName() + "/"
                         + palette.getNamespace() + "/"
                         + palette.getPath());

@@ -17,9 +17,9 @@ import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCForcedChunks implements ForgeChunkManager.LoadingCallback {
     private static final String CHUNKS_KEY = "ForcedChunks";
     private static final int MAX_CHUNKS = 256;
@@ -29,7 +29,7 @@ public final class RFCForcedChunks implements ForgeChunkManager.LoadingCallback 
     }
 
     public static void register() {
-        ForgeChunkManager.setForcedChunkLoadingCallback(RetrofutureCore.instance,
+        ForgeChunkManager.setForcedChunkLoadingCallback(RetroFutureCore.instance,
                 new RFCForcedChunks());
     }
 
@@ -58,7 +58,7 @@ public final class RFCForcedChunks implements ForgeChunkManager.LoadingCallback 
         int remaining = Math.max(0, additions.size() - available);
         while (remaining > 0) {
             ForgeChunkManager.Ticket ticket = ForgeChunkManager.requestTicket(
-                    RetrofutureCore.instance, world, ForgeChunkManager.Type.NORMAL);
+                    RetroFutureCore.instance, world, ForgeChunkManager.Type.NORMAL);
             if (ticket == null) {
                 for (ForgeChunkManager.Ticket allocated : created) {
                     ForgeChunkManager.releaseTicket(allocated);

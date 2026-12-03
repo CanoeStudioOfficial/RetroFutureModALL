@@ -19,7 +19,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.entity.EntityPillager;
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIPillagerPatrol;
 import com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration.Member;

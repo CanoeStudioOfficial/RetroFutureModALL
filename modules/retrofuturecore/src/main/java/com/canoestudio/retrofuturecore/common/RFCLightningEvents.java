@@ -10,7 +10,6 @@ import java.util.UUID;
 
 import net.minecraft.block.BlockFire;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -26,14 +25,14 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
 import com.canoestudio.retrofuturecore.common.block.BlockLightningRod;
 import com.canoestudio.retrofuturecore.common.block.CopperWeathering;
 import com.canoestudio.retrofuturecore.common.block.IWeatheringCopper;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCLightningEvents {
     private static final Map<UUID, TrackedStrike> TRACKED_STRIKES = new HashMap<>();
 

@@ -24,7 +24,6 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.advancements.critereon.ItemPredicates;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
 import com.canoestudio.retrofuturecore.common.registry.RFCCookingRecipeBook;
 

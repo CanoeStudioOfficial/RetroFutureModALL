@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.entity.RFCAgeLock;
 
 public final class PacketAgeLockState implements IMessage {
@@ -43,7 +43,7 @@ public final class PacketAgeLockState implements IMessage {
     public static final class Handler implements IMessageHandler<PacketAgeLockState, IMessage> {
         @Override
         public IMessage onMessage(PacketAgeLockState message, MessageContext context) {
-            RetrofutureCore.proxy.handleAgeLockState(message.dimension, message.entityId,
+            RetroFutureCore.proxy.handleAgeLockState(message.dimension, message.entityId,
                     message.locked, message.timer);
             return null;
         }

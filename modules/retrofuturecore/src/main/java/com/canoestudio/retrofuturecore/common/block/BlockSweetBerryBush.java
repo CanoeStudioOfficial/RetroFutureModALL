@@ -1,12 +1,10 @@
 package com.canoestudio.retrofuturecore.common.block;
 
-import java.util.List;
 import java.util.Random;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.block.BlockBush;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -33,12 +31,10 @@ import net.minecraft.block.properties.PropertyInteger;
 import net.minecraftforge.common.ForgeHooks;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.entity.EntityBee;
-import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCLushCaveBlockProvider;
 import com.canoestudio.retrofuturecore.core.RFCGameplayHooks;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public class BlockSweetBerryBush extends BlockBush implements net.minecraft.block.IGrowable {
     public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 3);

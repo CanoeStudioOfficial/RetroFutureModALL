@@ -40,7 +40,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.registries.IForgeRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.block.BlockCompatDeepslateOre;
 
 public final class RFCCustomDeepslateOres {
@@ -60,7 +60,7 @@ public final class RFCCustomDeepslateOres {
     public static void load(File configDirectory) {
         ENTRIES.clear();
         BY_MATERIAL.clear();
-        directory = new File(new File(configDirectory, RetrofutureCore.MODID),
+        directory = new File(new File(configDirectory, RetroFutureCore.MODID),
                 "custom_deepslate_ores");
         if (!directory.exists() && !directory.mkdirs()) {
             LOGGER.error("Could not create custom deepslate ore directory {}", directory);
@@ -120,7 +120,7 @@ public final class RFCCustomDeepslateOres {
         if (translated != null && !translated.equals(key)) {
             return translated;
         }
-        return entry.fallbackName(RetrofutureCore.proxy.getLanguageCode());
+        return entry.fallbackName(RetroFutureCore.proxy.getLanguageCode());
     }
 
     private static void loadFile(File file) {

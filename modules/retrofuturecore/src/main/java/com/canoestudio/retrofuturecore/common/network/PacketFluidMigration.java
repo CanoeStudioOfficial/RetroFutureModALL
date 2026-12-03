@@ -7,7 +7,7 @@ import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.fluid.RFCFluidMigration;
 
 public final class PacketFluidMigration implements IMessage {
@@ -33,7 +33,7 @@ public final class PacketFluidMigration implements IMessage {
     }
     public static final class ClientHandler implements IMessageHandler<PacketFluidMigration, IMessage> {
         @Override public IMessage onMessage(PacketFluidMigration msg, MessageContext ctx) {
-            RetrofutureCore.proxy.handleMigrationPrompt(msg.token, msg.host, msg.fluid, msg.convert);
+            RetroFutureCore.proxy.handleMigrationPrompt(msg.token, msg.host, msg.fluid, msg.convert);
             return null;
         }
     }

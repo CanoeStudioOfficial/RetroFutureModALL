@@ -16,14 +16,14 @@ import net.minecraft.util.Mirror;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityJigsaw;
 
 public final class BlockJigsaw extends Block {
     public static final PropertyEnum<Orientation> ORIENTATION = PropertyEnum.create("orientation", Orientation.class);
 
     public BlockJigsaw() {
-        this(RetrofutureCore.MODID);
+        this(RetroFutureCore.MODID);
     }
 
     public BlockJigsaw(String namespace) {
@@ -97,7 +97,7 @@ public final class BlockJigsaw extends Block {
         if (!player.canUseCommandBlock()) return false;
         TileEntity tile = world.getTileEntity(pos);
         if (!(tile instanceof TileEntityJigsaw)) return false;
-        if (world.isRemote) RetrofutureCore.proxy.openJigsaw((TileEntityJigsaw) tile);
+        if (world.isRemote) RetroFutureCore.proxy.openJigsaw((TileEntityJigsaw) tile);
         return true;
     }
 

@@ -5,7 +5,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketDripstoneParticle implements IMessage {
     private double x;
@@ -42,7 +42,7 @@ public final class PacketDripstoneParticle implements IMessage {
     public static final class Handler implements IMessageHandler<PacketDripstoneParticle, IMessage> {
         @Override
         public IMessage onMessage(PacketDripstoneParticle message, MessageContext context) {
-            RetrofutureCore.proxy.handleDripstoneParticle(
+            RetroFutureCore.proxy.handleDripstoneParticle(
                     message.x, message.y, message.z, message.lava);
             return null;
         }

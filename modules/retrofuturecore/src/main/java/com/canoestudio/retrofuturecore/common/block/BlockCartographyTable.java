@@ -8,7 +8,6 @@ import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumBlockRenderType;
 import net.minecraft.util.EnumFacing;
@@ -18,7 +17,7 @@ import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityCartographyTable;
 
@@ -57,7 +56,7 @@ public class BlockCartographyTable extends BlockContainer {
                                     EntityPlayer player, EnumHand hand, EnumFacing facing,
                                     float hitX, float hitY, float hitZ) {
         if (!world.isRemote) {
-            player.openGui(RetrofutureCore.instance, RFCGuiHandler.CARTOGRAPHY_TABLE,
+            player.openGui(RetroFutureCore.instance, RFCGuiHandler.CARTOGRAPHY_TABLE,
                     world, pos.getX(), pos.getY(), pos.getZ());
             player.addStat(RFCStats.CARTOGRAPHY_TABLE_INTERACTION);
         }

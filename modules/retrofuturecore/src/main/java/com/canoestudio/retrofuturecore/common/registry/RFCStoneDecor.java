@@ -19,7 +19,7 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.oredict.ShapedOreRecipe;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.block.BlockFutureSlab;
 import com.canoestudio.retrofuturecore.common.block.BlockFutureStairs;
 import com.canoestudio.retrofuturecore.common.block.BlockFutureStone;
@@ -171,7 +171,7 @@ public final class RFCStoneDecor {
     }
 
     public static void addRecipes(List<IRecipe> recipes) {
-        ResourceLocation group = new ResourceLocation(RetrofutureCore.MODID, "stone_decor");
+        ResourceLocation group = new ResourceLocation(RetroFutureCore.MODID, "stone_decor");
         for (Entry entry : ENTRIES) {
             ItemStack material = materialStack(entry);
             if (material.isEmpty()) {

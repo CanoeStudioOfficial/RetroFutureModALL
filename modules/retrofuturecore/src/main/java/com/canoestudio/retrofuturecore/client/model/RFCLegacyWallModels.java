@@ -7,8 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.block.BlockFutureWall;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.block.BlockModernWall;
 import com.canoestudio.retrofuturecore.common.block.RFCLegacyWall;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
@@ -32,12 +31,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.client.model.IModel;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
-import net.minecraftforge.common.model.IModelState;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class RFCLegacyWallModels {
     private static volatile Map<String, Parts> textures = ImmutableMap.of();
 
@@ -174,7 +172,7 @@ public final class RFCLegacyWallModels {
 
         private static IBakedModel bakePart(TextureMap atlas, String texture,
                                             String part, int rotation) {
-            ResourceLocation location = new ResourceLocation(RetrofutureCore.MODID,
+            ResourceLocation location = new ResourceLocation(RetroFutureCore.MODID,
                     "block/stone_decor_wall_" + part);
             IModel model = ModelLoaderRegistry.getModelOrLogError(location,
                     "Could not load wall part " + location);

@@ -7,7 +7,7 @@ import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCCookingRecipeBook;
 
 public final class PacketCookingBook implements IMessage {
@@ -43,7 +43,7 @@ public final class PacketCookingBook implements IMessage {
     public static final class ClientHandler implements IMessageHandler<PacketCookingBook, IMessage> {
         @Override
         public IMessage onMessage(PacketCookingBook message, MessageContext context) {
-            RetrofutureCore.proxy.handleCookingBook(message.data);
+            RetroFutureCore.proxy.handleCookingBook(message.data);
             return null;
         }
     }

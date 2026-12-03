@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.color.BlockColors;
 import net.minecraft.client.renderer.color.IBlockColor;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
@@ -70,7 +69,7 @@ import net.minecraft.client.renderer.entity.RenderHorse;
 import net.minecraft.client.renderer.entity.RenderLivingBase;
 import net.minecraft.client.model.ModelIronGolem;
 import net.minecraft.entity.monster.EntityIronGolem;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.client.model.WaterloggedPlantBakedModel;
 import com.canoestudio.retrofuturecore.client.model.SpyglassBakedModel;
@@ -100,7 +99,7 @@ import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeManager;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID, value = Side.CLIENT)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID, value = Side.CLIENT)
 public final class ClientEventHandler {
     private static final ResourceLocation SPYGLASS_SCOPE =
             id("textures/misc/spyglass_scope.png");
@@ -313,9 +312,9 @@ public final class ClientEventHandler {
         }
         if (RFCItems.isItemRegistered(RFCItems.SPYGLASS)) {
             ModelResourceLocation flatLocation = new ModelResourceLocation(
-                    RetrofutureCore.MODID + ":spyglass", "inventory");
+                    RetroFutureCore.MODID + ":spyglass", "inventory");
             ModelResourceLocation handLocation = new ModelResourceLocation(
-                    RetrofutureCore.MODID + ":spyglass_in_hand", "inventory");
+                    RetroFutureCore.MODID + ":spyglass_in_hand", "inventory");
             IBakedModel flat = event.getModelRegistry().getObject(flatLocation);
             IBakedModel hand = event.getModelRegistry().getObject(handLocation);
             if (flat != null && hand != null) {
@@ -355,7 +354,7 @@ public final class ClientEventHandler {
         IBakedModel baked = model.bake(model.getDefaultState(), DefaultVertexFormats.BLOCK,
                 ModelLoader.defaultTextureGetter());
         event.getModelRegistry().putObject(new ModelResourceLocation(
-                RetrofutureCore.MODID + ":" + targetModel, variant), baked);
+                RetroFutureCore.MODID + ":" + targetModel, variant), baked);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -979,6 +978,6 @@ public final class ClientEventHandler {
     }
 
     private static ResourceLocation id(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, path);
+        return new ResourceLocation(RetroFutureCore.MODID, path);
     }
 }

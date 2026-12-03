@@ -4,8 +4,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-
 public class BlockNetherBlock extends Block {
     public BlockNetherBlock(String name, Material material, SoundType sound, float hardness) {
         super(material);

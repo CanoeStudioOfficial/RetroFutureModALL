@@ -27,7 +27,7 @@ import net.minecraftforge.common.model.TRSRTransformation;
 import net.minecraftforge.client.model.ICustomModelLoader;
 import net.minecraftforge.client.model.IModel;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomStrippedWoods;
 
 public final class CustomStrippedWoodModelLoader implements ICustomModelLoader {
@@ -48,7 +48,7 @@ public final class CustomStrippedWoodModelLoader implements ICustomModelLoader {
 
     @Override
     public boolean accepts(ResourceLocation modelLocation) {
-        if (!RetrofutureCore.MODID.equals(modelLocation.getNamespace())) {
+        if (!RetroFutureCore.MODID.equals(modelLocation.getNamespace())) {
             return false;
         }
         String path = modelLocation.getPath();
@@ -71,7 +71,7 @@ public final class CustomStrippedWoodModelLoader implements ICustomModelLoader {
                     + modelLocation);
         }
         IModel base = ModelLoaderRegistry.getModel(new ResourceLocation(
-                RetrofutureCore.MODID, "block/custom_stripped_wood_base"));
+                RetroFutureCore.MODID, "block/custom_stripped_wood_base"));
         ResourceLocation end = sourceTexture(source, wood ? "all" : "end",
                 wood ? "all" : "top");
         if (end == null) {
@@ -79,7 +79,7 @@ public final class CustomStrippedWoodModelLoader implements ICustomModelLoader {
         }
         IModel retextured = base.retexture(ImmutableMap.of(
                 "end", end.toString(),
-                "side", new ResourceLocation(RetrofutureCore.MODID,
+                "side", new ResourceLocation(RetroFutureCore.MODID,
                         "block/custom_stripped_wood_side").toString()));
         return rotated(retextured, rotation(modelLocation));
     }

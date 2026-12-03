@@ -16,7 +16,7 @@ import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCGuiHandler;
 
 public class BlockLoom extends Block {
@@ -49,7 +49,7 @@ public class BlockLoom extends Block {
                                     EntityPlayer player, EnumHand hand, EnumFacing facing,
                                     float hitX, float hitY, float hitZ) {
         if (!world.isRemote) {
-            player.openGui(RetrofutureCore.instance, RFCGuiHandler.LOOM,
+            player.openGui(RetroFutureCore.instance, RFCGuiHandler.LOOM,
                     world, pos.getX(), pos.getY(), pos.getZ());
             player.addStat(RFCStats.LOOM_INTERACTION);
         }

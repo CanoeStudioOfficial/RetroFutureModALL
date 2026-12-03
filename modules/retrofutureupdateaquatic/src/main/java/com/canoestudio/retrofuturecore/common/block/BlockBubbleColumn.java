@@ -25,13 +25,10 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.RFCBubbleColumnEvents;
-import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
-import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofutureupdateaquatic.AquaticBlocks;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticSounds;
@@ -136,7 +133,7 @@ public final class BlockBubbleColumn extends Block implements IWaterloggableBloc
         double y = pos.getY();
         double z = pos.getZ();
         if (state.getValue(DRAG)) {
-            RetrofutureCore.proxy.spawnBubbleColumnParticle(world,
+            RetroFutureCore.proxy.spawnBubbleColumnParticle(world,
                     x + 0.5D, y + 0.8D, z, 0.0D, 0.0D, 0.0D, true);
             if (random.nextInt(200) == 0) {
                 world.playSound(x, y, z, AquaticSounds.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT,
@@ -144,9 +141,9 @@ public final class BlockBubbleColumn extends Block implements IWaterloggableBloc
                         0.9F + random.nextFloat() * 0.15F, false);
             }
         } else {
-            RetrofutureCore.proxy.spawnBubbleColumnParticle(world,
+            RetroFutureCore.proxy.spawnBubbleColumnParticle(world,
                     x + 0.5D, y, z + 0.5D, 0.0D, 0.04D, 0.0D, false);
-            RetrofutureCore.proxy.spawnBubbleColumnParticle(world,
+            RetroFutureCore.proxy.spawnBubbleColumnParticle(world,
                     x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(),
                     0.0D, 0.04D, 0.0D, false);
             if (random.nextInt(200) == 0) {

@@ -11,25 +11,25 @@ import net.minecraft.world.storage.loot.functions.SetCount;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCModernLootTable;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCNetherStructures;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCLootEvents {
     private static final String GLOW_BERRIES_ENTRY =
-            RetrofutureCore.MODID + ":glow_berries";
+            RetroFutureCore.MODID + ":glow_berries";
     private static final String OTHERSIDE_DUNGEON_ENTRY =
-            RetrofutureCore.MODID + ":otherside_simple_dungeon";
+            RetroFutureCore.MODID + ":otherside_simple_dungeon";
     private static final String OTHERSIDE_STRONGHOLD_ENTRY =
-            RetrofutureCore.MODID + ":otherside_stronghold_corridor";
+            RetroFutureCore.MODID + ":otherside_stronghold_corridor";
     private static final String NAUTILUS_SHELL_ENTRY =
-            RetrofutureCore.MODID + ":nautilus_shell_fishing_treasure";
+            RetroFutureCore.MODID + ":nautilus_shell_fishing_treasure";
     private static final String SUSPICIOUS_STEW_ENTRY =
-            RetrofutureCore.MODID + ":suspicious_stew";
+            RetroFutureCore.MODID + ":suspicious_stew";
     private static final String NETHERITE_TEMPLATE_ENTRY =
-            RetrofutureCore.MODID + ":netherite_upgrade_template";
+            RetroFutureCore.MODID + ":netherite_upgrade_template";
     private static final net.minecraft.util.ResourceLocation NETHER_BRIDGE_LOOT =
             new net.minecraft.util.ResourceLocation("minecraft", "chests/nether_bridge");
 

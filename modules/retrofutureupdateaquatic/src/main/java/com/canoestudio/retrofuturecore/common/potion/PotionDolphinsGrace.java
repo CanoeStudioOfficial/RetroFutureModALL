@@ -8,7 +8,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofutureupdateaquatic.Tags;
 
 public class PotionDolphinsGrace extends Potion {

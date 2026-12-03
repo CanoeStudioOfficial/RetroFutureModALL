@@ -37,14 +37,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import net.minecraftforge.common.BiomeDictionary;
-
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticBlocks;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.Tags;

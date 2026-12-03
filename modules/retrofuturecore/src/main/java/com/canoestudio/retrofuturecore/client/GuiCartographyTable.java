@@ -7,7 +7,6 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.storage.MapData;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerCartographyTable;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityCartographyTable;
 

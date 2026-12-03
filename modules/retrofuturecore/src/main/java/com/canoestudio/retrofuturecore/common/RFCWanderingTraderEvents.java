@@ -11,7 +11,6 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.entity.EntityPillager;
 import com.canoestudio.retrofuturecore.common.entity.EntityRavager;
 import com.canoestudio.retrofuturecore.common.entity.EntityWanderingTrader;

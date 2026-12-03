@@ -21,13 +21,13 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.core.RFCSquidAgeHooks;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCAgeLock {
     private static final String LOCKED = "rfcAgeLocked";
     private static final String TIMER = "rfcAgeLockFeedback";
@@ -106,7 +106,7 @@ public final class RFCAgeLock {
         int timer = feedbackTicks(entity);
         if (timer > 0) {
             if (entity.world.isRemote && timer % 2 == 0) {
-                RetrofutureCore.proxy.spawnAgeLockParticle(entity, isLocked(entity));
+                RetroFutureCore.proxy.spawnAgeLockParticle(entity, isLocked(entity));
             }
             entity.getEntityData().setInteger(TIMER, timer - 1);
         }

@@ -14,7 +14,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class BlockCryingObsidian extends BlockFutureStone {
     public BlockCryingObsidian() {
@@ -56,6 +56,6 @@ public final class BlockCryingObsidian extends BlockFutureStone {
                 : 0.5D + side.getYOffset() * 0.6D);
         double z = pos.getZ() + (side.getZOffset() == 0 ? random.nextDouble()
                 : 0.5D + side.getZOffset() * 0.6D);
-        RetrofutureCore.proxy.spawnCryingObsidianParticle(world, x, y, z);
+        RetroFutureCore.proxy.spawnCryingObsidianParticle(world, x, y, z);
     }
 }

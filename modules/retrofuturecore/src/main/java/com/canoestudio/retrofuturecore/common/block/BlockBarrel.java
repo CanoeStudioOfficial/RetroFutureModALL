@@ -1,7 +1,7 @@
 package com.canoestudio.retrofuturecore.common.block;
 
 import java.util.Random;
-import net.minecraft.block.Block;
+
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -23,7 +23,6 @@ import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import com.canoestudio.retrofuturecore.common.registry.RFCStats;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBarrel;
 
 public class BlockBarrel extends BlockContainer {

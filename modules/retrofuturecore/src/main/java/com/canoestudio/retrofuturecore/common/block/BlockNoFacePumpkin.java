@@ -18,14 +18,14 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public class BlockNoFacePumpkin extends Block {
     public BlockNoFacePumpkin() {
         super(Material.GOURD, MapColor.ADOBE);
-        setRegistryName(RetrofutureCore.MODID, "pumpkin");
-        setTranslationKey(RetrofutureCore.MODID + ".pumpkin");
+        setRegistryName(RetroFutureCore.MODID, "pumpkin");
+        setTranslationKey(RetroFutureCore.MODID + ".pumpkin");
         setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         setHardness(1.0F);
         setSoundType(SoundType.WOOD);

@@ -9,7 +9,7 @@ import net.minecraft.client.resources.IResource;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import org.apache.logging.log4j.LogManager;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class RFCLoadingProgress {
     private static final int RADIUS = 15;
@@ -17,7 +17,7 @@ public final class RFCLoadingProgress {
     private static final int CELL_SIZE = 2;
     private static final int CENTER_CELL_COUNT = 49;
     private static final ResourceLocation STAGES = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/gui/loading/stages_1_20_6.png");
+            RetroFutureCore.MODID, "textures/gui/loading/stages_1_20_6.png");
     private static volatile ProgressState active;
 
     private RFCLoadingProgress() {

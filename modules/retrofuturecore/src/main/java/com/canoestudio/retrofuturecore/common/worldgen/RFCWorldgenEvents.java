@@ -20,7 +20,7 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCModernBiomeProvider;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCModernBiomeResolver;
@@ -31,7 +31,7 @@ import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 
 import java.util.Random;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCWorldgenEvents {
     private static final NoiseGeneratorPerlin FROZEN_TEMPERATURE_NOISE =
             new NoiseGeneratorPerlin(new Random(3456L), 3);

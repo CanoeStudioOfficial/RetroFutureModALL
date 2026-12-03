@@ -1,6 +1,6 @@
 package com.canoestudio.retrofuturecore.client;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.block.IBlockWoodSign;
 import net.minecraft.block.Block;
 import net.minecraft.util.ResourceLocation;
@@ -53,6 +53,6 @@ public final class RFCSignAssets {
         if (hanging || "cherry".equals(wood) || "bamboo".equals(wood)) {
             return TRAILS_MODID;
         }
-        return RetrofutureCore.MODID;
+        return RetroFutureCore.MODID;
     }
 }

@@ -26,7 +26,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public class ItemGoatHorn extends Item {
     public static final int INSTRUMENT_COUNT = 8;
@@ -108,7 +108,7 @@ public class ItemGoatHorn extends Item {
                                ITooltipFlag flag) {
         int instrument = normalizeInstrument(stack.getMetadata());
         ResourceLocation id = getRegistryName();
-        String namespace = id == null ? RetrofutureCore.MODID : id.getNamespace();
+        String namespace = id == null ? RetroFutureCore.MODID : id.getNamespace();
         tooltip.add(TextFormatting.GRAY + I18n.format(
                 "instrument." + namespace + "." + INSTRUMENT_NAMES[instrument]));
     }

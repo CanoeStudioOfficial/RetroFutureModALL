@@ -16,7 +16,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.EnumHandSide;
 import net.minecraftforge.client.ForgeHooksClient;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelBabyDrowned;
 import com.canoestudio.retrofuturecore.client.model.ModelDrowned;
 import com.canoestudio.retrofuturecore.common.entity.EntityDrowned;

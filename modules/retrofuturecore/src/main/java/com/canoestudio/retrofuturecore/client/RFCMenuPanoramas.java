@@ -8,7 +8,7 @@ import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourceManagerReloadListener;
 import net.minecraft.util.ResourceLocation;
 import org.apache.logging.log4j.LogManager;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
 public final class RFCMenuPanoramas implements IResourceManagerReloadListener {
@@ -46,7 +46,7 @@ public final class RFCMenuPanoramas implements IResourceManagerReloadListener {
     }
 
     private static ResourceLocation versionFace(String version, int index) {
-        return new ResourceLocation(RetrofutureCore.MODID,
+        return new ResourceLocation(RetroFutureCore.MODID,
                 "textures/gui/panorama/" + version + "/panorama_" + index + ".png");
     }
 

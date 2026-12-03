@@ -6,7 +6,7 @@ import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketMapDecorations implements IMessage {
     private String mapName;
@@ -35,7 +35,7 @@ public final class PacketMapDecorations implements IMessage {
     public static final class Handler implements IMessageHandler<PacketMapDecorations, IMessage> {
         @Override
         public IMessage onMessage(PacketMapDecorations message, MessageContext context) {
-            if (message.decorations != null) RetrofutureCore.proxy.handleMapDecorations(
+            if (message.decorations != null) RetroFutureCore.proxy.handleMapDecorations(
                     message.mapName, message.decorations);
             return null;
         }

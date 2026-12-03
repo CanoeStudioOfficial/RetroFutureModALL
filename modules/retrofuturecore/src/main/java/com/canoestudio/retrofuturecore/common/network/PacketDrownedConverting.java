@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketDrownedConverting implements IMessage {
     private int dimension;
@@ -38,7 +38,7 @@ public final class PacketDrownedConverting implements IMessage {
     public static final class Handler implements IMessageHandler<PacketDrownedConverting, IMessage> {
         @Override
         public IMessage onMessage(PacketDrownedConverting message, MessageContext context) {
-            RetrofutureCore.proxy.handleDrownedConverting(
+            RetroFutureCore.proxy.handleDrownedConverting(
                     message.dimension, message.entityId, message.converting);
             return null;
         }

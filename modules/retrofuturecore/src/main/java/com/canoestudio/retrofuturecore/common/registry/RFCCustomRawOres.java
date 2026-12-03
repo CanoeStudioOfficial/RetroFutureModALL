@@ -37,7 +37,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
@@ -59,7 +59,7 @@ public final class RFCCustomRawOres {
     public static void load(File configDirectory) {
         ENTRIES.clear();
         BY_MATERIAL.clear();
-        directory = new File(new File(configDirectory, RetrofutureCore.MODID),
+        directory = new File(new File(configDirectory, RetroFutureCore.MODID),
                 "custom_raw_ores");
         if (!directory.exists() && !directory.mkdirs()) {
             LOGGER.error("Could not create custom raw ore directory {}", directory);
@@ -140,7 +140,7 @@ public final class RFCCustomRawOres {
         if (translated != null && !translated.equals(key)) {
             return translated;
         }
-        String language = RetrofutureCore.proxy.getLanguageCode();
+        String language = RetroFutureCore.proxy.getLanguageCode();
         return entry.fallbackName(language, block);
     }
 

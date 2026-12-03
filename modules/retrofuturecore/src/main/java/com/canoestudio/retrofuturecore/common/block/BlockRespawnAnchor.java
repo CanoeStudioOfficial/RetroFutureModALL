@@ -22,7 +22,7 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.event.world.ExplosionEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.core.RFCBedHooks;
@@ -169,7 +169,7 @@ public final class BlockRespawnAnchor extends BlockFutureStone {
         if (state.getValue(CHARGE) == 0) return;
         if (random.nextInt(100) == 0) world.playSound(pos.getX() + 0.5D, pos.getY() + 0.5D,
                 pos.getZ() + 0.5D, RFCSounds.RESPAWN_ANCHOR_AMBIENT, SoundCategory.BLOCKS, 1.0F, 1.0F, false);
-        RetrofutureCore.proxy.spawnReversePortalParticle(world, pos.getX() + 1.0D - random.nextDouble(),
+        RetroFutureCore.proxy.spawnReversePortalParticle(world, pos.getX() + 1.0D - random.nextDouble(),
                 pos.getY() + 1.0D, pos.getZ() + 1.0D - random.nextDouble(), random.nextFloat() * .04D);
     }
 

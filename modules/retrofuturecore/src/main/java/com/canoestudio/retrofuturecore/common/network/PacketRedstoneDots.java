@@ -4,7 +4,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketRedstoneDots implements IMessage {
     private int dimension;
@@ -46,7 +46,7 @@ public final class PacketRedstoneDots implements IMessage {
     public static final class Handler implements IMessageHandler<PacketRedstoneDots, IMessage> {
         @Override
         public IMessage onMessage(PacketRedstoneDots message, MessageContext context) {
-            RetrofutureCore.proxy.handleRedstoneDots(message.dimension, message.chunkX,
+            RetroFutureCore.proxy.handleRedstoneDots(message.dimension, message.chunkX,
                     message.chunkZ, message.positions);
             return null;
         }

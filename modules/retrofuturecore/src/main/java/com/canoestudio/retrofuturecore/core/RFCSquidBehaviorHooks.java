@@ -10,7 +10,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.entity.EntityGlowSquid;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
@@ -59,7 +59,7 @@ public final class RFCSquidBehaviorHooks {
         if (status != 20 || squid.getClass() != EntitySquid.class) {
             return false;
         }
-        RetrofutureCore.proxy.spawnSquidInkParticles(squid);
+        RetroFutureCore.proxy.spawnSquidInkParticles(squid);
         return true;
     }
 

@@ -3,11 +3,11 @@ package com.canoestudio.retrofuturecore.common.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public class BlockFutureMetal extends Block {
     public BlockFutureMetal(String name, int harvestLevel) {
-        this(RetrofutureCore.MODID, name, harvestLevel);
+        this(RetroFutureCore.MODID, name, harvestLevel);
     }
 
     public BlockFutureMetal(String namespace, String name, int harvestLevel) {

@@ -30,7 +30,6 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
 import com.canoestudio.retrofuturecore.common.block.BlockCookingFurnace;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerCookingFurnace;

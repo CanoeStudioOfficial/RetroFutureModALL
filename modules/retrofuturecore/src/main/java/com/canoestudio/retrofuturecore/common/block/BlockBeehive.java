@@ -34,7 +34,7 @@ import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBeehive;
 
@@ -151,7 +151,7 @@ public class BlockBeehive extends Block {
         if (belowState.getMaterial().isLiquid() || belowState.isFullCube()) {
             return;
         }
-        RetrofutureCore.proxy.spawnHoneyDripParticle(world,
+        RetroFutureCore.proxy.spawnHoneyDripParticle(world,
                 pos.getX() + random.nextDouble(),
                 pos.getY() - 0.05D,
                 pos.getZ() + random.nextDouble());

@@ -8,14 +8,13 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class ParticleSporeBlossom extends Particle {
     private static final int AMBIENT_LIMIT = 1000;
     private static final PriorityQueue<Long> AMBIENT_EXPIRATIONS = new PriorityQueue<>();
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(RetrofutureCore.MODID, "particle/drip_fall");
+            new ResourceLocation(RetroFutureCore.MODID, "particle/drip_fall");
     private static WeakReference<World> ambientWorld = new WeakReference<>(null);
     private final boolean ambient;
 

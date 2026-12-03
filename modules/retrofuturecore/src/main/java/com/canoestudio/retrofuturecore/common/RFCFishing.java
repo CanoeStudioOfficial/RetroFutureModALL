@@ -23,7 +23,7 @@ import net.minecraft.world.storage.loot.conditions.LootConditionManager;
 import net.minecraft.world.storage.loot.functions.LootFunction;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 
 public final class RFCFishing {
@@ -114,7 +114,7 @@ public final class RFCFishing {
 
         public static final class Serializer extends LootCondition.Serializer<OpenWater> {
             public Serializer() {
-                super(new ResourceLocation(RetrofutureCore.MODID, "open_water"), OpenWater.class);
+                super(new ResourceLocation(RetroFutureCore.MODID, "open_water"), OpenWater.class);
             }
 
             @Override

@@ -22,7 +22,7 @@ import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 
@@ -264,7 +264,7 @@ public final class RFCFluidloggedData {
         if (access instanceof World) {
             return (World) access;
         }
-        World clientWorld = RetrofutureCore.proxy.getClientWorld();
+        World clientWorld = RetroFutureCore.proxy.getClientWorld();
         return clientWorld != null && clientWorld.provider != null ? clientWorld : null;
     }
 

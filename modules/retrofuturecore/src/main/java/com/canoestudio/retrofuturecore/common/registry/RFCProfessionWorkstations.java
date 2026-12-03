@@ -33,12 +33,11 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
-import net.minecraftforge.fml.common.registry.VillagerRegistry;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerCareer;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
 public final class RFCProfessionWorkstations {
@@ -612,7 +611,7 @@ public final class RFCProfessionWorkstations {
 
     private static ResourceLocation migrateLegacyId(ResourceLocation id,
             net.minecraftforge.registries.IForgeRegistry<?> registry) {
-        if (!RetrofutureCore.MODID.equals(id.getNamespace())) {
+        if (!RetroFutureCore.MODID.equals(id.getNamespace())) {
             return id;
         }
         ResourceLocation themed = new ResourceLocation(

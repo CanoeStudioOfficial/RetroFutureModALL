@@ -17,7 +17,6 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHandSide;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.model.ModelPiglin;
 import com.canoestudio.retrofuturecore.client.model.ModelPiglinBabyArmor;
 import com.canoestudio.retrofuturecore.common.entity.EntityPiglin;

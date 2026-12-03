@@ -17,7 +17,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.entity.RFCMooshroomData;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;

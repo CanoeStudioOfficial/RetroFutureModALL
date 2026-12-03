@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.LayeredTexture;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 final class RFCModernHorseTextures {
     private static final String[] COATS = {"white", "creamy", "chestnut", "brown", "black", "gray", "darkbrown"};
@@ -34,6 +34,6 @@ final class RFCModernHorseTextures {
     }
 
     private static ResourceLocation texture(String name) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/entity/horse/" + name + ".png");
+        return new ResourceLocation(RetroFutureCore.MODID, "textures/entity/horse/" + name + ".png");
     }
 }

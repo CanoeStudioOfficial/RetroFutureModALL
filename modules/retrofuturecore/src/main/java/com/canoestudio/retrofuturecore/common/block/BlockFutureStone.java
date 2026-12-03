@@ -7,7 +7,7 @@ import net.minecraft.block.material.MapColor;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public class BlockFutureStone extends Block {
     private MapColor mapColor = MapColor.STONE;
@@ -23,12 +23,12 @@ public class BlockFutureStone extends Block {
     }
 
     public BlockFutureStone(String name, float hardness, float resistance, SoundType soundType) {
-        this(RetrofutureCore.MODID, name, hardness, resistance, soundType, 0);
+        this(RetroFutureCore.MODID, name, hardness, resistance, soundType, 0);
     }
 
     public BlockFutureStone(String name, float hardness, float resistance, SoundType soundType,
                             int harvestLevel) {
-        this(RetrofutureCore.MODID, name, hardness, resistance, soundType, harvestLevel);
+        this(RetroFutureCore.MODID, name, hardness, resistance, soundType, harvestLevel);
     }
 
     public BlockFutureStone(String namespace, String name, float hardness, float resistance,

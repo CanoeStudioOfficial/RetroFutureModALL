@@ -7,8 +7,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public final class ParticleDripstone extends Particle {
@@ -120,7 +119,7 @@ public final class ParticleDripstone extends Particle {
     }
 
     private static ResourceLocation id(String path) {
-        return new ResourceLocation(RetrofutureCore.MODID, path);
+        return new ResourceLocation(RetroFutureCore.MODID, path);
     }
 
     private enum Phase {

@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class PacketFluidloggedChunk implements IMessage {
     private int dimension;
@@ -57,7 +57,7 @@ public final class PacketFluidloggedChunk implements IMessage {
     public static final class Handler implements IMessageHandler<PacketFluidloggedChunk, IMessage> {
         @Override
         public IMessage onMessage(PacketFluidloggedChunk message, MessageContext context) {
-            RetrofutureCore.proxy.handleFluidloggedChunk(message.dimension, message.chunkX,
+            RetroFutureCore.proxy.handleFluidloggedChunk(message.dimension, message.chunkX,
                     message.chunkZ, message.fluids);
             return null;
         }

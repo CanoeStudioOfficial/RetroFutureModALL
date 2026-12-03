@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCModernMerchantRecipe;
 import com.canoestudio.retrofuturecore.common.registry.RFCModernVillagerTrades;
 import com.canoestudio.retrofuturecore.common.registry.RFCVillagerRestocking;
@@ -92,7 +92,7 @@ public final class PacketMerchantState implements IMessage {
     public static final class Handler implements IMessageHandler<PacketMerchantState, IMessage> {
         @Override
         public IMessage onMessage(PacketMerchantState message, MessageContext context) {
-            RetrofutureCore.proxy.handleMerchantState(message);
+            RetroFutureCore.proxy.handleMerchantState(message);
             return null;
         }
     }

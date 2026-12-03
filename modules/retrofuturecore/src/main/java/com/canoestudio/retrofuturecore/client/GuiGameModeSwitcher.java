@@ -13,7 +13,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.GameType;
 import org.lwjgl.input.Keyboard;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class GuiGameModeSwitcher extends GuiScreen {
     private static final ResourceLocation BACKGROUND = texture("gamemode_switcher");
@@ -36,7 +36,7 @@ public final class GuiGameModeSwitcher extends GuiScreen {
     }
 
     private static ResourceLocation texture(String name) {
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/gui/" + name + ".png");
+        return new ResourceLocation(RetroFutureCore.MODID, "textures/gui/" + name + ".png");
     }
 
     @Override

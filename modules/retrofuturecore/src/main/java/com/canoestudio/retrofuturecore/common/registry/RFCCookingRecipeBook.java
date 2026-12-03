@@ -22,7 +22,6 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.WorkstationRecipes;
 import com.canoestudio.retrofuturecore.common.advancement.RFCCookingRecipeAdvancements;
 import com.canoestudio.retrofuturecore.common.inventory.ContainerCookingFurnace;

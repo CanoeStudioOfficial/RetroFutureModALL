@@ -5,8 +5,6 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-
 public final class ParticleComposter extends Particle {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(com.canoestudio.retrofuturecore.api.village.VillageContentSupport.MODID, "particle/generic_0");

@@ -22,11 +22,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCVanillaRecipeUpdates {
     private RFCVanillaRecipeUpdates() {
     }
@@ -70,7 +69,7 @@ public final class RFCVanillaRecipeUpdates {
                     new ItemStack(Items.STICK), new ItemStack(Items.STRING),
                     new ItemStack(Items.IRON_INGOT), new ItemStack(Items.STRING),
                     ItemStack.EMPTY, new ItemStack(Items.STICK), ItemStack.EMPTY)
-                    .setRegistryName(RetrofutureCore.MODID, "crossbow"));
+                    .setRegistryName(RetroFutureCore.MODID, "crossbow"));
         }
         updateSeparatedDyeRecipes(event.getRegistry());
         updateStoneDecorRecipes(event.getRegistry());
@@ -255,7 +254,7 @@ public final class RFCVanillaRecipeUpdates {
         ingredients.add(dyeIngredient);
         ShapelessRecipes recipe = new ShapelessRecipes("carpet_dye",
                 new ItemStack(Blocks.CARPET, 1, color.getMetadata()), ingredients);
-        registry.register(recipe.setRegistryName(RetrofutureCore.MODID,
+        registry.register(recipe.setRegistryName(RetroFutureCore.MODID,
                 "carpet_dye_" + colorName));
     }
 

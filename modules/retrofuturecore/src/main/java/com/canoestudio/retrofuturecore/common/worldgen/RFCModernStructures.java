@@ -32,18 +32,15 @@ import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.api.worldgen.RFCStructureRegistry;
-import com.canoestudio.retrofuturecore.common.entity.EntityPillager;
-import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.raid.RaiderSpawnConfiguration;
-import com.canoestudio.retrofuturecore.common.world.ChunkGeneratorExtended;
 import com.canoestudio.retrofuturecore.common.world.RFCWorldgenTerrain;
 import com.canoestudio.retrofuturecore.common.world.RFCWorldTypes;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCModernStructures {
     private static final Map<World, MapGenRFCPillagerOutpost> OUTPOSTS = new WeakHashMap<>();
     private static final Map<World, MapGenRFCTrailRuins> TRAIL_RUINS =

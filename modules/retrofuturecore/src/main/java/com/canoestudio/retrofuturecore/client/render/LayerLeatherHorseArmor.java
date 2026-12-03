@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.item.ItemLeatherHorseArmor;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
@@ -17,11 +17,11 @@ public final class LayerLeatherHorseArmor implements LayerRenderer<EntityHorse> 
     private static final DataParameter<ItemStack> ARMOR_STACK = ObfuscationReflectionHelper.getPrivateValue(
             EntityHorse.class, null, "HORSE_ARMOR_STACK");
     private static final ResourceLocation LEATHER = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/entity/horse/leather_armor.png");
+            RetroFutureCore.MODID, "textures/entity/horse/leather_armor.png");
     private static final ResourceLocation NETHERITE = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/entity/horse/netherite_armor.png");
+            RetroFutureCore.MODID, "textures/entity/horse/netherite_armor.png");
     private static final ResourceLocation LEATHER_OVERLAY = new ResourceLocation(
-            RetrofutureCore.MODID, "textures/entity/horse/leather_armor_overlay.png");
+            RetroFutureCore.MODID, "textures/entity/horse/leather_armor_overlay.png");
     private final RenderLivingBase<?> renderer;
     private final ModelHorseArmor model = new ModelHorseArmor();
 

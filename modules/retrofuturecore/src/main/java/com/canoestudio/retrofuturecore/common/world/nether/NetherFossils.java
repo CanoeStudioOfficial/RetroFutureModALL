@@ -7,6 +7,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.CompressedStreamTools;
@@ -85,7 +87,7 @@ final class NetherFossils {
                     .NetherUpdateContentSupport.available()
                             ? com.canoestudio.retrofuturecore.api.netherupdate
                                     .NetherUpdateContentSupport.MODID
-                            : com.canoestudio.retrofuturecore.RetrofutureCore.MODID;
+                            : RetroFutureCore.MODID;
             String path = "/assets/" + namespace
                     + "/worldgen/26_3/nether/structure/fossil_" + index + ".nbt";
             try (InputStream stream = NetherFossils.class.getResourceAsStream(path)) {

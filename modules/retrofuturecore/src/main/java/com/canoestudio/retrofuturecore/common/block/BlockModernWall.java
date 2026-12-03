@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBanner;
 import net.minecraft.block.BlockBasePressurePlate;
@@ -51,7 +52,7 @@ public final class BlockModernWall extends BlockFutureStone implements IWaterlog
     public static final PropertyEnum<Side> WEST = PropertyEnum.create("west", Side.class);
 
     public BlockModernWall(String name, IBlockState base, float hardness, float resistance) {
-        this(com.canoestudio.retrofuturecore.RetrofutureCore.MODID, name, base,
+        this(RetroFutureCore.MODID, name, base,
                 hardness, resistance);
     }
 

@@ -43,7 +43,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.registries.IForgeRegistry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.block.BlockStrippedLog;
 
@@ -61,7 +61,7 @@ public final class RFCCustomStrippedWoods {
     public static void load(File configDirectory) {
         ENTRIES.clear();
         BY_MATERIAL.clear();
-        directory = new File(new File(configDirectory, RetrofutureCore.MODID),
+        directory = new File(new File(configDirectory, RetroFutureCore.MODID),
                 "custom_stripped_woods");
         if (!directory.exists() && !directory.mkdirs()) {
             LOGGER.error("Could not create custom stripped wood directory {}", directory);
@@ -194,7 +194,7 @@ public final class RFCCustomStrippedWoods {
         if (name == null) {
             return "missing registry name";
         }
-        if (RetrofutureCore.MODID.equals(name.getNamespace())) {
+        if (RetroFutureCore.MODID.equals(name.getNamespace())) {
             return "belongs to RetrofutureCore";
         }
         if (!(block instanceof BlockRotatedPillar)) {
@@ -683,14 +683,14 @@ public final class RFCCustomStrippedWoods {
             this.entry = entry;
             this.wood = wood;
             setRegistryName(block.getRegistryName());
-            setTranslationKey(RetrofutureCore.MODID + "."
+            setTranslationKey(RetroFutureCore.MODID + "."
                     + block.getRegistryName().getPath());
             setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }
 
         @Override
         public String getItemStackDisplayName(ItemStack stack) {
-            return entry.displayName(wood, RetrofutureCore.proxy.getLanguageCode(),
+            return entry.displayName(wood, RetroFutureCore.proxy.getLanguageCode(),
                     stack.getTranslationKey().substring(stack.getTranslationKey().indexOf('.') + 1));
         }
     }

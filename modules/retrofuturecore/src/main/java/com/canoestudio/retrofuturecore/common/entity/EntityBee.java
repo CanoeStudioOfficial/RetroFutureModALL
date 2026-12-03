@@ -53,7 +53,6 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.EnumParticleTypes;
-import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -62,7 +61,7 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 import com.canoestudio.retrofuturecore.common.block.BlockCaveVinesBase;
 import com.canoestudio.retrofuturecore.common.tile.TileEntityBeehive;
@@ -170,7 +169,7 @@ public class EntityBee extends EntityAnimal implements EntityFlying {
             if (hasNectar() && cropsGrownSincePollination < 10 && rand.nextFloat() < 0.05F) {
                 int count = 1 + rand.nextInt(2);
                 for (int i = 0; i < count; i++) {
-                    RetrofutureCore.proxy.spawnFallingNectarParticle(world,
+                    RetroFutureCore.proxy.spawnFallingNectarParticle(world,
                             posX - 0.3D + rand.nextDouble() * 0.6D,
                             posY + height * 0.5D,
                             posZ - 0.3D + rand.nextDouble() * 0.6D);

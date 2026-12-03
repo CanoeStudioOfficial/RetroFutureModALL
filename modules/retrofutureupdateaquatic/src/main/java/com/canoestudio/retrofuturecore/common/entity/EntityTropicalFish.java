@@ -5,7 +5,6 @@ import java.util.Locale;
 import javax.annotation.Nullable;
 
 import net.minecraft.entity.IEntityLivingData;
-import net.minecraft.init.Items;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -17,9 +16,6 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
-import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofutureupdateaquatic.AquaticEntityLootTables;
 import com.canoestudio.retrofutureupdateaquatic.AquaticItems;
 import com.canoestudio.retrofutureupdateaquatic.AquaticSounds;

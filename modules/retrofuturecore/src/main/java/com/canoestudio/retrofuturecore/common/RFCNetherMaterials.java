@@ -12,7 +12,6 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.init.Blocks;
 import net.minecraft.inventory.EntityEquipmentSlot;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
@@ -20,7 +19,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCEnchantments;
@@ -79,7 +78,7 @@ public final class RFCNetherMaterials {
         boolean active=level>0&&!entity.isRiding()&&!flying&&(ground||old!=null&&!entity.onGround);
         boolean moving=entity.motionX*entity.motionX+entity.motionZ*entity.motionZ>=1.0E-10D;
         if(entity.world.isRemote) {
-            if(level>0&&!flying&&ground&&entity.onGround&&moving&&entity.ticksExisted%5==0)RetrofutureCore.proxy.spawnSoulParticle(entity);
+            if(level>0&&!flying&&ground&&entity.onGround&&moving&&entity.ticksExisted%5==0) RetroFutureCore.proxy.spawnSoulParticle(entity);
             return;
         }
         double amount=.03D*(1.0D+level*.35D);

@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCVillagerTypes;
 import com.canoestudio.retrofuturecore.common.registry.RFCZombieVillagerState;
 
@@ -49,7 +49,7 @@ public final class PacketVillagerState implements IMessage {
     public static final class Handler implements IMessageHandler<PacketVillagerState, IMessage> {
         @Override
         public IMessage onMessage(PacketVillagerState message, MessageContext context) {
-            if (message.state != null) RetrofutureCore.proxy.handleVillagerState(
+            if (message.state != null) RetroFutureCore.proxy.handleVillagerState(
                     message.dimension, message.entityId, message.state);
             return null;
         }

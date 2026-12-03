@@ -22,7 +22,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.IWaterloggableBlock;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
@@ -35,9 +35,9 @@ public class BlockOverworldTrapDoor extends BlockTrapDoor implements IWaterlogga
         super(Material.WOOD);
         this.woodIndex = woodIndex;
         this.waterlogged = waterlogged;
-        setRegistryName(RetrofutureCore.MODID,
+        setRegistryName(RetroFutureCore.MODID,
                 waterlogged ? name + "_waterlogged" : name);
-        setTranslationKey(RetrofutureCore.MODID + "." + name);
+        setTranslationKey(RetroFutureCore.MODID + "." + name);
         if (!waterlogged) {
             setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         }

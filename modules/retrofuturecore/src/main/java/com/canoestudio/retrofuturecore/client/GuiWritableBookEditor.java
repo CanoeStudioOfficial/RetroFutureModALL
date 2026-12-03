@@ -8,7 +8,6 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiScreenBook;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
@@ -17,7 +16,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import org.lwjgl.input.Keyboard;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class GuiWritableBookEditor extends GuiScreenBook {
     private static final int MAX_PAGE_LENGTH = 1024;
@@ -165,7 +164,7 @@ public final class GuiWritableBookEditor extends GuiScreenBook {
         int lastVisibleLine = Math.min(lines.size(), firstVisibleLine + visibleLineCount);
         drawDefaultBackground();
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        mc.getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+        mc.getTextureManager().bindTexture(new ResourceLocation(RetroFutureCore.MODID,
                 "textures/gui/container/writable_book.png"));
         drawTexturedModalRect((width - 192) / 2, 2, 0, 0, 192, 192);
         String indicator = I18n.format("book.pageIndicator", activePage + 1, pages.tagCount());
@@ -207,7 +206,7 @@ public final class GuiWritableBookEditor extends GuiScreenBook {
             if (button.id == 1 || button.id == 2) {
                 boolean hovered = mouseX >= button.x && mouseY >= button.y
                         && mouseX < button.x + button.width && mouseY < button.y + button.height;
-                mc.getTextureManager().bindTexture(new ResourceLocation(RetrofutureCore.MODID,
+                mc.getTextureManager().bindTexture(new ResourceLocation(RetroFutureCore.MODID,
                         "textures/gui/sprites/widget/page_" + (button.id == 1 ? "forward" : "backward")
                                 + (hovered ? "_highlighted" : "") + ".png"));
                 GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);

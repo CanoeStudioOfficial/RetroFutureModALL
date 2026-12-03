@@ -25,7 +25,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.client.particle.ParticleNetherAsh;
 import com.canoestudio.retrofuturecore.client.particle.ParticleNetherSpore;
 import com.canoestudio.retrofuturecore.client.sound.MovingSoundNetherBiome;

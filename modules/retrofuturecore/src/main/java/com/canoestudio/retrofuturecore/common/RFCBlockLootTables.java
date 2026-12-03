@@ -40,10 +40,10 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCBiomeCompatibility;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCBlockLootTables {
     private static final ThreadLocal<BlockLootContext> ACTIVE_CONTEXT = new ThreadLocal<>();
     private static final Set<ResourceLocation> REGISTERED_TABLES = new HashSet<>();

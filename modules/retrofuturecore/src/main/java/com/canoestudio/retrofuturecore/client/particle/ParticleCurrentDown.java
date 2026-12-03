@@ -7,12 +7,12 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 
 public final class ParticleCurrentDown extends Particle {
     private static final ResourceLocation TEXTURE = new ResourceLocation(
-            RetrofutureCore.MODID, "particle/bubble");
+            RetroFutureCore.MODID, "particle/bubble");
     private float angle;
 
     private ParticleCurrentDown(World world, double x, double y, double z) {

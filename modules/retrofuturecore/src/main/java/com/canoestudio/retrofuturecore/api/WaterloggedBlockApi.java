@@ -37,7 +37,7 @@ import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.common.property.IUnlistedProperty;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.block.BlockWaterloggedStateCarrier;
 import com.canoestudio.retrofuturecore.common.block.WaterloggedPlantFluid;
@@ -204,7 +204,7 @@ public final class WaterloggedBlockApi {
             }
             ResourceLocation sourceName = source.getRegistryName();
             Block carrier = new BlockWaterloggedStateCarrier();
-            carrier.setRegistryName(RetrofutureCore.MODID,
+            carrier.setRegistryName(RetroFutureCore.MODID,
                     "waterlogged_state/" + sourceName.getNamespace() + "/"
                             + sourceName.getPath());
             registry.register(carrier);

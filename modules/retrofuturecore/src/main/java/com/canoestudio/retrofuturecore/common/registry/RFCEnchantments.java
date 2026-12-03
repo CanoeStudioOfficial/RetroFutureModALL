@@ -15,7 +15,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.registries.IForgeRegistry;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 
@@ -122,7 +122,7 @@ public final class RFCEnchantments {
             Enchantment enchantment = entry.getKey();
             ResourceLocation id = enchantment == null ? null : enchantment.getRegistryName();
             if (enchantment == local || id != null && path.equals(id.getPath())
-                    && (RetrofutureCore.MODID.equals(id.getNamespace())
+                    && (RetroFutureCore.MODID.equals(id.getNamespace())
                     || "futuremc".equals(id.getNamespace()))) {
                 level = Math.max(level, entry.getValue());
             }
@@ -198,7 +198,7 @@ public final class RFCEnchantments {
     }
 
     private static boolean isTridentProvider(String namespace) {
-        return RetrofutureCore.MODID.equals(namespace) || "futuremc".equals(namespace)
+        return RetroFutureCore.MODID.equals(namespace) || "futuremc".equals(namespace)
                 || "oe".equals(namespace);
     }
 
@@ -237,8 +237,8 @@ public final class RFCEnchantments {
     private abstract static class TridentEnchantment extends Enchantment {
         private TridentEnchantment(Rarity rarity, String name) {
             super(rarity, TRIDENT_TYPE, new EntityEquipmentSlot[] {EntityEquipmentSlot.MAINHAND});
-            setRegistryName(RetrofutureCore.MODID, name);
-            setName(RetrofutureCore.MODID + "." + name);
+            setRegistryName(RetroFutureCore.MODID, name);
+            setName(RetroFutureCore.MODID + "." + name);
         }
 
         @Override
@@ -363,8 +363,8 @@ public final class RFCEnchantments {
                     new EntityEquipmentSlot[] {EntityEquipmentSlot.MAINHAND});
             this.path = path;
             this.maxLevel = maxLevel;
-            setRegistryName(RetrofutureCore.MODID, path);
-            setName(RetrofutureCore.MODID + "." + path);
+            setRegistryName(RetroFutureCore.MODID, path);
+            setName(RetroFutureCore.MODID + "." + path);
         }
 
         @Override

@@ -16,7 +16,6 @@ import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 
 public class BlockBlackstone extends BlockFutureStone {
     public BlockBlackstone(String name, float hardness, SoundType sound) {

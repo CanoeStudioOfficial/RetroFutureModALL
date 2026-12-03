@@ -12,7 +12,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class RFCVanillaAdvancements {
     private static final String PREFIX = "/assets/minecraft/advancements/";
@@ -38,7 +38,7 @@ public final class RFCVanillaAdvancements {
                     || com.canoestudio.retrofuturecore.common.registry.RFCItems.isItemRegistered(
                             com.canoestudio.retrofuturecore.common.registry.RFCItems.NETHERITE_HOE))) {
                 InputStream resource = RFCVanillaAdvancements.class.getResourceAsStream(
-                        "/assets/" + RetrofutureCore.MODID + "/advancement_overrides/" + relative);
+                        "/assets/" + RetroFutureCore.MODID + "/advancement_overrides/" + relative);
                 if (resource != null) {
                     return new BufferedReader(new InputStreamReader(resource, charset));
                 }

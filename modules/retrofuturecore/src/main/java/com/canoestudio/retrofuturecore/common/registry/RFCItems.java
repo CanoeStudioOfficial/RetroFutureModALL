@@ -7,7 +7,6 @@ import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import com.canoestudio.retrofuturecore.common.block.BlockWoodStandingSign;
 import com.canoestudio.retrofuturecore.common.block.BlockWoodWallSign;
@@ -26,7 +25,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.common.util.EnumHelper;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.RFCThemeAvailability;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
@@ -88,11 +87,11 @@ public final class RFCItems {
                     + ".sweet_berries")
             .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item SUSPICIOUS_STEW = new ItemSuspiciousStew()
-            .setRegistryName(RetrofutureCore.MODID, "suspicious_stew")
-            .setTranslationKey(RetrofutureCore.MODID + ".suspicious_stew");
+            .setRegistryName(RetroFutureCore.MODID, "suspicious_stew")
+            .setTranslationKey(RetroFutureCore.MODID + ".suspicious_stew");
     public static final Item LEATHER_HORSE_ARMOR = new ItemLeatherHorseArmor()
-            .setRegistryName(RetrofutureCore.MODID, "leather_horse_armor")
-            .setTranslationKey(RetrofutureCore.MODID + ".leather_horse_armor");
+            .setRegistryName(RetroFutureCore.MODID, "leather_horse_armor")
+            .setTranslationKey(RetroFutureCore.MODID + ".leather_horse_armor");
     public static final Item ANCIENT_DEBRIS = netheriteBlockItem(RFCBlocks.ANCIENT_DEBRIS);
     public static final Item NETHERITE_BLOCK = netheriteBlockItem(RFCBlocks.NETHERITE_BLOCK);
     public static final Item NETHERITE_SCRAP = netheriteComponent("netherite_scrap");
@@ -194,8 +193,8 @@ public final class RFCItems {
             .setTranslationKey(LUSHCAVES + ".glow_item_frame")
             .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item PHANTOM_MEMBRANE = new Item()
-            .setRegistryName(RetrofutureCore.MODID, "phantom_membrane")
-            .setTranslationKey(RetrofutureCore.MODID + ".phantom_membrane")
+            .setRegistryName(RetroFutureCore.MODID, "phantom_membrane")
+            .setTranslationKey(RetroFutureCore.MODID + ".phantom_membrane")
             .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     public static final Item MUSIC_DISC_OTHERSIDE =
             new ItemMusicDisc("otherside", RFCSounds.MUSIC_DISC_OTHERSIDE);
@@ -972,7 +971,7 @@ public final class RFCItems {
             return binding(RFCConfig.powderSnowMode, RFCCompat.Feature.POWDER_SNOW);
         }
         if (block != null && block.getRegistryName() != null
-                && RetrofutureCore.MODID.equals(block.getRegistryName().getNamespace())
+                && RetroFutureCore.MODID.equals(block.getRegistryName().getNamespace())
                 && block.getRegistryName().getPath().contains("blackstone")) {
             return binding(RFCConfig.blackstoneMode, RFCCompat.Feature.BLACKSTONE);
         }
@@ -1307,7 +1306,7 @@ public final class RFCItems {
     }
 
     private static Item simpleItem(String name) {
-        return simpleItem(RetrofutureCore.MODID, name);
+        return simpleItem(RetroFutureCore.MODID, name);
     }
 
     private static Item simpleItem(String namespace, String name) {
@@ -1345,8 +1344,8 @@ public final class RFCItems {
 
     private static Item dyeItem(String name, EnumDyeColor color) {
         return new ItemModernDye(color)
-                .setRegistryName(RetrofutureCore.MODID, name)
-                .setTranslationKey(RetrofutureCore.MODID + "." + name)
+                .setRegistryName(RetroFutureCore.MODID, name)
+                .setTranslationKey(RetroFutureCore.MODID + "." + name)
                 .setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
     }
 
@@ -1354,7 +1353,7 @@ public final class RFCItems {
         String namespace = pattern == RFCBannerPatterns.PIGLIN
                 ? com.canoestudio.retrofuturecore.api.netherupdate
                         .NetherUpdateContentSupport.MODID
-                : RetrofutureCore.MODID;
+                : RetroFutureCore.MODID;
         return new ItemBannerPattern(pattern)
                 .setRegistryName(namespace, name)
                 .setTranslationKey(namespace + "." + name)
@@ -1472,7 +1471,7 @@ public final class RFCItems {
             }
         };
         item.setRegistryName(door.getRegistryName());
-        item.setTranslationKey(RetrofutureCore.MODID + "." + door.getRegistryName().getPath());
+        item.setTranslationKey(RetroFutureCore.MODID + "." + door.getRegistryName().getPath());
         item.setCreativeTab(net.minecraft.creativetab.CreativeTabs.MISC);
         return rememberBlockItem(item, door);
     }

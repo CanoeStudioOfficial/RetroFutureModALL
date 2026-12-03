@@ -13,15 +13,10 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityCreature;
-import net.minecraft.entity.EntityAgeable;
-import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.monster.AbstractIllager;
 import net.minecraft.entity.monster.EntityGuardian;
-import net.minecraft.entity.monster.EntityPigZombie;
-import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.monster.EntityIronGolem;
@@ -35,7 +30,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemSpade;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.init.MobEffects;
 import net.minecraft.init.PotionTypes;
@@ -51,7 +45,6 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.GameRules;
-import net.minecraft.world.biome.Biome;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
@@ -78,7 +71,6 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
@@ -93,17 +85,13 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.items.ItemHandlerHelper;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.block.BlockBigDripleaf;
-import com.canoestudio.retrofuturecore.common.block.BlockBigDripleafStem;
 import com.canoestudio.retrofuturecore.common.block.BlockAmethyst;
 import com.canoestudio.retrofuturecore.common.block.BlockCaveVines;
 import com.canoestudio.retrofuturecore.common.block.CopperWeathering;
-import com.canoestudio.retrofuturecore.common.block.BlockGlowLichen;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 import com.canoestudio.retrofuturecore.common.block.BlockNetherVine;
-import com.canoestudio.retrofuturecore.common.block.BlockSmallDripleaf;
-import com.canoestudio.retrofuturecore.common.block.BlockHangingRoots;
 import com.canoestudio.retrofuturecore.api.WaterloggedBlockApi;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
 import com.canoestudio.retrofuturecore.common.entity.EntityAxolotl;
@@ -117,13 +105,10 @@ import com.canoestudio.retrofuturecore.common.item.INetheriteItem;
 import com.canoestudio.retrofuturecore.common.registry.RFCPotions;
 import com.canoestudio.retrofuturecore.common.registry.RFCRawOres;
 import com.canoestudio.retrofuturecore.common.registry.RFCRawOreDropHooks;
-import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
-import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiome;
-import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeManager;
 import com.canoestudio.retrofuturecore.core.RFCGameplayHooks;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCGameplayEvents {
     @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.HIGHEST)
     public static void onAnchorExplosion(ExplosionEvent.Detonate event) {
@@ -154,7 +139,7 @@ public final class RFCGameplayEvents {
             new ResourceLocation("deeperdepths", "copper_ore");
 
     private static final String AXOLOTL_GUARDIAN_AI_TAG =
-            RetrofutureCore.MODID + ".axolotlGuardianAi";
+            RetroFutureCore.MODID + ".axolotlGuardianAi";
     private static final double SLOW_FALLING_GRAVITY_COMPENSATION = 0.08D - 0.01D;
 
     private RFCGameplayEvents() {

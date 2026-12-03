@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class RFCJeiCategory implements IRecipeCategory<RFCJeiRecipe> {
     final String name;
@@ -47,7 +47,7 @@ public final class RFCJeiCategory implements IRecipeCategory<RFCJeiRecipe> {
 
     @Override
     public String getUid() {
-        return RetrofutureCore.MODID + ":" + name;
+        return RetroFutureCore.MODID + ":" + name;
     }
 
     @Override
@@ -57,7 +57,7 @@ public final class RFCJeiCategory implements IRecipeCategory<RFCJeiRecipe> {
 
     @Override
     public String getModName() {
-        return RetrofutureCore.NAME;
+        return RetroFutureCore.NAME;
     }
 
     @Override

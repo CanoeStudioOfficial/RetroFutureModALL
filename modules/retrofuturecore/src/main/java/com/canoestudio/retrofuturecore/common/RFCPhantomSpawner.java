@@ -20,13 +20,13 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.entity.EntityPhantom;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCPhantomSpawner {
-    private static final String REST_TICKS = RetrofutureCore.MODID + ".phantomRestTicks";
+    private static final String REST_TICKS = RetroFutureCore.MODID + ".phantomRestTicks";
     private static final Map<WorldServer, Integer> NEXT_TICKS = new WeakHashMap<>();
 
     private RFCPhantomSpawner() {

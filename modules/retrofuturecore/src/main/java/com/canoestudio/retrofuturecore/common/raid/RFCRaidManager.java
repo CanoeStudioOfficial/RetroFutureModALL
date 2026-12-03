@@ -35,7 +35,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.api.raid.RaidEventCallbacks.Outcome;
 import com.canoestudio.retrofuturecore.api.raid.RaidEventContext;
 import com.canoestudio.retrofuturecore.api.raid.RaidEventDefinition;

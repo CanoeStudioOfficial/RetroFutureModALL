@@ -19,7 +19,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.network.RFCNetwork;
 import com.canoestudio.retrofuturecore.common.registry.RFCEnchantments;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
@@ -27,7 +27,7 @@ import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 @Mod.EventBusSubscriber(modid = com.canoestudio.retrofuturecore.api.aquatic
         .AquaticContentBridge.MODID)
 public final class RFCRiptide {
-    private static final String TICKS_TAG = RetrofutureCore.MODID + ".riptideTicks";
+    private static final String TICKS_TAG = RetroFutureCore.MODID + ".riptideTicks";
     private static final Map<EntityPlayer, AxisAlignedBB> PREVIOUS_BOUNDS = new WeakHashMap<>();
 
     private RFCRiptide() {

@@ -11,7 +11,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class RFCFriendsSkins {
     private static final String[] DEFAULTS = {"alex", "ari", "efe", "kai", "makena", "noor", "steve", "sunny", "zuri"};
@@ -57,7 +57,7 @@ public final class RFCFriendsSkins {
 
     public static ResourceLocation defaultSkin(UUID id) {
         int index = Math.floorMod(id.hashCode(), 18);
-        return new ResourceLocation(RetrofutureCore.MODID, "textures/gui/friends/skins/"
+        return new ResourceLocation(RetroFutureCore.MODID, "textures/gui/friends/skins/"
                 + (index < 9 ? "slim/" : "wide/") + DEFAULTS[index % 9] + ".png");
     }
 

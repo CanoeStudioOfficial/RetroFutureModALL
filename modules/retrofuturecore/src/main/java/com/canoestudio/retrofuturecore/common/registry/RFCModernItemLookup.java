@@ -9,7 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class RFCModernItemLookup {
     private static final Map<String, ItemStack> LEGACY = new HashMap<>();
@@ -126,7 +126,7 @@ public final class RFCModernItemLookup {
         }
         String path = id.getPath();
         if ("stone_stairs".equals(path) || "stone_slab".equals(path)) {
-            Item local = RFCItems.localBlockItem(new ResourceLocation(RetrofutureCore.MODID, path));
+            Item local = RFCItems.localBlockItem(new ResourceLocation(RetroFutureCore.MODID, path));
             return local == null ? ItemStack.EMPTY : RFCItems.effectiveStack(local);
         }
         ItemStack mapped = LEGACY.get(path);
@@ -163,7 +163,7 @@ public final class RFCModernItemLookup {
         if (item != null && item != Items.AIR) {
             return new ItemStack(item);
         }
-        ResourceLocation localId = new ResourceLocation(RetrofutureCore.MODID, path);
+        ResourceLocation localId = new ResourceLocation(RetroFutureCore.MODID, path);
         item = RFCItems.localBlockItem(localId);
         if (item != null) {
             return RFCItems.effectiveStack(item);

@@ -1,6 +1,6 @@
 package com.canoestudio.retrofuturecore.api;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.aquatic.AquaticContentBridge;
 import com.canoestudio.retrofuturecore.api.buzzybees.BuzzyBeesContentSupport;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
@@ -38,13 +38,13 @@ public final class RFCThemeAvailability {
     }
 
     public static boolean loaded(String modid) {
-        return RetrofutureCore.MODID.equals(modid)
+        return RetroFutureCore.MODID.equals(modid)
                 || "minecraft".equals(modid)
                 || Loader.isModLoaded(modid);
     }
 
     public static boolean coreOwned(ResourceLocation id) {
-        return id != null && RetrofutureCore.MODID.equals(id.getNamespace());
+        return id != null && RetroFutureCore.MODID.equals(id.getNamespace());
     }
 
     public static boolean ownerLoaded(ResourceLocation id) {

@@ -6,7 +6,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeData;
 
 public final class PacketVerticalBiomes implements IMessage {
@@ -45,7 +45,7 @@ public final class PacketVerticalBiomes implements IMessage {
     public static final class Handler implements IMessageHandler<PacketVerticalBiomes, IMessage> {
         @Override
         public IMessage onMessage(PacketVerticalBiomes message, MessageContext context) {
-            RetrofutureCore.proxy.handleVerticalBiomes(message.dimension, message.chunkX,
+            RetroFutureCore.proxy.handleVerticalBiomes(message.dimension, message.chunkX,
                     message.chunkZ, message.biomes);
             return null;
         }

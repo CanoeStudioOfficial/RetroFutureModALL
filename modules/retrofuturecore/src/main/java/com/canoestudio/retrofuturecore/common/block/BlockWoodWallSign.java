@@ -1,5 +1,6 @@
 package com.canoestudio.retrofuturecore.common.block;
 
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import net.minecraft.block.BlockWallSign;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.state.IBlockState;
@@ -47,6 +48,6 @@ public class BlockWoodWallSign extends BlockWallSign implements IBlockWoodSign {
         return isNetherWood()
                 ? com.canoestudio.retrofuturecore.api.netherupdate
                         .NetherUpdateContentSupport.MODID
-                : com.canoestudio.retrofuturecore.RetrofutureCore.MODID;
+                : RetroFutureCore.MODID;
     }
 }

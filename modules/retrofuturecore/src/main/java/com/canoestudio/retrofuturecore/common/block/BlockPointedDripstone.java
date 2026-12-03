@@ -40,7 +40,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
@@ -590,7 +590,7 @@ public class BlockPointedDripstone extends BlockFalling {
         FluidKind fluid = getFluidAboveStalactite(world, pos);
         if (fluid != FluidKind.NONE) {
             Vec3d offset = getOffset(state, world, pos);
-            RetrofutureCore.proxy.spawnDripstoneParticle(world,
+            RetroFutureCore.proxy.spawnDripstoneParticle(world,
                     pos.getX() + 0.5D + offset.x, pos.getY() + 0.25D,
                     pos.getZ() + 0.5D + offset.z, fluid == FluidKind.LAVA);
         }

@@ -16,7 +16,6 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIVillagerHeroGift;
 import com.canoestudio.retrofuturecore.common.entity.ai.EntityAIVillagerRaidResponse;
 import com.canoestudio.retrofuturecore.common.registry.RFCModernVillagerTrades;

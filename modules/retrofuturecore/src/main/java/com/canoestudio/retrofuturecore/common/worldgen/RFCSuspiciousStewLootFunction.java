@@ -12,7 +12,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.conditions.LootCondition;
 import net.minecraft.world.storage.loot.functions.LootFunction;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 
 public final class RFCSuspiciousStewLootFunction extends LootFunction {
@@ -52,7 +52,7 @@ public final class RFCSuspiciousStewLootFunction extends LootFunction {
 
     public static final class Serializer extends LootFunction.Serializer<RFCSuspiciousStewLootFunction> {
         public Serializer() {
-            super(new ResourceLocation(RetrofutureCore.MODID, "suspicious_stew_effect"),
+            super(new ResourceLocation(RetroFutureCore.MODID, "suspicious_stew_effect"),
                     RFCSuspiciousStewLootFunction.class);
         }
 

@@ -5,8 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
-import net.minecraft.entity.Entity;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityEnderPearl;
 import net.minecraft.entity.monster.EntityEndermite;
@@ -21,7 +20,6 @@ import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.EnumDifficulty;
-import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.ForgeChunkManager;
 import net.minecraftforge.common.ForgeHooks;
@@ -35,7 +33,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCEnderPearls {
     private static final String OWNER = "retrofuturecore:thrower";
     private static final String PEARLS = "retrofuturecore:ender_pearls";
@@ -69,7 +67,7 @@ public final class RFCEnderPearls {
             return;
         }
         ForgeChunkManager.Ticket ticket = ForgeChunkManager.requestTicket(
-                RetrofutureCore.instance, world, ForgeChunkManager.Type.NORMAL);
+                RetroFutureCore.instance, world, ForgeChunkManager.Type.NORMAL);
         if (ticket == null) {
             return;
         }

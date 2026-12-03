@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 
 public final class ParticleCryingObsidian extends Particle {
     private static final int HANGING = 0;
@@ -24,7 +24,7 @@ public final class ParticleCryingObsidian extends Particle {
         motionY = 0.0D;
         motionZ = 0.0D;
         setRBGColorF(0.51171875F, 0.03125F, 0.890625F);
-        ResourceLocation texture = new ResourceLocation(RetrofutureCore.MODID,
+        ResourceLocation texture = new ResourceLocation(RetroFutureCore.MODID,
                 "particle/" + (stage == HANGING ? "drip_hang" : stage == FALLING ? "drip_fall" : "drip_land"));
         setParticleTexture(Minecraft.getMinecraft().getTextureMapBlocks()
                 .getAtlasSprite(texture.toString()));

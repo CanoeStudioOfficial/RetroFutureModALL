@@ -1,6 +1,5 @@
 package com.canoestudio.retrofuturecore.common.registry;
 
-import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Set;
 
@@ -14,11 +13,10 @@ import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.util.EnumHelper;
 
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.api.lushcave.LushCavesContentSupport;
 import com.canoestudio.retrofuturecore.common.RFCCompat;
 import com.canoestudio.retrofuturecore.common.RFCConfig;
-import com.canoestudio.retrofuturecore.common.entity.EntityGoat;
 import com.canoestudio.retrofuturecore.common.entity.EntityGlowSquid;
 import com.canoestudio.retrofuturecore.api.village.VillageContentSupport;
 
@@ -38,7 +36,7 @@ public final class RFCEntities {
                             .BuzzyBeesContentSupport.MODID,
                     "bee");
     public static final ResourceLocation PHANTOM_ID =
-            new ResourceLocation(RetrofutureCore.MODID, "phantom");
+            new ResourceLocation(RetroFutureCore.MODID, "phantom");
     public static final ResourceLocation GLOW_ITEM_FRAME_ID =
             new ResourceLocation(LushCavesContentSupport.MODID, "glow_item_frame");
     private static final String NETHER_UPDATE = com.canoestudio.retrofuturecore.api.netherupdate
@@ -185,7 +183,7 @@ public final class RFCEntities {
         for (Biome biome : net.minecraftforge.fml.common.registry.ForgeRegistries.BIOMES) {
             ResourceLocation id = biome.getRegistryName();
             if (id == null || !("minecraft".equals(id.getNamespace())
-                    || RetrofutureCore.MODID.equals(id.getNamespace()))) {
+                    || RetroFutureCore.MODID.equals(id.getNamespace()))) {
                 continue;
             }
             EntityRegistry.removeSpawn(EntitySquid.class, EnumCreatureType.WATER_CREATURE, biome);

@@ -1,5 +1,6 @@
 package com.canoestudio.retrofuturecore.common.world.nether;
 
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -65,7 +66,7 @@ public strictfp final class NetherMaterialNoise {
                 .NetherUpdateContentSupport.available()
                         ? com.canoestudio.retrofuturecore.api.netherupdate
                                 .NetherUpdateContentSupport.MODID
-                        : com.canoestudio.retrofuturecore.RetrofutureCore.MODID;
+                        : RetroFutureCore.MODID;
         String path = "/assets/" + namespace + "/worldgen/26_3/nether/" + name + ".json";
         InputStream input = NetherMaterialNoise.class.getResourceAsStream(path);
         if (input == null) throw new IllegalStateException("Missing Nether generation resource: " + path);

@@ -3,7 +3,6 @@ package com.canoestudio.retrofuturecore.common.block;
 import net.minecraft.block.BlockRotatedPillar;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MapColor;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
 import com.canoestudio.retrofuturecore.common.registry.RFCSounds;
 
 public final class BlockBasalt extends BlockRotatedPillar {

@@ -14,7 +14,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemRecord;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
@@ -30,7 +29,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import com.canoestudio.retrofuturecore.RetrofutureCore;
+import com.canoestudio.retrofuturecore.RetroFutureCore;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
 import com.canoestudio.retrofuturecore.common.entity.EntityGoat;
 import com.canoestudio.retrofuturecore.common.registry.RFCBlocks;
@@ -40,7 +39,7 @@ import com.canoestudio.retrofuturecore.common.world.biome.RFCVerticalBiomeManage
 import com.canoestudio.retrofuturecore.common.world.nether.NetherGeneration;
 import com.canoestudio.retrofuturecore.common.worldgen.RFCNetherStructures;
 
-@Mod.EventBusSubscriber(modid = RetrofutureCore.MODID)
+@Mod.EventBusSubscriber(modid = RetroFutureCore.MODID)
 public final class RFCAdvancementEvents {
     private static final double WORLD_TOP = 319.0D;
     private static final double WORLD_BOTTOM = -59.0D;
@@ -155,7 +154,7 @@ public final class RFCAdvancementEvents {
                                      EntityPlayer player) {
         ResourceLocation table = container.getLootTable();
         if (player instanceof EntityPlayerMP && !player.isSpectator() && table != null
-                && (RetrofutureCore.MODID.equals(table.getNamespace())
+                && (RetroFutureCore.MODID.equals(table.getNamespace())
                     || "minecraft".equals(table.getNamespace()))
                 && table.getPath().startsWith("chests/bastion_")) {
             RFCAdvancements.LOOT_BASTION.trigger((EntityPlayerMP) player);

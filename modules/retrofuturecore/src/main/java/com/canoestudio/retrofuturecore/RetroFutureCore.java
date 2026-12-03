@@ -19,7 +19,6 @@ import com.canoestudio.retrofuturecore.core.RFCGameplayHooks;
 import com.canoestudio.retrofuturecore.common.advancement.RFCAdvancements;
 import com.canoestudio.retrofuturecore.common.registry.RFCEntities;
 import com.canoestudio.retrofuturecore.common.registry.RFCRecipes;
-import com.canoestudio.retrofuturecore.common.registry.RFCItems;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomRawOres;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomDeepslateOres;
 import com.canoestudio.retrofuturecore.common.registry.RFCCustomStrippedWoods;
@@ -43,15 +42,15 @@ import com.canoestudio.retrofuturecore.core.RFCCoreCompat;
 import com.canoestudio.retrofuturecore.core.RFCHeightHooks;
 import com.canoestudio.retrofuturecore.proxy.CommonProxy;
 
-@Mod(modid = RetrofutureCore.MODID, name = RetrofutureCore.NAME, version = RetrofutureCore.VERSION,
+@Mod(modid = RetroFutureCore.MODID, name = RetroFutureCore.NAME, version = RetroFutureCore.VERSION,
         acceptedMinecraftVersions = "[1.12.2]", dependencies = "before:jei")
-public class RetrofutureCore {
+public class RetroFutureCore {
     public static final String MODID = "retrofuturecore";
     public static final String NAME = "RetrofutureCore";
     public static final String VERSION = "1.6.0";
 
     @Mod.Instance(MODID)
-    public static RetrofutureCore instance;
+    public static RetroFutureCore instance;
 
     @SidedProxy(clientSide = "com.canoestudio.retrofuturecore.proxy.ClientProxy",
             serverSide = "com.canoestudio.retrofuturecore.proxy.CommonProxy")
