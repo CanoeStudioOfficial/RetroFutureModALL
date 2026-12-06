@@ -6,11 +6,6 @@ repositories {
 }
 
 dependencies {
-    implementation project(':retrofuturecore')
-    // Fluidlogged API 3.3.3 (CurseForge 485654, file 8445863), same as the upstream dev run.
-    implementation rfg.deobf('curse.maven:fluidlogged-api-485654:8445863')
-    // Realistic Terrain Generation Unofficial 1.1.0, compile only for compat/RtgOceans.
-    compileOnly rfg.deobf('curse.maven:rtgu-648514:4696300')
     // CraftTweaker 4.1.20, compile only for compat/crafttweaker.
     compileOnly 'CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718'
 }

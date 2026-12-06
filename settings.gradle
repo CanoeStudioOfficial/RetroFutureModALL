@@ -24,8 +24,8 @@ plugins {
 // rootProject.name = archives_base_name
 rootProject.name = rootProject.projectDir.getName()
 
-// The all project follows the Binnie-style aggregation pattern: it packages
-// the output of the individual mod projects into one installable jar.
+// The all project follows the Binnie-style aggregation pattern: it collects
+// the output of the individual mod projects into one installable mods folder.
 include ':all'
 project(':all').projectDir = file('all')
 
