@@ -1,1 +1,3 @@
-﻿{"parent":"retrofutureupdateaquatic:block/jungle_wood"}
+{
+  "parent": "block/jungle_bark"
+}

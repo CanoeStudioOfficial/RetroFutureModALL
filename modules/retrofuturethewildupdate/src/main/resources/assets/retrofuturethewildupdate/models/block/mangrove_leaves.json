@@ -1,6 +1,6 @@
 {
   "parent": "block/leaves",
   "textures": {
-    "all": "retrofuturethewildupdate:blocks/mangrove_leaves"
+    "all": "retrofuturethewildupdate:block/mangrove_leaves"
   }
 }

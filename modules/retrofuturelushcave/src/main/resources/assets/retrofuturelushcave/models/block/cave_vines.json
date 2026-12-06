@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "block/cross",
   "textures": {
-    "cross": "retrofuturelushcave:blocks/cave_vines"
+    "cross": "retrofuturelushcave:block/cave_vines"
   }
 }

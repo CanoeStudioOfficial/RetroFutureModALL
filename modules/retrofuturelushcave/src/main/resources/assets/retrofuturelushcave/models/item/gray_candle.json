@@ -1,4 +1,6 @@
 {
   "parent": "item/generated",
-  "textures": { "layer0": "retrofuturelushcave:items/gray_candle" }
+  "textures": {
+    "layer0": "retrofuturelushcave:item/gray_candle"
+  }
 }

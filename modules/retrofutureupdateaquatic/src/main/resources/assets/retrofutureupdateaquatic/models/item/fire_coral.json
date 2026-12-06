@@ -1,1 +1,6 @@
-{"parent":"retrofutureupdateaquatic:block/fire_coral"}
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "retrofutureupdateaquatic:block/fire_coral"
+  }
+}

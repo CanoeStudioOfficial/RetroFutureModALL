@@ -1,6 +1,6 @@
 {
   "parent": "retrofutureupdateaquatic:block/template_seagrass",
   "textures": {
-    "texture": "retrofutureupdateaquatic:blocks/seagrass"
+    "texture": "retrofutureupdateaquatic:block/seagrass"
   }
 }

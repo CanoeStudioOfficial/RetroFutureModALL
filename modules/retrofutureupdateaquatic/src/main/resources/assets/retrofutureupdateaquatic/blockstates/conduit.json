@@ -1,1 +1,9 @@
-{"variants":{"normal":{"model":"retrofutureupdateaquatic:conduit"}}}
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "retrofutureupdateaquatic:conduit"
+      }
+    }
+  ]
+}

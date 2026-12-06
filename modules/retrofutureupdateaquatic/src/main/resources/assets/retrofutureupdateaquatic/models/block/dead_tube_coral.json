@@ -1,1 +1,6 @@
-{"parent":"block/cross","textures":{"cross":"retrofutureupdateaquatic:blocks/dead_tube_coral"}}
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "retrofutureupdateaquatic:block/dead_tube_coral"
+  }
+}

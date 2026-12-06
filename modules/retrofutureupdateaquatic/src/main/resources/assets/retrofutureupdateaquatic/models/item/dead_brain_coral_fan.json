@@ -1,1 +1,6 @@
-{"parent":"retrofutureupdateaquatic:block/dead_brain_coral_fan"}
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "retrofutureupdateaquatic:block/dead_brain_coral_fan"
+  }
+}

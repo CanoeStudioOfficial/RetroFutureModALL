@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:smooth_basalt" }
+    "normal": {
+      "model": "retrofuturelushcave:smooth_basalt"
+    }
   }
 }

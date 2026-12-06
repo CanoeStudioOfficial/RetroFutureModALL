@@ -1,1 +1,6 @@
-{"parent":"block/cube_all","textures":{"all":"retrofutureupdateaquatic:blocks/tube_coral_block"}}
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "retrofutureupdateaquatic:block/tube_coral_block"
+  }
+}

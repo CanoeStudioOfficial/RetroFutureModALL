@@ -1,1 +1,7 @@
-{"variants":{"normal":{"model":"retrofutureupdateaquatic:horn_coral_block"}}}
+{
+  "variants": {
+    "normal": {
+      "model": "retrofutureupdateaquatic:horn_coral_block"
+    }
+  }
+}

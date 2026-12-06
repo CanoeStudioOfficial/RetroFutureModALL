@@ -1,3 +1,6 @@
 {
-  "parent": "retrofuturelushcave:block/glow_lichen"
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "retrofuturelushcave:block/glow_lichen"
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "parent": "block/cross",
+  "parent": "block/tinted_cross",
   "textures": {
-    "cross": "retrofutureupdateaquatic:blocks/kelp"
+    "cross": "retrofutureupdateaquatic:block/kelp"
   }
 }

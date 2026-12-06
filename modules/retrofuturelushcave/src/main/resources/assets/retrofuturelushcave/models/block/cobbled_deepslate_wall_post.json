@@ -1,4 +1,6 @@
 {
-  "parent": "block/wall_post",
-  "textures": { "wall": "retrofuturelushcave:blocks/cobbled_deepslate" }
+  "parent": "retrofuturelushcave:block/template_wall_post",
+  "textures": {
+    "wall": "retrofuturelushcave:block/cobbled_deepslate"
+  }
 }

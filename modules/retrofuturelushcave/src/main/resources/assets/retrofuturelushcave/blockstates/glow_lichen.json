@@ -1,31 +1,52 @@
 {
   "multipart": [
     {
-      "when": { "north": "true" },
-      "apply": { "model": "retrofuturelushcave:glow_lichen" }
+      "apply": {
+        "model": "retrofuturelushcave:glow_lichen"
+      },
+      "when": {
+        "north": "true"
+      }
     },
     {
-      "when": { "south": "true" },
+      "apply": {
+        "model": "retrofuturelushcave:glow_lichen",
+        "y": 90,
+        "uvlock": true
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
       "apply": {
         "model": "retrofuturelushcave:glow_lichen",
         "y": 180,
         "uvlock": true
+      },
+      "when": {
+        "south": "true"
       }
     },
     {
-      "when": { "up": "true" },
       "apply": {
         "model": "retrofuturelushcave:glow_lichen",
-        "x": 270,
+        "y": 270,
         "uvlock": true
+      },
+      "when": {
+        "west": "true"
       }
     },
     {
-      "when": { "down": "true" },
       "apply": {
-        "model": "retrofuturelushcave:glow_lichen",
-        "x": 90,
-        "uvlock": true
+        "model": "retrofuturelushcave:glow_lichen"
+      },
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false"
       }
     }
   ]

@@ -1,8 +1,8 @@
-﻿{
+{
   "parent": "block/stairs",
   "textures": {
-    "bottom": "retrofuturethewildupdate:blocks/mangrove_planks",
-    "side": "retrofuturethewildupdate:blocks/mangrove_planks",
-    "top": "retrofuturethewildupdate:blocks/mangrove_planks"
+    "bottom": "retrofuturethewildupdate:block/mangrove_planks",
+    "side": "retrofuturethewildupdate:block/mangrove_planks",
+    "top": "retrofuturethewildupdate:block/mangrove_planks"
   }
 }

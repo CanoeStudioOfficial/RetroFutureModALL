@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:calcite" }
+    "normal": {
+      "model": "retrofuturelushcave:calcite"
+    }
   }
 }

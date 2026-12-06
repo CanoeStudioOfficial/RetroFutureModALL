@@ -1,12 +1,7 @@
-# RetroFuture Buzzy Bees
+# RetroFuture+ Buzzy Bees
 
-1.15 content module for the RetroFuture series on Minecraft 1.12.2.
+Theme: Minecraft 1.15 Buzzy Bees.
 
-Reference sources:
-- `参考/Future-MC-main`
-
-Initial migration targets:
-- bees with flower/pollination/hive return behavior
-- bee nests, beehives, honey blocks, honeycomb blocks
-- bottles, honeycomb, shears interactions, campfire smoke calming
-- honey/slime movement and collision equivalents
+This module owns the Minecraft 1.15 Buzzy Bees. content namespace, registration entry points,
+and resource pack. Shared runtime code remains in `retrofuturecore`, while
+bytecode transforms and other ASM hooks stay in the module's own coremod.

@@ -1,13 +1,7 @@
-# RetroFuture Village & Pillage
+# RetroFuture+ Village & Pillage
 
-1.14 content module for the RetroFuture series on Minecraft 1.12.2.
+Theme: Minecraft 1.14 Village & Pillage.
 
-Reference sources:
-- `参考/raids-backport-main`
-- `参考/Future-MC-main`
-
-Initial migration targets:
-- pillagers, ravagers, patrols, raids, bad omen/hero effects
-- village workstation blocks and utility blocks
-- bamboo, scaffolding, campfire, lantern, barrel, bell, blast furnace, smoker, stonecutter, composter
-- foxes, pandas, cats, wandering trader behavior where practical
+This module owns the Minecraft 1.14 Village & Pillage. content namespace, registration entry points,
+and resource pack. Shared runtime code remains in `retrofuturecore`, while
+bytecode transforms and other ASM hooks stay in the module's own coremod.

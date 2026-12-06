@@ -1,6 +1,6 @@
 {
   "parent": "block/cube_all",
   "textures": {
-    "all": "retrofuturelushcave:blocks/dripstone_block"
+    "all": "retrofuturelushcave:block/dripstone_block"
   }
 }

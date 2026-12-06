@@ -1,6 +1,6 @@
-﻿{
+{
   "parent": "block/button_inventory",
   "textures": {
-    "texture": "retrofuturethewildupdate:blocks/mangrove_planks"
+    "texture": "retrofuturethewildupdate:block/mangrove_planks"
   }
 }

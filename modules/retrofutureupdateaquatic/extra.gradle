@@ -1,6 +1,11 @@
-
+repositories {
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+    }
+}
 
 dependencies {
-    implementation project(':retrofuturemccore')
-    compileOnly rfg.deobf('curse.maven:aqua-acrobatics-321792:5225456')
+    // CraftTweaker 4.1.20, compile only for compat/crafttweaker.
+    compileOnly 'CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718'
 }

@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturethewildupdate:mud" }
+    "normal": {
+      "model": "retrofuturethewildupdate:mud"
+    }
   }
 }

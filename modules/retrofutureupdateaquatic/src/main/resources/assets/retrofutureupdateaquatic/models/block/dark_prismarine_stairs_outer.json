@@ -1,1 +1,8 @@
-{"parent":"block/outer_stairs","textures":{"bottom":"minecraft:blocks/prismarine_dark","top":"minecraft:blocks/prismarine_dark","side":"minecraft:blocks/prismarine_dark"}}
+{
+  "parent": "block/outer_stairs",
+  "textures": {
+    "bottom": "blocks/prismarine_dark",
+    "top": "blocks/prismarine_dark",
+    "side": "blocks/prismarine_dark"
+  }
+}

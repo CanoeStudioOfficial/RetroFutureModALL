@@ -1,32 +1,32 @@
 {
   "variants": {
-    "facing=west,half=lower": {
+    "facing=east,upper=false": {
       "y": 90,
       "model": "retrofuturelushcave:small_dripleaf_bottom"
     },
-    "facing=west,half=upper": {
+    "facing=east,upper=true": {
       "y": 90,
       "model": "retrofuturelushcave:small_dripleaf_top"
     },
-    "facing=south,half=lower": {
+    "facing=north,upper=false": {
       "model": "retrofuturelushcave:small_dripleaf_bottom"
     },
-    "facing=south,half=upper": {
+    "facing=north,upper=true": {
       "model": "retrofuturelushcave:small_dripleaf_top"
     },
-    "facing=north,half=lower": {
+    "facing=south,upper=false": {
       "y": 180,
       "model": "retrofuturelushcave:small_dripleaf_bottom"
     },
-    "facing=north,half=upper": {
+    "facing=south,upper=true": {
       "y": 180,
       "model": "retrofuturelushcave:small_dripleaf_top"
     },
-    "facing=east,half=lower": {
+    "facing=west,upper=false": {
       "y": 270,
       "model": "retrofuturelushcave:small_dripleaf_bottom"
     },
-    "facing=east,half=upper": {
+    "facing=west,upper=true": {
       "y": 270,
       "model": "retrofuturelushcave:small_dripleaf_top"
     }

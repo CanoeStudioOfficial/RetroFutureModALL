@@ -1,8 +1,8 @@
 {
   "parent": "block/stairs",
   "textures": {
-    "bottom": "retrofuturelushcave:blocks/cobbled_deepslate",
-    "top": "retrofuturelushcave:blocks/cobbled_deepslate",
-    "side": "retrofuturelushcave:blocks/cobbled_deepslate"
+    "bottom": "retrofuturelushcave:block/cobbled_deepslate",
+    "top": "retrofuturelushcave:block/cobbled_deepslate",
+    "side": "retrofuturelushcave:block/cobbled_deepslate"
   }
 }

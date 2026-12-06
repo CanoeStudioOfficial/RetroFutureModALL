@@ -1,6 +1,6 @@
 {
   "parent": "block/cross",
   "textures": {
-    "cross": "retrofuturelushcave:blocks/hanging_roots"
+    "cross": "retrofuturelushcave:block/hanging_roots"
   }
 }

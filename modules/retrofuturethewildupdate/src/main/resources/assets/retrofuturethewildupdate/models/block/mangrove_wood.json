@@ -1,7 +1,7 @@
-﻿{
+{
   "parent": "block/cube_column",
   "textures": {
-    "end": "retrofuturethewildupdate:blocks/mangrove_log",
-    "side": "retrofuturethewildupdate:blocks/mangrove_log"
+    "end": "retrofuturethewildupdate:block/mangrove_log",
+    "side": "retrofuturethewildupdate:block/mangrove_log"
   }
 }

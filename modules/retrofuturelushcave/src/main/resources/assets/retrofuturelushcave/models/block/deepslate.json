@@ -1,6 +1,7 @@
 {
-  "parent": "block/cube_all",
+  "parent": "block/cube_column",
   "textures": {
-    "all": "retrofuturelushcave:blocks/deepslate"
+    "end": "retrofuturelushcave:block/deepslate_top",
+    "side": "retrofuturelushcave:block/deepslate"
   }
 }

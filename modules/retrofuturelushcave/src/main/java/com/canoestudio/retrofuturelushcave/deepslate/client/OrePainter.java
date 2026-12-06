@@ -1,0 +1,186 @@
+package com.canoestudio.retrofuturelushcave.deepslate.client;
+
+import java.awt.image.BufferedImage;
+import java.util.List;
+
+final class OrePainter {
+
+    static final int TOLERANCE = 14;
+    static final int SHADE = 3;
+    static final int MAX_SHADES = 256;
+    static final double MATCH = 0.25;
+    static final double LAYER = 0.10;
+
+    static final int NONE = 0;
+
+    private OrePainter() {
+    }
+
+    static BufferedImage argb(BufferedImage in) {
+        BufferedImage out = new BufferedImage(in.getWidth(), in.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        out.getGraphics().drawImage(in, 0, 0, null);
+        return out;
+    }
+
+    static int frame(BufferedImage img) {
+        int w = img.getWidth(), h = img.getHeight();
+        return h % w == 0 ? w : h;
+    }
+
+    static int[] firstFrame(BufferedImage img) {
+        int w = img.getWidth(), f = Math.min(frame(img), img.getHeight());
+        return img.getRGB(0, 0, w, f, null, 0, w);
+    }
+
+    static int[] scaled(BufferedImage img, int w, int h) {
+        int[] out = new int[w * h];
+        int sw = img.getWidth(), sh = Math.min(img.getHeight(), img.getWidth());
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                out[y * w + x] = img.getRGB(x * sw / w, y * sh / h);
+            }
+        }
+        return out;
+    }
+
+    static boolean close(int a, int b) {
+        return (b >>> 24) >= 128 && near(a, b, TOLERANCE);
+    }
+
+    static int distance(int a, int b) {
+        int d = 0;
+        for (int shift = 0; shift <= 16; shift += 8) {
+            d = Math.max(d, Math.abs(((a >> shift) & 255) - ((b >> shift) & 255)));
+        }
+        return d;
+    }
+
+    static boolean near(int a, int b, int tolerance) {
+        for (int shift = 0; shift <= 16; shift += 8) {
+            if (Math.abs(((a >> shift) & 255) - ((b >> shift) & 255)) > tolerance) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static double clear(int[] px) {
+        int n = 0;
+        for (int p : px) {
+            if ((p >>> 24) < 128) {
+                n++;
+            }
+        }
+        return n / (double) px.length;
+    }
+
+    static double match(int[] px, int[] base) {
+        int n = 0;
+        for (int i = 0; i < px.length && i < base.length; i++) {
+            if (close(px[i], base[i])) {
+                n++;
+            }
+        }
+        return n / (double) px.length;
+    }
+
+    static int[] consensus(List<int[]> textures) {
+        if (textures.size() < 3) {
+            return null;
+        }
+        int len = textures.get(0).length;
+        int need = Math.max(2, (textures.size() + 1) / 2);
+        int[] base = new int[len];
+        for (int i = 0; i < len; i++) {
+            int best = NONE, bestCount = 0;
+            for (int[] a : textures) {
+                int count = 0;
+                for (int[] b : textures) {
+                    if (close(a[i], b[i])) {
+                        count++;
+                    }
+                }
+                if (count > bestCount) {
+                    bestCount = count;
+                    best = a[i];
+                }
+            }
+            base[i] = bestCount >= need ? best | 0xFF000000 : NONE;
+        }
+        return base;
+    }
+
+    static BufferedImage paint(BufferedImage ore, List<int[]> bases, BufferedImage deepslate) {
+        return paint(ore, bases, deepslate, null);
+    }
+
+    static BufferedImage paint(BufferedImage ore, List<int[]> bases, BufferedImage deepslate, boolean[] oreMask) {
+        int w = ore.getWidth(), h = ore.getHeight(), f = frame(ore);
+        int[] ds = scaled(deepslate, w, f);
+        // How much darker deepslate is than the stone the ore was drawn on: what its grey pixels move by.
+        double stoneLuma = bases.isEmpty() ? 0 : meanLuma(bases.get(0));
+        int shift = stoneLuma == 0 ? 0 : (int) Math.round(meanLuma(ds) - stoneLuma);
+        // The stone's own shades: an ore drawn on a moved or older copy of the stone keeps them, off their places.
+        java.util.Set<Integer> shades = new java.util.HashSet<Integer>();
+        for (int[] b : bases) {
+            for (int c : b) {
+                if ((c >>> 24) >= 128) {
+                    shades.add(c & 0xFFFFFF);
+                }
+            }
+        }
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int local = (y % f) * w + x;
+                int p = ore.getRGB(x, y);
+                boolean stone = (p >>> 24) < 128;
+                if (oreMask != null) {
+                    stone |= local >= oreMask.length || !oreMask[local];
+                    out.setRGB(x, y, stone ? ds[local] | 0xFF000000 : onDeepslate(p, shift));
+                    continue;
+                }
+                for (int[] b : bases) {
+                    stone |= close(p, b[local]);
+                }
+                if (!stone && shades.size() <= MAX_SHADES) {
+                    for (int s : shades) {
+                        if (near(p, s, SHADE)) {
+                            stone = true;
+                            break;
+                        }
+                    }
+                }
+                out.setRGB(x, y, stone ? ds[local] | 0xFF000000 : onDeepslate(p, shift));
+            }
+        }
+        return out;
+    }
+
+    static final int GREY = 8;
+    static final int COLORED = 64;
+
+    static int onDeepslate(int p, int shift) {
+        int r = (p >> 16) & 255, g = (p >> 8) & 255, b = p & 255;
+        int chroma = Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b));
+        double weight = chroma <= GREY ? 1 : chroma >= COLORED ? 0 : (COLORED - chroma) / (double) (COLORED - GREY);
+        int d = (int) Math.round(shift * weight);
+        return 0xFF000000 | channel(r, d) << 16 | channel(g, d) << 8 | channel(b, d);
+    }
+
+    private static int channel(int c, int d) {
+        return Math.min(255, Math.max(c + d, c / 4));
+    }
+
+    static double meanLuma(int[] px) {
+        double sum = 0;
+        int n = 0;
+        for (int c : px) {
+            if ((c >>> 24) >= 128) {
+                sum += 0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255);
+                n++;
+            }
+        }
+        return n == 0 ? 0 : sum / n;
+    }
+}

@@ -1,0 +1,131 @@
+package com.canoestudio.retrofuturetrickytrials.decor;
+
+import com.canoestudio.retrofuturetrickytrials.RetroFutureTrickyTrials;
+import com.canoestudio.retrofuturetrickytrials.common.Owners;
+
+import net.minecraft.item.EnumRarity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.BannerPattern;
+
+import javax.annotation.Nullable;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+final class LoomPatterns {
+
+    static final String VP_ITEM = "com.canoestudio.retrofuturevillageandpillage.item.ItemBannerPattern";
+    static final String VP_ORDER = "com.canoestudio.retrofuturevillageandpillage.block.BannerPatterns";
+
+    private LoomPatterns() {
+    }
+
+    static boolean villageAndPillage() {
+        return Owners.present(Owners.VILLAGE_AND_PILLAGE);
+    }
+
+    static Item item(@Nullable BannerPattern pattern, @Nullable String description, EnumRarity rarity) {
+        if (pattern != null && villageAndPillage()) {
+            try {
+                Constructor<?> make = Class.forName(VP_ITEM).getConstructor(BannerPattern.class, String.class);
+                return (Item) make.newInstance(pattern, description == null ? "" : description);
+            } catch (Exception | LinkageError e) {
+                RetroFutureTrickyTrials.LOGGER.warn("Village & Pillage's banner pattern item is not as expected; "
+                        + "our patterns go into the crafting grid instead.", e);
+            }
+        }
+        return new ItemPattern(pattern, description != null, rarity);
+    }
+
+    static void gridItems() {
+        grid(DecorContent.flow, DecorContent.flowBannerPattern);
+        grid(DecorContent.guster, DecorContent.gusterBannerPattern);
+        grid(BannerPattern.BRICKS, DecorContent.fieldMasonedBannerPattern);
+        grid(BannerPattern.CURLY_BORDER, DecorContent.bordureIndentedBannerPattern);
+    }
+
+    private static void grid(@Nullable BannerPattern pattern, Item item) {
+        if (pattern != null && item instanceof ItemPattern) {
+            Patterns.setGridItem(pattern, new ItemStack(item));
+        }
+    }
+
+    static List<BannerPattern> needItems() {
+        List<BannerPattern> out = new ArrayList<BannerPattern>();
+        for (BannerPattern p : new BannerPattern[] {BannerPattern.BRICKS, BannerPattern.CURLY_BORDER, DecorContent.flow, DecorContent.guster}) {
+            if (p != null) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    static void arrangeLoom() {
+        if (!villageAndPillage() || !(DecorContent.flowBannerPattern != null
+                && DecorContent.flowBannerPattern.getClass().getName().equals(VP_ITEM))) {
+            return;
+        }
+        try {
+            Class<?> order = Class.forName(VP_ORDER, true, LoomPatterns.class.getClassLoader());
+            Field listField = order.getDeclaredField("ORDER");
+            Field freeField = order.getDeclaredField("FREE_COUNT");
+            listField.setAccessible(true);
+            freeField.setAccessible(true);
+            BannerPattern[] list = (BannerPattern[]) listField.get(null);
+            int free = freeField.getInt(null);
+            List<BannerPattern> move = new ArrayList<BannerPattern>();
+            for (BannerPattern p : needItems()) {
+                int at = Arrays.asList(list).indexOf(p);
+                if (at > 0 && at <= free) {
+                    move.add(p);
+                }
+            }
+            if (move.isEmpty()) {
+                return;
+            }
+            List<BannerPattern> arranged = new ArrayList<BannerPattern>();
+            for (int i = 0; i <= free; i++) {
+                if (!move.contains(list[i])) {
+                    arranged.add(list[i]);
+                }
+            }
+            arranged.addAll(move);
+            for (int i = free + 1; i < list.length; i++) {
+                arranged.add(list[i]);
+            }
+            int newFree = free - move.size();
+            // The count first: if it cannot be set, the list is left as it was.
+            if (!setStaticInt(freeField, newFree)) {
+                RetroFutureTrickyTrials.LOGGER.warn("Could not rearrange Village & Pillage's loom; Flow, Guster, bricks "
+                        + "and curly border stay freely chosen there.");
+                return;
+            }
+            for (int i = 0; i < list.length; i++) {
+                list[i] = arranged.get(i);
+            }
+            RetroFutureTrickyTrials.LOGGER.info("Village & Pillage's loom: {} now need their pattern items.", move);
+        } catch (Exception | LinkageError e) {
+            RetroFutureTrickyTrials.LOGGER.warn("Village & Pillage's loom is not as expected; Flow, Guster, bricks and "
+                    + "curly border stay freely chosen there.", e);
+        }
+    }
+
+    private static boolean setStaticInt(Field field, int value) {
+        try {
+            Field theUnsafe = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe");
+            theUnsafe.setAccessible(true);
+            Object unsafe = theUnsafe.get(null);
+            Class<?> u = unsafe.getClass();
+            Object base = u.getMethod("staticFieldBase", Field.class).invoke(unsafe, field);
+            long offset = (Long) u.getMethod("staticFieldOffset", Field.class).invoke(unsafe, field);
+            u.getMethod("putIntVolatile", Object.class, long.class, int.class).invoke(unsafe, base, offset, value);
+            return field.getInt(null) == value;
+        } catch (Exception | LinkageError e) {
+            RetroFutureTrickyTrials.LOGGER.debug("Unsafe unavailable", e);
+            return false;
+        }
+    }
+}

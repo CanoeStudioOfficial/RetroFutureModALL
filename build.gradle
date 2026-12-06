@@ -18,7 +18,7 @@ def modProjects = { subprojects.findAll { it.path != ':all' }.sort { it.name } }
 
 tasks.named('build') {
     dependsOn modProjects().collect { "${it.path}:build" }
-    dependsOn ':all:jar'
+    dependsOn ':all:assembleMods'
 }
 
 tasks.register('buildAllMods') {
@@ -29,13 +29,13 @@ tasks.register('buildAllMods') {
 
 tasks.register('buildAllInOne') {
     group = 'build'
-    description = 'Builds the all-in-one distribution jar.'
-    dependsOn ':all:jar'
+    description = 'Builds the all-in-one distribution folder.'
+    dependsOn ':all:assembleMods'
 }
 
 tasks.register('all') {
     group = 'build'
-    description = 'Builds the RetroFuture all-in-one distribution jar.'
+    description = 'Builds the RetroFuture all-in-one distribution folder.'
     dependsOn 'buildAllInOne'
 }
 

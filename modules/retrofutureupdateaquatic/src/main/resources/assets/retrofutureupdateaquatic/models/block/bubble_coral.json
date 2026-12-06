@@ -1,1 +1,6 @@
-{"parent":"block/cross","textures":{"cross":"retrofutureupdateaquatic:blocks/bubble_coral"}}
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "retrofutureupdateaquatic:block/bubble_coral"
+  }
+}

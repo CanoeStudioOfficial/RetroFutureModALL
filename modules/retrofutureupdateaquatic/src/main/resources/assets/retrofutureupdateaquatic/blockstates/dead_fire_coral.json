@@ -1,1 +1,9 @@
-{"variants":{"normal":{"model":"retrofutureupdateaquatic:dead_fire_coral"}}}
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "retrofutureupdateaquatic:dead_fire_coral"
+      }
+    }
+  ]
+}

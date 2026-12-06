@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:powder_snow" }
+    "normal": {
+      "model": "retrofuturelushcave:powder_snow"
+    }
   }
 }

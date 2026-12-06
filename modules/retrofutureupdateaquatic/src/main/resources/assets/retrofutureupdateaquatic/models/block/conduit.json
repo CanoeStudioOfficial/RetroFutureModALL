@@ -1,1 +1,5 @@
-﻿{"parent":"block/cube_all","textures":{"all":"retrofutureupdateaquatic:blocks/conduit"}}
+{
+  "textures": {
+    "particle": "retrofutureupdateaquatic:block/conduit"
+  }
+}

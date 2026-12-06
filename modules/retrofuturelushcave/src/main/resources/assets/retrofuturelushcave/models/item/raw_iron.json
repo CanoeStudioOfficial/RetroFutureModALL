@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "retrofuturelushcave:items/raw_iron"
+    "layer0": "retrofuturelushcave:item/raw_iron"
   }
 }

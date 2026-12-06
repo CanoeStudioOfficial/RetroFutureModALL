@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "retrofutureupdateaquatic:items/dried_kelp"
+    "layer0": "retrofutureupdateaquatic:item/dried_kelp"
   }
 }

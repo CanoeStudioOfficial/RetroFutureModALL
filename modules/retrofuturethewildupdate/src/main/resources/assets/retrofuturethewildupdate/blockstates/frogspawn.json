@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturethewildupdate:frogspawn" }
+    "normal": {
+      "model": "retrofuturethewildupdate:frogspawn"
+    }
   }
 }

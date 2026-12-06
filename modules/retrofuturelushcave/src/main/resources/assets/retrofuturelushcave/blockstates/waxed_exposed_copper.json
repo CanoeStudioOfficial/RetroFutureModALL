@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:waxed_exposed_copper" }
+    "normal": {
+      "model": "retrofuturelushcave:exposed_copper"
+    }
   }
 }

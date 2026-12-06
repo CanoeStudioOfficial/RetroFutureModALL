@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:spore_blossom" }
+    "normal": {
+      "model": "retrofuturelushcave:spore_blossom"
+    }
   }
 }

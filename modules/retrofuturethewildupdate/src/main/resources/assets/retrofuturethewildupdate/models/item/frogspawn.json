@@ -1,3 +1,6 @@
 {
-  "parent": "retrofuturethewildupdate:block/frogspawn"
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "retrofuturethewildupdate:block/frogspawn"
+  }
 }

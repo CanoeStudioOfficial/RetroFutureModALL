@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "retrofutureupdateaquatic:items/seagrass"
+    "layer0": "retrofutureupdateaquatic:item/seagrass"
   }
 }

@@ -1,4 +1,6 @@
 {
   "parent": "block/wall_inventory",
-  "textures": { "wall": "retrofuturelushcave:blocks/cobbled_deepslate" }
+  "textures": {
+    "wall": "retrofuturelushcave:block/cobbled_deepslate"
+  }
 }

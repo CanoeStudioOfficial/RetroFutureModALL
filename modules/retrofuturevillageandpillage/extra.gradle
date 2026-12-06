@@ -1,4 +1,5 @@
-dependencies {
-    implementation project(':retrofuturemccore')
-    implementation project(':retrofutureupdateaquatic')
+// JEI and Mouse Tweaks stubs are compiled against but supplied by the real mods at runtime.
+jar {
+    exclude 'mezz/**'
+    exclude 'yalter/**'
 }

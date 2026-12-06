@@ -1,1 +1,6 @@
-﻿{"parent":"item/generated","textures":{"layer0":"retrofutureupdateaquatic:items/tropical_fish_bucket"}}
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "retrofutureupdateaquatic:item/tropical_fish_bucket"
+  }
+}

@@ -1,1 +1,3 @@
-﻿{"parent":"retrofutureupdateaquatic:block/acacia_wood"}
+{
+  "parent": "block/acacia_bark"
+}

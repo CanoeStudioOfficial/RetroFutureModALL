@@ -1,1 +1,9 @@
-{"variants":{"normal":{"model":"retrofutureupdateaquatic:horn_coral"}}}
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "retrofutureupdateaquatic:horn_coral"
+      }
+    }
+  ]
+}

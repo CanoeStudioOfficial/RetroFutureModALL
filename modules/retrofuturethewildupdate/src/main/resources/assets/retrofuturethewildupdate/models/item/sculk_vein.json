@@ -1,3 +1,6 @@
 {
-  "parent": "retrofuturethewildupdate:block/sculk_vein"
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "retrofuturethewildupdate:block/sculk_vein"
+  }
 }
