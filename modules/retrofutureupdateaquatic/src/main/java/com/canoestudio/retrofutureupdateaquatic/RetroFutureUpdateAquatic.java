@@ -14,19 +14,6 @@ import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * RetroFuture Update Aquatic: Minecraft 1.13's oceans, ocean mobs and their items for 1.12.2.
- *
- * <h2>Layout</h2>
- * One package per stream of content (see {@code docs/PLAN.md}): each registers its own blocks, items,
- * entities and sounds from its own {@code @Mod.EventBusSubscriber} class, behind its own config
- * category's {@code enabled} switch. {@code common} holds what several streams share. This class only
- * calls each stream's lifecycle hooks, one line per stream.
- *
- * <h2>Behavior source</h2>
- * Current Java Edition as minecraft.wiki describes it, with 1.14.4's decompiled code for the numbers the
- * wiki leaves out. Where today's game differs from 1.13, today's wins.
- */
 @Mod(
         modid = RetroFutureUpdateAquatic.MOD_ID,
         name = RetroFutureUpdateAquatic.MOD_NAME,
@@ -42,10 +29,6 @@ public final class RetroFutureUpdateAquatic {
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
-    /**
-     * How often each ocean biome generates: its line in RetroFutureCore's {@code biomes.weights} list (Core 1.6.0), set on
-     * Core's Biome Weights page. Each weight moves the temperature thresholds of 1.13's ocean layer (see OceanWeights).
-     */
     public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
             .register("warm_ocean", 1.0D, "retrofutureupdateaquatic:brain_coral_block")
             .register("lukewarm_ocean", 1.0D, "retrofutureupdateaquatic:tropical_fish_bucket")
@@ -113,11 +96,6 @@ public final class RetroFutureUpdateAquatic {
         com.canoestudio.retrofutureupdateaquatic.mechanics.Commands113.register(event);
     }
 
-    /**
-     * Starts the headless self-test when a test build asks for one ({@code -Pselftest=<stream>}).
-     *
-     * <p>Reached by name, so a release jar - which has no test classes - never links against them.
-     */
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         String selftest = System.getProperty(MOD_ID + ".selftest");

@@ -17,22 +17,11 @@ import net.minecraft.item.crafting.Ingredient;
 import javax.annotation.Nullable;
 import java.util.function.Predicate;
 
-/**
- * What every {@code mods.backport.*} handler shares.
- *
- * <p>Only CraftTweaker loads this package: it finds the {@code @ZenRegister} classes itself, and nothing else in
- * Core refers to them, so without CraftTweaker none of it is ever loaded. Nothing here is client-only.
- *
- * <p>Each change is one of CraftTweaker's late actions, applied in its post-init with its other late changes and
- * logged in {@code crafttweaker.log}; the lists it fills live in {@code tweak/} and are read by the mod that owns
- * each system.
- */
 final class Ct {
 
     private Ct() {
     }
 
-    /** Queues a change for CraftTweaker's late actions. */
     static void late(final String system, final String description, final Runnable change) {
         CraftTweaker.LATE_ACTIONS.add(new IAction() {
             @Override
@@ -71,7 +60,6 @@ final class Ct {
         return ingredient == null ? "anything" : ingredient.toCommandString();
     }
 
-    /** @return true if the ingredient takes this stack, whatever its count; null takes anything */
     static boolean matches(@Nullable IIngredient ingredient, ItemStack stack) {
         if (ingredient == null) {
             return true;
@@ -85,7 +73,6 @@ final class Ct {
         return ingredient.matches(CraftTweakerMC.getIItemStack(any));
     }
 
-    /** @return true if the ingredient takes any stack the other one takes; null takes anything */
     static boolean matchesAny(@Nullable IIngredient ingredient, Ingredient input) {
         if (ingredient == null) {
             return true;
@@ -98,7 +85,6 @@ final class Ct {
         return false;
     }
 
-    /** Removes by output, and by input when one is given. */
     static Predicate<TweakRecipe> recipes(final IIngredient output, @Nullable final IIngredient input) {
         return recipe -> matches(output, recipe.output) && matchesAny(input, recipe.input);
     }

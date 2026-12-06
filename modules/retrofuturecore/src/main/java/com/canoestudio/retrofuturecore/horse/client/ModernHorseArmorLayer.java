@@ -27,21 +27,10 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * 1.14's {@code HorseArmorLayer} (19w08a): the horse's armor drawn on a copy of the model grown by 0.1, untinted when
- * the horse is hurt and shown on an invisible horse, and leather in its dye color. Before 1.14 the armor is baked into
- * the horse's texture ({@link #asLayer}); leather, tinted, is always this layer's.
- *
- * <p>Iron, gold and diamond take 1.14's textures by their 1.12.2 names, which the modern pack serves; leather horse
- * armor (Village &amp; Pillage Backport's {@code leather_horse_armor}) takes 1.14's leather texture, shipped by Core. Another
- * mod's horse armor names its own texture ({@code Item#getHorseArmorTexture}), laid out for 1.12.2's model: it would
- * not fit this one, so it is not drawn here, and a "Backport check" line names it once.
- */
 @SideOnly(Side.CLIENT)
 class ModernHorseArmorLayer implements LayerRenderer<AbstractHorse> {
 
     static final ResourceLocation LEATHER = new ResourceLocation("retrofuturecore", "textures/entity/horse/armor/horse_armor_leather.png");
-    /** 1.14's leather default ({@code DyeableLeatherItem}, 10511680). */
     private static final int LEATHER_DEFAULT = 0xA06540;
 
     @Nullable
@@ -85,12 +74,6 @@ class ModernHorseArmorLayer implements LayerRenderer<AbstractHorse> {
     private static java.lang.reflect.Method villageArmorLayer;
     private static boolean villageLooked;
 
-    /**
-     * @return true when horse armor is drawn as a layer, 1.14's (19w08a) way: Village &amp; Pillage Backport's
-     *         {@code mechanics.horseArmorLayer} decides when it is installed, else whether a backport of 1.14 or later
-     *         is; otherwise the armor is baked into the horse's texture, as 1.13 did (it reddens with the horse when
-     *         hurt and hides with an invisible horse)
-     */
     static boolean asLayer() {
         if (!villageLooked) {
             villageLooked = true;
@@ -114,7 +97,6 @@ class ModernHorseArmorLayer implements LayerRenderer<AbstractHorse> {
         return com.canoestudio.retrofuturecore.presentation.Presentation.installedNewest().isAtLeast("1.14");
     }
 
-    /** @return the armor's texture for the newer model, or null for none (or one laid out for 1.12.2's model) */
     @Nullable
     static ResourceLocation texture(EntityHorse horse, ItemStack stack) {
         HorseArmorType type;
@@ -179,7 +161,6 @@ class ModernHorseArmorLayer implements LayerRenderer<AbstractHorse> {
         return LEATHER_DEFAULT;
     }
 
-    /** The armor stack, from Forge's synced {@code HORSE_ARMOR_STACK}, which has no getter. */
     @SuppressWarnings("unchecked")
     static ItemStack armor(EntityHorse horse) {
         if (!looked) {

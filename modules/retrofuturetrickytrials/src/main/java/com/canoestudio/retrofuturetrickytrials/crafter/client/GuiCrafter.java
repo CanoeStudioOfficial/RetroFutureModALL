@@ -15,10 +15,6 @@ import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 
-/**
- * 1.21's crafter screen: its background, a red mark on switched-off slots, the redstone dot lit while
- * powered, and the result the grid would make, shown at (134, 35) but never taken.
- */
 public final class GuiCrafter extends GuiContainer {
 
     static final ResourceLocation BACKGROUND = Content.id("textures/gui/container/crafter.png");
@@ -58,7 +54,6 @@ public final class GuiCrafter extends GuiContainer {
         }
     }
 
-    /** What the grid as shown would make. */
     private ItemStack preview() {
         InventoryCrafting inv = new InventoryCrafting(this.container, 3, 3);
         for (int i = 0; i < TileEntityCrafter.SLOTS; i++) {

@@ -38,35 +38,14 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
-/**
- * Stream N: the sniffer, the sniffer egg, torchflowers and pitcher plants.
- *
- * <ul>
- *   <li>Entity {@code sniffer}, id 5 of this mod's block 5-9, with its spawn egg (1.20's colors).</li>
- *   <li>Blocks {@code torchflower}, {@code potted_torchflower}, {@code torchflower_crop},
- *       {@code pitcher_crop}, {@code pitcher_plant}, {@code sniffer_egg}; items {@code torchflower_seeds}
- *       and {@code pitcher_pod} plant the crops on farmland.</li>
- *   <li>1.20's recipes: a torchflower makes an orange dye, a pitcher plant two cyan dyes.</li>
- *   <li>The sniffer egg comes from breeding here and from warm ocean ruins' suspicious sand, which the
- *       archaeology and structure streams fill; they find the item by name ({@code Owners.ours("sniffer_egg")}).</li>
- *   <li>With the family installed: dug from Caves & Cliffs' moss and rooted dirt and Wild Update's mud and
- *       muddy mangrove roots, hatching twice as fast on Caves & Cliffs' moss; torchflowers and pitcher plants
- *       are flowers to Buzzy Bees' bees; the composter (Village & Pillage) takes the seeds, pods and flowers
- *       at 1.20's chances.</li>
- *   <li>1.20 also feeds both new seeds to chickens and parrots: they are added to 1.12.2's own lists.</li>
- * </ul>
- */
 @Mod.EventBusSubscriber(modid = RetroFutureTrailsAndTales.MOD_ID)
 public final class SnifferContent {
 
     public static final int SNIFFER_ID = 5;
 
-    /** Blocks of the family that 1.20's {@code sniffer_diggable_block} tag lists, by registry path. */
     private static final Set<String> FAMILY_DIGGABLE = new HashSet<String>(Arrays.asList(
             "rooted_dirt", "moss_block", "mud", "muddy_mangrove_roots"));
-    /** 1.20's {@code sniffer_egg_hatch_boost}: the moss block. */
     private static final String HATCH_BOOST = "moss_block";
-    /** Mods whose blocks of those names count: the owners and any family copies. */
     private static final Set<String> FAMILY = new HashSet<String>(Arrays.asList(
             Owners.CAVES_AND_CLIFFS, Owners.WILD_UPDATE));
 
@@ -89,7 +68,6 @@ public final class SnifferContent {
 
     private static SnifferSide side = new SnifferSide();
 
-    /** Null when the stream is off. */
     public static BlockTorchflower torchflower;
     public static BlockTorchflower.Potted pottedTorchflower;
     public static BlockTorchflowerCrop torchflowerCrop;
@@ -119,12 +97,10 @@ public final class SnifferContent {
         return side;
     }
 
-    /** Called by the client's setup to put its side in place. */
     public static void setSide(SnifferSide clientSide) {
         side = clientSide;
     }
 
-    /** Pre-init: tell Backport Core which blocks this mod ships first, and register the digging loot. */
     public static void preInit() {
         if (enabled()) {
             BlockOwnership.declare(RetroFutureTrailsAndTales.MOD_ID, "torchflower", "potted_torchflower", "torchflower_crop",
@@ -133,7 +109,6 @@ public final class SnifferContent {
         }
     }
 
-    /** Init: the family hooks that need every block and item registered. */
     public static void init() {
         if (!enabled()) {
             return;
@@ -190,12 +165,6 @@ public final class SnifferContent {
         suspiciousStew();
     }
 
-    /**
-     * 1.20's torchflower in suspicious stew: Night Vision for 5 seconds ({@code Blocks.TORCHFLOWER}'s
-     * {@code FlowerBlock(MobEffects.NIGHT_VISION, 5.0F)}), crafted or from a brown mooshroom fed one. Suspicious stew is
-     * Village &amp; Pillage's (1.14), so without it there is none (Rule 1: an interaction with another mod's content);
-     * with a Village &amp; Pillage too old for {@code StewEffects.add}, the torchflower is not in its stew.
-     */
     private static void suspiciousStew() {
         if (!Owners.present(Owners.VILLAGE_AND_PILLAGE) || torchflowerItem == null) {
             return;
@@ -212,7 +181,6 @@ public final class SnifferContent {
         }
     }
 
-    /** For the self-test: Village &amp; Pillage took the torchflower. */
     public static boolean torchflowerStew;
 
     @SubscribeEvent
@@ -250,7 +218,6 @@ public final class SnifferContent {
 
     // ------------------------------------------------------------------ lookups
 
-    /** 1.20's {@code sniffer_diggable_block}: dirt, coarse dirt, podzol, grass, and the family's blocks of the tag. */
     public static boolean isDiggable(IBlockState state) {
         Block block = state.getBlock();
         if (block == Blocks.DIRT || block == Blocks.GRASS) {
@@ -260,7 +227,6 @@ public final class SnifferContent {
         return id != null && FAMILY.contains(id.getNamespace()) && FAMILY_DIGGABLE.contains(id.getPath());
     }
 
-    /** 1.20's {@code sniffer_egg_hatch_boost}: the moss block (Caves & Cliffs'). */
     public static boolean isHatchBoost(IBlockState state) {
         ResourceLocation id = state.getBlock().getRegistryName();
         return id != null && FAMILY.contains(id.getNamespace()) && HATCH_BOOST.equals(id.getPath());
@@ -279,7 +245,6 @@ public final class SnifferContent {
         }
     }
 
-    /** Buzzy Bees' {@code BeeFlowers}: torchflowers and pitcher plants are flowers, as 1.20's flower tags list them. */
     private static void beeFlowers() {
         if (!Owners.present(Owners.BUZZY_BEES)) {
             return;
@@ -297,12 +262,6 @@ public final class SnifferContent {
         beeGrowsTorchflowers();
     }
 
-    /**
-     * 1.20.6's {@code BeeGrowCropGoal}: a bee grows a {@code CropBlock} below it one stage, and the torchflower
-     * crop's last stage is the torchflower ({@code TorchflowerCropBlock.getStateForAge(2)}). The pitcher crop is no
-     * {@code CropBlock} (a double plant), so 1.20.6's bees leave it alone, and so do these. Needs Buzzy Bees' grower
-     * hook ({@code BeeFlowers.addGrower}); an older Buzzy Bees leaves the crop to grow on its own.
-     */
     private static void beeGrowsTorchflowers() {
         try {
             Class<?> api = Class.forName("com.canoestudio.buzzybeesbackport.api.BeeFlowers");
@@ -317,10 +276,8 @@ public final class SnifferContent {
         }
     }
 
-    /** For the self-test: Buzzy Bees took the torchflower crop's grower. */
     public static boolean beesGrowCrops;
 
-    /** Little Sniffs: a player fed a snifflet. */
     static void grantLittleSniffs(net.minecraft.entity.player.EntityPlayerMP player) {
         SnifferAdvancements.grantFeedSnifflet(player);
     }

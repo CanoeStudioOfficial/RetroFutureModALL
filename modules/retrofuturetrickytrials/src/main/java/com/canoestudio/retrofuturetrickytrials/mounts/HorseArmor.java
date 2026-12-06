@@ -20,15 +20,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import java.util.UUID;
 
-/**
- * Netherite horse armor (1.21.11) and the attributes horse armor gives beyond 1.12.2's armor points.
- *
- * <p>1.21.11's {@code ArmorMaterials.NETHERITE} for the body: 19 armor, 3 toughness, 0.1 knockback resistance (the
- * tooltip's "+1"). 1.12.2's horse armor is a Forge {@link HorseArmorType} whose protection the horse applies itself; the
- * toughness and knockback resistance are added here, to horses and (stream 24) zombie horses wearing it. Made from
- * diamond horse armor and a netherite ingot through Backport Core's {@code SmithingUpgrades}, so only when a netherite
- * mod is installed.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureTrickyTrials.MOD_ID)
 public final class HorseArmor {
 
@@ -51,7 +42,6 @@ public final class HorseArmor {
         return new ItemNetheriteHorseArmor();
     }
 
-    /** Netherite horse armor: protection 19, one to a stack. */
     public static final class ItemNetheriteHorseArmor extends Item {
         ItemNetheriteHorseArmor() {
             setMaxStackSize(1);
@@ -64,7 +54,6 @@ public final class HorseArmor {
         }
     }
 
-    /** A horse wearing netherite gets its toughness and knockback resistance; anything else has them taken off. */
     @SubscribeEvent
     public static void onUpdate(LivingEvent.LivingUpdateEvent event) {
         if (event.getEntityLiving() instanceof EntityHorse && !event.getEntityLiving().world.isRemote && netheriteType != null) {
@@ -73,7 +62,6 @@ public final class HorseArmor {
         }
     }
 
-    /** The zombie horse's armor, as {@link EntityHorse#setHorseArmorStack} gives a horse's, with netherite's extras. */
     static void apply(EntityZombieHorse horse, ItemStack armor) {
         HorseArmorType type = HorseArmorType.getByItemStack(armor);
         set(horse, SharedMonsterAttributes.ARMOR, ARMOR, "Horse armor bonus", type.getProtection());

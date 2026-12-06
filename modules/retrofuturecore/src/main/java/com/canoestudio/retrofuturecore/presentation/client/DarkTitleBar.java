@@ -16,20 +16,11 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/**
- * 26.3's window title bar on Windows: 26.3 makes its window through SDL3, which gives the title bar Windows' dark mode
- * when Windows' app mode is dark ({@code AppsUseLightTheme} 0) and follows it when it changes. 26.2 and before (GLFW)
- * keep the light one, as does 1.12.2. Set with {@code DwmSetWindowAttribute(DWMWA_USE_IMMERSIVE_DARK_MODE)} through
- * JNA's core classes (1.12.2's JNA 4.4 and Cleanroom's 5.x alike), on the window LWJGL 2 or lwjglx made. Checked once a
- * second, so a new window (borderless fullscreen remakes it on LWJGL 2) or a theme change is picked up.
- */
 @SideOnly(Side.CLIENT)
 public final class DarkTitleBar {
 
     private static final boolean WINDOWS = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("win");
-    /** {@code DWMWA_USE_IMMERSIVE_DARK_MODE}: 20 from Windows 10 20H1, 19 before. */
     private static final int ATTRIBUTE = 20, ATTRIBUTE_OLD = 19;
-    /** {@code HKEY_CURRENT_USER}, sign-extended as the handle is on 64-bit Windows. */
     private static final long HKCU = (long) (int) 0x80000001;
     private static final int RRF_RT_REG_DWORD = 0x10;
     private static final int SWP_FLAGS = 0x0001 | 0x0002 | 0x0004 | 0x0010 | 0x0020;
@@ -39,7 +30,6 @@ public final class DarkTitleBar {
     private int ticks;
     private boolean broken;
     private int noWindow;
-    /** For the client self-test: the last value set (1 dark, 0 light, -1 none). */
     public static volatile int lastSet = -1;
 
     @SubscribeEvent
@@ -92,7 +82,6 @@ public final class DarkTitleBar {
                 .invokeInt(new Object[] {window, null, 0, 0, 0, 0, SWP_FLAGS});
     }
 
-    /** @return true when Windows' app mode is dark ({@code AppsUseLightTheme} is 0) */
     static boolean systemDark() {
         Function get = NativeLibrary.getInstance("advapi32").getFunction("RegGetValueW");
         IntByReference data = new IntByReference(1);
@@ -107,7 +96,6 @@ public final class DarkTitleBar {
     private static Field displayImpl;
     private static Method getHwnd;
 
-    /** @return the game window's HWND: lwjglx's GLFW window on Cleanroom, LWJGL 2's {@code WindowsDisplay} otherwise; 0 if none yet */
     static long hwnd() throws ReflectiveOperationException {
         ClassLoader loader = DarkTitleBar.class.getClassLoader();
         if (VanillaRevisions.lwjglxBorderless() != null || lwjglxWindow != null) {

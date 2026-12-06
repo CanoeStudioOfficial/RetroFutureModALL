@@ -30,12 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * Plays the title-screen track from the installed versions' pool ({@link MenuMusic}). When vanilla's music
- * ticker starts its {@code music.menu} sound, the pick is swapped for one from the pool (Forge's sound event,
- * no patch) and the ticker is told it is playing the swapped sound, so it waits for that one to end and keeps
- * vanilla's delays between tracks. Nothing changes until an installed version adds or removes a menu track.
- */
 @SideOnly(Side.CLIENT)
 public final class MenuMusicPlayer {
 
@@ -45,7 +39,6 @@ public final class MenuMusicPlayer {
     private static Field currentMusic;
     private static Field accessorList;
 
-    /** For the client self-test: the last track picked. */
     public static volatile String lastPick;
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -92,7 +85,6 @@ public final class MenuMusicPlayer {
         }
     }
 
-    /** 1.12.2's {@code music.menu} tracks as the resource packs leave them. */
     @SuppressWarnings("unchecked")
     private static List<MenuMusic.Track> baseTracks(SoundHandler handler, Map<String, Sound> vanilla) throws IllegalAccessException {
         List<MenuMusic.Track> out = new ArrayList<MenuMusic.Track>();
@@ -111,7 +103,6 @@ public final class MenuMusicPlayer {
         return out;
     }
 
-    /** A menu track, played as vanilla plays music: streamed, at full volume, not positioned. */
     static final class Track extends PositionedSound {
         private final Sound chosen;
 

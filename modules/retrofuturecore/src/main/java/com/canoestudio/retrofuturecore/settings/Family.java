@@ -4,26 +4,14 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * The backport family, oldest update first, as the settings screen lists it. A member that is not installed is
- * still listed, dimmed, with a link to its CurseForge project.
- */
 public final class Family {
 
-    /** One mod of the family. */
     public static final class Member {
         public final String modid;
-        /** The update's vanilla version, such as {@code 1.14}; empty for Core. */
         public final String version;
-        /** Its icon, {@code textures/gui/family/<icon>.png} in Core's assets. */
         public final String icon;
-        /** The page color: the glow of its family icon, as 0xRRGGBB. */
         public final int color;
         public final int curseForgeProject;
-        /**
-         * Its newest released version when this Core was built: the fallback when Forge's update check did not run
-         * ({@link Updates}). Update it with every release of any family mod.
-         */
         public final String latest;
 
         Member(String modid, String version, String icon, int color, int curseForgeProject, String latest) {
@@ -35,12 +23,10 @@ public final class Family {
             this.latest = latest;
         }
 
-        /** @return the lang key of its short name ("Update Aquatic") */
         public String nameKey() {
             return "retrofuturecore.settings.family." + this.modid;
         }
 
-        /** @return the lang key of its one-line summary, shown when it is not installed */
         public String aboutKey() {
             return "retrofuturecore.settings.family." + this.modid + ".about";
         }
@@ -65,7 +51,6 @@ public final class Family {
     private Family() {
     }
 
-    /** @return the member with this modid, or null for a mod outside the family */
     public static Member get(String modid) {
         for (Member m : MEMBERS) {
             if (m.modid.equals(modid)) {

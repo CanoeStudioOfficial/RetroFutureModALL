@@ -14,13 +14,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * One trim pattern's page: its template, every trimmable armor piece, every material. Steps through each piece in
- * each material: the piece changes every second and the material with it, so a full round shows every pairing.
- *
- * <p>A look-up narrows it: an armor piece (or a trimmed piece as the result) to that piece, a material to that
- * material, a trimmed piece in this pattern to its own trim.
- */
 @SideOnly(Side.CLIENT)
 final class TrimRecipe extends CyclingPage {
 
@@ -97,7 +90,6 @@ final class TrimRecipe extends CyclingPage {
         return new Pairs(bases, mats, addition);
     }
 
-    /** Every base with every material: entry i is base i mod n, in the material (round + base) mod m. */
     private final class Pairs extends Combos {
 
         private final List<ItemStack> bases;

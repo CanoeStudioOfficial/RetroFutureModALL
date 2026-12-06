@@ -17,7 +17,6 @@ import net.minecraftforge.fml.relauncher.Side;
 
 import java.util.Map;
 
-/** The stream's client setup: item models and the slabs' state mapper. */
 @Mod.EventBusSubscriber(modid = RetroFutureGameDrops.MOD_ID, value = Side.CLIENT)
 public final class IceCavesClient {
 

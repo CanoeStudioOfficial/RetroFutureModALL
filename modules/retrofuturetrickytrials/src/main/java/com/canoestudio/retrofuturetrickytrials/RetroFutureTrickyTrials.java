@@ -12,18 +12,6 @@ import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Tricky Trials Backport (working name): Minecraft 1.21 and every later 1.21 drop for 1.12.2.
- *
- * <h2>Layout</h2>
- * One package per stream of content (see {@code docs/PLAN.md}): each registers its own blocks, items,
- * entities and sounds from its own {@code @Mod.EventBusSubscriber} class, behind its own config
- * category's {@code enabled} switch. {@code common} holds what several streams share. This class only
- * calls each stream's lifecycle hooks, one line per stream.
- *
- * <h2>Behavior source</h2>
- * Current Java Edition as minecraft.wiki describes it; the 1.21.x client jars for assets and names.
- */
 @Mod(
         modid = RetroFutureTrickyTrials.MOD_ID,
         name = RetroFutureTrickyTrials.MOD_NAME,
@@ -35,16 +23,11 @@ import org.apache.logging.log4j.Logger;
 public final class RetroFutureTrickyTrials {
 
     public static final String MOD_ID = "retrofuturetrickytrials";
-    /** From gradle.properties' mod_name, the one place the (not yet final) display name is written. */
     public static final String MOD_NAME = "RetroFuture Tricky Trials";
     public static final String VERSION = "1.3.0";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
-    /**
-     * How often each of this mod's biomes generates: its lines in Backport Core's one {@code biomes.weights} list
-     * (Core 1.6.0), set on Core's Biome Weights page. Core read this mod's own list, from before, across once.
-     */
     public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
             .register("pale_garden", 1.0D, "retrofuturetrickytrials:pale_oak_sapling");
 
@@ -133,7 +116,6 @@ public final class RetroFutureTrickyTrials {
         com.canoestudio.retrofuturetrickytrials.tweaks.Leads.postInit();
     }
 
-    /** Other mods' own registries are filled by now (LittleMaidReengaged's mode triggers). */
     @Mod.EventHandler
     public void loadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent event) {
         com.canoestudio.retrofuturetrickytrials.mace.LittleMaidMace.install();
@@ -143,7 +125,6 @@ public final class RetroFutureTrickyTrials {
     public void serverStarting(FMLServerStartingEvent event) {
     }
 
-    /** Reads a pack's trial files and chamber rules again and reports their problems (docs/TRIAL_CHAMBERS_MODPACKS.md). */
     @Mod.EventHandler
     public void serverAboutToStart(net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent event) {
         if (com.canoestudio.retrofuturetrickytrials.trial.TrialContent.enabled()) {
@@ -151,11 +132,6 @@ public final class RetroFutureTrickyTrials {
         }
     }
 
-    /**
-     * Starts the headless self-test when a test build asks for one ({@code -Pselftest=<stream>}).
-     *
-     * <p>Reached by name, so a release jar - which has no test classes - never links against them.
-     */
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         PatchCheck.runIfAsked();

@@ -17,45 +17,22 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * The terrain core's block codes (each a 1.18.2 block state, {@link BlockCodes#state}) as 1.12 block states.
- *
- * <p>Resolved once per code, the first time it is asked for: a table of the vanilla 1.18 blocks whose 1.12 name or
- * variant differs, else a block registered under the 1.18 name (this mod's first, then {@code minecraft}, then any
- * other mod's: the family's backports register 1.13+ blocks under their modern names). Properties with the same name
- * on the 1.12 block are copied over; the rest are dropped. {@code waterlogged=true} becomes a flag: the water is
- * placed through Backport Core's waterlogging once the chunk is in the world. A state nothing resolves becomes air (a
- * plant, a fluid plant) or water (a waterlogged one), logged once.
- *
- * <p>Codes are registered by the core's feature classes as they are initialized; {@link #state} resolves new ones as
- * they appear, so the table grows with the core. Not thread safe: one instance per generator, used on one thread.
- */
 public final class StateMap {
 
-    /** Flag: the block holds a water source (1.18's waterlogged=true, or a water plant). */
     public static final int WATER = 1;
-    /** Flag: a chest (the monster room's), which gets the simple dungeon loot table. */
     public static final int CHEST = 2;
-    /** Flag: a mob spawner (the monster room's), which gets a dungeon mob. */
     public static final int SPAWNER = 4;
-    /** Flag: the 1.12 block has a tile entity other than the above; the chunk makes it when first asked. */
     public static final int TILE = 8;
-    /** Flag: a bee nest (1.18's beehive decorator), which gets its bees ({@link Nests}). */
     public static final int NEST = 16;
-    /** Flag: a creaking heart a pale oak grew (1.21.4), whose tile is marked natural (Tricky Trials Backport's). */
     public static final int HEART = 32;
-    /** Trails &amp; Tales' suspicious sand: its tile gets the desert well table (the only feature that places it). */
     public static final int SUSPICIOUS = 64;
 
     private IBlockState[] states = new IBlockState[0];
-    /** The states that resolved to nothing (air or water instead), for the self-test. */
     public final List<String> unresolved = new ArrayList<>();
     private byte[] flags = new byte[0];
 
     private static final Map<String, String> VANILLA = new HashMap<>();
-    /** Used only when no installed mod has the 1.18 block: the nearest 1.12 one. */
     private static final Map<String, String> FALLBACK = new HashMap<>();
-    /** 1.18 slabs: the 1.12 single slab and double slab, with the variant. */
     private static final Map<String, String[]> SLABS = new HashMap<>();
     private static final List<String> LOGGED = new ArrayList<>();
 
@@ -249,15 +226,12 @@ public final class StateMap {
         }
     }
 
-    /** Blocks treated as not registered: a content group turned off, simulated by the self-tests. Empty in play. */
     private static volatile java.util.Set<Block> testHidden = java.util.Collections.emptySet();
 
-    /** Self-tests: resolve as if these blocks were not registered (a content group off); an empty set undoes it. */
     public static void hideForTest(java.util.Set<Block> blocks) {
         testHidden = blocks;
     }
 
-    /** The 1.12 state of a code. */
     public IBlockState state(int code) {
         if (code >= states.length || states[code] == null) {
             resolve(code);
@@ -265,7 +239,6 @@ public final class StateMap {
         return states[code];
     }
 
-    /** The code's flags ({@link #WATER}, {@link #CHEST}, ...). */
     public int flags(int code) {
         if (code >= states.length || states[code] == null) {
             resolve(code);
@@ -273,7 +246,6 @@ public final class StateMap {
         return flags[code];
     }
 
-    /** Resolves every code the core has registered so far (the generator does this once, up front). */
     public void resolveAll() {
         for (int c = 0; c < BlockCodes.count(); c++) {
             state(c);
@@ -340,10 +312,6 @@ public final class StateMap {
         flags[code] = (byte) f;
     }
 
-    /**
-     * A 1.18 name as a 1.12 state: the table of vanilla blocks whose 1.12 name differs, else a block registered under
-     * the 1.18 name ({@link #byModernName}), else the nearest 1.12 block ({@code FALLBACK}); null for none.
-     */
     private static IBlockState byName(String name, Map<String, String> props) {
         IBlockState state;
         String legacy = VANILLA.get(name);
@@ -364,19 +332,6 @@ public final class StateMap {
         return FALLBACK.containsKey(name) ? parse(FALLBACK.get(name)) : null;
     }
 
-    /**
-     * Deepslate's ores, infested deepslate and the veins' raw ore blocks, which follow the deepslate the chunk has.
-     * With deepslate.enabled or deepslate.ores off (another mod's deepslate, Deeper Depths', or stone below y 0) they
-     * once found no block and generated as air: empty ore-shaped pockets in the rock.
-     * <ul>
-     * <li>A deepslate ore is a block of its 1.18 name (this mod's, deepslate.ores) only where the deepslate is a real
-     * deepslate; else its stone ore's deepslate form (moddedOres), or the stone ore, as Deeper Depths leaves ores in its
-     * deepslate; else stone.</li>
-     * <li>Infested deepslate without a block of its name: the deepslate, infested where it can be (Deeper Depths' has
-     * an infested property), else infested stone.</li>
-     * <li>A raw ore block without a block of its name: the vein's ore (deepslate iron ore, copper ore).</li>
-     * </ul>
-     */
     private IBlockState deepFamily(String name, Map<String, String> props) {
         if (name.startsWith("deepslate_") && name.endsWith("_ore")) {
             if (deepslateIsRock()) {
@@ -416,18 +371,15 @@ public final class StateMap {
         }
     }
 
-    /** Whether the chunk's deepslate (code {@link BlockCodes#DEEPSLATE}) is a deepslate block, not stone instead. */
     private boolean deepslateIsRock() {
         ResourceLocation id = state(BlockCodes.DEEPSLATE).getBlock().getRegistryName();
         return id != null && id.getPath().equals("deepslate");
     }
 
-    /** The block registered under a 1.18 name, by {@link #byModernName}'s rules; null for none. */
     public static Block modernBlock(String name) {
         return byModernName(name);
     }
 
-    /** Blocks whose 1.18 properties do not carry over by name. */
     private static IBlockState special(String name, Map<String, String> props) {
         switch (name) {
             case "glow_lichen": {
@@ -537,12 +489,6 @@ public final class StateMap {
         }
     }
 
-    /**
-     * 1.12's huge mushroom variant for 1.18's face mask (a face is true where it shows the cap, or the stem's bark).
-     * 1.12 names a cap block by the compass corner or edge it sits on (the top shows cap on each); a mask 1.12 has no
-     * name for (both of two opposite sides, three sides) is all_outside, and red's side blocks without a top (up=false)
-     * take their compass variant.
-     */
     private static String mushroomVariant(boolean stem, Map<String, String> props) {
         boolean up = "true".equals(props.get("up"));
         boolean down = "true".equals(props.get("down"));
@@ -565,7 +511,6 @@ public final class StateMap {
         return ns.isEmpty() ? we : we.isEmpty() ? ns : ns + "_" + we;
     }
 
-    /** A 1.12 state written as "namespace:block[prop=value,...]", or null if the block is not there. */
     private static IBlockState parse(String legacy) {
         int lb = legacy.indexOf('[');
         Block block = block(new ResourceLocation(lb < 0 ? legacy : legacy.substring(0, lb)));
@@ -582,12 +527,6 @@ public final class StateMap {
         return m;
     }
 
-    /**
-     * A block registered under this 1.18 name: this mod's, then vanilla's, then any other mod's (Village &amp; Pillage's
-     * bamboo, sweet berry bush, cornflower and lily of the valley; Buzzy Bees' bee nest; Update Aquatic's kelp and
-     * coral). Of two mods' copies, the one Backport Core's duplicate hiding keeps (Village &amp; Pillage's or Future
-     * MC's sweet berry bush, as its settings say), else the first by id.
-     */
     private static Block byModernName(String name) {
         Block b = block(new ResourceLocation(RetroFutureLushCave.MOD_ID, name));
         if (b != null) {

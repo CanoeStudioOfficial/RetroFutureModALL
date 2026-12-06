@@ -6,12 +6,6 @@ import java.util.List;
 import static com.canoestudio.retrofuturelushcave.terrain.core.BlockCodes.*;
 import static com.canoestudio.retrofuturelushcave.terrain.core.Decorator.*;
 
-/**
- * The overworld's Feature.ORE placed features, from data/worldgen/placement/OrePlacements and
- * features/OreFeatures: commonOrePlacement (count, in square, height, biome), rareOrePlacement (rarity, in square,
- * height, biome), orePlacement with a uniform count (ore_gold_lower). Heights are VerticalAnchors resolved for the
- * overworld (bottom -64, top 319, aboveBottom(n) -64 + n); triangle() is a trapezoid with plateau 0.
- */
 final class Ores {
     private Ores() {
     }

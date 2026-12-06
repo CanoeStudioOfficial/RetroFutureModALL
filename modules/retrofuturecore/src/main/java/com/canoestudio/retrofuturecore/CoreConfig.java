@@ -7,15 +7,6 @@ import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * Settings that belong to the whole family rather than to one backport.
- *
- * <p>Each category is its own class extending {@code Object}: Forge 1.12's config manager only
- * treats a field as a category when its type's superclass is exactly {@code Object}.
- *
- * <p>A setting that used to live in one backport's config is read across from there once, the
- * first time this file is written - see {@link com.canoestudio.retrofuturecore.config.ConfigImport}.
- */
 @Config(modid = RetroFutureCore.MOD_ID, name = RetroFutureCore.MOD_ID)
 public final class CoreConfig {
 
@@ -170,13 +161,9 @@ public final class CoreConfig {
         public boolean gameRuleNames = true;
     }
 
-    /** How vanilla's blocks hold water with Fluidlogged API ({@code waterlog.fluidlogged.WaterRules}). */
     public enum WaterloggingMode {
-        /** Current Java: doors, fence gates, buttons, pressure plates and the rest stay dry. */
         VANILLA,
-        /** As VANILLA, but a player who sneaks while placing one (or emptying a bucket into one) keeps the water. */
         SNEAK,
-        /** Fluidlogged API's own list decides, as without RetroFutureCore. */
         ALWAYS
     }
 
@@ -317,13 +304,9 @@ public final class CoreConfig {
         public boolean unlockRecipes = true;
     }
 
-    /** Current vanilla's "Chunk Builder" video setting ({@code prioritizeChunkUpdates}, from 1.18.2), by its own value names. */
     public enum BlockUpdates {
-        /** "Threaded": every rebuild goes to the chunk builder threads (current vanilla's default). */
         NONE,
-        /** "Semi Blocking": only chunks the player changed are rebuilt at once. */
         PLAYER_AFFECTED,
-        /** "Fully Blocking": also every changed chunk near the camera, the only rule before 1.18.2. */
         NEARBY
     }
 
@@ -394,11 +377,6 @@ public final class CoreConfig {
         public String lookVersion = "";
     }
 
-    /**
-     * The Look &amp; Feel page's switches ({@link com.canoestudio.retrofuturecore.presentation.LookArea}). Client only: each
-     * player picks their own look, and a server ignores these. Off puts that part back to 1.12.2's; the backports stay
-     * installed and their content is unchanged.
-     */
     public static final class LookAndFeelSettings {
 
         @Config.Comment({
@@ -492,20 +470,12 @@ public final class CoreConfig {
         public boolean hudModsStepAside = true;
     }
 
-    /** A single feature's setting ({@link com.canoestudio.retrofuturecore.presentation.Features}). */
     public enum FeatureSetting {
-        /** Follows the look: on from the version that added it, as today. */
         DEFAULT,
-        /** On at any look version. */
         ON,
-        /** Off at any look version. */
         OFF
     }
 
-    /**
-     * Single newer features ({@link com.canoestudio.retrofuturecore.presentation.Feature}): DEFAULT follows the look version,
-     * ON turns one on below its version, OFF turns it off. Client only; a server ignores these.
-     */
     public static final class FeatureSettings {
 
         @Config.Comment({"1.15's Sneak and Sprint: Hold or Toggle (Accessibility Settings).", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
@@ -596,7 +566,6 @@ public final class CoreConfig {
         public boolean modernTextures = true;
     }
 
-    /** Writes edits made through the in-game config screen back onto the fields. */
     public static final class EventHandler {
 
         @SubscribeEvent

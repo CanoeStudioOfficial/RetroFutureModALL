@@ -12,12 +12,6 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/**
- * Patch P41 (docs/PATCHES.md): a jukebox's comparator signal for discs added after 1.12.2.
- * {@code BlockJukebox.getComparatorInputOverride} starts with
- * {@code if (JukeboxSignal.has(world, pos)) return JukeboxSignal.signal(world, pos);} (one branch, an {@code F_SAME}
- * frame at the head, where the locals are exactly the parameters).
- */
 public final class JukeboxSignalTransformer implements IClassTransformer {
 
     static final String PATCH = "P41";

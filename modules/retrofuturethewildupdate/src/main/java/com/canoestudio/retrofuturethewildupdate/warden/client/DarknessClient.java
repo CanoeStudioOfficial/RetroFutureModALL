@@ -27,25 +27,6 @@ import net.minecraftforge.fml.relauncher.Side;
 
 import java.lang.reflect.Field;
 
-/**
- * Darkness on the client, as 1.19.2 draws it, without patches.
- *
- * <h2>The factor</h2>
- * 1.19's {@code FactorData} ({@link DarknessFactor}), kept here for the player since 1.12's effects have no such data.
- *
- * <h2>The light</h2>
- * 1.19's {@code LightTexture}: everything darker by a pulse, {@code max(0, cos((age - partial) * pi * 0.025) * 0.45
- * * factor)}, and the brightness setting lowered by the factor. 1.12 recomputes the lightmap in {@code renderWorld}
- * when its update flag is set: before each frame this class computes it instead (1.12.2's own formula plus those two
- * steps), uploads it and clears the flag, so vanilla's pass is skipped for that tick. Night Vision still brightens first,
- * and the pulse is taken off after it, as in 1.19. The {@code darknessEffectScale} client setting scales both, as 1.19's
- * <i>Darkness Pulsing</i> option.
- *
- * <h2>The fog</h2>
- * 1.19's {@code DarknessFogFunction}: the fog's end moves from the view distance to 15 blocks with the factor (the start
- * at three quarters of it, 0 for the sky), and the fog color darkens by {@code (1 - factor)^2}. Blindness takes
- * priority, lava's fog is left alone; under water Darkness replaces the water fog, as in 1.19.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureWildUpdate.MOD_ID, value = Side.CLIENT)
 public final class DarknessClient {
 
@@ -88,10 +69,6 @@ public final class DarknessClient {
         }
     }
 
-    /**
-     * Hands Darkness to Backport Core's 26.1 lightmap ({@code presentation.Darkness}, Core 1.5.0), which lowers the
-     * light by the factor and pulses it by Darkness Pulsing while it draws the lightmap.
-     */
     public static void registerWithCore() {
         com.canoestudio.retrofuturecore.presentation.Darkness.register(new com.canoestudio.retrofuturecore.presentation.Darkness.Source() {
             @Override
@@ -106,7 +83,6 @@ public final class DarknessClient {
         });
     }
 
-    /** @return the Darkness factor for the frame, 0 without the effect */
     public static float factor(float partialTicks) {
         EntityPlayer player = Minecraft.getMinecraft().player;
         if (player == null || WardenContent.darkness == null || player.getActivePotionEffect(WardenContent.darkness) == null) {
@@ -153,7 +129,6 @@ public final class DarknessClient {
         }
     }
 
-    /** 1.12.2's {@code EntityRenderer.updateLightmap} with 1.19.2's two Darkness steps. */
     private static void computeLightmap(Minecraft mc, float partialTicks, float torchFlicker, float boss, float bossPrev, int[] out) {
         World world = mc.world;
         EntityPlayer player = mc.player;
@@ -236,7 +211,6 @@ public final class DarknessClient {
                 && viewer == Minecraft.getMinecraft().player;
     }
 
-    /** Fog in open air: vanilla's linear fog, the end pulled in. */
     @SubscribeEvent
     public static void fog(EntityViewRenderEvent.RenderFogEvent event) {
         if (!applies(event.getEntity())) {
@@ -251,7 +225,6 @@ public final class DarknessClient {
         GlStateManager.setFogEnd(end);
     }
 
-    /** Fog under water: 1.19 puts Darkness's fog before water's. */
     @SubscribeEvent
     public static void fogDensity(EntityViewRenderEvent.FogDensity event) {
         if (!applies(event.getEntity()) || event.getState().getMaterial() != Material.WATER) {

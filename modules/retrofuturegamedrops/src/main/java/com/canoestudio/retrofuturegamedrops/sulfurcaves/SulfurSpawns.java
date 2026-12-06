@@ -14,11 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * Inside the sulfur caves, the biome's spawns replace the column's (26.3: sulfur cubes, creepers, skeletons, slimes,
- * cave spiders instead of spiders, zombies, endermen, witches, zombie villagers; bats as ambient), and each player is
- * told whether they are inside (music and fog, {@link SulfurNet}).
- */
 public final class SulfurSpawns {
 
     private final Map<EntityPlayerMP, Boolean> told = new WeakHashMap<EntityPlayerMP, Boolean>();

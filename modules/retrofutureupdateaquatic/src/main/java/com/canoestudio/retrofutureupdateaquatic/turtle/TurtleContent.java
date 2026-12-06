@@ -38,21 +38,11 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Turtles, turtle eggs, scutes, the turtle shell and the Potion of the Turtle Master.
- *
- * <p>Registers the egg block and its item, the scute and the shell, the turtle (entity id 10, with its
- * spawn egg), the three Turtle Master potions and their brewing, the shell's recipe, and in
- * {@link #postInit} the beach spawns. The AI that other mobs get for turtles is {@link TurtleEvents}.
- * Off ({@code turtles.enabled}), nothing is registered and everything here does nothing.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureUpdateAquatic.MOD_ID)
 public final class TurtleContent {
 
-    /** This stream's entity ids (10-14 in the plan); the turtle is the first. */
     public static final int TURTLE_ENTITY_ID = 10;
 
-    /** 1.14.4's spawn egg colors. */
     private static final int EGG_PRIMARY = 15198183, EGG_SECONDARY = 44975;
 
     private static BlockTurtleEgg turtleEgg;
@@ -61,7 +51,6 @@ public final class TurtleContent {
     private static ItemArmor.ArmorMaterial turtleMaterial;
     private static PotionType turtleMaster, longTurtleMaster, strongTurtleMaster;
 
-    /** Seagrass is the kelp stream's: looked up by name once registries are done, null when it is off. */
     private static Item seagrass;
     private static boolean seagrassLooked;
 
@@ -102,7 +91,6 @@ public final class TurtleContent {
         return strongTurtleMaster;
     }
 
-    /** @return the seagrass item turtles eat and drop, or null when the kelp stream is switched off */
     @Nullable
     public static Item seagrass() {
         if (!seagrassLooked) {
@@ -192,7 +180,6 @@ public final class TurtleContent {
         BrewingRecipeRegistry.addRecipe(new TurtleBrewing(turtleMaster, Items.GLOWSTONE_DUST, strongTurtleMaster));
     }
 
-    /** @return the biomes turtles spawn in: sandy beaches that are not snowy (1.13's beach, not snowy beach or stone shore) */
     public static List<Biome> spawnBiomes() {
         List<Biome> out = new ArrayList<Biome>();
         for (Biome biome : ForgeRegistries.BIOMES) {
@@ -204,7 +191,6 @@ public final class TurtleContent {
         return out;
     }
 
-    /** Beach spawns, once every mod has registered its biomes. Called from the mod's postInit. */
     public static void postInit() {
         seagrass = Owners.ours("seagrass");
         seagrassLooked = true;

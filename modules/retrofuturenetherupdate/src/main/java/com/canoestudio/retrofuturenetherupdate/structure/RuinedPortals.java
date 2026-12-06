@@ -30,24 +30,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * 1.16.5's ruined portals ({@code RuinedPortalStructure}), in the overworld and the nether, ported line for line.
- *
- * <ul>
- *   <li><b>Placement</b>: one candidate chunk per region, salt 34222645; 40 chunks apart (15 apart at least) in the
- *       overworld and, as 1.16.5's nether settings change it ({@code DimensionSettings.nether}), 25 and 10 in the
- *       nether.</li>
- *   <li><b>Variant by biome</b>: the noise biome at the chunk's middle quart lists one ruined portal type
- *       ({@link Type}); in the nether every biome lists the nether one.</li>
- *   <li><b>The start</b> (1.16's {@code setLargeFeatureSeed} random): the type's placement and settings, then giant
- *       (one in twenty) or normal template, rotation, mirror; the height from the ground at the box's middle and
- *       {@code findSuitableY}'s test of the four corners against 1.16's base column (bare noise, through Core's
- *       {@link NetherHeights#baseForWorld}); coldness from the biome's temperature there.</li>
- * </ul>
- */
 public final class RuinedPortals extends ScatteredStructure {
 
-    /** 1.16.5's {@code DimensionSettings.nether}: ruined portals 25 apart, 10 at least, in the nether. */
     public static final ScatteredPlacement NETHER_PLACEMENT = VanillaPlacements.V1_16_5.RUINED_PORTAL_NETHER;
 
     static final String[] PORTALS = {"ruined_portal/portal_1", "ruined_portal/portal_2", "ruined_portal/portal_3",
@@ -56,7 +40,6 @@ public final class RuinedPortals extends ScatteredStructure {
     static final String[] GIANT_PORTALS = {"ruined_portal/giant_portal_1", "ruined_portal/giant_portal_2",
             "ruined_portal/giant_portal_3"};
 
-    /** 1.16's {@code RuinedPortalStructure.Location}: which configured ruined portal a biome lists. */
     public enum Type {
         STANDARD, DESERT, JUNGLE, SWAMP, MOUNTAIN, OCEAN, NETHER;
 
@@ -65,7 +48,6 @@ public final class RuinedPortals extends ScatteredStructure {
         }
     }
 
-    /** 1.16's {@code RuinedPortalPiece.Location}. */
     public enum Placement {
         ON_LAND_SURFACE, PARTLY_BURIED, ON_OCEAN_FLOOR, IN_MOUNTAIN, UNDERGROUND, IN_NETHER;
 
@@ -73,13 +55,11 @@ public final class RuinedPortals extends ScatteredStructure {
             return name().toLowerCase(Locale.ROOT);
         }
 
-        /** {@code RuinedPortalPiece.getHeightMapType}: true for {@code OCEAN_FLOOR_WG}, false for {@code WORLD_SURFACE_WG}. */
         boolean oceanFloor() {
             return this == ON_OCEAN_FLOOR;
         }
     }
 
-    /** Each 1.16.5 biome's ruined portal, by numeric id (1.12.2's biomes keep vanilla's ids), from the oracle. */
     private static final Map<Integer, Type> BY_ID = new HashMap<Integer, Type>();
 
     static {
@@ -114,11 +94,6 @@ public final class RuinedPortals extends ScatteredStructure {
         return type(world, chunkX, chunkZ) != null;
     }
 
-    /**
-     * @return the ruined portal the biome at the chunk's middle quart lists, or null for none (the end, the void). In
-     * a world whose generator decides where ruined portals start (Caves &amp; Cliffs Backport's 1.18 terrain, through
-     * Backport Core's {@code StartRules}), the one it names, or null where it starts none.
-     */
     @Nullable
     Type type(World world, int chunkX, int chunkZ) {
         if (this.nether) {
@@ -131,7 +106,6 @@ public final class RuinedPortals extends ScatteredStructure {
         return typeOf(quartBiome(world, chunkX, chunkZ));
     }
 
-    /** The type of today's id {@code ruined_portal} or {@code ruined_portal_<type>}, or null for none. */
     @Nullable
     static Type ruled(@Nullable String id) {
         if (id == null || !id.startsWith("ruined_portal")) {
@@ -147,13 +121,11 @@ public final class RuinedPortals extends ScatteredStructure {
         }
     }
 
-    /** The noise biome at the chunk's middle quart: 1.12.2's biomes at 1:4, as 1.16's {@code getNoiseBiome} reads. */
     static Biome quartBiome(World world, int chunkX, int chunkZ) {
         Biome[] b = world.getBiomeProvider().getBiomesForGeneration(null, (chunkX << 2) + 2, (chunkZ << 2) + 2, 1, 1);
         return b == null || b.length == 0 || b[0] == null ? Biomes.PLAINS : b[0];
     }
 
-    /** @return a biome's ruined portal: 1.16.5's for vanilla's biomes; for other mods' biomes, by their dictionary types */
     @Nullable
     public static Type typeOf(Biome biome) {
         int id = Biome.getIdForBiome(biome);
@@ -187,10 +159,6 @@ public final class RuinedPortals extends ScatteredStructure {
         return Type.STANDARD;
     }
 
-    /**
-     * Seed maps tell ruined portals apart by their type (the biome's configured ruined portal): Backport Core's
-     * seed-parity dump names starts {@code ruined_portal_<type>} with it.
-     */
     @Override
     @Nullable
     public String variantAt(World world, int chunkX, int chunkZ) {
@@ -205,7 +173,6 @@ public final class RuinedPortals extends ScatteredStructure {
     }
 
     public static final class Start extends StructureStart {
-        /** For loading. */
         public Start() {
         }
 
@@ -217,7 +184,6 @@ public final class RuinedPortals extends ScatteredStructure {
         }
     }
 
-    /** What 1.16.5's start decides, before it becomes a piece: for the piece and the self-test. */
     public static final class Layout {
         public final Type type;
         public final Placement placement;
@@ -232,7 +198,6 @@ public final class RuinedPortals extends ScatteredStructure {
         public Mirror mirror;
         public BlockPos pivot;
         public BlockPos position;
-        /** {@code findSuitableY}'s height before the corner test (what the random decides alone). */
         public int firstY;
         public StructureBoundingBox box;
         final long seed;
@@ -248,7 +213,6 @@ public final class RuinedPortals extends ScatteredStructure {
         }
     }
 
-    /** A layout given whole, as another game decided it: for comparing with vanilla's own pieces. */
     public static Layout given(Type type, Placement placement, String template, Rotation rotation, Mirror mirror, BlockPos position,
                                boolean airPocket, boolean cold, float mossiness, boolean overgrown, boolean vines, boolean blackstone) {
         Layout l = new Layout(type, placement, position.toLong());
@@ -268,12 +232,6 @@ public final class RuinedPortals extends ScatteredStructure {
         return l;
     }
 
-    /**
-     * {@code RuinedPortalStructure.Start.generatePieces}, line for line.
-     *
-     * @param base 1.16's base columns ({@link NetherHeights#baseForWorld}); null or unknown columns fall back to the
-     *             sea level
-     */
     public static Layout layout(World world, long seed, int chunkX, int chunkZ, Type type, @Nullable NetherHeights base) {
         Random random = StructureRandoms.start(seed, chunkX, chunkZ);
         Layout l;
@@ -349,16 +307,11 @@ public final class RuinedPortals extends ScatteredStructure {
         return JigsawPools.templateId(new ResourceLocation("minecraft", path));
     }
 
-    /** {@code ChunkGenerator.getBaseHeight}: one above the top block that is not air, or above the top solid one. */
     private static int baseHeight(World world, @Nullable NetherHeights base, int x, int z, boolean oceanFloor) {
         int h = base == null ? NetherHeights.UNKNOWN : oceanFloor ? base.floor(x, z) : base.height(x, z);
         return h == NetherHeights.UNKNOWN ? world.getSeaLevel() + 1 : h;
     }
 
-    /**
-     * {@code RuinedPortalFeature.findSuitableY}. {@code lowest} is the world's bottom + 15 (1.18's
-     * {@code getMinBuildHeight() + 15}; y 15 in a 1.16 world, y -49 in a 1.18 terrain world).
-     */
     private static int findSuitableY(Random random, @Nullable NetherHeights base, Layout l, int k, int ySpan, StructureBoundingBox box, int lowest) {
         int i;
         switch (l.placement) {
@@ -401,10 +354,6 @@ public final class RuinedPortals extends ScatteredStructure {
         return y;
     }
 
-    /**
-     * The heightmap's test on the base column: {@code WORLD_SURFACE_WG} counts anything but air, {@code OCEAN_FLOOR_WG}
-     * only what blocks motion. A column that cannot be known counts, so the portal stays where the random put it.
-     */
     private static boolean opaqueAt(@Nullable NetherHeights base, int x, int y, int z, boolean oceanFloor) {
         if (base == null || !base.known(x, z)) {
             return true;

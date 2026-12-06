@@ -12,26 +12,6 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 import java.util.List;
 
-/**
- * Patch P3 (docs/PATCHES.md): the swimming and crawling limbs, drawn by every biped model the way 1.14's
- * {@code BipedModel.setRotationAngles} draws them, so the player's armor follows the body.
- *
- * <p>Three additions to {@code ModelBiped.setRotationAngles}, all calls into {@code pose.client.ClientHooks}:
- * <ol>
- *   <li>at the start: {@code beforeAngles(this, entity, limbSwing, headPitch)} - remembers the head's last angle (1.14 blends
- *       from it), and a player in the swimming pose is not drawn crouched, as 1.14 draws by pose rather
- *       than by the sneak key;</li>
- *   <li>right after the head's angles are set (before the first {@code bipedBody} statement, where 1.14
- *       blends the head): {@code afterHead(this)};</li>
- *   <li>before the last {@code copyModelAngles} (the head to the headwear, the method's last line, where
- *       1.14 adds the stroke): {@code afterAngles(this)} - 1.14's swim stroke for arms
- *       and legs, blended in by the player's swim amount.</li>
- * </ol>
- * The parameters are read only at the first line: the shipped (ProGuard) stack-map frames mark headPitch,
- * limbSwing and the entity unusable further down, where the original code no longer reads them, and a later FLOAD there is a
- * VerifyError in a real game. Dev runs recompile Minecraft with javac and never show it.
- * All three do nothing unless the model is being drawn for a player in a third-person render.
- */
 public final class BipedAnglesTransformer implements IClassTransformer {
 
     static final String PATCH = "P3";

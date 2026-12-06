@@ -20,16 +20,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Painting items that carry their variant (1.19.4): the creative inventory lists the random painting, then one painting
- * per placeable variant (1.12.2's 26 and our 21), ordered as 1.21.11's {@code CreativeModeTabs} orders them, by height
- * then width. The variant is kept as 1.19.4 kept it, {@code EntityTag:{variant:"minecraft:<name>"}} (1.21.5 moved the
- * same id into its {@code painting/variant} component). Such a painting hangs exactly that picture where it fits and
- * fails elsewhere; pick-block on a hung painting gives its variant. A painting without a variant stays random.
- */
 public final class PaintingItems {
 
-    /** One placeable painting: 1.12.2's art or one of ours. */
     public static final class Entry {
         public final String name;
         public final int width;
@@ -47,7 +39,6 @@ public final class PaintingItems {
             this.variant = variant;
         }
 
-        /** The painting this entry hangs at {@code pos} (the block in front of the wall), sized for its picture. */
         public EntityHanging create(World world, BlockPos pos, EnumFacing facing) {
             if (this.variant != null) {
                 return new EntityModernPainting(world, pos, facing, this.variant);
@@ -83,17 +74,14 @@ public final class PaintingItems {
     private PaintingItems() {
     }
 
-    /** Every placeable painting, in creative order. */
     public static List<Entry> all() {
         return Collections.unmodifiableList(ALL);
     }
 
-    /** 1.12.2's art title as its modern id: {@code SkullAndRoses} becomes {@code skull_and_roses}. */
     public static String artName(EntityPainting.EnumArt art) {
         return art.title.replaceAll("(?<=.)([A-Z])", "_$1").toLowerCase(Locale.ROOT);
     }
 
-    /** A variant id without its {@code minecraft:} namespace. */
     public static String bare(String id) {
         return id.startsWith("minecraft:") ? id.substring("minecraft:".length()) : id;
     }
@@ -109,7 +97,6 @@ public final class PaintingItems {
         return null;
     }
 
-    /** The variant a painting item carries, or null for a random painting (no variant, or one we do not know). */
     @Nullable
     public static Entry of(ItemStack stack) {
         if (stack.getItem() != Items.PAINTING) {
@@ -119,10 +106,6 @@ public final class PaintingItems {
         return entity == null || !entity.hasKey("variant", 8) ? null : byName(entity.getString("variant"));
     }
 
-    /**
-     * Patch P26 (docs/PATCHES.md): {@code ItemHangingEntity.getSubItems}, after 1.12.2's own entry. Adds the variant
-     * paintings after the random one.
-     */
     public static void subItems(Item item, CreativeTabs tab, NonNullList<ItemStack> items) {
         if (item != Items.PAINTING || !DecorContent.enabled() || !inTab(item, tab)) {
             return;
@@ -141,10 +124,6 @@ public final class PaintingItems {
         return item.getCreativeTab() != null && tab == CreativeTabs.SEARCH;
     }
 
-    /**
-     * Patch P27 (docs/PATCHES.md): the head of {@code Entity.getPickedResult}. A vanilla painting gives its variant;
-     * null runs 1.12.2's body (a plain painting).
-     */
     @Nullable
     public static ItemStack pickedResult(Entity entity) {
         if (!DecorContent.enabled() || !(entity instanceof EntityPainting) || ((EntityPainting) entity).art == null) {

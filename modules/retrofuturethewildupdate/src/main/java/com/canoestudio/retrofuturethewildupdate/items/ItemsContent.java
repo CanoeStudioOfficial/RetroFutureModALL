@@ -25,13 +25,6 @@ import net.minecraftforge.registries.IForgeRegistry;
 import javax.annotation.Nullable;
 import java.util.Collections;
 
-/**
- * Stream I: the recovery compass, echo shards, music disc 5 and its fragments, goat horns and Swift Sneak.
- *
- * <p>1.19.2's numbers: echo shards, fragments and compasses stack to 64; the disc and horns to 1; the disc is rare
- * (1.12.2's records are). Recipes: the recovery compass is a compass ringed by eight echo shards, disc 5 nine
- * fragments (both shaped, as 1.19's).
- */
 @Mod.EventBusSubscriber(modid = RetroFutureWildUpdate.MOD_ID)
 public final class ItemsContent {
 
@@ -113,10 +106,6 @@ public final class ItemsContent {
         goatHorn = Content.item(r, "goat_horn", new ItemGoatHorn());
     }
 
-    /**
-     * These enchantments go by vanilla's ids ({@code minecraft:swift_sneak}), as current Java lists them: a world saved
-     * with this mod's old ids keeps its enchanted items.
-     */
     @SubscribeEvent
     public static void remapEnchantments(RegistryEvent.MissingMappings<Enchantment> event) {
         java.util.List<String> names = java.util.Arrays.asList("swift_sneak");
@@ -170,7 +159,6 @@ public final class ItemsContent {
         r.register(new ShapedRecipes("", 3, 3, list, result).setRegistryName(Content.id(name)));
     }
 
-    /** Called from the mod's init. */
     public static void init() {
         if (!enabled()) {
             return;
@@ -183,7 +171,6 @@ public final class ItemsContent {
         MinecraftForge.EVENT_BUS.register(new Trades());
     }
 
-    /** Before a merchant's offers are shown, books naming Swift Sneak are re-rolled ({@link Discovery}). */
     public static final class Trades {
         @SubscribeEvent
         public void interact(PlayerInteractEvent.EntityInteract event) {

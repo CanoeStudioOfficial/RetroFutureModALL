@@ -12,23 +12,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * The start rule a world's chunk generator gives a structure kind ({@link StructureSource}), for structures that
- * place themselves on a grid of their own. A {@link ScatteredStructure} asks for itself; a mod with its own
- * {@code MapGenStructure} (Village &amp; Pillage's outposts) asks here in {@code canSpawnStructureAtCoords} and its
- * locator:
- *
- * <pre>
- * StartRule rule = StartRules.of(world, Structures.PILLAGER_OUTPOST);
- * if (rule != null) {
- *     return rule.startAt(chunkX, chunkZ) != null;   // and rule.grid() for the nearest search
- * }
- * // ...the kind's own rule
- * </pre>
- */
 public final class StartRules {
 
-    /** Marks a kind the world's generator does not rule. */
     private static final StartRule NONE = new StartRule() {
         @Override
         public ScatteredPlacement grid() {
@@ -46,10 +31,6 @@ public final class StartRules {
     private StartRules() {
     }
 
-    /**
-     * @return the rule this world's chunk generator gives the kind, or null where the kind keeps its own (no
-     * generator that rules structures, a kind it does not know, a client world)
-     */
     @Nullable
     public static synchronized StartRule of(World world, String kind) {
         if (world == null || world.isRemote || !(world instanceof WorldServer)) {
@@ -80,13 +61,11 @@ public final class StartRules {
         return rule == NONE ? null : rule;
     }
 
-    /** @return true once {@link #of} has its lasting answer for the kind in this world (it asked the generator) */
     static synchronized boolean settled(World world, String kind) {
         Map<String, StartRule> known = BY_WORLD.get(world);
         return known != null && known.containsKey(kind);
     }
 
-    /** @return true if the world's chunk generator decides where this kind starts */
     public static boolean ruled(World world, String kind) {
         return of(world, kind) != null;
     }

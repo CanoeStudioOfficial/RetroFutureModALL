@@ -26,18 +26,6 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * 1.15's additions to two vanilla advancements: <i>Two by Two</i> ({@code husbandry/bred_all_animals}) also
- * needs a bee bred ({@code bred_bee}), and <i>A Balanced Diet</i> ({@code husbandry/balanced_diet}) a honey
- * bottle eaten ({@code honey_bottle}). Each is one more criterion and one more requirement, as 1.15's files.
- *
- * <p>1.12.2 has no way to add to another namespace's advancement file, so the loaded advancement objects
- * get the criterion (their two final fields, by reflection). The server's advancement manager builds new
- * objects when it loads (server start, {@code /reload}), so each server tick checks whether the loaded
- * object is still the one changed; a new one is changed too and every player's progress is read again from
- * their file (what {@code /reload} itself has just done), so their listeners include the new criterion and
- * progress saved for it is kept. Another mod adding its own criteria the same way is kept.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureBuzzyBees.MOD_ID)
 public final class AdvancementTweaks {
 
@@ -51,7 +39,6 @@ public final class AdvancementTweaks {
     private static final Field CRITERIA = ReflectionHelper.findField(Advancement.class, "criteria", "field_192080_e");
     private static final Field REQUIREMENTS = ReflectionHelper.findField(Advancement.class, "requirements", "field_192081_f");
 
-    /** The advancement objects last changed (the manager's current ones once checked). */
     private static Advancement twoByTwo;
     private static Advancement balancedDiet;
     private static boolean failed;
@@ -74,16 +61,9 @@ public final class AdvancementTweaks {
     private static final Field ITEMS = ReflectionHelper.findField(InventoryChangeTrigger.Instance.class, "items", "field_192269_d");
     private static final Field COUNT = ReflectionHelper.findField(ItemPredicate.class, "count", "field_192498_d");
     private static final Field MIN = ReflectionHelper.findField(MinMaxBounds.class, "min", "field_192517_b");
-    /** The iron block's recipe advancement last changed: a new object means the manager loaded again. */
     private static Advancement ironBlock;
     private static boolean recipesFailed;
 
-    /**
-     * 1.12.2 unlocks a storage block's recipe (iron, gold, hay, slime, bone...) on holding a stack of 9 of its item;
-     * 1.15 (19w46a) on holding one. Every {@code minecraft:recipes/} advancement's inventory criterion that asks for
-     * at least 9 of an item is changed in place to ask for any count, so its listeners need nothing new. Returns
-     * how many were changed (for the self-test).
-     */
     public static int recipeUnlocks(MinecraftServer server) {
         if (!Tweaks.on() || recipesFailed || server.worlds.length == 0 || server.worlds[0] == null) {
             return 0;
@@ -121,7 +101,6 @@ public final class AdvancementTweaks {
         return changed;
     }
 
-    /** Changes the loaded advancements if they are new; public for the self-test. */
     public static void check(MinecraftServer server) {
         if (!Tweaks.on() || !ModConfig.tweaks.advancementBees || failed || server.worlds.length == 0 || server.worlds[0] == null) {
             return;
@@ -160,7 +139,6 @@ public final class AdvancementTweaks {
         }
     }
 
-    /** @return true if the criterion was added (false if the advancement already had it) */
     @SuppressWarnings("unchecked")
     private static boolean add(Advancement advancement, String name, ICriterionInstance instance) throws IllegalAccessException {
         Map<String, Criterion> criteria = (Map<String, Criterion>) CRITERIA.get(advancement);

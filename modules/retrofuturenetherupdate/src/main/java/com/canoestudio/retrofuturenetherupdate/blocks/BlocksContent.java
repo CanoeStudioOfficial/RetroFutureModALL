@@ -31,14 +31,6 @@ import net.minecraftforge.registries.IForgeRegistry;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Stream U: chains, crying obsidian, targets, respawn anchors, lodestones and the lodestone compass, nether
- * gold ore, quartz bricks, cracked and chiseled nether bricks.
- *
- * <p>Numbers from 1.16.5's {@code Blocks}: chain 5/6, crying obsidian and respawn anchor 50/1200 (diamond
- * pickaxe), lodestone 3.5/3.5, target 0.5, nether gold ore 3/3, cracked and chiseled nether bricks 2/6,
- * quartz bricks as the quartz block (0.8).
- */
 @Mod.EventBusSubscriber(modid = RetroFutureNetherUpdate.MOD_ID)
 public final class BlocksContent {
 
@@ -107,7 +99,6 @@ public final class BlocksContent {
         lodestoneCompass = Content.item(event.getRegistry(), "lodestone_compass", new ItemLodestoneCompass());
     }
 
-    /** Called from init: a dispenser holding glowstone charges a respawn anchor in front of it (1.16). */
     public static void init() {
         if (!enabled()) {
             return;

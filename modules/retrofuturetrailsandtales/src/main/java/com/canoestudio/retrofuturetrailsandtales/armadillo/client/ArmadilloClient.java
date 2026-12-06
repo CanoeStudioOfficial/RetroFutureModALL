@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 
-/** Client parts of the armadillo stream: the renderer. */
 public final class ArmadilloClient {
 
     static final ResourceLocation TEXTURE = new ResourceLocation(RetroFutureTrailsAndTales.MOD_ID, "textures/entity/armadillo.png");
@@ -22,11 +21,6 @@ public final class ArmadilloClient {
         RenderingRegistry.registerEntityRenderingHandler(EntityArmadillo.class, Render::new);
     }
 
-    /**
-     * 1.20.5's {@code ArmadilloRenderer}: shadow 0.4 (halved for a baby, as 1.12.2 does), one texture. While Core's
-     * {@code VanillaRevisions.babyModels()} (26.1 installed, as with Game Drops Backport), a baby is 26.3's:
-     * {@code BabyArmadilloModel} and {@code armadillo_baby.png}.
-     */
     static final class Render extends RenderLiving<EntityArmadillo> {
         private final ModelArmadillo adult;
         private final ModelArmadillo baby = new ModelArmadillo(true);
@@ -36,7 +30,6 @@ public final class ArmadilloClient {
             this.adult = (ModelArmadillo) this.mainModel;
         }
 
-        /** @return true when this one is drawn as 26.1's baby */
         static boolean modernBaby(EntityArmadillo entity) {
             return entity.isChild() && VanillaRevisions.babyModels();
         }

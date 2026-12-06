@@ -15,12 +15,6 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Function;
 
-/**
- * Mods can replace a vanilla block, item or entity under its own id (Forge's registry override). The backports build
- * on vanilla's (the spawner, chests, the furnace, pistons, villagers and so on), so a replaced one can act differently
- * with them. At load complete this logs one line per mod that replaced any, naming them. The backports' own
- * replacements are left out. Information, not an error.
- */
 public final class VanillaReplacements {
 
     private VanillaReplacements() {

@@ -20,19 +20,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * The warden's mind: 1.19.2's {@code Brain} with exactly the memories, sensor, activities and behaviors of
- * {@code WardenAi}, on its own tick. No vanilla AI task list is used (nothing here touches {@code entity.tasks}).
- *
- * <h2>How 1.19's brain runs, and so this one</h2>
- * Each tick: memories past their time are forgotten, the sensor runs (every 20 ticks), every stopped behavior of the
- * active activities (core plus one) whose memory conditions hold tries to start, in priority order, then every
- * running behavior ticks, or stops when timed out or no longer usable. Running behaviors keep running when the
- * activity changes. After the tick the activity is the first of emerge, dig, roar, fight, investigate, sniff and idle
- * whose required memory is there; changing activity erases the memories of the activities left.
- *
- * <p>Memories with a time to live are present on every tick up to and including the one their time runs out.
- */
 public final class WardenBrain {
 
     public enum Memory {
@@ -43,7 +30,6 @@ public final class WardenBrain {
         WALK_TARGET(false), LOOK_TARGET(false), NEAREST_ATTACKABLE(false), NEAREST_LIVING_ENTITIES(false),
         NEAREST_VISIBLE_LIVING_ENTITIES(false), CANT_REACH_WALK_TARGET_SINCE(false), PATH(false);
 
-        /** Saved with the warden (1.19's memories that have a codec). */
         final boolean saved;
 
         Memory(boolean saved) {
@@ -68,7 +54,6 @@ public final class WardenBrain {
     private static final int SENSOR_RADIUS = 24;
     private static final double VISIBLE_RANGE = 16.0D;
 
-    /** Where to walk: a block or an entity, how fast (times the speed attribute) and how close is close enough. */
     public static final class WalkTarget {
         @Nullable
         final EntityLivingBase entity;
@@ -95,7 +80,6 @@ public final class WardenBrain {
         }
     }
 
-    /** A look target: a block's center or an entity (at its eyes or feet). */
     public static final class LookTarget {
         @Nullable
         final EntityLivingBase entity;
@@ -211,7 +195,6 @@ public final class WardenBrain {
         }
     }
 
-    /** @return the ticks a memory has left, or -1 if absent or permanent (for the tests) */
     public long timeToLive(Memory m) {
         Slot s = this.memories.get(m);
         return s == null || !s.expires ? -1 : s.ttl;
@@ -282,7 +265,6 @@ public final class WardenBrain {
         }
     }
 
-    /** 1.19's {@code WardenEntitySensor}: living entities within 24, the visible ones, and the nearest attackable. */
     private void sense(WorldServer world) {
         EntityWarden w = this.warden;
         AxisAlignedBB box = w.getEntityBoundingBox().grow(SENSOR_RADIUS, SENSOR_RADIUS, SENSOR_RADIUS);
@@ -318,7 +300,6 @@ public final class WardenBrain {
         }
     }
 
-    /** 1.19's non-combat targeting conditions: not a spectator or creative player, not on the warden's team. */
     private boolean targetableForSight(EntityLivingBase e) {
         if (e instanceof EntityPlayer && (((EntityPlayer) e).isSpectator() || ((EntityPlayer) e).isCreative())) {
             return false;
@@ -326,7 +307,6 @@ public final class WardenBrain {
         return !this.warden.isOnSameTeam(e);
     }
 
-    /** 1.19's {@code WardenAi.updateActivity}. */
     void updateActivity() {
         for (Activity a : ORDER) {
             if (requirementsMet(a)) {
@@ -383,14 +363,12 @@ public final class WardenBrain {
 
     // --- helpers 1.19's WardenAi and BehaviorUtils give ------------------------------------------------------------
 
-    /** 1.19's {@code WardenAi.setDigCooldown}: refreshed to 1200 only while it is still there. */
     void setDigCooldown() {
         if (has(Memory.DIG_COOLDOWN)) {
             setWithExpiry(Memory.DIG_COOLDOWN, Boolean.TRUE, DIGGING_COOLDOWN);
         }
     }
 
-    /** 1.19's {@code WardenAi.setDisturbanceLocation}. */
     void setDisturbanceLocation(BlockPos pos) {
         if (this.warden.world.getWorldBorder().contains(pos) && this.warden.getEntityAngryAt() == null && !has(Memory.ATTACK_TARGET)) {
             setDigCooldown();
@@ -413,7 +391,6 @@ public final class WardenBrain {
         this.warden.getLookHelper().setLookPosition(at.x, at.y, at.z, this.warden.getHorizontalFaceSpeed(), this.warden.getVerticalFaceSpeed());
     }
 
-    /** 1.19's {@code BehaviorUtils.lookAtEntity}. */
     private void lookAtEntity(EntityLivingBase e) {
         set(Memory.LOOK_TARGET, new LookTarget(e, true));
     }
@@ -455,7 +432,6 @@ public final class WardenBrain {
 
     // --- behaviors ------------------------------------------------------------------------------------------------
 
-    /** 1.19's {@code Behavior}: starts when its conditions hold, runs between its min and max duration. */
     abstract class Behavior {
         Activity activity;
         int priority;
@@ -486,7 +462,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code Swim(0.8)}. */
     final class Swim extends Behavior {
         @Override
         boolean canStart(WorldServer world) {
@@ -520,7 +495,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code LookAtTargetSink(45, 90)}. */
     final class LookAtTargetSink extends Behavior {
         LookAtTargetSink() {
             this.minDuration = 45;
@@ -552,7 +526,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code MoveToTargetSink(150, 250)}: paths to the walk target with 1.12's navigator. */
     final class MoveToTargetSink extends Behavior {
         private int remainingCooldown;
         @Nullable
@@ -754,7 +727,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code SetRoarTarget(Warden::getEntityAngryAt)}. */
     final class SetRoarTarget extends Behavior {
         @Override
         boolean canStart(WorldServer world) {
@@ -790,10 +762,6 @@ public final class WardenBrain {
         }
     }
 
-    /**
-     * {@code RunOne} of {@code RandomStroll(0.5)} (weight 2) and {@code DoNothing(30, 60)} (weight 1), while not
-     * sniffing: the order is shuffled by weight and the first one that can start runs.
-     */
     final class IdleRunOne extends Behavior {
         private int doNothingLeft = -1;
 
@@ -902,7 +870,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code StopAttackingIfTargetInvalid(!angry || !canTarget, onTargetInvalid, false)}. */
     final class StopAttackingIfTargetInvalid extends Behavior {
         @Override
         boolean canStart(WorldServer world) {
@@ -924,7 +891,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code SetEntityLookTarget(isTarget, followRange)}. */
     final class SetEntityLookTarget extends Behavior {
         @Override
         boolean canStart(WorldServer world) {
@@ -942,7 +908,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code SetWalkTargetFromAttackTargetIfTargetOutOfReach(1.2)}. */
     final class SetWalkTargetFromAttackTarget extends Behavior {
         @Override
         boolean canStart(WorldServer world) {
@@ -1006,7 +971,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code MeleeAttack(18)}. */
     final class MeleeAttack extends Behavior {
         @Override
         boolean canStart(WorldServer world) {
@@ -1024,7 +988,6 @@ public final class WardenBrain {
         }
     }
 
-    /** {@code GoToTargetLocation(DISTURBANCE_LOCATION, 2, 0.7)}. */
     final class GoToDisturbance extends Behavior {
         @Override
         boolean canStart(WorldServer world) {

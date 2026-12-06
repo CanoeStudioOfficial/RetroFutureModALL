@@ -17,13 +17,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
 
-/**
- * The glow item frame: an item frame of its own entity type whose contents are drawn at full brightness.
- *
- * <p>It is a subclass of the vanilla frame, so everything that works with item frames (comparators, maps,
- * other mods looking for {@code EntityItemFrame}) works with it. What differs is the item it drops and is
- * picked as, its sounds and its look.
- */
 public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAdditionalSpawnData {
 
     public EntityGlowItemFrame(World world) {
@@ -34,7 +27,6 @@ public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAddit
         super(world, pos, facing);
     }
 
-    /** Every sound the vanilla frame's code plays, as the glow frame's own. */
     @Override
     public void playSound(SoundEvent sound, float volume, float pitch) {
         if (sound == SoundEvents.ENTITY_ITEMFRAME_ADD_ITEM) {
@@ -51,7 +43,6 @@ public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAddit
         super.playSound(sound, volume, pitch);
     }
 
-    /** Drops the glow frame itself where vanilla would drop an item frame; the contents are vanilla's business. */
     @Override
     public void dropItemOrSelf(@Nullable Entity breaker, boolean dropSelf) {
         boolean creative = breaker instanceof EntityPlayer && ((EntityPlayer) breaker).capabilities.isCreativeMode;
@@ -67,7 +58,6 @@ public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAddit
         return held.isEmpty() ? new ItemStack(GlowSquidContent.glowItemFrame) : held.copy();
     }
 
-    /** A mod entity's spawn packet carries a position but not what a hanging entity hangs on. */
     @Override
     public void writeSpawnData(ByteBuf buffer) {
         buffer.writeLong(this.hangingPosition.toLong());
@@ -80,7 +70,6 @@ public class EntityGlowItemFrame extends EntityItemFrame implements IEntityAddit
         this.updateFacingWithBoundingBox(EnumFacing.byHorizontalIndex(buffer.readByte()));
     }
 
-    /** Current Java: the frame is drawn with block light 5 at least. */
     @SideOnly(Side.CLIENT)
     @Override
     public int getBrightnessForRender() {

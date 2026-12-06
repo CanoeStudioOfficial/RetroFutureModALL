@@ -28,19 +28,6 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 
 import javax.annotation.Nullable;
 
-/**
- * Stream DD: the deep dark, ancient cities and reinforced deepslate.
- *
- * <ul>
- *   <li><b>Reinforced deepslate</b> ({@link BlockReinforcedDeepslate}): the frame of the city's portal.</li>
- *   <li><b>The deep dark</b> ({@link DeepDark}): 1.18 terrain's own biome where Caves &amp; Cliffs makes it, else a
- *       region under high ground. Its sculk veins and patches ({@link DeepDarkFeatures}), no natural spawns, and a
- *       1.12 biome under 1.19's name ({@link BiomeDeepDark}) that Caves &amp; Cliffs' 1.18 terrain reports there.</li>
- *   <li><b>Ancient cities</b> ({@link AncientCityStructure}): Mojang's 1.19.2 templates and pools, laid out as 1.19.2
- *       lays them out, on 1.19's grid; loot in {@link AncientCityLoot}; {@code /locate structure minecraft:ancient_city}.</li>
- *   <li>The deepslate set the cities are built of is Caves &amp; Cliffs'; without it, {@link DeepslateCopies}.</li>
- * </ul>
- */
 @Mod.EventBusSubscriber(modid = RetroFutureWildUpdate.MOD_ID)
 public final class DeepDarkContent {
 
@@ -54,7 +41,6 @@ public final class DeepDarkContent {
         return ModConfig.deepDark.enabled;
     }
 
-    /** Ancient cities generate (the stream is on). */
     public static boolean cities() {
         return enabled();
     }
@@ -69,7 +55,6 @@ public final class DeepDarkContent {
         return biome;
     }
 
-    /** The deepslate the deep dark is made of: Caves &amp; Cliffs', our copy, or stone. */
     public static IBlockState fillBlock() {
         Block b = Owners.block(Owners.CAVES_AND_CLIFFS, "deepslate");
         return b != null ? b.getDefaultState() : Blocks.STONE.getDefaultState();
@@ -101,7 +86,6 @@ public final class DeepDarkContent {
         event.getRegistry().register(biome);
     }
 
-    /** From pre-init. */
     public static void preInit() {
         if (!enabled()) {
             return;
@@ -118,7 +102,6 @@ public final class DeepDarkContent {
         ModernPalette.fallback("minecraft:blue_ice", "minecraft:packed_ice");
     }
 
-    /** From init. */
     public static void init() {
         if (!enabled()) {
             return;
@@ -146,7 +129,6 @@ public final class DeepDarkContent {
         });
     }
 
-    /** @return the id the templates' loot tables are served under */
     static ResourceLocation id(String path) {
         return Content.id(path);
     }

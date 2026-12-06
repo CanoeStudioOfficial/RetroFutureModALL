@@ -1,16 +1,9 @@
 package com.canoestudio.retrofuturelushcave.terrain.core;
 
-/**
- * BiomeManager.getBiome over a BiomeSource's stored biomes: the block-scale biome at a position, as 1.18's F3 screen,
- * mob spawning and the client's colors see it. The same zoom as Decorator.zoomedBiome and SurfaceBuilder's. Used by
- * the 1.12 chunk generator for each column's 1.12 biome (the biome at the column's top block). One per thread, with
- * that thread's BiomeSource.
- */
 public final class BiomeZoom {
     private final long zoomSeed;
     private final Quarts biomes;
 
-    /** Stored biomes by quart: BiomeSource.stored, or a chunk store kept elsewhere (the same numbers). */
     public interface Quarts {
         int stored(int qx, int qy, int qz);
     }
@@ -19,7 +12,6 @@ public final class BiomeZoom {
         this(noise.seed, biomes::stored);
     }
 
-    /** Over stored biomes kept by the caller, for the world seed. */
     public BiomeZoom(long seed, Quarts biomes) {
         this(biomes, SurfaceBuilder.obfuscateSeed(seed));
     }
@@ -29,20 +21,14 @@ public final class BiomeZoom {
         this.biomes = biomes;
     }
 
-    /** Over stored biomes, for a zoom seed ({@link #zoomSeed}) rather than the world seed: a client's. */
     public static BiomeZoom ofZoomSeed(long zoomSeed, Quarts biomes) {
         return new BiomeZoom(biomes, zoomSeed);
     }
 
-    /**
-     * BiomeManager.obfuscateSeed: the seed's SHA-256, what 1.18's server sends its clients for this zoom (in the
-     * login and respawn packets) in place of the seed.
-     */
     public static long zoomSeed(long seed) {
         return SurfaceBuilder.obfuscateSeed(seed);
     }
 
-    /** The biome id at block x, y, z. */
     public int biome(int x, int y, int z) {
         int i = x - 2;
         int j = y - 2;

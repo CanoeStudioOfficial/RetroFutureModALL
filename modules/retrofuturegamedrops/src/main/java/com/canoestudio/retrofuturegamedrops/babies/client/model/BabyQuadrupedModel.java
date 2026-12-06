@@ -11,7 +11,6 @@ import com.canoestudio.retrofuturecore.client.model.PartPose;
 
 import net.minecraft.entity.EntityLivingBase;
 
-/** 26.3's {@code QuadrupedModel} for its baby layers: head, body and four legs. */
 public class BabyQuadrupedModel<T extends EntityLivingBase> extends BabyModel<T> {
 
     protected final ModelPart head;
@@ -36,7 +35,6 @@ public class BabyQuadrupedModel<T extends EntityLivingBase> extends BabyModel<T>
         quadruped(head, rightHindLeg, leftHindLeg, rightFrontLeg, leftFrontLeg, pos, speed, yRot, xRot);
     }
 
-    /** 26.3's {@code BabyCowModel.createBodyLayer} (cow and mooshroom). */
     public static LayerDefinition cow() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
@@ -60,7 +58,6 @@ public class BabyQuadrupedModel<T extends EntityLivingBase> extends BabyModel<T>
         return LayerDefinition.create(mesh, 64, 64);
     }
 
-    /** 26.3's {@code BabyPigModel.createBodyLayer(CubeDeformation.NONE)}. */
     public static LayerDefinition pig() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
@@ -87,7 +84,6 @@ public class BabyQuadrupedModel<T extends EntityLivingBase> extends BabyModel<T>
         return LayerDefinition.create(mesh, 32, 32);
     }
 
-    /** 26.3's {@code BabySheepModel.createBodyLayer}, also its wool layer's geometry. */
     public static LayerDefinition sheep() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
@@ -106,7 +102,6 @@ public class BabyQuadrupedModel<T extends EntityLivingBase> extends BabyModel<T>
         return LayerDefinition.create(mesh, 64, 32);
     }
 
-    /** 26.3's {@code BabyPolarBearModel.createBodyLayer}. */
     public static LayerDefinition polarBear() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();

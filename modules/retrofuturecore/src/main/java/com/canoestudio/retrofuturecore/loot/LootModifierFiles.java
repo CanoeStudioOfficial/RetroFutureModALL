@@ -11,16 +11,6 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
 
-/**
- * Where loot modifier files are: {@code data/<ns>/loot_modifiers/<path>.json} (id {@code <ns>:<path>}) in every mod jar
- * and class path folder, in the structure packs, and in the packs in {@code config/retrofuturecore/loot_modifiers/} (each
- * a folder, {@code .zip} or {@code .jar} laid out like a data pack). A pack's file replaces a jar's of the same id.
- *
- * <p>Today's index files ({@code forge} and {@code neoforge}'s {@code global_loot_modifiers.json}) are skipped: every
- * file is a modifier here.
- *
- * @since 1.6.0
- */
 final class LootModifierFiles {
 
     static final String DROP_IN = "retrofuturecore/loot_modifiers";

@@ -17,28 +17,16 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * 1.17's {@code playersSleepingPercentage} game rule ({@code SleepStatus}), through patches P86 and P87
- * (docs/PATCHES.md). The night is skipped once {@code max(1, ceil(players * percentage / 100))} of the players that are
- * not spectators sleep and have slept long enough; at 100 (the default) that is everyone, 1.12.2's rule, and over 100
- * never. As players lie down and get up, each sees "{@code n/needed} players sleeping" or "Sleeping through this night"
- * above the hotbar, except in an unpublished singleplayer world.
- *
- * <p>The rule is added to every world while a backport of 1.17 or later is installed; worlds without it sleep as
- * 1.12.2 does.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID)
 public final class SleepRules {
 
     public static final String GAME_RULE = "playersSleepingPercentage";
 
-    /** Per world: the players counted and the sleepers, as last announced. */
     private static final Map<World, int[]> LAST = new WeakHashMap<World, int[]>();
 
     private SleepRules() {
     }
 
-    /** @return true while the rule exists: a backport of 1.17 or later is installed */
     public static boolean installed() {
         return Presentation.installedNewest().isAtLeast("1.17");
     }
@@ -51,12 +39,10 @@ public final class SleepRules {
         }
     }
 
-    /** P86, the head of {@code WorldServer.areAllPlayersAsleep}: true when this world follows the rule. */
     public static boolean decides(WorldServer world) {
         return world.getGameRules().hasRule(GAME_RULE);
     }
 
-    /** P86: {@code areEnoughSleeping && areEnoughDeepSleeping}. */
     public static boolean enoughDeepSleeping(WorldServer world) {
         int percentage = world.getGameRules().getInt(GAME_RULE);
         int[] counts = counts(world);
@@ -69,12 +55,10 @@ public final class SleepRules {
         return skip;
     }
 
-    /** {@code SleepStatus.sleepersNeeded}. */
     public static int needed(int players, int percentage) {
         return Math.max(1, (int) Math.ceil(players * percentage / 100.0D));
     }
 
-    /** @return the players that are not spectators, those sleeping, and those asleep long enough */
     static int[] counts(WorldServer world) {
         int players = 0;
         int sleeping = 0;
@@ -94,7 +78,6 @@ public final class SleepRules {
         return new int[] {players, sleeping, deep};
     }
 
-    /** P87, the head of {@code WorldServer.updateAllPlayersSleepingFlag}: 1.17's {@code announceSleepStatus}, when the counts changed. */
     public static void sleepersChanged(WorldServer world) {
         if (!decides(world) || world.playerEntities.isEmpty()) {
             return;
@@ -122,7 +105,6 @@ public final class SleepRules {
         }
     }
 
-    /** 1.17: {@code !isSingleplayer() || isPublished()}; the integrated server's {@code getPublic} by reflection (a client class). */
     static boolean announces(MinecraftServer server) {
         if (server == null || !server.isSinglePlayer()) {
             return true;

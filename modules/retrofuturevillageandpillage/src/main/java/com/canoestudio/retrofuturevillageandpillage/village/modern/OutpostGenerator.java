@@ -28,22 +28,10 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Builds pillager outposts and keeps them manned.
- *
- * <ul>
- *   <li>Generation: from the populate step - see {@link MapGenOutpost} for why.</li>
- *   <li>Spawning: inside an outpost, and twelve blocks round it, the only monster that spawns is the
- *       pillager, at any hour, as 1.14's {@code getSpawnList} has it.</li>
- *   <li>Loot: 1.14's chest, with the crossbow in {@code raids.crossbows} that players can have:
- *       this mod's own, or another mod's when that steps it aside.</li>
- * </ul>
- */
 public final class OutpostGenerator implements IWorldGenerator {
 
     private static final ResourceLocation CHEST = new ResourceLocation(RetroFutureVillageAndPillage.MOD_ID, "chests/pillager_outpost");
 
-    /** Low, so outposts are in place before anything decorates the chunk around them. */
     private static final int WEIGHT = 1;
 
     private OutpostGenerator() {
@@ -85,11 +73,6 @@ public final class OutpostGenerator implements IWorldGenerator {
 
     public static final class Events {
 
-        /**
-         * The one entry, shared. The spawner asks for the list twice - once to choose, once to check
-         * its choice is still allowed - and checks by identity, so a fresh entry each time would never
-         * be allowed to spawn.
-         */
         private static final Biome.SpawnListEntry PILLAGERS = new Biome.SpawnListEntry(EntityPillager.class, 1, 1, 1);
 
         @SubscribeEvent
@@ -117,7 +100,6 @@ public final class OutpostGenerator implements IWorldGenerator {
             }
         }
 
-        /** @return the first crossbow in {@code raids.crossbows} that players can have, or null */
         private static Item installedCrossbow() {
             if (com.canoestudio.retrofuturevillageandpillage.crossbow.CrossbowContent.crossbow != null) {
                 return com.canoestudio.retrofuturevillageandpillage.crossbow.CrossbowContent.crossbow;

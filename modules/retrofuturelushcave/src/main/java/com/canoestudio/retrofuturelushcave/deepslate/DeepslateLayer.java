@@ -37,36 +37,12 @@ import java.util.Map;
 import java.util.Random;
 import java.util.WeakHashMap;
 
-/**
- * The deepslate layer in new chunks: stone (granite, diorite and andesite too, as 1.18 has none in its
- * deepslate) below {@code layerFull} becomes deepslate, between it and
- * {@code layerTop} more and more of it does, the further down; every stone ore there becomes its
- * deepslate ore, infested stone infested deepslate, and tuff blobs sit in it.
- *
- * <h2>Why after population, and when</h2>
- * Replacing stone while the terrain is laid out would stop 1.12's caves and ravines (they carve only
- * stone, dirt and the like) and every ore generator (they replace only stone) below the layer. So the
- * swap waits until a chunk can receive no more population: chunk C is written by its own populator and
- * those of the chunks west, north and north-west of it, so C is swapped once all four have populated.
- * It runs as the last world generator; a chunk whose neighbors were unloaded at that moment is picked
- * up when they load again or by a sweep every ten seconds.
- *
- * <h2>Which chunks</h2>
- * Only chunks first generated with this on. Each carries a status byte in its saved data
- * ({@code retrofuturelushcave.deepslate}: 0 never, 1 pending, 2 done), so chunks of a world from
- * before the mod - which have no byte - are never touched. Worlds whose height already goes below 0
- * (another extended-height terrain) are skipped, as are the world types in {@code skipWorldTypes}.
- *
- * <p>It only swaps blocks inside the chunk's own storage, with no neighbor updates and no light change
- * (every swapped block is opaque both ways). A chunk already sent to players is resent.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureLushCave.MOD_ID)
 public final class DeepslateLayer implements IWorldGenerator {
 
     static final byte NEVER = 0, PENDING = 1, DONE = 2;
     private static final String KEY = "deepslate";
 
-    /** What the server knows about each loaded chunk. Server thread only. */
     private static final Map<Chunk, State> STATES = new WeakHashMap<Chunk, State>();
 
     private static Map<IBlockState, IBlockState> swaps;
@@ -75,7 +51,6 @@ public final class DeepslateLayer implements IWorldGenerator {
 
     static final class State {
         byte status;
-        /** Every populator has run for this chunk itself (not its neighbors). */
         boolean populated;
 
         State(byte status, boolean populated) {
@@ -111,7 +86,6 @@ public final class DeepslateLayer implements IWorldGenerator {
                 && com.canoestudio.retrofuturelushcave.upgrade.WorldUpgrade.of(world).hybrid();
     }
 
-    /** @return the status of a loaded chunk, for tests; -1 if untracked */
     public static int status(Chunk chunk) {
         State s = STATES.get(chunk);
         return s == null ? -1 : s.status;
@@ -157,7 +131,6 @@ public final class DeepslateLayer implements IWorldGenerator {
         }
     }
 
-    /** Runs last among world generators, so chunk (x, z) has finished populating. */
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
         Chunk chunk = provider.getLoadedChunk(chunkX, chunkZ);
@@ -185,7 +158,6 @@ public final class DeepslateLayer implements IWorldGenerator {
         }
     }
 
-    /** Tries every pending, populated, loaded chunk of a world. */
     public static void sweep(World world) {
         List<Chunk> waiting = new ArrayList<Chunk>();
         for (Map.Entry<Chunk, State> e : STATES.entrySet()) {
@@ -198,7 +170,6 @@ public final class DeepslateLayer implements IWorldGenerator {
         }
     }
 
-    /** Chunk (x, z) populates itself and its east, south and south-east neighbors. */
     private static void tryAround(World world, int x, int z) {
         tryConvert(world, x, z);
         tryConvert(world, x + 1, z);
@@ -285,17 +256,11 @@ public final class DeepslateLayer implements IWorldGenerator {
         return swaps;
     }
 
-    /** {@link #swaps()} less the rock: the ores alone. */
     private static Map<IBlockState, IBlockState> oreSwaps() {
         swaps();
         return oreSwaps;
     }
 
-    /**
-     * Swaps one chunk's blocks. Deterministic for a seed and chunk.
-     *
-     * @return the bit mask of the storage sections changed
-     */
     public static int convert(World world, Chunk chunk) {
         if (!DeepslateContent.enabled()) {
             return oresOnly(chunk);
@@ -349,13 +314,6 @@ public final class DeepslateLayer implements IWorldGenerator {
         return mask;
     }
 
-    /**
-     * deepslate.ores without the rest of the deepslate: no layer. Another mod's deepslate (Deeper Depths' blobs, its
-     * own generation) is left where it is, and every stone ore of a vein that touches it becomes its deepslate ore:
-     * the vein's ores next to the deepslate, and the ores joined to those. Only within the chunk. Deterministic.
-     *
-     * @return the bit mask of the storage sections changed
-     */
     public static int oresOnly(Chunk chunk) {
         Block host = DeepslateContent.host();
         Map<IBlockState, IBlockState> m = oreSwaps();
@@ -403,7 +361,6 @@ public final class DeepslateLayer implements IWorldGenerator {
         return mask;
     }
 
-    /** Whether a block in the chunk has the host deepslate beside it (within the chunk). */
     private static boolean touches(ExtendedBlockStorage[] storage, int x0, int y0, int z0, Block host, int height) {
         for (EnumFacing f : EnumFacing.values()) {
             int x = x0 + f.getXOffset(), y = y0 + f.getYOffset(), z = z0 + f.getZOffset();

@@ -23,15 +23,6 @@ import com.canoestudio.retrofuturetrailsandtales.wolf.ItemWolfArmor;
 import java.util.EnumMap;
 import java.util.Map;
 
-/**
- * 1.20.5's {@code WolfRenderer} in place of 1.12.2's: the variant's wild, tame and angry textures, the tail
- * height from the share of health lost (1.20's {@code getTailAngle}, which 1.12.2 counts in health points), and
- * the armor layer drawn before the collar.
- *
- * <p>While Core's {@code VanillaRevisions.babyModels()} (26.1 installed, as with Game Drops Backport), a puppy is
- * 26.3's: {@code BabyWolfModel}, the variant's {@code _baby}, {@code _tame_baby} and {@code _angry_baby} textures,
- * {@code wolf_collar_baby} and no armor (26.3's {@code WolfArmorLayer} skips babies).
- */
 public class RenderWolfVariant extends RenderWolf {
 
     private static final Map<WolfVariant, ResourceLocation[]> TEXTURES = new EnumMap<WolfVariant, ResourceLocation[]>(WolfVariant.class);
@@ -68,12 +59,10 @@ public class RenderWolfVariant extends RenderWolf {
         this.layerRenderers.add(0, new ArmorLayer(this));
     }
 
-    /** @return true when this wolf is drawn as 26.1's puppy */
     public static boolean modernBaby(EntityWolf wolf) {
         return wolf.isChild() && VanillaRevisions.babyModels();
     }
 
-    /** @return the model this renderer draws the wolf with: 26.1's baby model or 1.12.2's wolf */
     public ModelBase modelFor(EntityWolf wolf) {
         return modernBaby(wolf) ? this.baby : this.adult;
     }
@@ -85,11 +74,6 @@ public class RenderWolfVariant extends RenderWolf {
         super.doRender(wolf, x, y, z, entityYaw, partialTicks);
     }
 
-    /**
-     * 1.20.5's {@code WolfRenderer.render}: a wet wolf's body is shaded by {@code getWetShade} alone, and its armor and
-     * collar are not. 1.12.2's {@code RenderWolf} multiplied the shade by the wolf's brightness, which the light map
-     * already applies, so a wet wolf was drawn twice as dark in the shade, layers and all.
-     */
     @Override
     protected void renderModel(EntityWolf wolf, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
                                float headPitch, float scaleFactor) {
@@ -104,7 +88,6 @@ public class RenderWolfVariant extends RenderWolf {
         }
     }
 
-    /** @return 1.20.5's tint of a wet wolf's body ({@code getWetShade}), or -1 to leave 1.12.2's color as it is */
     public static float wetTint(EntityWolf wolf, float partialTicks) {
         if (!wolf.isWolfWet() || !BugFixes.enabled()) {
             return -1.0F;
@@ -112,7 +95,6 @@ public class RenderWolfVariant extends RenderWolf {
         return Math.min(wolf.getShadingWhileWet(partialTicks), 1.0F);
     }
 
-    /** The frame's partial tick, which {@code renderModel} is not given. */
     private float partialTicksForShade;
 
     static WolfVariant variant(EntityWolf wolf) {
@@ -141,7 +123,6 @@ public class RenderWolfVariant extends RenderWolf {
         return (float) Math.PI / 5.0F;
     }
 
-    /** 1.12.2's {@code LayerWolfCollar} with 26.3's {@code WolfCollarLayer} texture choice. */
     static final class CollarLayer implements LayerRenderer<EntityWolf> {
         private final RenderWolfVariant renderer;
 
@@ -166,7 +147,6 @@ public class RenderWolfVariant extends RenderWolf {
         }
     }
 
-    /** 1.20.5's {@code WolfArmorLayer}: the armor, its dyed overlay, and its cracks (none on a 26.1 puppy). */
     static final class ArmorLayer implements LayerRenderer<EntityWolf> {
         static final ResourceLocation ARMOR = tex("wolf_armor");
         static final ResourceLocation OVERLAY = tex("wolf_armor_overlay");

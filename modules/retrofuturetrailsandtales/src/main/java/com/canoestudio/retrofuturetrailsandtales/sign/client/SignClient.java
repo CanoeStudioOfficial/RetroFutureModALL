@@ -16,19 +16,6 @@ import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * Stream Sg's client side.
- *
- * <ul>
- *   <li>Vanilla's sign editor (opened by placing any sign) is swapped for {@link SignEditScreen}, on the
- *       front face.</li>
- *   <li>The server's "open the editor" packet opens {@link SignEditScreen} on the face it names.</li>
- *   <li>Renderers that draw both faces are bound in post-init, after every mod's own (Village & Pillage
- *       binds its dyed-sign and wood-sign renderers while models register): {@link StandardSignRenderer}
- *       for vanilla's tile, this mod's wood sign tile and Village & Pillage's, and
- *       {@link HangingSignSidesRenderer} for hanging signs.</li>
- * </ul>
- */
 public final class SignClient {
 
     private SignClient() {
@@ -66,7 +53,6 @@ public final class SignClient {
         ClientRegistry.bindTileEntitySpecialRenderer((Class) type, (TileEntitySpecialRenderer) renderer);
     }
 
-    /** The server's packet 31: open the editor on that face of the sign there. */
     public static void open(final BlockPos pos, final boolean front) {
         final Minecraft mc = Minecraft.getMinecraft();
         mc.addScheduledTask(() -> {
@@ -97,7 +83,6 @@ public final class SignClient {
 
     private static boolean wrapped;
 
-    /** Other mods' sign renderers, once every mod has bound its own: {@link OtherSignRenderer}. */
     @SubscribeEvent
     public void onClientTick(net.minecraftforge.fml.common.gameevent.TickEvent.ClientTickEvent event) {
         if (!wrapped && event.phase == net.minecraftforge.fml.common.gameevent.TickEvent.Phase.START) {

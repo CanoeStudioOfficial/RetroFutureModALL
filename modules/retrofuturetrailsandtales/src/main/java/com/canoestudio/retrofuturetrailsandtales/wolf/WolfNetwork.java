@@ -14,17 +14,6 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-/**
- * Stream W's packets (ids 70 and 71 of its block 70-74).
- *
- * <ul>
- *   <li>70, {@link State}: a wolf's variant and body armor, which 1.20 keeps in synced entity data. Sent to a
- *       player who starts tracking the wolf and to every tracker when either changes.</li>
- *   <li>71, {@link ArmorBroke}: the body armor broke - 1.20's entity event 65 (break sound and item particles,
- *       played by each client).</li>
- * </ul>
- * Handlers run on the client thread through {@code wolf.client.WolfClient}, named only inside method bodies.
- */
 public final class WolfNetwork {
 
     public static final int STATE = 70;
@@ -45,7 +34,6 @@ public final class WolfNetwork {
         }
     }
 
-    /** Sends the wolf's state to every player tracking it. */
     static void broadcastState(EntityWolf wolf) {
         WolfData data = WolfData.of(wolf);
         if (data != null && wolf.world instanceof WorldServer && NetworkHandler.channel != null) {

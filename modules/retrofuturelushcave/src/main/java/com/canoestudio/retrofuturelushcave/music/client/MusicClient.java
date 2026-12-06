@@ -16,16 +16,11 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.util.List;
 
-/**
- * Client side of stream Mu: 1.18's biome music as Backport Core's "1.18" music step (Core's ticker plays it), and
- * the built-in pack that adds 1.18's tracks to the game music.
- */
 public final class MusicClient {
 
     private MusicClient() {
     }
 
-    /** From {@code ClientSetup}, in pre-init: before the sound handler first reads the sound lists. */
     public static void init() {
         if (!MusicContent.enabled()) {
             return;
@@ -53,7 +48,6 @@ public final class MusicClient {
         }
     }
 
-    /** 1.18.2's {@code getSituationalMusic}, its last line: the biome's music where the game music would play. */
     static void biomeMusic(GameMusic.Situation s) {
         Minecraft mc = s.mc;
         if (!ModConfig.music.biomeMusic || mc.player == null || mc.world == null) {
@@ -73,10 +67,8 @@ public final class MusicClient {
         }
     }
 
-    /** For the client self-test: 26.2's biome additions are in the default packs. */
     public static volatile boolean fingerspitInstalled;
 
-    /** @return true when Game Drops Backport's fingerspit tracks are installed (26.2, which added them to the lists) */
     public static boolean fingerspitShipped() {
         return MusicClient.class.getResource("/assets/retrofuturegamedrops/sounds/music/game/ebb.ogg") != null;
     }
@@ -87,7 +79,6 @@ public final class MusicClient {
         }
     }
 
-    /** 26.2: fingerspit's tracks join the eight biome lists, as 26.3's sounds.json has them. */
     private static void installFingerspit() {
         fingerspitInstalled = addPack(new GameMusicPack(GameMusicPack.FINGERSPIT, RetroFutureLushCave.MOD_ID, "fingerspit"));
         if (fingerspitInstalled) {

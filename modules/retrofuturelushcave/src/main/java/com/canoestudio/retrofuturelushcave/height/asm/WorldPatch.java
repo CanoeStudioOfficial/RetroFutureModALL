@@ -13,10 +13,6 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 import static com.canoestudio.retrofuturelushcave.height.asm.Asm.*;
 
-/**
- * {@code net.minecraft.world.World}: carries its height ({@code height.HeightWorld}), decides it when constructed,
- * and answers every build-height and light range check with it instead of 0 and 256.
- */
 final class WorldPatch extends ClassPatch {
 
     static final String HEIGHT_WORLD = "com/canoestudio/retrofuturelushcave/height/HeightWorld";
@@ -112,7 +108,6 @@ final class WorldPatch extends ClassPatch {
         }
     }
 
-    /** {@code pos.getY() <cmp> 0} becomes {@code < minY}, {@code pos.getY() <cmp> 256} becomes {@code < maxY}. */
     private void minAndMax(MethodNode m, String id, int mins, int maxes) {
         for (AbstractInsnNode n : expect(id + ".min", m, mins, getY(), zeroJump())) {
             compareWith(m, next(n), minY());
@@ -124,14 +119,12 @@ final class WorldPatch extends ClassPatch {
         }
     }
 
-    /** {@code new BlockPos(x, 255, z)} becomes the world's top. */
     private void top(MethodNode m, String id, int count) {
         for (AbstractInsnNode n : expect(id + ".top", m, count, icst(255))) {
             replace(m, n, worldInt(self(), "topY"));
         }
     }
 
-    /** {@code new BlockPos(pos.getX(), 0, pos.getZ())} becomes the world's bottom. */
     private void clampToMin(MethodNode m, String id) {
         for (AbstractInsnNode n : expect(id + ".clamp", m, 1,
                 invoke(Opcodes.INVOKEVIRTUAL, "getX", "func_177958_n", "()I"), icst(0), aload(-1),
@@ -148,7 +141,6 @@ final class WorldPatch extends ClassPatch {
         return worldInt(self(), "maxY");
     }
 
-    /** Implements HeightWorld with two int fields that start at 0 (a vanilla world). */
     private void addHeight(ClassNode node) {
         if (!node.interfaces.contains(HEIGHT_WORLD)) {
             node.interfaces.add(HEIGHT_WORLD);

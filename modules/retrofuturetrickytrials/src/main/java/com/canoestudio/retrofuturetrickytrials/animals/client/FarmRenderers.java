@@ -20,14 +20,6 @@ import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
-/**
- * 1.21.5's {@code CowRenderer}, {@code PigRenderer} and {@code ChickenRenderer}: each picks its model and texture by
- * the animal's variant. They extend 1.12.2's renderers, so the pig keeps its saddle layer and the chicken its wing
- * flapping.
- *
- * <p>With a model replacer such as Better Animal Models, whose models and textures share nothing with 1.21.5's, the
- * temperate animal is drawn by that mod's renderer ({@code temperate}) and the warm and cold ones by these.
- */
 final class FarmRenderers {
 
     private FarmRenderers() {
@@ -49,7 +41,6 @@ final class FarmRenderers {
         private final ModelBase[] models = new ModelBase[FarmVariant.values().length];
         private final ResourceLocation[] textures = textures("cow");
 
-        /** Another mod's renderer for the temperate cow ({@link AnimalsClient#adoptReplacements}), or null. */
         Render<EntityCow> temperate;
 
         Cow(RenderManager manager) {
@@ -81,7 +72,6 @@ final class FarmRenderers {
         private final ModelBase[] models = new ModelBase[FarmVariant.values().length];
         private final ResourceLocation[] textures = textures("pig");
 
-        /** Another mod's renderer for the temperate pig ({@link AnimalsClient#adoptReplacements}), or null. */
         Render<EntityPig> temperate;
 
         Pig(RenderManager manager) {
@@ -114,7 +104,6 @@ final class FarmRenderers {
         private final ModelBase[] models = new ModelBase[FarmVariant.values().length];
         private final ResourceLocation[] textures = textures("chicken");
 
-        /** Another mod's renderer for the temperate chicken ({@link AnimalsClient#adoptReplacements}), or null. */
         Render<EntityChicken> temperate;
 
         Chicken(RenderManager manager) {
@@ -143,7 +132,6 @@ final class FarmRenderers {
         }
     }
 
-    /** The thrown blue or brown egg, drawn as its item, as 1.12.2 draws its egg. */
     static final class Egg extends RenderSnowball<EntityColoredEgg> {
         Egg(RenderManager manager, RenderItem items) {
             super(manager, null, items);

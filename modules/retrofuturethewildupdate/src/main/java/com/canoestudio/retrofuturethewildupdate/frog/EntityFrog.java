@@ -39,27 +39,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * The frog, as 1.19.2's {@code Frog} and {@code FrogAi}.
- *
- * <h2>Numbers</h2>
- * 10 health, 10 attack damage, movement speed 1 (x 0.1 on land and x 0.02 in water through
- * {@link SmoothSwimMoveHelper}), 0.5 x 0.5, steps up a full block, breathes underwater, is not pushed by
- * water, takes 5 less fall damage, never a baby. Breeds with slimeballs: the pair's mother becomes pregnant
- * (no child is born) and lays frogspawn on water next to land. Water costs 4 to path through, trapdoors are
- * avoided.
- *
- * <h2>Behavior</h2>
- * 1.19's brain picks one activity a tick, the first of: <b>tongue</b> (has an attack target), <b>lay spawn</b>
- * (pregnant), <b>long jump</b> (no tempting player, no partner, jump cooldown over, on land), <b>swim</b>
- * (in water), <b>idle</b>. Here the activity is worked out on the entity's tick ({@link #activity()}) and
- * each task in {@link FrogAi} runs only in its own activities. Timers live in {@link FrogMemory} and here.
- *
- * <h2>Two navigators</h2>
- * 1.12.2 has no amphibious navigator. The frog walks (and paddles along the surface) with a ground
- * navigator that may swim, and swims underwater with a second, water-only navigator used by its random
- * swimming; the move helper follows whichever has a path.
- */
 public class EntityFrog extends EntityAnimal {
 
     public static final float WIDTH = 0.5F;
@@ -79,27 +58,19 @@ public class EntityFrog extends EntityAnimal {
     private final PathNavigateSwimmer swimNavigator;
 
     private Activity activity = Activity.IDLE;
-    /** {@code LONG_JUMP_COOLDOWN_TICKS}: 100 to 140 ticks between long jumps. */
     int longJumpCooldown;
-    /** {@code LONG_JUMP_MID_JUMP} and how long it has lasted. */
     boolean midJump;
     int midJumpTicks;
-    /** {@code IS_PREGNANT}. */
     boolean pregnant;
-    /** {@code BREED_TARGET}. */
     @Nullable
     EntityFrog breedTarget;
-    /** {@code NEAREST_ATTACKABLE}, refreshed every 20 ticks as 1.19's sensors are. */
     @Nullable
     EntityLivingBase nearestAttackable;
-    /** {@code UNREACHABLE_TONGUE_TARGETS}: up to 5, forgotten 100 ticks after the last was added. */
     final List<UUID> unreachable = new ArrayList<UUID>();
     int unreachableExpires;
-    /** A player who used a lead on this frog last tick, for <i>When the Squad Hops into Town</i>. */
     @Nullable
     UUID leashingPlayer;
 
-    /** Client animation clocks, 1.19's {@code AnimationState}s. */
     public final AnimationClock jumpAnimation = new AnimationClock();
     public final AnimationClock croakAnimation = new AnimationClock();
     public final AnimationClock tongueAnimation = new AnimationClock();
@@ -133,11 +104,6 @@ public class EntityFrog extends EntityAnimal {
         return nav;
     }
 
-    /**
-     * The land navigator, on 1.19's frog node evaluator. {@link #pathAnywhere} is 1.19's {@code
-     * AmphibiousPathNavigation.createPath}, which paths from wherever the frog is ({@code canUpdatePath} is always
-     * true): 1.12.2's ground navigator gives no path at all while the frog is off the ground.
-     */
     public static class FrogNavigator extends PathNavigateGround {
         private net.minecraft.pathfinding.PathFinder finder;
 
@@ -153,10 +119,6 @@ public class EntityFrog extends EntityAnimal {
             return this.finder;
         }
 
-        /**
-         * A path to an entity, from wherever the frog is, without touching the path it follows. Null when the
-         * frog's own node is already the closest one to the target (1.12.2's pathfinder gives no one-node path).
-         */
         @Nullable
         public net.minecraft.pathfinding.Path pathAnywhere(Entity target) {
             float range = this.getPathSearchRange();
@@ -170,7 +132,6 @@ public class EntityFrog extends EntityAnimal {
         }
     }
 
-    /** The underwater navigator (see the class comment). */
     public PathNavigateSwimmer swimNavigator() {
         return this.swimNavigator;
     }
@@ -257,7 +218,6 @@ public class EntityFrog extends EntityAnimal {
         return this.activity;
     }
 
-    /** 1.19's {@code FrogAi.updateActivity}: the first valid of tongue, lay spawn, long jump, swim, idle. */
     private Activity pickActivity() {
         boolean inWater = this.isInWater();
         if (this.getAttackTarget() != null) {
@@ -306,7 +266,6 @@ public class EntityFrog extends EntityAnimal {
         super.onLivingUpdate();
     }
 
-    /** Sensors, timers and the activity, before the tasks run. */
     private void serverBrainTick() {
         this.memory.tick(this, this.rand);
         if (this.longJumpCooldown > 0) {
@@ -383,7 +342,6 @@ public class EntityFrog extends EntityAnimal {
         super.onUpdate();
     }
 
-    /** 1.19's {@code Frog.travel}, plus 1.19's frictionless flight during a long jump. */
     @Override
     public void travel(float strafe, float vertical, float forward) {
         if (this.isServerWorld() && this.isInWater()) {
@@ -403,7 +361,6 @@ public class EntityFrog extends EntityAnimal {
         }
     }
 
-    /** {@code getJumpBoostPower}: 0.1 per Jump Boost level. */
     double jumpBoostPower() {
         return this.isPotionActive(MobEffects.JUMP_BOOST) ? 0.1D * (this.getActivePotionEffect(MobEffects.JUMP_BOOST).getAmplifier() + 1) : 0.0D;
     }
@@ -436,14 +393,12 @@ public class EntityFrog extends EntityAnimal {
         return FrogMemory.tempts(stack);
     }
 
-    /** Frogs breed into frogspawn, never into a child. */
     @Nullable
     @Override
     public EntityAgeable createChild(EntityAgeable partner) {
         return null;
     }
 
-    /** 1.19's {@code Frog.spawnChildFromBreeding}: the mother becomes pregnant, both rest 6000 ticks. */
     void spawnChildFromBreeding(EntityFrog partner) {
         EntityPlayerMP player = this.getLoveCause();
         if (player == null) {
@@ -464,7 +419,6 @@ public class EntityFrog extends EntityAnimal {
         }
     }
 
-    /** 1.19's {@code Frog.canEat}: slimes and magma cubes of size 1 (and nothing else). */
     public static boolean canEat(EntityLivingBase target) {
         return target instanceof EntitySlime && ((EntitySlime) target).getSlimeSize() == 1;
     }
@@ -488,7 +442,6 @@ public class EntityFrog extends EntityAnimal {
         return FrogSpawns.canSpawnAt(this.world, new BlockPos(x, y, z)) && this.world.getBlockState(new BlockPos(x, y - 1, z)).canEntitySpawn(this);
     }
 
-    /** 1.19's {@code finalizeSpawn}: the variant from the biome it is created in. */
     @Nullable
     @Override
     public IEntityLivingData onInitialSpawn(DifficultyInstance difficulty, @Nullable IEntityLivingData data) {
@@ -544,10 +497,6 @@ public class EntityFrog extends EntityAnimal {
         }
     }
 
-    /**
-     * 1.19's {@code FrogNodeEvaluator}: a spot above a lily pad (or Caves &amp; Cliffs' big dripleaf) counts as
-     * open, never as ground to walk on: frogs reach lily pads by long jumps.
-     */
     static class FrogNodeProcessor extends WalkNodeProcessor {
         @Override
         public PathNodeType getPathNodeType(IBlockAccess world, int x, int y, int z) {

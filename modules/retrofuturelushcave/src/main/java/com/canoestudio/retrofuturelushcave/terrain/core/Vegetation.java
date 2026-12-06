@@ -7,16 +7,6 @@ import java.util.List;
 import static com.canoestudio.retrofuturelushcave.terrain.core.BlockCodes.*;
 import static com.canoestudio.retrofuturelushcave.terrain.core.Decorator.*;
 
-/**
- * VEGETAL_DECORATION's plants as 1.18.2 (with Forge 40.2.21's canSustainPlant, which the reference runs) places
- * them: VegetationPlacements / VegetationFeatures and AquaticPlacements / AquaticFeatures without the trees (random
- * patches with simple blocks and block columns, the noise state providers, bamboo, vines, seagrass, kelp, sea
- * pickles and coral). Plus every plant's canSurvive and updateShape, which trees need when they cut a plant
- * (StructureTemplate.updateShapeAtEdge in TreeFeature).
- *
- * <p>During FEATURES nothing is lit (Region.rawBrightness is 15), so MushroomBlock.canSurvive holds only on its
- * mushroom_grow_block tag (mycelium, podzol).
- */
 final class Vegetation {
     private Vegetation() {
     }
@@ -48,15 +38,12 @@ final class Vegetation {
     static final int TALL_SEAGRASS_LOWER = register("tall_seagrass[half=lower]");
     static final int TALL_SEAGRASS_UPPER = register("tall_seagrass[half=upper]");
     static final int KELP_PLANT = register("kelp_plant");
-    /** kelp[age], age 20..23 (KelpFeature's nextInt(4) + 20). */
     static final int[] KELP = new int[24];
-    /** sea_pickle[pickles=n,waterlogged=true], n 1..4. */
     static final int[] SEA_PICKLE = new int[5];
     static final int BAMBOO_TRUNK = register("bamboo[age=1,leaves=none,stage=0]");
     static final int BAMBOO_FINAL_LARGE = register("bamboo[age=1,leaves=large,stage=1]");
     static final int BAMBOO_TOP_LARGE = register("bamboo[age=1,leaves=large,stage=0]");
     static final int BAMBOO_TOP_SMALL = register("bamboo[age=1,leaves=small,stage=0]");
-    /** The tall plants: [lower, upper]. */
     static final int[] TALL_GRASS = {LushCaves.TALL_GRASS_LOWER, LushCaves.TALL_GRASS_UPPER};
     static final int[] LARGE_FERN = tall("large_fern");
     static final int[] SUNFLOWER = tall("sunflower");
@@ -64,12 +51,9 @@ final class Vegetation {
     static final int[] ROSE_BUSH = tall("rose_bush");
     static final int[] PEONY = tall("peony");
 
-    /** Coral types in the tags' order: tube, brain, bubble, fire, horn. */
     private static final String[] CORAL_TYPES = {"tube", "brain", "bubble", "fire", "horn"};
     static final int[] CORAL_BLOCK = new int[5];
-    /** BlockTags.CORALS in the tag's order: the five coral plants, then the five fans (waterlogged, the default). */
     static final int[] CORALS = new int[10];
-    /** Wall fans [type][facing as Direction ordinal 2..5] (waterlogged). */
     static final int[][] WALL_CORALS = new int[5][6];
 
     private static int[] tall(String name) {
@@ -97,7 +81,6 @@ final class Vegetation {
     // ---- what each plant needs to survive ----
 
     private static final int K_NONE = 0;
-    /** BushBlock with the default mayPlaceOn (dirt tag or farmland): flowers, grass, ferns, berries, saplings. */
     private static final int K_BUSH = 1;
     private static final int K_DEAD_BUSH = 2;
     private static final int K_MUSHROOM = 3;
@@ -115,13 +98,10 @@ final class Vegetation {
     private static final int K_CORAL_PLANT = 15;
     private static final int K_CORAL_WALL = 16;
     private static final int K_BAMBOO = 17;
-    /** AzaleaBlock: clay or the bush's dirt / farmland. */
     private static final int K_AZALEA = 18;
-    /** CarpetBlock: anything but air below. */
     private static final int K_CARPET = 19;
 
     private static int[] kinds = new int[0];
-    /** Per double plant half: the code of the other half. */
     private static int[] otherHalf = new int[0];
 
     private static synchronized void buildKinds() {
@@ -208,7 +188,6 @@ final class Vegetation {
         return (flags(code) & F_WATER) != 0;
     }
 
-    /** A water source fluid state (Fluids.WATER, not flowing): water level 0, waterlogged blocks, water plants. */
     static boolean sourceWater(int code) {
         return code == WATER || (code != WATER && isWaterFluid(code) && !name(code).equals("water"));
     }
@@ -217,7 +196,6 @@ final class Vegetation {
         return name(code).endsWith("terracotta") && !name(code).endsWith("glazed_terracotta");
     }
 
-    /** BlockState.canSurvive at x, y, z for the plants (Forge's canSustainPlant); true for anything else. */
     static boolean canSurvive(Region level, int code, int x, int y, int z) {
         switch (kind(code)) {
             case K_BUSH:
@@ -327,10 +305,6 @@ final class Vegetation {
         return s.contains("facing=north") ? 2 : s.contains("facing=south") ? 3 : s.contains("facing=west") ? 4 : 5;
     }
 
-    /**
-     * Block.updateShape(state, direction, neighbor) for the plants (the new state, or the same code). Ticks they
-     * schedule are not run during worldgen and do not matter here.
-     */
     static int updateShape(Region level, int state, int dir, int neighbor, int x, int y, int z) {
         int k = kind(state);
         switch (k) {
@@ -488,7 +462,6 @@ final class Vegetation {
         return l;
     }
 
-    /** patch_grass_jungle (also bamboo_vegetation's default). */
     static Feature grassJungle() {
         return patch(32, 7, 3, new Filtered((level, x, y, z) -> level.get(x, y, z) == AIR
             && !sameBlock(level.get(x, y - 1, z), PODZOL), weighted(new int[]{GRASS, 3, FERN, 1})));
@@ -518,7 +491,6 @@ final class Vegetation {
 
     // ---- placement modifiers ----
 
-    /** NoiseThresholdCountPlacement: Biome.BIOME_INFO_NOISE at x / 200, z / 200. */
     static Modifier noiseThreshold(double level, int below, int above) {
         return (region, random, next, x, y, z) -> {
             double d0 = Biomes.BIOME_INFO_NOISE.getValue((double) x / 200.0D, (double) z / 200.0D);
@@ -529,7 +501,6 @@ final class Vegetation {
         };
     }
 
-    /** NoiseBasedCountPlacement. */
     static Modifier noiseBased(int ratio, double factor, double offset) {
         return (region, random, next, x, y, z) -> {
             double d0 = Biomes.BIOME_INFO_NOISE.getValue((double) x / factor, (double) z / factor);
@@ -540,7 +511,6 @@ final class Vegetation {
         };
     }
 
-    /** CountPlacement over ClampedInt(UniformInt(min, max), lo, hi). */
     static Modifier clampedCount(int min, int max, int lo, int hi) {
         return (region, random, next, x, y, z) -> {
             int n = McMath.clamp(random.nextInt(max - min + 1) + min, lo, hi);
@@ -560,7 +530,6 @@ final class Vegetation {
         return (level, x, y, z) -> level.get(x, y, z) == AIR && sameBlock(level.get(x, y - 1, z), GRASS_BLOCK);
     }
 
-    /** PlacementUtils.filtered / inlinePlaced with a BlockPredicateFilter: the test, then the feature (ensureCanWrite). */
     static final class Filtered implements Feature {
         final Predicate predicate;
         final Feature feature;
@@ -576,12 +545,10 @@ final class Vegetation {
         }
     }
 
-    /** PlacementUtils.onlyWhenEmpty: BlockPredicate.matchesBlock(AIR) (plain air only). */
     static Feature onlyInAir(Feature f) {
         return new Filtered((level, x, y, z) -> level.get(x, y, z) == AIR, f);
     }
 
-    /** RandomPatchFeature (also Feature.FLOWER and NO_BONEMEAL_FLOWER). */
     static Feature patch(int tries, int xzSpread, int ySpread, Feature inner) {
         int j = xzSpread + 1;
         int k = ySpread + 1;
@@ -599,7 +566,6 @@ final class Vegetation {
         };
     }
 
-    /** SimpleRandomSelectorFeature: nextInt(size), then that inline placed feature. */
     static final class SimpleRandom implements Feature {
         final Feature[] features;
 
@@ -622,7 +588,6 @@ final class Vegetation {
         return new SimpleBlock((random, x, y, z) -> code);
     }
 
-    /** WeightedStateProvider: (code, weight) pairs, nextInt(total). */
     static Feature weighted(int[] entries) {
         int total = 0;
         for (int i = 1; i < entries.length; i += 2) {
@@ -641,7 +606,6 @@ final class Vegetation {
         });
     }
 
-    /** SimpleBlockFeature: canSurvive, then a double plant (both halves, the upper in air only) or the block. */
     static final class SimpleBlock implements Feature {
         final StateProvider provider;
 
@@ -674,13 +638,11 @@ final class Vegetation {
     private static final DoubleNoise MEADOW_NOISE = new DoubleNoise(new LegacyRandom(2345L), -3, 1.0D);
     private static final DoubleNoise MEADOW_SLOW_NOISE = new DoubleNoise(new LegacyRandom(2345L), -10, 1.0D);
 
-    /** NoiseProvider.getRandomState(list, noise). */
     private static int noiseState(int[] states, double noise) {
         double d0 = McMath.clamp((1.0D + noise) / 2.0D, 0.0D, 0.9999D);
         return states[(int) (d0 * (double) states.length)];
     }
 
-    /** flower_flower_forest: NoiseProvider(2345, (0, [1]), 0.020833334, 11 flowers). */
     static final class ForestFlowers implements StateProvider {
         private static final int[] STATES = {DANDELION, POPPY, ALLIUM, AZURE_BLUET, RED_TULIP, ORANGE_TULIP, WHITE_TULIP,
             PINK_TULIP, OXEYE_DAISY, CORNFLOWER, LILY_OF_THE_VALLEY};
@@ -692,7 +654,6 @@ final class Vegetation {
         }
     }
 
-    /** flower_plain: NoiseThresholdProvider(2345, (0, [1]), 0.005, -0.8, 1/3, dandelion, tulips, others). */
     static final class PlainFlowers implements StateProvider {
         private static final int[] LOW = {ORANGE_TULIP, RED_TULIP, PINK_TULIP, WHITE_TULIP};
         private static final int[] HIGH = {POPPY, AZURE_BLUET, OXEYE_DAISY, CORNFLOWER};
@@ -708,7 +669,6 @@ final class Vegetation {
         }
     }
 
-    /** flower_meadow: DualNoiseProvider(variety 1..3, slow (-10, [1]) at 1.0, 2345, (-3, [1]) at 1.0, 8 plants). */
     static final class MeadowFlowers implements StateProvider {
         private static final int[] STATES = {TALL_GRASS[0], ALLIUM, POPPY, AZURE_BLUET, DANDELION, CORNFLOWER, OXEYE_DAISY, GRASS};
 
@@ -731,7 +691,6 @@ final class Vegetation {
 
     // ---- block columns ----
 
-    /** BlockColumnConfiguration.simple(BiasedToBottomInt(min, max), state): up, through plain air only. */
     static final class BlockColumn implements Feature {
         final int min;
         final int max;
@@ -751,7 +710,6 @@ final class Vegetation {
         }
     }
 
-    /** patch_cactus's filter: air and the cactus would survive. */
     static final class CactusSpot implements Predicate {
         @Override
         public boolean test(Region level, int x, int y, int z) {
@@ -759,7 +717,6 @@ final class Vegetation {
         }
     }
 
-    /** patch_sugar_cane's filter: air, the cane would survive, and water (or flowing water) next to the block below. */
     static final class SugarCaneSpot implements Predicate {
         @Override
         public boolean test(Region level, int x, int y, int z) {
@@ -770,7 +727,6 @@ final class Vegetation {
                 || waterFluid(level.get(x, y - 1, z + 1)) || waterFluid(level.get(x, y - 1, z - 1));
         }
 
-        /** matchesFluids(WATER, FLOWING_WATER): the fluid state's type. */
         private static boolean waterFluid(int code) {
             return isWaterFluid(code);
         }
@@ -917,7 +873,6 @@ final class Vegetation {
 
     // ---- coral (CoralFeature and its three shapes) ----
 
-    /** Direction.Plane.HORIZONTAL: north, east, south, west, as Direction ordinals. */
     private static final int[] HORIZONTAL = {2, 5, 3, 4};
 
     private static int clockWise(int d) {
@@ -980,7 +935,6 @@ final class Vegetation {
         }
     }
 
-    /** Collections.shuffle(list, random) over the first n of an int array. */
     private static void shuffle(int[] a, XoroRandom random) {
         for (int i = a.length; i > 1; i--) {
             int j = random.nextInt(i);

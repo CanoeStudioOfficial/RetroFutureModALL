@@ -19,10 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * An advancement trigger that fires with an item and passes when the criterion's {@code "item"} (1.12.2's
- * item predicate) matches it: 1.21's {@code crafter_recipe_crafted}, keyed on what was made.
- */
 public final class ItemTrigger implements ICriterionTrigger<ItemTrigger.Instance> {
 
     private final ResourceLocation id;
@@ -33,7 +29,6 @@ public final class ItemTrigger implements ICriterionTrigger<ItemTrigger.Instance
         this.id = id;
     }
 
-    /** Registers with the advancement system; before any server loads advancements. */
     public synchronized void register() {
         if (!this.registered) {
             this.registered = true;
@@ -96,7 +91,6 @@ public final class ItemTrigger implements ICriterionTrigger<ItemTrigger.Instance
         }
     }
 
-    /** One criterion: an item predicate. */
     public static final class Instance extends AbstractCriterionInstance {
         final ItemPredicate item;
 

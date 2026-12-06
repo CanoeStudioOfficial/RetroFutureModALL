@@ -6,10 +6,6 @@ import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
-/**
- * The client side of {@link com.canoestudio.retrofuturecore.light.LightUpdates}: the server's light goes into the
- * sections the client holds (as 1.14's {@code ClientPacketListener.handleLightUpdatePacket}), and they redraw.
- */
 public final class LightUpdatesClient {
 
     private LightUpdatesClient() {

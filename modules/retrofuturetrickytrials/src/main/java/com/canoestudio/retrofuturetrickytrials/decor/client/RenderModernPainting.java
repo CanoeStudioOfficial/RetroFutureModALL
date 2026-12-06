@@ -18,11 +18,6 @@ import net.minecraft.util.math.MathHelper;
 
 import javax.annotation.Nullable;
 
-/**
- * Draws a painting of ours as 1.12.2's {@code RenderPainting} draws one, block by block with each block's light,
- * but from 1.21's textures: the picture from {@code textures/painting/<name>.png}, the back and the edges from
- * {@code textures/painting/back.png}.
- */
 public class RenderModernPainting extends Render<EntityModernPainting> {
 
     static final ResourceLocation BACK = new ResourceLocation(RetroFutureTrickyTrials.MOD_ID, "textures/painting/back.png");
@@ -71,7 +66,6 @@ public class RenderModernPainting extends Render<EntityModernPainting> {
         return FRONTS[entity.getVariant().index];
     }
 
-    /** The picture (front) or the back and four edges, one block-sized cell at a time. */
     private void draw(EntityModernPainting painting, int width, int height, boolean front) {
         float left = -width / 2.0F;
         float bottom = -height / 2.0F;
@@ -123,7 +117,6 @@ public class RenderModernPainting extends Render<EntityModernPainting> {
         }
     }
 
-    /** 1.12.2's {@code RenderPainting.setLightmap}: the light of the block behind this cell. */
     private void setLightmap(EntityModernPainting painting, float cx, float cy) {
         int i = MathHelper.floor(painting.posX);
         int j = MathHelper.floor(painting.posY + cy / 16.0F);

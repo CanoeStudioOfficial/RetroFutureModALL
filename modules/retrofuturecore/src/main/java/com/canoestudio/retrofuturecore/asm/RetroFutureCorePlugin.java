@@ -5,28 +5,12 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-/**
- * RetroFutureCore's own small coremod: the bytecode patches the family's vanilla parity needs where 1.12.2
- * has no hook. One transformer per patch, each documented in {@code docs/PATCHES.md}. No MixinBooter.
- *
- * <p>Every patch only adds a call into the library's hook classes ({@code pose.MovementHooks},
- * {@code pose.client.ClientHooks}, {@code presentation.client.PresentationHooks}, {@code worldgen.WorldgenHooks}), which do exactly what vanilla 1.12.2 did until a backport turns the
- * matching rules on. A transformer that does not find the exact shape it expects changes nothing and logs
- * a warning; it never half-patches a method.
- *
- * <p>Named in the jar's manifest ({@code FMLCorePlugin}, with {@code FMLCorePluginContainsFMLMod}); in the
- * dev environment by {@code -Dfml.coreMods.load} for this repository's own runs, and found on the
- * classpath through the dev jar's manifest in the backports' runs. Sorted after Fluidlogged API's
- * transformers (its index is 1401), so these see the methods as Fluidlogged API leaves them; none of the
- * patched call sites is one Fluidlogged API changes.
- */
 @IFMLLoadingPlugin.Name("RetroFutureCore")
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.TransformerExclusions("com.canoestudio.retrofuturecore.asm.")
 @IFMLLoadingPlugin.SortingIndex(1500)
 public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
 
-    /** Every transformer, in the order FML runs them. */
     static final String[] TRANSFORMERS = {
             WaterTravelTransformer.class.getName(),
             PlayerSprintTransformer.class.getName(),

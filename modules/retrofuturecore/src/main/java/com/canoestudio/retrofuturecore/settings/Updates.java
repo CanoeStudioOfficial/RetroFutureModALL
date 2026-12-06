@@ -9,16 +9,11 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Which installed family mods have a newer release. The mods name no update JSON, so the newest version this Core
- * knew when it was built ({@link Family.Member#latest}) answers; a Forge result, if one ever exists, still wins.
- */
 public final class Updates {
 
     private Updates() {
     }
 
-    /** @return the newer version of an installed family mod, or null when it is up to date or not installed */
     @Nullable
     public static String newer(String modid) {
         Family.Member m = Family.get(modid);
@@ -43,7 +38,6 @@ public final class Updates {
         return newer(mod.getVersion(), m.latest);
     }
 
-    /** @return {@code latest} when it is a newer version than {@code installed}, else null */
     @Nullable
     public static String newer(String installed, String latest) {
         if (latest == null || latest.isEmpty() || installed == null || installed.isEmpty()) {
@@ -52,7 +46,6 @@ public final class Updates {
         return new ComparableVersion(latest).compareTo(new ComparableVersion(installed)) > 0 ? latest : null;
     }
 
-    /** @return the family members with a newer release, in family order */
     public static List<Family.Member> outdated() {
         List<Family.Member> list = new ArrayList<Family.Member>();
         for (Family.Member m : Family.MEMBERS) {

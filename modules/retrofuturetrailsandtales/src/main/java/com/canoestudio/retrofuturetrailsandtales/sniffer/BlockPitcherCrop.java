@@ -22,15 +22,6 @@ import net.minecraftforge.common.ForgeHooks;
 import javax.annotation.Nullable;
 import java.util.Random;
 
-/**
- * 1.20's pitcher crop: five ages on farmland, two blocks tall from age 3.
- *
- * <p>As 1.20's {@code PitcherCropBlock}: only the lower half ticks; a random tick grows it one age with the
- * crop chance (25 / growth speed, no light minimum) when it has light 8 or the sky, and from age 3 only when
- * the block above is free, which then becomes the upper half. Bone meal on either half adds one age. A half
- * that loses its other half breaks; only the lower half drops anything - a pod until age 4, then the pitcher
- * plant - and a creative player breaking the upper half takes the lower one without drops.
- */
 public class BlockPitcherCrop extends BlockBush implements IGrowable {
 
     public static final PropertyInteger AGE = PropertyInteger.create("age", 0, 4);
@@ -133,7 +124,6 @@ public class BlockPitcherCrop extends BlockBush implements IGrowable {
                 && (state.getValue(AGE) < 3 || isUpper(world.getBlockState(pos.up())));
     }
 
-    /** 1.20's {@code updateShape} turning a half that cannot survive into air - destroyed, with its drops. */
     @Override
     protected void checkAndDropBlock(World world, BlockPos pos, IBlockState state) {
         if (!canBlockStay(world, pos, state)) {
@@ -169,7 +159,6 @@ public class BlockPitcherCrop extends BlockBush implements IGrowable {
         }
     }
 
-    /** 1.20's {@code PitcherCropBlock.grow}, on the lower half. */
     void grow(World world, IBlockState lower, BlockPos pos, int by) {
         int age = Math.min(lower.getValue(AGE) + by, MAX_AGE);
         if (canGrow(world, pos, lower, age)) {

@@ -24,20 +24,11 @@ import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.registry.EntityEntryBuilder;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 
-/**
- * Stream 24, mounts (1.21.11, "Mounts of Mayhem"): the parched ({@code parched}, entity id 65), netherite horse armor,
- * 1.21.11's zombie horse ({@link ZombieHorses}, patch P24a), floating while ridden and mounted reach ({@link Riding}),
- * and, with Trails &amp; Tales' camels, the camel husk (id 66).
- *
- * <p>Stream 22's spears are looked up by name ({@code retrofuturetrickytrials:iron_spear}); without them the riders keep
- * the weapon their own spawn gave them.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureTrickyTrials.MOD_ID)
 public final class MountsContent {
 
     public static final int PARCHED_ID = 65;
     public static final int CAMEL_HUSK_ID = 66;
-    /** 1.21.11's spawn egg is a texture; its two commonest colors. */
     public static final int PARCHED_EGG_PRIMARY = 0x746E66;
     public static final int PARCHED_EGG_SECONDARY = 0xAC986B;
 
@@ -48,7 +39,6 @@ public final class MountsContent {
 
     public static Item netheriteHorseArmor;
 
-    /** How other streams' items are found: {@link Owners#ours}. The self-test swaps it to stand in for stream 22. */
     public static java.util.function.Function<String, Item> lookup = Owners::ours;
 
     private MountsContent() {
@@ -58,7 +48,6 @@ public final class MountsContent {
         return ModConfig.mounts.enabled;
     }
 
-    /** @return a new iron spear from stream 22, or empty when that stream is absent or off */
     public static ItemStack ironSpear() {
         Item spear = lookup.apply("iron_spear");
         return spear == null ? ItemStack.EMPTY : new ItemStack(spear);
@@ -92,7 +81,6 @@ public final class MountsContent {
                 .build());
     }
 
-    /** From post-init, once every mod's biomes and items exist. */
     public static void postInit() {
         if (!enabled()) {
             return;
@@ -114,12 +102,10 @@ public final class MountsContent {
         }
     }
 
-    /** 1.21.11's desert, in 1.12.2's three: desert, desert hills and the desert M. */
     static Biome[] deserts() {
         return new Biome[] {Biomes.DESERT, Biomes.DESERT_HILLS, Biomes.MUTATED_DESERT};
     }
 
-    /** 1.21.11's {@code Monster.checkSurfaceMonstersSpawnRules}: a natural parched needs the sky. */
     @SubscribeEvent
     public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
         if (event.getEntityLiving() instanceof EntityParched && !event.isSpawner() && enabled()

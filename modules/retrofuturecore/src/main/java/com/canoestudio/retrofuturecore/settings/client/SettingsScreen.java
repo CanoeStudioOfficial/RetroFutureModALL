@@ -37,11 +37,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Core's settings screen. Every installed backport on the left (and the ones not installed, dimmed); the chosen
- * one's features on the right, each an on/off row that opens to its settings. Search covers every mod. Changes
- * wait until Done (or Esc, as vanilla's options screens save on Esc); Undo Changes drops them.
- */
 @SideOnly(Side.CLIENT)
 public class SettingsScreen extends GuiScreen {
 
@@ -60,7 +55,6 @@ public class SettingsScreen extends GuiScreen {
     private final List<String> side = new ArrayList<String>();
     private String selected;
     private View view = View.FEATURES;
-    /** The Biome Weights page's tab; null for its first. */
     private com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension biomeTab;
     final Map<Entry, String[]> staged = new LinkedHashMap<Entry, String[]>();
     private final Set<Group> expanded = new HashSet<Group>();
@@ -69,7 +63,6 @@ public class SettingsScreen extends GuiScreen {
     private GuiTextField search;
     private String query = "";
     private int scroll;
-    /** Opened for the Biome Weights section: scroll to it once the rows are built. */
     private boolean scrollToBiomes;
     private int contentHeight;
     private boolean draggingBar;
@@ -121,7 +114,6 @@ public class SettingsScreen extends GuiScreen {
         return e.side == SettingsModel.Side.SERVER && SettingsClient.remote();
     }
 
-    /** @return the value before this screen's changes: the server's for a server setting on a server */
     String[] base(Entry e) {
         if (serverControlled(e)) {
             Map<String, String[]> sv = SettingsClient.serverValues();
@@ -145,7 +137,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** @return null if this setting can be changed here, else why not, as a lang key */
     String lockReason(Entry e) {
         if (serverControlled(e)) {
             Map<String, String[]> sv = SettingsClient.serverValues();
@@ -176,7 +167,6 @@ public class SettingsScreen extends GuiScreen {
         return RetroFutureCore.MOD_ID.equals(this.selected) ? LookFeelPage.familyPage() : RetroFutureSettings.page(this.selected);
     }
 
-    /** @return the Look &amp; Feel page's master switch, as this screen shows it (with its staged change), or true */
     boolean newerLookOn() {
         Page look = LookFeelPage.page();
         if (look.groups.isEmpty() || look.groups.get(0).toggle == null) {
@@ -185,7 +175,6 @@ public class SettingsScreen extends GuiScreen {
         return "true".equals(value(look.groups.get(0).toggle)[0]);
     }
 
-    /** @return true for a look setting the master switch turns off for now (its own choice is kept) */
     boolean offByMaster(Entry e) {
         // Single features' ON and OFF work whatever the master switch.
         return e.lookSection != null && !LookFeelPage.isMaster(e) && !"".equals(e.lookSection) && !"features".equals(e.lookSection)
@@ -280,13 +269,11 @@ public class SettingsScreen extends GuiScreen {
                 : I18n.format("retrofuturecore.settings.doneCount", this.staged.size());
     }
 
-    /** @return the Biome Weights page's tabs while it is shown, else null */
     private List<com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension> biomeTabs() {
         Page page = page();
         return page != null && BiomeWeightsPage.ID.equals(page.modid) && this.query.isEmpty() ? BiomeWeightsPage.dimensions(page) : null;
     }
 
-    /** @return the Biome Weights tab shown */
     com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension biomeTab() {
         List<com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension> tabs = biomeTabs();
         if (tabs == null || tabs.isEmpty()) {
@@ -295,7 +282,6 @@ public class SettingsScreen extends GuiScreen {
         return this.biomeTab != null && tabs.contains(this.biomeTab) ? this.biomeTab : tabs.get(0);
     }
 
-    /** Shows a Biome Weights tab (the settings shots use it). */
     public void showBiomeTab(com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension d) {
         this.biomeTab = d;
         this.scroll = 0;
@@ -646,7 +632,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** Sets what the info line shows: the first two lines of {@code text}, and the whole of it with Shift. */
     void info(String text, int color) {
         this.hoverFull = text;
         this.hoverColor = color;
@@ -853,7 +838,6 @@ public class SettingsScreen extends GuiScreen {
                 net.minecraft.init.SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 
-    /** Back from the list editor with a new value (null when cancelled). */
     void listEdited(Entry e, String[] value) {
         if (value != null) {
             stage(e, value);
@@ -872,7 +856,6 @@ public class SettingsScreen extends GuiScreen {
 
         abstract void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks);
 
-        /** @return whether the click was used */
         boolean click(int mouseX, int mouseY) {
             for (Control c : this.controls) {
                 if (c.visible && c.inside(mouseX, mouseY)) {
@@ -886,7 +869,6 @@ public class SettingsScreen extends GuiScreen {
         void hover() {
         }
 
-        /** Places the controls at the row's right edge; @return the x where they start */
         int placeControls(int x, int y, int w, int rowH, int mouseX, int mouseY, float partialTicks) {
             int cx = x + w - 2;
             for (Control c : this.controls) {
@@ -903,7 +885,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** A newer release of a family mod: click to open its CurseForge page. */
     final class UpdateRow extends Row {
         final Family.Member member;
         final String text;
@@ -950,14 +931,12 @@ public class SettingsScreen extends GuiScreen {
             SettingsScreen.this.fontRenderer.drawString(SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.text, w - 12), x + 6, y + 4, this.color);
         }
 
-        /** A note too long for its row (the Biome Weights note at a large GUI scale) reads whole on the info line. */
         @Override
         void hover() {
             info(this.text, this.color);
         }
     }
 
-    /** Badges for a setting, after its name. */
     private int badges(Entry e, int x, int y, int limit) {
         List<String> texts = new ArrayList<String>();
         List<Integer> colors = new ArrayList<Integer>();
@@ -997,7 +976,6 @@ public class SettingsScreen extends GuiScreen {
         return bx;
     }
 
-    /** The info line for a setting. */
     private void infoFor(Entry e, String description) {
         String why = lockReason(e);
         StringBuilder b = new StringBuilder();
@@ -1024,7 +1002,6 @@ public class SettingsScreen extends GuiScreen {
         info(b.toString(), why != null ? SettingsStyle.RESTART : SettingsStyle.TEXT);
     }
 
-    /** A feature: its on/off switch, and its settings under it. */
     final class GroupRow extends Row {
         final Group g;
         final String crumb;
@@ -1127,7 +1104,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** One setting. */
     final class EntryRow extends Row {
         final Entry e;
         final int indent;
@@ -1206,7 +1182,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** @return whether an integer's range is small enough for a slider */
     static boolean sliderFits(Entry e) {
         try {
             long min = Long.parseLong(e.min());
@@ -1242,7 +1217,6 @@ public class SettingsScreen extends GuiScreen {
         abstract void click(int mouseX, int mouseY);
     }
 
-    /** A control drawn as one of vanilla's buttons. */
     abstract class ButtonControl extends Control {
         final GuiButton button;
 
@@ -1343,7 +1317,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** "Reset to default", shown only while the value is not the default: Forge's undo arrow, as its config screen draws it. */
     final class ResetControl extends ButtonControl {
         ResetControl(Entry e) {
             super(e, 20, new net.minecraftforge.fml.client.config.GuiUnicodeGlyphButton(-1, 0, 0, 20, 20, "",
@@ -1379,7 +1352,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** A text field's text follows a reset. */
     void rebuildFieldsOf(Entry e) {
         for (Row r : this.rows) {
             for (Control c : r.controls) {
@@ -1390,15 +1362,10 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /**
-     * An integer with a small range, or a biome weight in steps, as a vanilla slider. A tick marks vanilla's value.
-     * A value past the end (typed in the file) shows as it is, with the knob at the end, until the slider is moved.
-     */
     final class SliderControl extends Control {
         final double min;
         final double max;
         final double step;
-        /** The values it stops at, spread evenly along it ({@link com.canoestudio.retrofuturecore.settings.SliderStops}), or null: every step. */
         final double[] stops;
         final GuiButton button;
         boolean drag;
@@ -1456,7 +1423,6 @@ public class SettingsScreen extends GuiScreen {
             return fractionOf(current());
         }
 
-        /** @return where a value sits along the slider, 0 to 1 */
         double fractionOf(double v) {
             if (this.stops != null) {
                 return com.canoestudio.retrofuturecore.settings.SliderStops.fraction(this.stops, v);
@@ -1506,7 +1472,6 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    /** A number or a line of text. Red while it is not a value the setting takes. */
     final class FieldControl extends Control {
         final GuiTextField field;
         private boolean valid = true;

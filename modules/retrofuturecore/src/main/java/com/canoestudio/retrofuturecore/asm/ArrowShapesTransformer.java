@@ -10,17 +10,6 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 import java.util.List;
 
-/**
- * Patch P99 (docs/PATCHES.md): arrows and multi-box block shapes ({@code shape.ShapedBlock}). In
- * {@code EntityArrow.onUpdate} the one {@code world.rayTraceBlocks(Vec3d, Vec3d, boolean, boolean, boolean)} call goes to
- * {@code shape.ShapeHooks.arrowTrace} and the one {@code IBlockState.getCollisionBoundingBox(IBlockAccess, BlockPos)}
- * call to {@code arrowStuckBox}, each with the arrow ({@code this}) added as the last argument. Both answer as 1.12.2
- * does for every block that is not a {@code ShapedBlock}.
- *
- * <p>Straight-line code only: an {@code ALOAD 0} before each call and the call's owner changed. {@code EntityArrow} is
- * one of the classes Forge patches (its projectile impact event), so the shipped class is javac's, whose frames keep
- * {@code this} throughout; {@code this} is also read on the very next line at both places.
- */
 public final class ArrowShapesTransformer implements IClassTransformer {
 
     static final String PATCH = "P99";

@@ -8,14 +8,6 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-/**
- * This mod's own small coremod: the bytecode patches 1.21's behavior needs where 1.12.2 has no hook. One transformer
- * per patch, each documented in {@code docs/PATCHES.md}. No MixinBooter.
- *
- * <p>Named in the jar's manifest ({@code FMLCorePlugin}, with {@code FMLCorePluginContainsFMLMod}) and, in the dev
- * environment, by {@code -Dfml.coreMods.load}. A transformer only rewrites a call or adds a call to a hook in the
- * mod's own packages; the hook keeps 1.12.2's behavior while its stream is off.
- */
 @IFMLLoadingPlugin.Name("Tricky Trials Backport Core")
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.TransformerExclusions("com.canoestudio.retrofuturetrickytrials.asm.")
@@ -24,7 +16,6 @@ public final class RetroFutureTrickyTrialsPlugin implements IFMLLoadingPlugin {
 
     public static final Logger LOG = LogManager.getLogger("Tricky Trials Backport Core");
 
-    /** Hooks of the spring plants stream. */
     static final String FLORA_HOOKS = "com/canoestudio/retrofuturetrickytrials/flora/FloraHooks";
 
     @Override

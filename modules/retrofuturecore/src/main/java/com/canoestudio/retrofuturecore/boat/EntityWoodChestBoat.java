@@ -18,21 +18,6 @@ import net.minecraftforge.common.util.ITeleporter;
 
 import javax.annotation.Nullable;
 
-/**
- * {@code retrofuturecore:chest_boat}: 1.19's boat with chest (Wild Update's mechanic), of any {@link BoatWood}.
- *
- * <ul>
- *   <li><b>Opening</b>: right-click while sneaking, or when the seat is taken; otherwise right-click rides (1.19's
- *       {@code ChestBoat.interact}). The screen is vanilla's single chest, titled with the boat's item name, usable
- *       within 8 blocks while the boat lives.</li>
- *   <li><b>One seat</b>, the rider 0.15 blocks forward of the middle (1.19's single-passenger offset).</li>
- *   <li><b>Contents</b> drop whenever the boat is removed for good - broken (by a creative player too), crashed,
- *       {@code /kill} - as 1.19's {@code ChestBoat.remove} drops them; moving to another dimension keeps them with
- *       the boat. This is 1.12.2's chest minecart's rule as well.</li>
- *   <li><b>Hoppers</b> fill and empty it, as 1.19's: being an {@link IInventory} entity is how a 1.12.2 hopper finds
- *       minecarts with chests, and it finds this the same way.</li>
- * </ul>
- */
 public class EntityWoodChestBoat extends EntityWoodBoat implements IInventory {
 
     public static final int SIZE = 27;
@@ -117,7 +102,6 @@ public class EntityWoodChestBoat extends EntityWoodBoat implements IInventory {
 
     // --- the chest ------------------------------------------------------------------------------
 
-    /** The boat's item name ("Cherry Boat with Chest"), unless it was named; the chest screen's title. */
     @Override
     public ITextComponent getDisplayName() {
         if (hasCustomName()) {

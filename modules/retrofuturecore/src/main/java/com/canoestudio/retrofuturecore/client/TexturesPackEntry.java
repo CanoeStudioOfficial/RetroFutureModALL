@@ -30,59 +30,35 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * The modern textures as a row of 1.12.2's Resource Packs screen, "Backport Textures", so a player looking there to turn
- * them off finds them. It is only a switch: the pack itself stays where {@link ModernTextures} puts it, among the game's
- * default packs, and the row stands for {@code textures.modernTextures} (also on the Look &amp; Feel page). Selected
- * means on.
- *
- * <p>Moving the row between the columns takes effect on Done, as for any pack: the setting is written and saved, and
- * the resources are read again once (vanilla's own reload when other packs changed too, else the Look &amp; Feel
- * listener's). Escape leaves it as it was, as it does for every pack.
- *
- * <h2>Its place</h2>
- * Selected, it always sits just above Default, under every pack the player picked, because that is where the textures
- * really are: any pack the player picks wins over them. It shows no up or down arrows, and the pack above it shows no
- * down arrow (a move within the column is not offered at all); a pack moved over by some other means is put back
- * before the next frame.
- */
 @SideOnly(Side.CLIENT)
 public final class TexturesPackEntry extends ResourcePackListEntry {
 
-    /** For the self-tests: frames of the Resource Packs screen drawn with the row on it. */
     public static int frames;
     private static final ResourceLocation ICON = new ResourceLocation(RetroFutureCore.MOD_ID, "textures/gui/family/retrofuturecore.png");
 
-    /** The row on the open screen; it outlives a resize, which builds the screen's lists again. */
     private static WeakReference<TexturesPackEntry> current = new WeakReference<>(null);
 
-    /** Set while vanilla's own code asks this row something for itself (drawing it). */
     private boolean own;
-    /** Its column; a resize without a change to vanilla's packs builds the lists again, and this says where it goes. */
     private boolean on;
 
     private TexturesPackEntry(GuiScreenResourcePacks screen) {
         super(screen);
     }
 
-    /** For the self-tests: the row on the open Resource Packs screen, or null. */
     @Nullable
     public static TexturesPackEntry on(GuiScreen screen) {
         TexturesPackEntry e = current.get();
         return e != null && e.resourcePacksGUI == screen ? e : null;
     }
 
-    /** @return whether it is in the selected column, which means the textures on */
     public boolean selected() {
         return this.resourcePacksGUI.getSelectedResourcePacks().contains(this);
     }
 
-    /** For the self-tests: what a click on the row's arrow does, left half or right half of the icon. */
     public void click(boolean leftHalf) {
         mousePressed(0, 0, 0, 0, leftHalf ? 8 : 24, 8);
     }
 
-    /** @return {@code textures.modernTextures} as the settings screen has it (saving it tells every screen), or null */
     @Nullable
     public static SettingsModel.Entry setting() {
         SettingsModel.Page page = RetroFutureSettings.page(RetroFutureCore.MOD_ID);
@@ -155,7 +131,6 @@ public final class TexturesPackEntry extends ResourcePackListEntry {
         return false;
     }
 
-    /** Only for its own drawing and clicks; to the pack above it, it is like Default, which no pack moves below. */
     @Override
     protected boolean showHoverOverlay() {
         return this.own;
@@ -171,7 +146,6 @@ public final class TexturesPackEntry extends ResourcePackListEntry {
         return false;
     }
 
-    /** Puts it just above Default (at the end when there is no Default row). */
     private static void place(List<ResourcePackListEntry> selected, TexturesPackEntry entry) {
         selected.remove(entry);
         int at = selected.size();
@@ -184,7 +158,6 @@ public final class TexturesPackEntry extends ResourcePackListEntry {
         selected.add(at, entry);
     }
 
-    /** The screen's events: adding the row, keeping its place, and Done. Registered by {@link ModernTextures#install()}. */
     public static final class Events {
 
         @Nullable
@@ -222,7 +195,6 @@ public final class TexturesPackEntry extends ResourcePackListEntry {
             }
         }
 
-        /** Keeps it above Default; see the class comment. */
         @SubscribeEvent
         public void onDraw(GuiScreenEvent.DrawScreenEvent.Pre event) {
             TexturesPackEntry entry = on(event.getGui());
@@ -246,7 +218,6 @@ public final class TexturesPackEntry extends ResourcePackListEntry {
             return false;
         }
 
-        /** Done: before vanilla's own handling, so its reload (when it makes one) already has the new pack in place. */
         @SubscribeEvent(priority = EventPriority.LOW)
         public void onDone(GuiScreenEvent.ActionPerformedEvent.Pre event) {
             GuiButton button = event.getButton();
@@ -272,7 +243,6 @@ public final class TexturesPackEntry extends ResourcePackListEntry {
             RetroFutureCore.LOGGER.info("Resource Packs screen: Backport Textures {}", on ? "on" : "off");
         }
 
-        /** @return the screen's {@code changed}: whether vanilla's Done will save the pack list and reload */
         private static boolean vanillaWillReload(GuiScreenResourcePacks screen) {
             if (!changedLooked) {
                 changedLooked = true;

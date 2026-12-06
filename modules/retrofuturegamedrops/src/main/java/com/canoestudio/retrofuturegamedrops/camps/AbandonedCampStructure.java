@@ -19,13 +19,6 @@ import java.util.Random;
 import java.util.function.Consumer;
 import java.util.function.IntBinaryOperator;
 
-/**
- * 26.3's abandoned camps: structure set {@code abandoned_camp} (its {@code random_spread} grid, from vanilla's file)
- * of 18 jigsaw structures, one per biome. A candidate chunk picks among them as 26.3's
- * {@code ChunkGenerator.createStructures} does: weighted draws from {@code setLargeFeatureSeed}'s random, each
- * structure tried with a fresh start random and dropped from the draw when its stub's biome is not its own, until one
- * starts or none is left. Built from the populate step by Backport Core's scattered driver.
- */
 public final class AbandonedCampStructure extends ScatteredStructure {
 
     public static final String SAVE_NAME = "GDB_AbandonedCamp";
@@ -36,7 +29,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
         this.range = 3;
     }
 
-    /** What starts in a chunk: the variant and its stub. */
     public static final class Choice {
         public final CampSettings.Variant variant;
         public final CampLayout.Stub stub;
@@ -49,7 +41,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
         }
     }
 
-    /** {@code getFirstFreeHeight(x, z, WORLD_SURFACE_WG)} of the world's terrain, without loading chunks. */
     static IntBinaryOperator surface(World world) {
         TerrainHeights heights = TerrainHeights.forWorld(world);
         int sea = world.getSeaLevel();
@@ -62,10 +53,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
         };
     }
 
-    /**
-     * 26.3's choice for a candidate chunk (whatever the grid says), or null where none of the 18 starts.
-     * Loads nothing.
-     */
     @Nullable
     public static Choice choose(World world, int chunkX, int chunkZ) {
         CampSettings s = CampSettings.get();
@@ -105,7 +92,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
 
     private static volatile java.util.Set<String> knownBiomes;
 
-    /** @return true if some biome of this world (a registered biome, or a terrain mod's own) is the variant's */
     public static boolean possible(CampSettings.Variant v) {
         java.util.Set<String> ids = knownBiomes;
         if (ids == null) {
@@ -120,7 +106,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
         return false;
     }
 
-    /** The pieces of the camp starting in this chunk, start piece first; empty where none starts. */
     public static List<CampPiece> layout(World world, int chunkX, int chunkZ) {
         Choice c = choose(world, chunkX, chunkZ);
         if (c == null) {
@@ -134,7 +119,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
         return CampsContent.generates() && choose(world, chunkX, chunkZ) != null;
     }
 
-    /** True while this places starts (iterating its start map), during which a new chunk must not add to the map. */
     private boolean building;
 
     @Override
@@ -147,10 +131,8 @@ public final class AbandonedCampStructure extends ScatteredStructure {
         }
     }
 
-    /** How far, in chunks, a start's pieces and the terrain's 12-block reach around them go from its start chunk. */
     private static final int REACH_CHUNKS = 4;
 
-    /** Backport Core's terrain adaptation planner ({@code beard_thin}). Loads no chunks. */
     public void startsNear(World world, int cx, int cz, Consumer<StructureStart> out) {
         this.world = world;
         if (!CampsContent.generates()) {
@@ -195,7 +177,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
     }
 
     public static final class Start extends StructureStart {
-        /** For loading. */
         public Start() {
         }
 
@@ -213,7 +194,6 @@ public final class AbandonedCampStructure extends ScatteredStructure {
             super.generateStructure(world, random, chunk);
         }
 
-        /** @return the pieces, start piece first */
         public List<StructureComponent> pieces() {
             return this.components;
         }

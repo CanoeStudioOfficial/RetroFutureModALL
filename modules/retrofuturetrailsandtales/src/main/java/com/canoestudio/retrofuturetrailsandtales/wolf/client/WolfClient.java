@@ -24,13 +24,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Client parts of the wolves stream: the wolf renderer, wolf armor's item colors and dyed model, and the wolf
- * state the server sends.
- */
 public final class WolfClient {
 
-    /** States that arrived before their wolf: entity id -> (variant, armor). */
     private static final Map<Integer, Object[]> PENDING = new HashMap<Integer, Object[]>();
 
     private WolfClient() {
@@ -45,7 +40,6 @@ public final class WolfClient {
     }
 
     public static final class Events {
-        /** The item shows its overlay only when dyed: 1.20.5 tints it with a transparent color when it is not. */
         @SubscribeEvent
         public void models(ModelRegistryEvent event) {
             if (WolfContent.wolfArmor != null) {
@@ -54,7 +48,6 @@ public final class WolfClient {
             }
         }
 
-        /** 1.20.5's item color: layer 1 (the overlay) in the dyed color. */
         @SubscribeEvent
         public void colors(ColorHandlerEvent.Item event) {
             if (WolfContent.wolfArmor != null) {
@@ -64,7 +57,6 @@ public final class WolfClient {
         }
     }
 
-    /** Packet 70, on the network thread. */
     public static void state(final int id, final WolfVariant variant, final ItemStack armor) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
             WorldClient world = Minecraft.getMinecraft().world;
@@ -77,7 +69,6 @@ public final class WolfClient {
         });
     }
 
-    /** A wolf joined the client world: a state that came first is applied now. */
     public static void joined(EntityWolf wolf) {
         Object[] s = PENDING.remove(wolf.getEntityId());
         if (s != null) {
@@ -93,10 +84,6 @@ public final class WolfClient {
         }
     }
 
-    /**
-     * Packet 71: 1.20's {@code LivingEntity.breakItem} for the body slot - the armor's break sound and five item
-     * particles from the wolf's eyes.
-     */
     public static void armorBroke(final int id, final ItemStack armor) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
             WorldClient world = Minecraft.getMinecraft().world;

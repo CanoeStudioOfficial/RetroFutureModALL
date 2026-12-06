@@ -17,11 +17,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * 1.14's cat renderer: four-fifths size, the coat chosen by type, a dyed collar on tamed cats, and
- * the cat rolled onto its side as it lies down - shuffled a little further over when it is lying next
- * to a sleeping player, so it curls against them rather than inside them.
- */
 @SideOnly(Side.CLIENT)
 public class RenderCat extends RenderLiving<EntityCat> {
 
@@ -44,7 +39,6 @@ public class RenderCat extends RenderLiving<EntityCat> {
         this.addLayer(new CollarLayer(this));
     }
 
-    /** @return true when this cat draws 26.1's baby model */
     static boolean newBaby(EntityCat cat) {
         return cat.isChild() && BabyModels.active();
     }
@@ -86,7 +80,6 @@ public class RenderCat extends RenderLiving<EntityCat> {
         }
     }
 
-    /** 1.14's {@code CatCollarLayer}: the collar texture over a slightly larger model, dyed. */
     private static final class CollarLayer implements LayerRenderer<EntityCat> {
         private static final ResourceLocation COLLAR = new ResourceLocation(RetroFutureVillageAndPillage.MOD_ID, "textures/entity/cat/cat_collar.png");
         private static final ResourceLocation BABY_COLLAR = new ResourceLocation(RetroFutureVillageAndPillage.MOD_ID, "textures/entity/cat/cat_collar_baby.png");

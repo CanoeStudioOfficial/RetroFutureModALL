@@ -29,33 +29,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * Reads 1.21's own loot table files (as 1.21.11 ships them) and rolls them, for what trial spawners eject,
- * what vaults give and what ominous trial mobs wear.
- *
- * <p>1.12.2's loot tables can't name items that do not exist when they load, and the trial tables name
- * items from several of our streams and other family mods. Reading vanilla's files ourselves lets every
- * name be looked up when the table is rolled, through {@link ModernIds}: an entry whose item, potion or
- * enchantment this game doesn't have is left out of its pool, so the other entries keep their relative
- * weights.
- *
- * <h2>What is supported</h2>
- * Exactly what the trial tables use: entries {@code item}, {@code loot_table} (by name or inline) and
- * {@code empty}; the {@code random_chance} condition; the functions {@code set_count},
- * {@code set_damage}, {@code set_potion}, {@code set_enchantments}, {@code enchant_randomly},
- * {@code enchant_with_levels} and {@code set_ominous_bottle_amplifier}; numbers as constants,
- * {@code uniform} and {@code binomial}; {@code set_components} for {@code minecraft:trim} only (the ominous trial
- * gear's), through Backport Core's {@code ArmorTrims}: the pattern and material by path (1.21's {@code minecraft:bolt}
- * is this mod's bolt, {@code minecraft:copper} Trails &amp; Tales' copper), and no trim while either is not registered.
- * A table name no 1.21 file has is rolled as 1.12.2's own loot table of that name, so a
- * config may point at any loot table of the game.
- */
 public final class ModernLoot {
 
     private ModernLoot() {
     }
 
-    /** @return the items of a roll, split into stacks no bigger than each item allows */
     public static List<ItemStack> roll(WorldServer world, String table, Random random, float luck) {
         List<ItemStack> out = new ArrayList<ItemStack>();
         JsonElement json = TrialData.read("loot_table", table);
@@ -133,7 +111,6 @@ public final class ModernLoot {
         }
     }
 
-    /** An item entry whose item (or potion, or enchantment) this game lacks takes no part in its pool. */
     private static boolean available(JsonObject entry) {
         String type = string(entry, "type", "minecraft:item");
         if (!type.endsWith(":item") && !"item".equals(type)) {
@@ -282,7 +259,6 @@ public final class ModernLoot {
         return stack;
     }
 
-    /** The functions a pack's table may use; {@link TrialDataCheck} warns about any other. */
     static final java.util.Set<String> FUNCTIONS = new java.util.HashSet<String>(java.util.Arrays.asList("set_count", "set_damage",
             "set_potion", "set_ominous_bottle_amplifier", "set_enchantments", "enchant_randomly", "set_components", "enchant_with_levels",
             "set_data", "set_nbt", "set_custom_data", "set_name"));
@@ -303,7 +279,6 @@ public final class ModernLoot {
         return stack;
     }
 
-    /** {@code set_name}: a plain string, or a text component (its {@code text}, or the whole component as JSON). */
     private static ItemStack withName(ItemStack stack, @Nullable JsonElement name) {
         if (name == null) {
             return stack;
@@ -323,7 +298,6 @@ public final class ModernLoot {
         return stack;
     }
 
-    /** {@code set_components} with a {@code minecraft:trim}: 1.21's trial chamber gear, bolt and flow in copper. */
     private static ItemStack withTrim(ItemStack stack, JsonObject fn) {
         if (!fn.has("components") || !fn.getAsJsonObject("components").has("minecraft:trim")) {
             return stack;
@@ -339,7 +313,6 @@ public final class ModernLoot {
         return trimmed;
     }
 
-    /** @return the registered pattern or material whose id path is the vanilla id's, ours first */
     @Nullable
     public static <T> T trimPart(java.util.Collection<T> parts, String vanillaId) {
         String path = vanillaId.substring(vanillaId.indexOf(':') + 1);
@@ -371,7 +344,6 @@ public final class ModernLoot {
     // Potions
     // ------------------------------------------------------------------------------------------
 
-    /** A potion 1.21 has and 1.12.2 lacks, as its effects. */
     @Nullable
     private static List<PotionEffect> effectsOnly(String id) {
         if ("minecraft:strong_slowness".equals(id)) {
@@ -381,7 +353,6 @@ public final class ModernLoot {
         return null;
     }
 
-    /** @return a potion type, or the effects list (wrapped) for a potion only 1.21 has; null when neither */
     @Nullable
     private static Object potionOf(String id) {
         PotionType type = ModernIds.potion(id);
@@ -391,7 +362,6 @@ public final class ModernLoot {
         return effectsOnly(id);
     }
 
-    /** 1.21 gives any arrow a potion; 1.12.2 makes that a tipped arrow. */
     @Nullable
     @SuppressWarnings("unchecked")
     static ItemStack withPotion(ItemStack stack, String id) {

@@ -23,21 +23,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
-/**
- * 26.3's {@code /attribute} (1.16, with 1.21's {@code base reset} and named modifiers), permission level 2:
- * <pre>
- * /attribute &lt;target&gt; &lt;attribute&gt; get [&lt;scale&gt;]
- * /attribute &lt;target&gt; &lt;attribute&gt; base get [&lt;scale&gt;]
- * /attribute &lt;target&gt; &lt;attribute&gt; base set &lt;value&gt;
- * /attribute &lt;target&gt; &lt;attribute&gt; base reset
- * /attribute &lt;target&gt; &lt;attribute&gt; modifier add &lt;id&gt; &lt;value&gt; add_value|add_multiplied_base|add_multiplied_total
- * /attribute &lt;target&gt; &lt;attribute&gt; modifier remove &lt;id&gt;
- * /attribute &lt;target&gt; &lt;attribute&gt; modifier value get &lt;id&gt; [&lt;scale&gt;]
- * </pre>
- * The attribute is today's id ({@code minecraft:scale}, {@code minecraft:max_health}) or 1.12.2's name
- * ({@code generic.maxHealth}). A modifier's id is a name ({@code example:boost}), stored as 1.12.2's modifier with that
- * name and a UUID made from it, or a UUID. The result of {@code get} is the value times the scale, rounded down.
- */
 public final class AttributeCommand extends CommandBase {
 
     private static final String[] OPERATIONS = {"add_value", "add_multiplied_base", "add_multiplied_total"};
@@ -107,7 +92,6 @@ public final class AttributeCommand extends CommandBase {
         }
     }
 
-    /** The base a new entity of the same kind starts with (1.21.4's {@code base reset}). */
     private static double defaultBase(EntityLivingBase target, IAttributeInstance attribute) {
         try {
             Entity fresh = net.minecraft.entity.EntityList.newEntity(target.getClass(), target.world);
@@ -167,7 +151,6 @@ public final class AttributeCommand extends CommandBase {
         }
     }
 
-    /** A modifier id: a UUID as itself, anything else (a name like {@code example:boost}) as a UUID made from it. */
     static UUID uuid(String id) {
         try {
             return UUID.fromString(id);
@@ -188,7 +171,6 @@ public final class AttributeCommand extends CommandBase {
         return String.valueOf(value);
     }
 
-    /** The attribute's name as today's game shows it ({@code attribute.name.scale}, "Scale"). */
     private static ITextComponent name(IAttributeInstance attribute) {
         String id = CoreAttributes.modernId(attribute.getAttribute());
         String path = id.startsWith("minecraft:") ? id.substring("minecraft:".length()) : id;
@@ -219,7 +201,6 @@ public final class AttributeCommand extends CommandBase {
         }
     }
 
-    /** None: the target is one entity ({@link Args#entity}), not one run per match. */
     @Override
     public boolean isUsernameIndex(String[] args, int index) {
         return false;

@@ -31,11 +31,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import java.util.Random;
 import java.util.UUID;
 
-/**
- * The trials' client side: 1.21's level events 3011-3021 (sounds and particles), the spawner's and vault's
- * idle effects, the ominous item spawner's streaks, effect icons, and the renderers. Only a client loads
- * this class; common code reaches it with plain values.
- */
 public final class TrialFx {
 
     static TextureAtlasSprite[] flame = new TextureAtlasSprite[1];
@@ -74,7 +69,6 @@ public final class TrialFx {
     // Level events
     // ------------------------------------------------------------------------------------------
 
-    /** From the network thread: run on the client thread. */
     public static void schedule(final int event, final long pos, final int data) {
         final Minecraft mc = Minecraft.getMinecraft();
         mc.addScheduledTask(new Runnable() {
@@ -205,7 +199,6 @@ public final class TrialFx {
     // Ticks
     // ------------------------------------------------------------------------------------------
 
-    /** 1.21's {@code TrialSpawner.tickClient}: the phase's particles, the mob's spin, the crackle. */
     public static void tickSpawner(TileEntityTrialSpawner te, boolean ominous) {
         World world = te.getWorld();
         if (flame[0] == null) {
@@ -255,7 +248,6 @@ public final class TrialFx {
         }
     }
 
-    /** 1.21's {@code VaultBlockEntity.Client.tick}. */
     public static void tickVault(TileEntityVault te, boolean ominous) {
         World world = te.getWorld();
         if (flame[0] == null) {
@@ -302,7 +294,6 @@ public final class TrialFx {
         }
     }
 
-    /** 1.21's {@code OminousItemSpawner.addParticles}, every 5 ticks. */
     public static void ominousSpawning(EntityOminousItemSpawner e) {
         if (flame[0] == null) {
             return;

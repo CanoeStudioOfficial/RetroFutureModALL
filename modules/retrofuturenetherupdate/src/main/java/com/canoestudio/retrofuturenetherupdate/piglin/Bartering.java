@@ -23,18 +23,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Bartering: what a piglin throws back for a gold ingot, from the loot table
- * {@code retrofuturenetherupdate:gameplay/piglin_bartering} (current Java's {@code gameplay/piglin_bartering}, one roll,
- * the same 18 entries and weights; written by {@code tools/piglin/generate.py}). Packs can edit it like any loot table.
- *
- * <h2>Other streams' items</h2>
- * Blackstone, crying obsidian and Soul Speed belong to other streams, which can be switched off; 1.12.2 fails a
- * whole loot table over one unknown name. So those entries name a vanilla placeholder and carry this mod's
- * condition {@code retrofuturenetherupdate:registered} (the entry is left out of the draw when the thing is missing,
- * as if the entry were not there) and function {@code retrofuturenetherupdate:set_item} or
- * {@code retrofuturenetherupdate:enchant_randomly} (turns the placeholder into the real thing).
- */
 public final class Bartering {
 
     public static final ResourceLocation TABLE = Content.id("gameplay/piglin_bartering");
@@ -42,7 +30,6 @@ public final class Bartering {
     private Bartering() {
     }
 
-    /** Called once, from registration: the table and its condition and functions. */
     static void register() {
         LootTableList.register(TABLE);
         LootConditionManager.registerCondition(new Registered.Serializer());
@@ -50,7 +37,6 @@ public final class Bartering {
         LootFunctions.register();
     }
 
-    /** @return one barter's worth of items for this piglin */
     public static List<ItemStack> roll(EntityPiglin piglin) {
         if (!(piglin.world instanceof WorldServer)) {
             return Collections.emptyList();
@@ -80,7 +66,6 @@ public final class Bartering {
         return a;
     }
 
-    /** {@code retrofuturenetherupdate:registered}: true when every named item and enchantment exists. */
     static final class Registered implements LootCondition {
         final String[] items;
         final String[] enchantments;

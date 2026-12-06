@@ -19,15 +19,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.IntBinaryOperator;
 
-/**
- * One entry of a template pool: today's {@code StructurePoolElement}. Read from Mojang's pool files by
- * {@link JigsawPools}; kinds are {@code single_pool_element}, {@code legacy_single_pool_element}
- * (air left out), {@code list_pool_element}, {@code feature_pool_element} (placed by a
- * {@link JigsawPools#feature registered placer}) and {@code empty_pool_element}.
- */
 public abstract class JigsawElement {
 
-    /** The element as the pool file wrote it: saved with each piece, read back on load. */
     final JsonObject json;
     final String projection;
 
@@ -36,7 +29,6 @@ public abstract class JigsawElement {
         this.projection = projection;
     }
 
-    /** @return {@code rigid} or {@code terrain_matching} */
     public String projection() {
         return this.projection;
     }
@@ -45,52 +37,39 @@ public abstract class JigsawElement {
         return !"terrain_matching".equals(this.projection);
     }
 
-    /** @return the template a single (or legacy single) element places, as its pool file names it; else null */
     @Nullable
     public ResourceLocation template() {
         return this instanceof Single ? ((Single) this).location : null;
     }
 
-    /** @return the element's processor list, or an empty one */
     public ModernProcessors.ProcessorList processors() {
         return this instanceof Single ? ((Single) this).processors : ModernProcessors.EMPTY;
     }
 
-    /** @return the elements of a {@code list_pool_element}, else just this one */
     public List<JigsawElement> parts() {
         return this instanceof ListElement ? Collections.unmodifiableList(((ListElement) this).elements) : Collections.singletonList(this);
     }
 
-    /** @return true for {@code empty_pool_element}, which ends a pool's list in today's assembly */
     public boolean isEmpty() {
         return false;
     }
 
-    /** Today's {@code getGroundLevelDelta}. */
     public int groundLevelDelta() {
         return 1;
     }
 
-    /**
-     * The element's jigsaw blocks in the world at this position and rotation, in today's order (by
-     * height, then x, then z in the file), before any shuffle.
-     */
     public abstract List<Connector> connectors(BlockPos pos, Rotation rotation);
 
-    /** @return the box the element fills at this position and rotation */
     public abstract StructureBoundingBox box(BlockPos pos, Rotation rotation);
 
-    /** Places the part of the element inside {@code clip}. */
     abstract void place(World world, BlockPos pos, Rotation rotation, StructureBoundingBox clip, Random random, BlockPos pivot,
                         IntBinaryOperator surface, JigsawPiece piece);
 
-    /** @return the tallest box of the element, for the expansion hack */
     int ySpan() {
         StructureBoundingBox b = box(BlockPos.ORIGIN, Rotation.NONE);
         return b.getYSize();
     }
 
-    /** @return the element as its pool file wrote it */
     public JsonObject json() {
         return new com.google.gson.JsonParser().parse(this.json.toString()).getAsJsonObject();
     }
@@ -100,7 +79,6 @@ public abstract class JigsawElement {
         return this.json.toString();
     }
 
-    /** A jigsaw block of an element, placed: where it is, which way it faces, what it joins. */
     public static final class Connector {
         public final BlockPos pos;
         public final EnumFacing front;
@@ -109,11 +87,6 @@ public abstract class JigsawElement {
         public final String target;
         public final String pool;
         public final String joint;
-        /**
-         * 1.20.3+'s {@code placement_priority} (the order the pieces it opens are worked through) and
-         * {@code selection_priority} (the order the piece's jigsaws are tried); 0 for older files and features.
-         * {@link ModernJigsaw} reads them; {@link Jigsaw} (1.16.5) has none.
-         */
         public final int placementPriority;
         public final int selectionPriority;
 
@@ -134,7 +107,6 @@ public abstract class JigsawElement {
             this.selectionPriority = selectionPriority;
         }
 
-        /** Today's {@code JigsawBlock.canAttach}: this one (the parent's) takes {@code other} (the child's). */
         public boolean canAttach(Connector other) {
             boolean rollable = "rollable".equals(this.joint);
             return this.front == other.front.getOpposite() && (rollable || this.top == other.top) && this.target.equals(other.name);
@@ -146,7 +118,6 @@ public abstract class JigsawElement {
         }
     }
 
-    /** A Y-axis turn of a facing, as today's {@code Rotation.rotate}: up and down stay. */
     static EnumFacing rotate(EnumFacing facing, Rotation rotation) {
         if (facing.getAxis() == EnumFacing.Axis.Y) {
             return facing;
@@ -183,7 +154,6 @@ public abstract class JigsawElement {
             return ModernTemplate.load(JigsawPools.templateId(this.location));
         }
 
-        /** @return the template's name as the pool file gives it */
         ResourceLocation location() {
             return this.location;
         }

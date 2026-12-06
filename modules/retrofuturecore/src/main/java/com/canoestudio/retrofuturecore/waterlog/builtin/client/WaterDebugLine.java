@@ -9,10 +9,6 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * F3's right column: under the targeted block, whether it keeps water ("Waterlogged: source"), as 1.13's F3 lists the
- * {@code waterlogged} property, and which system keeps it. Only for a block that is not water itself.
- */
 public final class WaterDebugLine {
 
     @SubscribeEvent

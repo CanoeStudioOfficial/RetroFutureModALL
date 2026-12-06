@@ -31,30 +31,10 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
-/**
- * Everything that drives this mod's own raids from outside them.
- *
- * <ul>
- *   <li>A player with Bad Omen in a village gets Raid Omen for 30 seconds, and the raid starts where
- *       they were when it runs out - current Java's rule. With {@code raids.raidOmen} off it starts
- *       at once, as in 1.14.</li>
- *   <li>Killing a captain - a raider wearing the ominous banner, outside a raid - gives Bad Omen, one
- *       level more than the killer had, up to V, for 100 minutes, as in 1.14. With Tricky Trials
- *       Backport's ominous bottle (1.21, {@link OminousBottles#captainsDropBottles}) a pillager captain
- *       outside a raid drops a bottle of a random level, I to V, instead, and no captain gives Bad Omen;
- *       drinking it gives this mod's Bad Omen.</li>
- *   <li>Raiders saved mid-raid rejoin it as they load, never despawn while in it, and make whoever
- *       kills them a hero of the village.</li>
- * </ul>
- *
- * <p>Registered always; every handler stands down unless this mod's raids are the ones in use.
- */
 public final class RaidEvents {
 
-    /** Current Java's Raid Omen: 30 seconds of warning. */
     private static final int RAID_OMEN_TICKS = 600;
 
-    /** 1.14's Bad Omen from a captain: 100 minutes. */
     private static final int BAD_OMEN_TICKS = 120000;
 
     private static final String OMEN_POS = "RaidOmenPos";
@@ -76,7 +56,6 @@ public final class RaidEvents {
         }
     }
 
-    /** Bad Omen, carried into a village, becomes a raid. */
     @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
         EntityPlayer player = event.player;
@@ -113,7 +92,6 @@ public final class RaidEvents {
         }
     }
 
-    /** The Raid Omen has run out: the raid begins where it was taken. */
     @SubscribeEvent
     public void onPotionExpired(PotionEvent.PotionExpiryEvent event) {
         PotionEffect effect = event.getPotionEffect();
@@ -139,7 +117,6 @@ public final class RaidEvents {
         }
     }
 
-    /** The omens' own sounds, as current Java plays them when one takes hold. */
     @SubscribeEvent
     public void onPotionAdded(PotionEvent.PotionAddedEvent event) {
         EntityLivingBase entity = event.getEntityLiving();
@@ -199,12 +176,6 @@ public final class RaidEvents {
         }
     }
 
-    /**
-     * 1.14's {@code WitchEntity.performRangedAttack}: a witch throwing at a raider throws healing if it is down to 4
-     * health or less, regeneration otherwise, and then lets it go. 1.12.2's witch throws harm at whatever it targets,
-     * so the potion is changed as it leaves her hand. Raid witches pick raiders out with
-     * {@link RaiderGoals.HealRaiders}.
-     */
     @SubscribeEvent
     public void onPotionThrown(EntityJoinWorldEvent event) {
         if (!(event.getWorld() instanceof WorldServer) || !(event.getEntity() instanceof net.minecraft.entity.projectile.EntityPotion)

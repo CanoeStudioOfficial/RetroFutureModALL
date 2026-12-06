@@ -42,55 +42,22 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
-/**
- * A structure file of 1.13 or any later Minecraft, read into 1.12.2 blocks as it is placed.
- *
- * <h2>Files</h2>
- * Mojang's own {@code .nbt} files, unchanged: drop {@code data/minecraft/structure/shipwreck/*.nbt}
- * from a client jar into {@code assets/<yourmod>/structures/shipwreck/} and
- * {@link #load load("yourmod:shipwreck/rightsideup_full")}. Every format since 1.13 reads: one
- * palette or several ({@code palettes}, as shipwrecks have one per wood), {@code Name}/{@code Properties}
- * or 26.1's {@code id}/{@code properties}, and today's renamed blocks (see {@link ModernPalette}).
- * Files saved by 1.12.2 itself (DataVersion below 1451) read too.
- *
- * <h2>Blocks</h2>
- * Each palette entry becomes a 1.12.2 state through {@link ModernPalette}, once, the first time the
- * template is placed. Three kinds of block never go into the world as themselves:
- * <ul>
- * <li>structure blocks in data mode are {@link #dataMarkers() markers}: the structure's own code
- * decides what goes there (a chest, a drowned). Other structure blocks and structure voids are left
- * out.</li>
- * <li>jigsaw blocks ({@code minecraft:jigsaw}, and Core's {@code retrofuturecore:jigsaw} in a file a 1.12.2 structure
- * block saved) are {@link #jigsaws() connectors}, placed as their final state (or kept: {@link TemplatePlacement#keepJigsaws}).</li>
- * </ul>
- *
- * <h2>Placing</h2>
- * {@link #place} follows today's {@code StructureTemplate.placeInWorld}: mirror, then rotation around
- * the pivot, integrity, processors, tile entities, entities. It is written for world generation: give
- * it the chunk being populated as the {@link TemplatePlacement#clip clip} and it places that chunk's
- * part only, never loading a neighbor. Blocks that pop off without their support (a torch whose wall
- * is in the next chunk) are written in anyway, and no item drops while it places.
- */
 public final class ModernTemplate {
 
     private static final Map<ResourceLocation, ModernTemplate> CACHE = new HashMap<ResourceLocation, ModernTemplate>();
-    /** Templates read from the world's own files, or missing from every jar: read again by the next Generate. */
     private static final Set<ResourceLocation> FROM_WORLD = new LinkedHashSet<ResourceLocation>();
 
-    /** 1.13's first data version (17w47a): the Flattening. Files below it use 1.12.2's names. */
     private static final int FLATTENING = 1451;
 
     private final ResourceLocation id;
     private final int dataVersion;
     private final BlockPos size;
-    /** Palettes: for each, the name and properties of every entry. */
     private final List<String[]> names = new ArrayList<String[]>();
     private final List<List<Map<String, String>>> props = new ArrayList<List<Map<String, String>>>();
     private final List<Entry> blocks = new ArrayList<Entry>();
     private final List<EntityEntry> entities = new ArrayList<EntityEntry>();
     private final List<DataMarker> markers = new ArrayList<DataMarker>();
     private final List<Jigsaw> jigsaws = new ArrayList<Jigsaw>();
-    /** Per palette, its entries resolved; filled on first placement. */
     @Nullable
     private ModernPalette.Resolved[][] resolved;
 
@@ -119,9 +86,7 @@ public final class ModernTemplate {
         }
     }
 
-    /** A structure block in data mode: a spot the structure's code fills ("chest", "drowned"). */
     public static final class DataMarker {
-        /** Position in the template, before rotation. */
         public final BlockPos pos;
         public final String metadata;
 
@@ -131,22 +96,15 @@ public final class ModernTemplate {
         }
     }
 
-    /** A jigsaw block: where another piece may join on. Read for jigsaw assembly. */
     public static final class Jigsaw {
-        /** Position in the template, before rotation. */
         public final BlockPos pos;
-        /** The face that points at the next piece, before rotation. */
         public final EnumFacing front;
-        /** Which way is up for the joined piece (1.16+; up for side-facing 1.14 jigsaws), before rotation. */
         public final EnumFacing top;
         public final String name;
         public final String target;
         public final String pool;
-        /** "rollable" or "aligned" (1.16+); for older files, "aligned" facing sideways, else "rollable", as today's game reads them. */
         public final String joint;
-        /** The block the jigsaw becomes, as today's game writes a state. */
         public final String finalState;
-        /** 1.20.3+'s {@code placement_priority} and {@code selection_priority}; 0 in older files. */
         public final int placementPriority;
         public final int selectionPriority;
 
@@ -269,13 +227,6 @@ public final class ModernTemplate {
 
     // ---- loading
 
-    /**
-     * @param id {@code yourmod:shipwreck/rightsideup_full}, read from
-     *           {@code assets/yourmod/structures/shipwreck/rightsideup_full.nbt} (or today's folder name,
-     *           {@code structure/}), else today's datapack place, {@code data/yourmod/structure/...} (or
-     *           {@code structures/}) in a jar or a structure pack ({@link DataPacks})
-     * @return the template; an empty one, logged, if the file is missing or unreadable
-     */
     public static ModernTemplate load(ResourceLocation id) {
         synchronized (CACHE) {
             ModernTemplate known = CACHE.get(id);
@@ -331,7 +282,6 @@ public final class ModernTemplate {
         return template;
     }
 
-    /** @return a template read from structure NBT you already have (not cached) */
     public static ModernTemplate read(ResourceLocation id, NBTTagCompound tag) {
         return new ModernTemplate(id, tag);
     }
@@ -342,12 +292,10 @@ public final class ModernTemplate {
         return this.id;
     }
 
-    /** @return true for a missing file, or one with no blocks and no entities */
     public boolean isEmpty() {
         return this.blocks.isEmpty() && this.entities.isEmpty() && this.markers.isEmpty() && this.jigsaws.isEmpty();
     }
 
-    /** @return the size before rotation */
     public BlockPos size() {
         return this.size;
     }
@@ -356,7 +304,6 @@ public final class ModernTemplate {
         return this.dataVersion;
     }
 
-    /** @return how many palettes the file has (1 for most; shipwrecks have several) */
     public int palettes() {
         return Math.max(1, this.names.size());
     }
@@ -369,7 +316,6 @@ public final class ModernTemplate {
         return Collections.unmodifiableList(this.jigsaws);
     }
 
-    /** @return every block name of the file that nothing provides here, for tests and logs */
     public Set<String> unresolvedBlocks() {
         Set<String> out = new LinkedHashSet<String>();
         ModernPalette.Resolved[][] all = resolved();
@@ -390,10 +336,6 @@ public final class ModernTemplate {
         return out;
     }
 
-    /**
-     * @return the block a palette entry of the given template position becomes, before any
-     * processor, or null for a position the file does not fill
-     */
     @Nullable
     public TemplateBlock blockAt(BlockPos local, int palette) {
         for (Entry entry : this.blocks) {
@@ -404,10 +346,6 @@ public final class ModernTemplate {
         return null;
     }
 
-    /**
-     * Every block of the file in one palette, before any processor: its position in the template and
-     * the block. Jigsaw blocks, structure blocks and structure voids are not among them. Since 1.1.0.
-     */
     public void forEachBlock(int palette, java.util.function.BiConsumer<BlockPos, TemplateBlock> action) {
         int p = Math.min(Math.max(palette, 0), palettes() - 1);
         for (Entry entry : this.blocks) {
@@ -417,7 +355,6 @@ public final class ModernTemplate {
 
     // ---- geometry: today's StructureTemplate.transform
 
-    /** @return where a template position ends up, relative to the origin */
     public static BlockPos transform(BlockPos local, Mirror mirror, Rotation rotation, BlockPos pivot) {
         int x = local.getX();
         int y = local.getY();
@@ -447,7 +384,6 @@ public final class ModernTemplate {
         }
     }
 
-    /** @return where an entity's template position ends up, relative to the origin */
     public static Vec3d transform(Vec3d local, Mirror mirror, Rotation rotation, BlockPos pivot) {
         double x = local.x;
         double y = local.y;
@@ -477,12 +413,10 @@ public final class ModernTemplate {
         }
     }
 
-    /** @return a template position in the world */
     public static BlockPos worldPos(BlockPos origin, BlockPos local, TemplatePlacement placement) {
         return transform(local, placement.mirror, placement.rotation, placement.pivot).add(origin);
     }
 
-    /** @return the box this template fills in the world */
     public StructureBoundingBox boundingBox(BlockPos origin, TemplatePlacement placement) {
         if (this.size.getX() <= 0 || this.size.getY() <= 0 || this.size.getZ() <= 0) {
             return new StructureBoundingBox(origin, origin);
@@ -494,12 +428,6 @@ public final class ModernTemplate {
 
     // ---- placing
 
-    /**
-     * Places the template, or the part of it inside the placement's clip.
-     *
-     * @param origin where the template's corner (0, 0, 0) goes, before rotation around the pivot
-     * @return how many blocks were placed
-     */
     public int place(World world, BlockPos origin, TemplatePlacement placement) {
         // Today's StructureTemplate.placeInWorld counts jigsaw blocks among the palette's blocks, so a template
         // of nothing but jigsaws (bastion/blocks/gold, for one) still places their final states.
@@ -562,7 +490,6 @@ public final class ModernTemplate {
         return placed;
     }
 
-    /** @return the jigsaw block itself, its data kept (today's {@code keepJigsaws}) */
     private static TemplateBlock kept(Jigsaw jigsaw) {
         Map<String, String> p = new LinkedHashMap<String, String>();
         p.put("orientation", jigsaw.front.getName() + "_" + jigsaw.top.getName());
@@ -578,10 +505,6 @@ public final class ModernTemplate {
         return new TemplateBlock("minecraft:jigsaw", p, r.state, tile, false);
     }
 
-    /**
-     * Today's {@code JigsawReplacementProcessor}: the jigsaw's {@code final_state}, read as today's game writes a state
-     * (or as 1.12.2 names a block, for one typed into a jigsaw in this game); a structure void places nothing.
-     */
     @Nullable
     private static TemplateBlock finalState(Jigsaw jigsaw) {
         Map<String, String> p = new LinkedHashMap<String, String>();
@@ -599,7 +522,6 @@ public final class ModernTemplate {
         return new TemplateBlock(n, p, r.state, r.tile, r.water);
     }
 
-    /** @return true for a jigsaw block: today's, or Core's own as a 1.12.2 structure block saves it */
     static boolean isJigsaw(String name) {
         return "minecraft:jigsaw".equals(name) || "retrofuturecore:jigsaw".equals(name);
     }
@@ -615,7 +537,6 @@ public final class ModernTemplate {
         return new TemplateBlock(name, new LinkedHashMap<String, String>(props), r.state, tile, r.water);
     }
 
-    /** Today's gravity processor, where the placement follows the ground: the block's height above it. */
     private static BlockPos onSurface(BlockPos pos, BlockPos local, TemplatePlacement placement) {
         if (placement.surface == null) {
             return pos;
@@ -623,10 +544,6 @@ public final class ModernTemplate {
         return new BlockPos(pos.getX(), placement.surface.applyAsInt(pos.getX(), pos.getZ()) + placement.surfaceOffset + local.getY(), pos.getZ());
     }
 
-    /**
-     * @param from where the block lands before any gravity: what the processors see, as today's do
-     * @param pos where it goes
-     */
     private boolean place(World world, BlockPos from, BlockPos pos, TemplateBlock block, TemplatePlacement placement) {
         if (placement.ignoreAir && "minecraft:air".equals(block.name())) {
             return false;
@@ -750,11 +667,6 @@ public final class ModernTemplate {
         world.spawnEntity(entity);
     }
 
-    /**
-     * Item stacks in tile and entity data: 1.20.5 renamed {@code Count} to {@code count}, and its stacks
-     * ({@code id}, {@code count}, {@code components}) are read as 1.12.2's ({@link ModernNbt#toLegacyStack}, since
-     * 1.6.0). Stacks of items 1.12.2 does not have come out empty, as any unknown item does.
-     */
     private static void fixItems(NBTTagCompound tag) {
         if (tag.hasKey("Items", Constants.NBT.TAG_LIST)) {
             NBTTagList items = tag.getTagList("Items", Constants.NBT.TAG_COMPOUND);
@@ -806,7 +718,6 @@ public final class ModernTemplate {
         return out;
     }
 
-    /** A file 1.12.2 (or earlier) saved: its names are this game's own. */
     private static ModernPalette.Resolved legacy(String name, Map<String, String> props) {
         Block block = Block.getBlockFromName(name);
         if (block == null) {
@@ -823,17 +734,12 @@ public final class ModernTemplate {
         return "minecraft:air".equals(name) || "minecraft:cave_air".equals(name) || "minecraft:void_air".equals(name);
     }
 
-    /**
-     * Today's {@code Mth.getSeed}: a block position's own random seed. Inlined: 1.12.2's
-     * {@code MathHelper.getPositionRandom} is client-only.
-     */
     static long positionSeed(BlockPos pos) {
         long l = (long) (pos.getX() * 3129871) ^ (long) pos.getZ() * 116129781L ^ (long) pos.getY();
         l = l * l * 42317861L + l * 11L;
         return l >> 16;
     }
 
-    /** Drops every loaded template, so a resource reload or a test reads files again. */
     public static void clearCache() {
         synchronized (CACHE) {
             CACHE.clear();
@@ -841,10 +747,6 @@ public final class ModernTemplate {
         }
     }
 
-    /**
-     * Drops the templates read from the world's files (and the ones no file had), and the pools, so a jigsaw block's
-     * Generate sees structures saved since. Since 1.4.5.
-     */
     public static void forgetWorldTemplates() {
         synchronized (CACHE) {
             for (ResourceLocation id : FROM_WORLD) {

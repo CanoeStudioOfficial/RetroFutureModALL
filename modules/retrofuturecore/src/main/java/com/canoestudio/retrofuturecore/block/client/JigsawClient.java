@@ -15,7 +15,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/** The jigsaw block's item model and screen. Since Core 1.4.5. */
 @SideOnly(Side.CLIENT)
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID, value = Side.CLIENT)
 public final class JigsawClient {
@@ -28,7 +27,6 @@ public final class JigsawClient {
         ModelLoader.setCustomModelResourceLocation(CoreBlocks.jigsawItem, 0, new ModelResourceLocation(CoreBlocks.JIGSAW_ID, "inventory"));
     }
 
-    /** Today's {@code openJigsawBlock}: the screen for the jigsaw at {@code pos}, as the client has it. */
     public static void open(BlockPos pos) {
         Minecraft mc = Minecraft.getMinecraft();
         TileEntity te = mc.world == null ? null : mc.world.getTileEntity(pos);

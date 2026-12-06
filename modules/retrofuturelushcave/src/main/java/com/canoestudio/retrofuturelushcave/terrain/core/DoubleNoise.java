@@ -1,6 +1,5 @@
 package com.canoestudio.retrofuturelushcave.terrain.core;
 
-/** 1.18's NormalNoise: two octave stacks, the second sampled slightly scaled. */
 public final class DoubleNoise {
     private static final double INPUT_FACTOR = 1.0181268882175227D;
 
@@ -13,7 +12,6 @@ public final class DoubleNoise {
         this(OctaveNoise.create(random, firstOctave, amplitudes), OctaveNoise.create(random, firstOctave, amplitudes), amplitudes);
     }
 
-    /** NormalNoise.create over a LegacyRandomSource (GeodeFeature). */
     public DoubleNoise(LegacyRandom random, int firstOctave, double... amplitudes) {
         this(OctaveNoise.create(random, firstOctave, amplitudes), OctaveNoise.create(random, firstOctave, amplitudes), amplitudes);
     }

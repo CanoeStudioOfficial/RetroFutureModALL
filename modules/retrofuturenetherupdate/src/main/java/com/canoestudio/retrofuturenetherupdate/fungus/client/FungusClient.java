@@ -4,7 +4,6 @@ import com.canoestudio.retrofuturenetherupdate.fungus.NetherSigns;
 
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 
-/** Client side of stream F: the sign renderer. */
 public final class FungusClient {
 
     private FungusClient() {

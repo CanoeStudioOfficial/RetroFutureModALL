@@ -12,16 +12,6 @@ import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 
 import java.lang.reflect.Field;
 
-/**
- * Fills a 1.12 section from a finished chunk's codes the fast way: each distinct state goes into the section's
- * palette once (through vanilla's own {@code set}, so palette growth and resizing are vanilla's), then every block's
- * palette index is written straight into the section's bit array, and the section's block and tick counts are set
- * once. The result is the same section {@code ExtendedBlockStorage.set} block by block would give, at a fraction of
- * the cost (that path looks each state up in the palette and recounts per block).
- *
- * <p>If the fields cannot be reached (another mod replaced the classes), it falls back to vanilla's {@code set}.
- * One per generator; server thread.
- */
 final class SectionWriter {
 
     private static final Field STORAGE = field(BlockStateContainer.class, "field_186021_b");
@@ -41,12 +31,10 @@ final class SectionWriter {
     }
 
     private final StateMap states;
-    /** Per code: the stamp of the section it was last seen in, and its palette index there. */
     private int[] seen = new int[256];
     private int[] index = new int[256];
     private int stamp;
     private final int[] distinct = new int[4096];
-    /** Where each distinct code first appears (palette resizes keep only the states some cell holds). */
     private final int[] first = new int[4096];
     private final short[] codes = new short[4096];
 
@@ -54,10 +42,6 @@ final class SectionWriter {
         this.states = states;
     }
 
-    /**
-     * Section base y (a multiple of 16, -64..304) of a finished chunk into a new section, or null if it holds only
-     * air.
-     */
     ExtendedBlockStorage write(char[] blocks, int base, boolean sky) {
         int at = base - Pipeline.MIN_Y;
         int n = 0;

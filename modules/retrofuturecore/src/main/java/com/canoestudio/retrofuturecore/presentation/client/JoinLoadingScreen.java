@@ -27,45 +27,20 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/**
- * 1.21.9's world-loading screen through the join, for a singleplayer world that prepared no spawn chunks (1.21.9's
- * rule; {@link SpawnProgress}'s player stage). 1.21.9's {@code LevelLoadingScreen} stays up from the server's start
- * until the player's own chunk section is ready on the client ({@code LevelLoadTracker}), the grid following the chunks
- * loading around the player. 1.12.2's {@code launchIntegratedServer} instead opens {@code GuiScreenWorking} as soon as
- * the server runs, then {@code GuiDownloadTerrain}, which closes on the player's position packet, before the server has
- * sent a chunk. So this takes {@code GuiScreenWorking}'s place, keeps {@code GuiDownloadTerrain} and the close away, and
- * draws the same frames as {@link WorldLoadingScreen} until {@code LevelLoadTracker} would let the player in:
- *
- * <ul>
- * <li>every chunk of the player's 7 by 7 is full on the server ({@code PrepareSpawnTask}, before 1.21.9 places the
- * player), and</li>
- * <li>the camera's 16 by 16 by 16 section has been built on the client ({@code isSectionCompiled}), or the camera is
- * outside the build height, the player a spectator or dead; or 30 seconds have passed ({@code CLIENT_WAIT_TIMEOUT_MS});</li>
- * <li>then 500 ms more ({@code LEVEL_LOAD_CLOSE_DELAY_MS}, as {@code doWorldLoad} makes its tracker).</li>
- * </ul>
- *
- * <p>It never pauses the game (the server must go on loading) and Escape does nothing, as 1.21.9's. Another screen
- * opened meanwhile (a disconnect, a death screen, a mod's) takes over as usual.
- */
 @SideOnly(Side.CLIENT)
 public final class JoinLoadingScreen extends GuiScreen {
 
-    /** {@code LevelLoadTracker.CLIENT_WAIT_TIMEOUT_MS}. */
     static final long WAIT_TIMEOUT_MS = 30000L;
-    /** {@code LevelLoadTracker.LEVEL_LOAD_CLOSE_DELAY_MS}, which singleplayer's {@code doWorldLoad} uses. */
     static final long CLOSE_DELAY_MS = 500L;
 
-    /** For the client self-test. */
     public static volatile int opened;
     public static volatile int framesDrawn;
     public static volatile int framesInWorld;
     public static volatile boolean timedOut;
     public static volatile boolean closedReady;
-    /** At the close: the grid's center, the chunks of the player's 7 by 7 tracked, the percentage, how long it was up. */
     public static volatile ChunkPos centerAtClose;
     public static volatile int playerAreaAtClose;
     public static volatile int percentAtClose;
-    /** At the close: the chunks of the 7 by 7 full, the cells drawn in all, and the cells drawn outside the square. */
     public static volatile int fullAtClose;
     public static volatile int shownAtClose;
     public static volatile int outsideAtClose;
@@ -99,7 +74,6 @@ public final class JoinLoadingScreen extends GuiScreen {
         upMs = 0L;
     }
 
-    /** @return true while a singleplayer world is loading and Core's screen should stay up through the join */
     static boolean wanted(Minecraft mc) {
         return SpawnProgress.isPlayerStage() && (mc.loadingScreen instanceof WorldLoadingScreen || WorldLoadingScreen.drawnThisLoad)
                 && mc.getIntegratedServer() != null
@@ -142,7 +116,6 @@ public final class JoinLoadingScreen extends GuiScreen {
         }
     }
 
-    /** {@code WaitingForPlayerChunk.isReady} without the timeout. */
     private boolean playerSectionReady() {
         Entity camera = this.mc.getRenderViewEntity() != null ? this.mc.getRenderViewEntity() : this.mc.player;
         BlockPos pos = new BlockPos(camera);
@@ -155,10 +128,6 @@ public final class JoinLoadingScreen extends GuiScreen {
         return sectionCompiled(this.mc.renderGlobal, pos);
     }
 
-    /**
-     * 1.12.2's {@code RenderChunk} at the position has been built ({@code isSectionCompiled}). A renderer that replaces
-     * 1.12.2's (Celeritas, Nothirium) has no view frustum to read: the chunk having arrived then counts.
-     */
     private static boolean sectionCompiled(RenderGlobal renderGlobal, BlockPos pos) {
         if (sectionsUnreadable) {
             return true;
@@ -200,7 +169,6 @@ public final class JoinLoadingScreen extends GuiScreen {
         SpawnProgress.release();
     }
 
-    /** Counts, for the self-test, the 7 by 7's full chunks and the cells drawn in and outside the player's square. */
     private static void countCells() {
         int full = 0;
         int shown = 0;
@@ -227,7 +195,6 @@ public final class JoinLoadingScreen extends GuiScreen {
         outsideAtClose = outside;
     }
 
-    /** @return how many of the 7 by 7 around the grid's center have loaded */
     static int playerAreaTracked() {
         int r = SpawnProgress.PLAYER_RADIUS;
         int tracked = 0;
@@ -257,7 +224,6 @@ public final class JoinLoadingScreen extends GuiScreen {
         }
     }
 
-    /** Registered on Forge's event bus by Core's client. */
     public static final class Events {
 
         @SubscribeEvent(priority = EventPriority.LOW)

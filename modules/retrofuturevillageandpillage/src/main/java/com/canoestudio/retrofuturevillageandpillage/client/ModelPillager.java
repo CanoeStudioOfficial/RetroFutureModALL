@@ -8,10 +8,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.EnumHandSide;
 import net.minecraft.util.math.MathHelper;
 
-/**
- * 1.14's {@code PillagerModel}: the illager, arms always free, with 1.14's two crossbow poses -
- * held up to the eye, and drawn back while loading.
- */
 public final class ModelPillager extends ModelBase {
 
     private final ModelRenderer head;

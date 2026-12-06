@@ -42,36 +42,10 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-/**
- * 1.16.5's {@code PiglinTasks}: the piglin's brain, behavior for behavior, run once a server tick by
- * {@link EntityPiglin}.
- *
- * <h2>Activities</h2>
- * Every tick the core behaviors run (avoid zombified piglins and, as a baby, wither skeletons; barter when done
- * admiring; start admiring gold it sees; celebrate a kill; forget the dead), then the first activity whose memory is
- * set wins: admiring an item, fighting, avoiding, celebrating, riding, else idle. Leaving an activity forgets its
- * memory, as 1.16's brain does ({@code addActivityAndRemoveMemoryWhenStopped}). Then the activity's own behaviors
- * run; they set walk and look targets, which {@link AbstractPiglin} carries out.
- *
- * <h2>Item lists</h2>
- * 1.16's item and block tags as current Java fills them, from what 1.12.2 and the installed mods have:
- * <ul>
- *   <li><b>loved</b> ({@code piglin_loved}): gold ores (vanilla's, nether gold ore, and the {@code oreGold} ore
- *       name), gold block, gilded blackstone, the light weighted pressure plate, gold ingot, the bell (Village &amp;
- *       Pillage's), clock, golden carrot, glistering melon, golden apples, golden armor and horse armor, golden tools,
- *       raw gold and its block from any mod, and Game Drops Backport's golden dandelion (26.1);</li>
- *   <li><b>repellent</b> items: soul torch, soul lantern, soul campfire; blocks: soul fire, soul torch, soul lantern,
- *       a lit soul campfire;</li>
- *   <li><b>guarded</b> ({@code guarded_by_piglins}): gold block, chests, trapped chests, ender chests, barrels,
- *       shulker boxes, gilded blackstone, raw gold blocks and gold ores;</li>
- *   <li><b>food</b>: raw and cooked porkchops.</li>
- * </ul>
- */
 public final class PiglinTasks {
 
     public static final Item BARTERING_ITEM = Items.GOLD_INGOT;
 
-    /** Entity ids compared on every sensor pass, made once rather than per entity. */
     private static final ResourceLocation HOGLIN_ID = Content.id("hoglin");
     private static final ResourceLocation ZOGLIN_ID = Content.id("zoglin");
 
@@ -82,7 +56,6 @@ public final class PiglinTasks {
     private PiglinTasks() {
     }
 
-    /** 1.16's {@code TickRangeConverter.rangeOfSeconds(min, max).randomValue}. */
     static int seconds(Random random, int min, int max) {
         return min * 20 + random.nextInt((max - min) * 20 + 1);
     }
@@ -125,7 +98,6 @@ public final class PiglinTasks {
         afterActivity(p);
     }
 
-    /** 1.16's CORE activity (the look, walk and door tasks are {@link AbstractPiglin}'s). */
     private static void core(EntityPiglin p) {
         Memories m = p.memories;
         // babyAvoidNemesis, avoidZombified: copy the nemesis or zombified into AVOID_TARGET for 5-7 s.
@@ -166,7 +138,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** Picks the activity: 1.16's {@code updateActivity}, first half. */
     private static void updateActivity(EntityPiglin p) {
         Memories m = p.memories;
         Activity now = m.has(Mem.ADMIRING_ITEM) ? Activity.ADMIRE_ITEM
@@ -206,7 +177,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code updateActivity}, second half. */
     private static void afterActivity(EntityPiglin p) {
         p.setAggressive(p.getAttackTarget() != null);
         if (!p.memories.has(Mem.RIDE_TARGET) && isBabyRidingBaby(p)) {
@@ -365,7 +335,6 @@ public final class PiglinTasks {
     // Behaviors
     // =============================================================================================
 
-    /** 1.16's {@code LookAtEntityTask}: when it looks at nothing, look at the nearest visible match within range. */
     static boolean lookAt(AbstractPiglin p, java.util.function.Predicate<EntityLivingBase> what, double range) {
         if (p.hasLookTarget()) {
             return false;
@@ -379,7 +348,6 @@ public final class PiglinTasks {
         return false;
     }
 
-    /** 1.16's {@code FindInteractionAndLookTargetTask(PLAYER, range)}. */
     static void findInteraction(AbstractPiglin p, double range) {
         if (p.memories.has(Mem.INTERACTION_TARGET)) {
             return;
@@ -393,7 +361,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code InteractWithEntityTask}: walk up to a visible one of these within range and look at it. */
     static boolean interactWith(AbstractPiglin p, Class<? extends EntityLivingBase> kind, double range, float speed, int close) {
         if (p.hasWalkTarget()) {
             return false;
@@ -409,7 +376,6 @@ public final class PiglinTasks {
         return false;
     }
 
-    /** 1.16's {@code WalkRandomlyTask}. */
     static boolean walkRandomly(AbstractPiglin p, float speed, int horizontal, int vertical) {
         if (p.hasWalkTarget()) {
             return false;
@@ -421,7 +387,6 @@ public final class PiglinTasks {
         return true;
     }
 
-    /** 1.16's {@code WalkTowardsLookTargetTask}. */
     static boolean walkTowardsLookTarget(AbstractPiglin p, float speed, int close) {
         Object look = p.lookTarget();
         if (p.hasWalkTarget() || look == null) {
@@ -431,7 +396,6 @@ public final class PiglinTasks {
         return true;
     }
 
-    /** 1.16's {@code RunAwayTask.pos(NEAREST_REPELLENT, 1.0, 8, false)}. */
     private static void avoidRepellent(EntityPiglin p) {
         BlockPos rep = p.memories.get(Mem.NEAREST_REPELLENT);
         if (rep != null && !p.hasWalkTarget()) {
@@ -439,7 +403,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code RunAwayTask}: walk to a spot up to 16 blocks off, away from the danger, if it is within range. */
     static void runAway(AbstractPiglin p, Vec3d danger, float speed, int range) {
         if (p.getPositionVector().distanceTo(danger) >= range || p.isWalkingAwayFrom(danger, speed)) {
             return;
@@ -453,7 +416,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** {@code ForgetAttackTargetTask(isAdult, findNearestValidAttackTarget)}: pick a fight with the nearest valid target. */
     private static void forgetAttackTarget(EntityPiglin p) {
         if (p.isAdult() && p.getAttackTarget() == null) {
             EntityLivingBase target = findNearestValidAttackTarget(p);
@@ -464,7 +426,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code StartHuntTask}. */
     private static void startHunt(EntityPiglin p) {
         Memories m = p.memories;
         EntityLivingBase hoglin = m.get(Mem.NEAREST_VISIBLE_HUNTABLE_HOGLIN);
@@ -479,7 +440,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** {@code RunSometimesTask(PiglinIdleActivityTask(isBaby, NEAREST_VISIBLE_BABY_HOGLIN, RIDE_TARGET, 10-30 s), 10-40 s)}. */
     private static void babySometimesRideBabyHoglin(EntityPiglin p) {
         Memories m = p.memories;
         if (!p.isChild() || !m.has(Mem.NEAREST_VISIBLE_BABY_HOGLIN) || m.has(Mem.RIDE_TARGET)) {
@@ -501,7 +461,6 @@ public final class PiglinTasks {
     // Items
     // =============================================================================================
 
-    /** 1.16's {@code pickUpItem}: nuggets whole, anything else one at a time; admire, eat, wear or keep it. */
     static void pickUpItem(EntityPiglin p, EntityItem entity) {
         stopWalking(p);
         ItemStack stack;
@@ -525,7 +484,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** <i>Oh Shiny</i>: a player in gold armor threw a loved item an adult piglin picked up. */
     private static void triggerDistracted(EntityPiglin p, EntityItem entity, ItemStack stack) {
         String thrower = entity.getThrower();
         if (thrower == null || !p.isAdult() || !isLovedItem(stack)) {
@@ -555,7 +513,6 @@ public final class PiglinTasks {
         return one;
     }
 
-    /** 1.16's {@code stopHoldingOffHandItem}: after admiring gold, barter it (an adult), or keep or wear the item. */
     static void stopHoldingOffHandItem(EntityPiglin p, boolean barter) {
         ItemStack stack = p.getHeldItemOffhand();
         p.setHeldItem(EnumHand.OFF_HAND, ItemStack.EMPTY);
@@ -577,7 +534,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code cancelAdmiring}, when it converts: drop what it was admiring. */
     static void cancelAdmiring(EntityPiglin p) {
         if (p.memories.has(Mem.ADMIRING_ITEM) && !p.getHeldItemOffhand().isEmpty()) {
             p.entityDropItem(p.getHeldItemOffhand(), 0.0F);
@@ -608,7 +564,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code BrainUtil.throwItem}: from just below the eyes, at 0.3 blocks a tick toward the spot. */
     static void throwItem(EntityLivingBase thrower, ItemStack stack, Vec3d at) {
         EntityItem item = new EntityItem(thrower.world, thrower.posX, thrower.posY + thrower.getEyeHeight() - 0.3, thrower.posZ, stack);
         Vec3d v = at.subtract(thrower.getPositionVector()).normalize().scale(0.3);
@@ -624,7 +579,6 @@ public final class PiglinTasks {
         return v == null ? p.getPositionVector() : v;
     }
 
-    /** 1.16's {@code wantsToPickup}. */
     static boolean wantsToPickup(EntityPiglin p, ItemStack stack) {
         if (isRepellentItem(stack)) {
             return false;
@@ -648,7 +602,6 @@ public final class PiglinTasks {
         return isNotHoldingLovedItemInOffHand(p) && room;
     }
 
-    /** 1.16's {@code mobInteract}: handed gold, an adult admires it. @return true if it took the item */
     static boolean mobInteract(EntityPiglin p, EntityPlayer player, EnumHand hand) {
         ItemStack held = player.getHeldItem(hand);
         if (!canAdmire(p, held)) {
@@ -680,10 +633,6 @@ public final class PiglinTasks {
     // Anger
     // =============================================================================================
 
-    /**
-     * 1.16's {@code angerNearbyPiglins}: idle piglins within 16 blocks of the player (that can see them, when asked)
-     * get angry at them. Called when a player opens a chest or breaks a guarded block.
-     */
     public static void angerNearbyPiglins(EntityPlayer player, boolean requireLineOfSight) {
         for (EntityPiglin p : player.world.getEntitiesWithinAABB(EntityPiglin.class, player.getEntityBoundingBox().grow(16.0))) {
             if (p.activity == Activity.IDLE && (!requireLineOfSight || p.visibleLiving().contains(player) || p.isTargetable(player))) {
@@ -696,18 +645,15 @@ public final class PiglinTasks {
         }
     }
 
-    /** {@code GetAngryTask} and {@code EndAttackTask}: a dead player is forgotten only with {@code forgiveDeadPlayers}. */
     static boolean forgives(AbstractPiglin p, EntityLivingBase dead) {
         return !(dead instanceof EntityPlayer) || com.canoestudio.retrofuturenetherupdate.common.AngerGameRules.forgiveDeadPlayers(p.world);
     }
 
-    /** 1.16's {@code setAngerTargetToNearestTargetablePlayerIfFound}. */
     private static void setAngerTargetToNearestTargetablePlayerIfFound(AbstractPiglin p, EntityLivingBase fallback) {
         EntityPlayer nearest = p.memories.get(Mem.NEAREST_VISIBLE_TARGETABLE_PLAYER);
         setAngerTarget(p, nearest != null ? nearest : fallback);
     }
 
-    /** 1.16's {@code broadcastUniversalAnger}: every adult piglin nearby turns on the nearest player it can see. */
     private static void broadcastUniversalAnger(AbstractPiglin p) {
         for (AbstractPiglin q : nearbyAdultPiglins(p)) {
             EntityPlayer nearest = q.memories.get(Mem.NEAREST_VISIBLE_TARGETABLE_PLAYER);
@@ -717,7 +663,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code wasHurtBy}. */
     static void wasHurtBy(EntityPiglin p, EntityLivingBase by) {
         if (by instanceof EntityPiglin) {
             return;
@@ -749,7 +694,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code maybeRetaliate}, for piglins and brutes. */
     static void maybeRetaliate(AbstractPiglin p, EntityLivingBase by) {
         if (p instanceof EntityPiglin && ((EntityPiglin) p).activity == Activity.AVOID) {
             return;
@@ -779,7 +723,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** 1.16's {@code setAngerTarget}: angry at it for 30 s; a hunted hoglin means no more hunting for a while. */
     public static void setAngerTarget(AbstractPiglin p, EntityLivingBase target) {
         if (!AbstractPiglin.isAttackAllowed(target)) {
             return;
@@ -829,7 +772,6 @@ public final class PiglinTasks {
         p.memories.setFor(Mem.HUNTED_RECENTLY, true, timeBetweenHunts(p.getRNG()));
     }
 
-    /** 1.16's {@code findNearestValidAttackTarget}. */
     @Nullable
     public static EntityLivingBase findNearestValidAttackTarget(EntityPiglin p) {
         if (isNearZombified(p)) {
@@ -1003,7 +945,6 @@ public final class PiglinTasks {
         m.set(Mem.NEAREST_VISIBLE_WANTED_ITEM, wanted);
     }
 
-    /** 1.16's {@code findNearestRepellent}: 8 blocks across, 4 up or down, nearest first. */
     @Nullable
     public static BlockPos findNearestRepellent(World world, BlockPos at) {
         BlockPos best = null;
@@ -1060,17 +1001,14 @@ public final class PiglinTasks {
         return e == null || e.getHealth() <= 0.0F || e.isDead;
     }
 
-    /** @return true for this mod's hoglin, by registry name (stream H's) */
     public static boolean isHoglin(@Nullable Entity e) {
         return e instanceof EntityAgeable && HOGLIN_ID.equals(EntityList.getKey(e));
     }
 
-    /** 1.16's {@code HoglinEntity.canBeHunted}: an adult not marked as a bastion stable's own. */
     static boolean canBeHunted(EntityLivingBase hoglin) {
         return hoglin instanceof EntityHoglin && ((EntityHoglin) hoglin).canBeHunted();
     }
 
-    /** 1.16's zombified piglins and zoglins: vanilla's zombie pigman (stream Z's zombified piglin) and our zoglin. */
     public static boolean isZombified(@Nullable Entity e) {
         return e instanceof EntityPigZombie || e != null && ZOGLIN_ID.equals(EntityList.getKey(e));
     }
@@ -1083,7 +1021,6 @@ public final class PiglinTasks {
         return Crossbows.isCrossbow(e.getHeldItemMainhand()) || Crossbows.isCrossbow(e.getHeldItemOffhand());
     }
 
-    /** 1.16's {@code BrainUtil.isWithinAttackRange(mob, target, cooldown)}: a crossbow's 8 blocks less cooldown, else melee reach. */
     static boolean isWithinAttackRange(AbstractPiglin p, EntityLivingBase target, int cooldown) {
         if (Crossbows.isCrossbow(p.getHeldItemMainhand())) {
             return p.getDistance(target) < 8.0 - cooldown;
@@ -1091,7 +1028,6 @@ public final class PiglinTasks {
         return p.isWithinMeleeAttackRange(target);
     }
 
-    /** 1.16's {@code isWearingGold}: any piece of gold armor (Forge's {@code makesPiglinsNeutral}). */
     public static boolean isWearingGold(EntityLivingBase e) {
         for (ItemStack armor : e.getArmorInventoryList()) {
             if (armor.getItem() instanceof ItemArmor && ((ItemArmor) armor.getItem()).getArmorMaterial() == ItemArmor.ArmorMaterial.GOLD) {
@@ -1120,7 +1056,6 @@ public final class PiglinTasks {
     private static Set<Item> loved;
     private static Set<Item> repellentItems;
 
-    /** @return true for current Java's {@code piglin_loved} items that exist in this game */
     public static boolean isLovedItem(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -1161,7 +1096,6 @@ public final class PiglinTasks {
         return false;
     }
 
-    /** @return true for current Java's {@code piglin_repellents} items: soul torch, soul lantern, soul campfire */
     public static boolean isRepellentItem(ItemStack stack) {
         if (repellentItems == null) {
             Set<Item> s = new HashSet<Item>();
@@ -1174,7 +1108,6 @@ public final class PiglinTasks {
         return repellentItems.contains(stack.getItem());
     }
 
-    /** @return true for {@code piglin_repellents} blocks: soul fire, soul torch, soul lantern, and a lit soul campfire */
     static boolean isRepellentBlock(IBlockState state) {
         Block b = state.getBlock();
         ResourceLocation id = b.getRegistryName();
@@ -1200,7 +1133,6 @@ public final class PiglinTasks {
         return "soul_fire".equals(path) || "soul_torch".equals(path) || "soul_wall_torch".equals(path) || "soul_lantern".equals(path);
     }
 
-    /** @return true for current Java's {@code guarded_by_piglins} blocks */
     public static boolean isGuardedBlock(IBlockState state) {
         Block b = state.getBlock();
         if (b == Blocks.GOLD_BLOCK || b == Blocks.CHEST || b == Blocks.TRAPPED_CHEST || b == Blocks.ENDER_CHEST
@@ -1241,7 +1173,6 @@ public final class PiglinTasks {
         }
     }
 
-    /** @return the slot 1.12.2 would put this in */
     static EntityEquipmentSlot slotFor(ItemStack stack) {
         return EntityLiving.getSlotForItemStack(stack);
     }

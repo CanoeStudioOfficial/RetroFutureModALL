@@ -29,14 +29,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Frogs, tadpoles, frogspawn, froglights and the bucket of tadpole.
- *
- * <p>Entities {@code retrofuturethewildupdate:frog} (id 5) and {@code tadpole} (id 6), tracked within 160 blocks
- * (1.19's tracking range 10) every 3 ticks, with 1.19's spawn eggs. Where frogs spawn and which variant they
- * are is {@link FrogSpawns}. A small magma cube a frog eats drops the froglight of the frog's variant and
- * nothing else; a small slime drops exactly one slimeball (1.19's loot tables).
- */
 @Mod.EventBusSubscriber(modid = RetroFutureWildUpdate.MOD_ID)
 public final class FrogContent {
 
@@ -56,7 +48,6 @@ public final class FrogContent {
         return ModConfig.frogs.enabled;
     }
 
-    /** @return the three froglights, ochre, verdant, pearlescent */
     public static List<Block> froglights() {
         return Collections.unmodifiableList(FROGLIGHTS);
     }
@@ -111,13 +102,11 @@ public final class FrogContent {
         }
     }
 
-    /** From the mod's pre-init: <i>Bukkit Bukkit</i>'s and <i>When the Squad Hops into Town</i>'s triggers. */
     public static void registerTriggers() {
         FilledBucketTrigger.register();
         FrogLeashTrigger.register();
     }
 
-    /** From the mod's init: natural spawns, the tadpole bucket's dispenser behavior, and axolotls hunting tadpoles. */
     public static void init() {
         if (!enabled()) {
             return;
@@ -127,7 +116,6 @@ public final class FrogContent {
         AxolotlPrey.init();
     }
 
-    /** 1.19's magma cube and slime loot tables, for a frog's kill. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDrops(LivingDropsEvent event) {
         if (!(event.getSource().getTrueSource() instanceof EntityFrog) || !(event.getEntityLiving() instanceof EntitySlime)) {
@@ -151,7 +139,6 @@ public final class FrogContent {
         event.getDrops().add(new EntityItem(slime.world, slime.posX, slime.posY, slime.posZ, drop));
     }
 
-    /** Remembers who used a lead on a frog; the frog checks next tick that it is now on that player's lead. */
     @SubscribeEvent
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
         if (!event.getWorld().isRemote && event.getTarget() instanceof EntityFrog && event.getItemStack().getItem() == Items.LEAD

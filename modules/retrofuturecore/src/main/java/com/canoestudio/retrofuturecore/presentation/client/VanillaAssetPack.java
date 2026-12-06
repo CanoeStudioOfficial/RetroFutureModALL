@@ -25,20 +25,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Vanilla's own assets and text as the newest installed version had them, newest wins, whatever order the mods
- * load in ({@link com.canoestudio.retrofuturecore.presentation.Contribution#replaceAsset} and {@link
- * com.canoestudio.retrofuturecore.presentation.Contribution#vanillaText}).
- *
- * <p>A resource pack of the {@code minecraft} domain placed right above vanilla's own default pack (and above
- * Core's texture packs), so a player's own resource packs still win, as they would over vanilla's. Assets are read
- * from the backports' jars through the class loader. Language files are composed: {@code minecraft:lang/<code>.lang}
- * is every installed version's file of that language, oldest version first; 1.12.2's {@code Locale} reads the
- * {@code minecraft} domain before every mod's, and a later line wins, so the newest version's wording stands over
- * vanilla's and over older versions'.
- *
- * <p>Nothing is answered until a version registers something, so with no backport installed every lookup misses.
- */
 @SideOnly(Side.CLIENT)
 public final class VanillaAssetPack implements IResourcePack {
 
@@ -49,7 +35,6 @@ public final class VanillaAssetPack implements IResourcePack {
     private VanillaAssetPack() {
     }
 
-    /** Puts the pack into the client's default packs, last (above vanilla's). From Core's construction event. */
     @SuppressWarnings("unchecked")
     public static synchronized void install() {
         if (installed) {
@@ -78,7 +63,6 @@ public final class VanillaAssetPack implements IResourcePack {
         return null;
     }
 
-    /** @return the composed language file for this code, or null when no installed version rewords it */
     @Nullable
     public static byte[] composedLang(String code) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -168,11 +152,6 @@ public final class VanillaAssetPack implements IResourcePack {
         return RetroFutureCore.MOD_ID + ":vanilla_by_version";
     }
 
-    /**
-     * Once every mod has loaded: the game's resource load ran before the backports' pre-init registered their
-     * vanilla text and assets, so the languages are read again now (only the languages; 1.12.2 reads them once per
-     * load), and any texture Core now serves that was already loaded is read again from its new source.
-     */
     public static void afterLoading(Minecraft mc) {
         if (!installed) {
             return;
@@ -197,7 +176,6 @@ public final class VanillaAssetPack implements IResourcePack {
                 Presentation.vanillaTexts().size(), Presentation.assets().size(), textures);
     }
 
-    /** For the self-tests: what the pack serves now, path to source. */
     public static Map<String, ResourceLocation> served() {
         return Presentation.assets();
     }

@@ -26,37 +26,9 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/**
- * 26.1's lightmap in 1.12.2's ({@link LightmapColors}), once the sky's look is 26.1 or later
- * ({@link VanillaRevisions#modernLightmap()}): P65 calls {@link #update} at the head of
- * {@code EntityRenderer.updateLightmap}, which fills {@code lightmapColors}, uploads it and clears the update flag, or
- * leaves the method to 1.12.2 (and to OptiFine's version of it).
- *
- * <h2>Inputs</h2>
- * 26.3's {@code LightmapRenderStateExtractor}: the block factor is its flicker plus 1.4 (1.12.2's {@code torchFlickerX}
- * is ten times 26.3's flicker, so {@code torchFlickerX * 0.1 + 1.4}); the boss darkening is 1.12.2's
- * {@code bossColorModifier}; Night Vision's strength is 1.12.2's {@code getNightVisionBrightness} (Update Aquatic's
- * Conduit Power lends the player Night Vision, so it counts too); the brightness is the Brightness option. The dimension:
- * {@code isNether()} takes the Nether's values, the End's provider the End's, any other with sky light the Overworld's
- * day timeline, set by its sun ({@code getCelestialAngle}, so a dimension with its own day keeps in step) and its
- * weather; a dimension without sky light keeps the Overworld's ambient light and no sky light.
- *
- * <h2>Forge and other mods</h2>
- * {@code WorldProvider.getLightmapColors} is still called for each cell, where 1.12.2 calls it: after the boss
- * darkening, before the clamp. Wild Update's Darkness computes 1.12.2's lightmap itself before each frame
- * ({@code warden.client.DarknessClient}) and registers itself with {@link Darkness}; while its factor is above 0 this class fills the lightmap first (a render tick
- * listener at the highest priority), taking 26.3's two Darkness steps from it: the brightness lowered by the factor and
- * the pulse taken off before the clamp, both times Darkness Pulsing. Wild Update then finds nothing to do.
- *
- * <h2>Steps aside</h2>
- * With an OptiFine shader pack loaded (its shaders read their own light), and where OptiFine's Custom Colors has a
- * lightmap for the dimension ({@code lightmap/world*.png}, which replaces the formula outright): one log line each, and
- * 1.12.2's method (OptiFine's) runs.
- */
 @SideOnly(Side.CLIENT)
 public final class ModernLightmap {
 
-    /** Frames filled by this class, for the self-tests. */
     public static int frames;
 
     private static final LightmapColors.Inputs INPUTS = new LightmapColors.Inputs();
@@ -83,7 +55,6 @@ public final class ModernLightmap {
     private ModernLightmap() {
     }
 
-    /** P65: true when 26.1's lightmap was filled in, so {@code updateLightmap} returns. */
     public static boolean update(EntityRenderer renderer, float partialTicks) {
         if (!VanillaRevisions.modernLightmap()) {
             return false;
@@ -113,7 +84,6 @@ public final class ModernLightmap {
         }
     }
 
-    /** Before Wild Update's Darkness fills 1.12.2's lightmap for the frame, fill 26.1's with its Darkness steps. */
     public static final class Events {
         @SubscribeEvent(priority = EventPriority.HIGHEST)
         public void beforeFrame(TickEvent.RenderTickEvent event) {
@@ -190,7 +160,6 @@ public final class ModernLightmap {
 
     // ---- OptiFine ----
 
-    /** @return true (logged once per reason) while OptiFine's shaders or its custom lightmap for this dimension own it */
     private static boolean stepAside(WorldClient world) {
         String why = optifineReason(world);
         if (why != null && !why.equals(steppedAside)) {
@@ -244,10 +213,6 @@ public final class ModernLightmap {
 
     // ---- Wild Update's Darkness ----
 
-    /**
-     * @return the Darkness factor for the frame: from the registered {@link Darkness} source, or, for a Wild Update
-     *         that predates the hook, its {@code DarknessClient.factor} by reflection; 0 without either
-     */
     static float darkness(float partialTicks) {
         Darkness.Source source = Darkness.source();
         if (source != null) {

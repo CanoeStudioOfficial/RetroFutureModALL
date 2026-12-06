@@ -17,7 +17,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-/** The warden's renderer and the sonic boom particle. Darkness is {@link DarknessClient}. */
 @Mod.EventBusSubscriber(modid = RetroFutureWildUpdate.MOD_ID, value = Side.CLIENT)
 public final class WardenClient {
 
@@ -26,7 +25,6 @@ public final class WardenClient {
     private WardenClient() {
     }
 
-    /** From the client's pre-init. */
     public static void init() {
         if (!WardenContent.enabled()) {
             return;
@@ -56,7 +54,6 @@ public final class WardenClient {
         }
     }
 
-    /** 1.19's {@code SonicBoomParticle}: a huge-explosion-style sprite sequence, 16 ticks, 3 blocks across, full bright. */
     static final class SonicBoom extends Particle {
         SonicBoom(World world, double x, double y, double z) {
             super(world, x, y, z, 0.0D, 0.0D, 0.0D);

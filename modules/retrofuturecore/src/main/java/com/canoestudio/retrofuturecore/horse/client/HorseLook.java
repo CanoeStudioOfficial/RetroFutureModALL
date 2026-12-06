@@ -49,35 +49,12 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * The horse family's newer look: 1.13's model (18w03a; 1.14.4's {@code HorseModel}, which only added the armor's
- * inflate) with 1.14's textures (18w43a) and 1.14's armor layer (19w08a). With Core's modern textures on (the 1.14 layer,
- * {@link ModernTextures#isActive}), horses, donkeys, mules, skeleton horses and zombie horses are drawn with that model
- * ({@link ModernHorseModel}) and the modern pack's 1.14 textures, which are laid out for it. With them off vanilla's
- * renderers draw as before, with 1.12.2's textures. Off at once when the switch turns off; the textures follow on the
- * resource reload that switch brings.
- *
- * <p>Vanilla's renderers stay in the render map: their drawing is cancelled at the start
- * ({@link RenderLivingEvent.Pre}, highest priority) and the newer renderer draws instead, so a renderer that wraps
- * vanilla's (Game Drops Backport's babies) and a layer on vanilla's (Village &amp; Pillage Backport's leather horse armor
- * on 1.12.2's model) keep working, and vanilla still draws the leash and shadow.
- *
- * <p>A horse another mod draws (its own renderer in the map, or a layer of its own on vanilla's) is left to that mod,
- * with 1.12.2's model, and 1.14's textures for it are withheld ({@link TextureLayers#withhold}) so its model keeps
- * 1.12.2's: a "Backport check: horse look" line names the mod.
- *
- * <p>The same goes for a kind with a texture in a resource pack the player picked (or the server sent): it sits above
- * the modern pack and is laid out for 1.12.2's model, which on the newer one draws only scraps (no body, the head and
- * legs apart). Asked again after each resource reload.
- */
 @SideOnly(Side.CLIENT)
 public final class HorseLook {
 
-    /** The version of the textures the model is drawn with (1.13 remade the model, 18w03a). */
     public static final String VERSION = "1.14";
 
     private static final String TEXTURES = "assets/minecraft/textures/entity/horse/";
-    /** Layers of vanilla's horse renderer that are fine to leave out on the newer model, which draws its own armor. */
     private static final Set<String> KNOWN_LAYERS = new HashSet<String>(Collections.singletonList(
             "com.canoestudio.retrofuturevillageandpillage.flora.client.LayerLeatherHorseArmor"));
 
@@ -98,7 +75,6 @@ public final class HorseLook {
             this.name = name;
         }
 
-        /** @return the modern pack's files for this kind, {@code assets/minecraft/textures/...} */
         List<String> files() {
             List<String> out = new ArrayList<String>();
             switch (this) {
@@ -134,9 +110,7 @@ public final class HorseLook {
 
     private static final Map<Class<?>, Kind> BY_ENTITY = new IdentityHashMap<Class<?>, Kind>();
     private static final Map<Kind, ModernHorseRender> MODERN = new LinkedHashMap<Kind, ModernHorseRender>();
-    /** The kinds another mod draws, with why. */
     private static final Map<Kind, String> FOREIGN = new LinkedHashMap<Kind, String>();
-    /** Layer counts last checked on each vanilla renderer. */
     private static final Map<Render<?>, Integer> CHECKED = new IdentityHashMap<Render<?>, Integer>();
     private static volatile Set<String> withheld = Collections.emptySet();
     private static boolean built;
@@ -151,22 +125,16 @@ public final class HorseLook {
     private HorseLook() {
     }
 
-    /** Client pre-init: the event and the texture hold. */
     public static void preInit() {
         MinecraftForge.EVENT_BUS.register(new HorseLook());
         TextureLayers.withhold(file -> withheld.contains(file));
     }
 
-    /** Load complete: every mod has put its renderers in the map. */
     public static void loadComplete() {
         build();
         refresh("at load complete");
     }
 
-    /**
-     * @return true when horses look like 1.14: while the modern pack serves its 1.14 layer (Core's textures switch and
-     *         the newer look on), the layer that has 1.14's horse textures
-     */
     public static boolean active() {
         return ModernTextures.isActive();
     }
@@ -193,7 +161,6 @@ public final class HorseLook {
         }
     }
 
-    /** Looks again at who draws each kind; textures held back or let through since are read again. */
     private static void refresh(String when) {
         RenderManager rm = Minecraft.getMinecraft().getRenderManager();
         Map<Kind, String> foreign = new LinkedHashMap<Kind, String>();
@@ -241,7 +208,6 @@ public final class HorseLook {
         }
     }
 
-    /** Reads the changed kinds' textures again, if they were loaded already. */
     private static void reload(Set<Kind> kinds) {
         Minecraft mc = Minecraft.getMinecraft();
         TextureManager tm = mc.getTextureManager();
@@ -273,7 +239,6 @@ public final class HorseLook {
         }
     }
 
-    /** @return why another mod draws this kind, or null when vanilla's renderer does (and the newer model may) */
     @Nullable
     private static String foreignReason(Kind k, @Nullable Render<?> current) {
         if (current == null) {
@@ -319,7 +284,6 @@ public final class HorseLook {
         }
     }
 
-    /** Game Drops Backport's baby wrapper (or another family wrapper) around vanilla's renderer. */
     @Nullable
     private static Render<?> unwrap(@Nullable Render<?> render) {
         if (render != null && render.getClass().getSimpleName().equals("BabyWrapper")) {
@@ -367,10 +331,6 @@ public final class HorseLook {
                 event.getPartialRenderTick());
     }
 
-    /**
-     * A layer added to vanilla's renderer after load complete (Village &amp; Pillage adds its leather layer on the
-     * first horse drawn): a known one changes nothing; another mod's hands the kind back to vanilla's model.
-     */
     private static boolean layersChanged(Kind kind, Render<?> renderer) {
         List<LayerRenderer<?>> layers = layers(renderer);
         int size = layers == null ? 0 : layers.size();
@@ -389,10 +349,6 @@ public final class HorseLook {
         return true;
     }
 
-    /**
-     * @return the resource pack the player picked (or the server sent) that has one of this kind's textures, and so
-     *         serves it over the modern pack, laid out for 1.12.2's model; null when none has
-     */
     @Nullable
     private static String overridingPack(Kind kind) {
         ResourcePackRepository repository = Minecraft.getMinecraft().getResourcePackRepository();

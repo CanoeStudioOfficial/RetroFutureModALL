@@ -29,18 +29,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/**
- * What the patched sites call that is more than arithmetic: deciding a world's height when it is constructed, the
- * extra section list in the save, the chunk packet's section mask, and the side list of block changes outside 0-255.
- */
 public final class HeightHooks {
 
-    /** The save's list of the sections below y 0 and above y 255; vanilla never reads it. */
     public static final String SECTIONS = RetroFutureLushCave.MOD_ID + ":Sections";
-    /** The world's height, in the save's {@code data/}. */
     public static final String DATA_FILE = RetroFutureLushCave.MOD_ID + "_height.dat";
 
-    /** Block changes outside y 0-255 waiting for their entry's next update (server thread only). */
     private static final Map<PlayerChunkMapEntry, Set<BlockPos>> OUTSIDE = new WeakHashMap<PlayerChunkMapEntry, Set<BlockPos>>();
 
     private HeightHooks() {
@@ -50,20 +43,10 @@ public final class HeightHooks {
     // Which worlds
     // ---------------------------------------------------------------------------------------------
 
-    /**
-     * {@code World.getHeight(x, z)}'s answer: 1.12's never goes below 0 (0 means nothing in the column), so neither
-     * does an extended world's; only a column open to the sky down past y 0 ever had one.
-     */
     public static int surfaceHeight(int height) {
         return height < 0 ? 0 : height;
     }
 
-    /**
-     * End of {@code World}'s constructor, before the world has a chunk. A Caves & Cliffs overworld gets y -64..319;
-     * every other world keeps vanilla's range. The server takes the height saved with the world when there is one
-     * (writing it for a new world), so a world never changes height; the client goes by the world type the server
-     * sent in its join and respawn packets, which only a Caves & Cliffs overworld has.
-     */
     public static void worldConstructed(World world) {
         if (!world.isRemote && world.provider != null && world.provider.getDimension() == 0 && world.getWorldInfo() != null) {
             // A Farmer's Future Delight world opened without it is converted first (its own 1.18 world becomes ours).
@@ -159,14 +142,8 @@ public final class HeightHooks {
         }
     }
 
-    /**
-     * Client: the server this client is connected to said its overworld runs from y -64 to 319 though its world type is
-     * another mod's ({@link HeightPacket}); every overworld client world made while connected is extended. Cleared on
-     * disconnect. Client thread.
-     */
     public static volatile boolean serverOverworldExtended;
 
-    /** Whether the world folder has region files (chunks saved): a world that existed before. */
     public static boolean hasRegions(File dir) {
         String[] files = new File(dir, "region").list();
         if (files != null) {
@@ -179,12 +156,6 @@ public final class HeightHooks {
         return false;
     }
 
-    /**
-     * The client's overworld of a server whose overworld is extended though its world type is another mod's (RTG,
-     * OTG; {@link HeightPacket}): it is extended now, before the first chunk arrives. Client thread.
-     *
-     * @return whether it was not extended before and is now
-     */
     public static boolean extendClient(World world) {
         if (!world.isRemote || Heights.isExtended(world) || !HeightContent.allowed()) {
             return false;
@@ -197,7 +168,6 @@ public final class HeightHooks {
         return Heights.isExtended(world);
     }
 
-    /** Null until the first extended world; then whether the patched World methods answer the extended range. */
     @Nullable
     private static String overridden;
     private static boolean probed;
@@ -223,11 +193,6 @@ public final class HeightHooks {
         }
     }
 
-    /**
-     * Checks that the patched build-height checks answer the extended range in this world. A mixin that overwrites a
-     * patched method after the transformer ran is invisible to the drift report; this is where it shows. Pure calls,
-     * safe while the world is being constructed.
-     */
     @Nullable
     private static String probe(World world) {
         int[][] cases = {{-65, 1}, {-64, 0}, {319, 0}, {320, 1}};
@@ -244,22 +209,16 @@ public final class HeightHooks {
         return null;
     }
 
-    /** Why extended height was turned off at the first extended world, or null. */
     @Nullable
     public static String overridden() {
         return overridden;
     }
 
-    /** A world's save directory (the overworld's, for every dimension), or null. */
     @Nullable
     public static File saveDirectory(World world) {
         return worldDirectory(world.getSaveHandler());
     }
 
-    /**
-     * Head of {@code AnvilChunkLoader.readChunkFromNBT}, any thread, with the chunk's {@code Level} tag: a chunk of a
-     * Farmer's Future Delight region file the conversion could not rewrite is converted before it is read.
-     */
     public static void readChunk(World world, NBTTagCompound level) {
         if (com.canoestudio.retrofuturelushcave.upgrade.ffd.FfdConversion.lazyActive()) {
             com.canoestudio.retrofuturelushcave.upgrade.ffd.FfdConversion.readChunk(world, saveDirectory(world), level);
@@ -320,13 +279,11 @@ public final class HeightHooks {
     // Saving
     // ---------------------------------------------------------------------------------------------
 
-    /** {@code AnvilChunkLoader.writeChunkToNBT}: the sections vanilla's {@code Sections} list gets (y 0-255). */
     public static ExtendedBlockStorage[] vanillaSections(Chunk chunk) {
         ExtendedBlockStorage[] all = chunk.getBlockStorageArray();
         return all.length == HeightLayout.VANILLA_SECTIONS ? all : Arrays.copyOf(all, HeightLayout.VANILLA_SECTIONS);
     }
 
-    /** After vanilla's {@code Sections}: the other sections, as vanilla writes a section but with a signed {@code Y}. */
     public static void writeSections(Chunk chunk, World world, NBTTagCompound level) {
         ExtendedBlockStorage[] all = chunk.getBlockStorageArray();
         if (all.length <= HeightLayout.VANILLA_SECTIONS) {
@@ -344,11 +301,6 @@ public final class HeightHooks {
         level.setTag(SECTIONS, list);
     }
 
-    /**
-     * One section as vanilla's {@code writeChunkToNBT} writes it, with a signed {@code Y}. With Roughly Enough IDs or
-     * Just Enough IDs its {@code getDataForNBT} writes palette indices and keeps the palette in the container, which
-     * its own code then saves as {@code Palette}; so does this ({@link IdsCompat}).
-     */
     static NBTTagCompound writeSection(ExtendedBlockStorage section, boolean sky) {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setByte("Y", (byte) (section.getYLocation() >> 4));
@@ -366,7 +318,6 @@ public final class HeightHooks {
         return tag;
     }
 
-    /** After vanilla set the chunk's sections from {@code Sections}: puts back the ones from our list. */
     public static void readSections(Chunk chunk, NBTTagCompound level) {
         ExtendedBlockStorage[] all = chunk.getBlockStorageArray();
         if (all.length <= HeightLayout.VANILLA_SECTIONS || !level.hasKey(SECTIONS, 9)) {
@@ -398,7 +349,6 @@ public final class HeightHooks {
         }
     }
 
-    /** One section of our list, written by {@link #writeSection}. */
     static ExtendedBlockStorage readSection(NBTTagCompound tag, int y, boolean sky) {
         ExtendedBlockStorage section = new ExtendedBlockStorage(y << 4, sky);
         NibbleArray data = new NibbleArray(tag.getByteArray("Data"));
@@ -417,7 +367,6 @@ public final class HeightHooks {
     // Sending
     // ---------------------------------------------------------------------------------------------
 
-    /** {@code SPacketChunkData}: vanilla's "full chunk" filter means every section of an extended chunk. */
     public static int chunkPacketFilter(int filter, Chunk chunk) {
         return filter == 65535 ? fullChunkFilter(chunk) : filter;
     }
@@ -427,7 +376,6 @@ public final class HeightHooks {
         return sections <= HeightLayout.VANILLA_SECTIONS ? 65535 : (1 << sections) - 1;
     }
 
-    /** {@code PlayerChunkMapEntry.blockChanged} for a y outside 0-255: kept here until the entry's next update. */
     public static void blockChangedOutside(PlayerChunkMapEntry entry, PlayerChunkMap map, boolean sent, int x, int y, int z) {
         if (!sent) {
             return;
@@ -442,7 +390,6 @@ public final class HeightHooks {
         map.entryChanged(entry);
     }
 
-    /** Start of {@code PlayerChunkMapEntry.update}: one block-change packet (and block entity) per pending change. */
     public static void flushOutside(PlayerChunkMapEntry entry) {
         if (OUTSIDE.isEmpty()) {
             return;
@@ -467,21 +414,18 @@ public final class HeightHooks {
         sentOutside += pending.size();
     }
 
-    /** Block changes sent through the side list so far (read by the self-test). */
     public static volatile long sentOutside;
 
     // ---------------------------------------------------------------------------------------------
     // Celeritas
     // ---------------------------------------------------------------------------------------------
 
-    /** Nothirium: {@code WorldUtil.getSection(world, x, sectionY, z)}, by our slots. */
     @Nullable
     public static ExtendedBlockStorage sectionAt(World world, int x, int sectionY, int z) {
         Chunk chunk = world.getChunk(x, z);
         return chunk == null ? null : sectionAt(chunk, sectionY);
     }
 
-    /** Celeritas's {@code ClonedChunkSection.getChunkSection(chunk, sectionY)}, by our slots. */
     @Nullable
     public static ExtendedBlockStorage sectionAt(Chunk chunk, int sectionY) {
         ExtendedBlockStorage[] all = chunk.getBlockStorageArray();
@@ -489,10 +433,6 @@ public final class HeightHooks {
         return slot < all.length ? all[slot] : null;
     }
 
-    /**
-     * OptiFine's {@code RenderChunkUtils.getCountBlocks}: {@code sections[sectionY]} by our slots, null outside the
-     * array (a vanilla world's 16 sections read as before).
-     */
     @Nullable
     public static ExtendedBlockStorage sectionAt(ExtendedBlockStorage[] sections, int sectionY) {
         int slot = HeightLayout.sectionSlot(sectionY);

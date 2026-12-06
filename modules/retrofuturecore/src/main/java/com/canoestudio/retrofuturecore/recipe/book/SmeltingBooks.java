@@ -18,15 +18,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * The smelting books (1.13's furnace book and later blocks' books): the registry, each book's recipes, the players'
- * unlocks and the server's half of the packets. The client half is {@code recipe.book.client}.
- *
- * <p>Unlocking is 1.13's: every smelting recipe unlocks once the player holds any of its inputs (1.13's recipe
- * advancements, {@code inventory_changed} with the ingredient), checked with Core's crafting recipe unlocks
- * ({@code recipe.RecipeUnlocks}, once a second, only when the inventory changed). Unlike those, it does not follow
- * Core's "unlock recipes" setting: without it a smelting book would be empty.
- */
 public final class SmeltingBooks {
 
     private static final Map<ResourceLocation, SmeltingBook> BOOKS = new LinkedHashMap<ResourceLocation, SmeltingBook>();
@@ -35,13 +26,11 @@ public final class SmeltingBooks {
     private SmeltingBooks() {
     }
 
-    /** Pre-init, both sides (from {@code RetroFutureCore}). */
     public static void init() {
         BookNetwork.init();
         MinecraftForge.EVENT_BUS.register(new Events());
     }
 
-    /** Adds a book (both sides, pre-init or init). The same id again replaces it. */
     public static synchronized void register(SmeltingBook book) {
         BOOKS.put(book.id, book);
         RECIPES.remove(book.id);
@@ -56,7 +45,6 @@ public final class SmeltingBooks {
         return Collections.unmodifiableCollection(new ArrayList<SmeltingBook>(BOOKS.values()));
     }
 
-    /** @return the book for an open container, or null */
     @Nullable
     public static synchronized SmeltingBook forContainer(@Nullable Container container) {
         for (SmeltingBook book : BOOKS.values()) {
@@ -67,7 +55,6 @@ public final class SmeltingBooks {
         return null;
     }
 
-    /** @return the book's recipes, built from its recipe map on first use after each server start */
     public static synchronized List<SmeltingRecipe> recipes(SmeltingBook book) {
         List<SmeltingRecipe> list = RECIPES.get(book.id);
         if (list == null) {
@@ -88,7 +75,6 @@ public final class SmeltingBooks {
         return null;
     }
 
-    /** Recipe maps can differ between worlds (configs, scripts): built again for each server start and connection. */
     public static synchronized void invalidate() {
         RECIPES.clear();
     }
@@ -97,11 +83,6 @@ public final class SmeltingBooks {
         return BookData.of(player, book);
     }
 
-    /**
-     * Unlocks every recipe of every book that one of {@code held} is an input of (from {@code RecipeUnlocks.check}).
-     *
-     * @return how many were unlocked
-     */
     public static int unlockHeld(EntityPlayerMP player, List<ItemStack> held) {
         int total = 0;
         for (SmeltingBook book : all()) {
@@ -127,7 +108,6 @@ public final class SmeltingBooks {
         return total;
     }
 
-    /** Unlocks recipes by id (commands, tests). */
     public static List<String> unlock(EntityPlayerMP player, SmeltingBook book, Collection<String> ids) {
         List<String> added = data(player, book).unlock(ids);
         if (!added.isEmpty()) {
@@ -136,7 +116,6 @@ public final class SmeltingBooks {
         return added;
     }
 
-    /** Sends a player every book's state (at login). */
     public static void sync(EntityPlayerMP player) {
         for (SmeltingBook book : all()) {
             BookData data = data(player, book);
@@ -154,7 +133,6 @@ public final class SmeltingBooks {
         data.setFiltering(message.filter);
     }
 
-    /** Server thread: a recipe clicked in an open book (1.12.2's {@code processPlaceRecipe}). */
     public static SmeltingPlacer.Result place(EntityPlayerMP player, BookNetwork.Place message) {
         player.markPlayerActive();
         Container open = player.openContainer;
@@ -170,7 +148,6 @@ public final class SmeltingBooks {
         return place(player, book, recipe, message.placeAll);
     }
 
-    /** Places a recipe into the player's open container and sends the slots (and the ghost, when it shows). */
     public static SmeltingPlacer.Result place(EntityPlayerMP player, SmeltingBook book, SmeltingRecipe recipe, boolean placeAll) {
         Container open = player.openContainer;
         SmeltingPlacer.Result result = new SmeltingPlacer(book, open).place(player, recipe, placeAll);

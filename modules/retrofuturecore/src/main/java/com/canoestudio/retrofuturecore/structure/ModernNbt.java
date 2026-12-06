@@ -30,28 +30,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * 1.12.2's tile entity, item stack and entity NBT in today's form (26.3), for {@link ModernExport}. Since 1.6.0.
- *
- * <p>What changes, with the version that changed it:
- * <ul>
- * <li>item stacks: {@code Count} byte to {@code count} int, metadata into the id (1.13), the {@code tag} into
- * {@code components} (1.20.5): {@code damage}, {@code custom_name}, {@code lore}, {@code enchantments} (a plain map,
- * 1.21.5), {@code stored_enchantments}, {@code unbreakable}, {@code repair_cost}, {@code dyed_color},
- * {@code potion_contents}, {@code written_book_content}, {@code writable_book_content}, {@code profile},
- * {@code banner_patterns}, {@code base_color}, {@code map_id}; spawn eggs by entity (1.13). Everything else in
- * {@code tag} goes into {@code custom_data};</li>
- * <li>text: 1.12.2's JSON strings to NBT text (1.21.5), {@code clickEvent} and {@code hoverEvent} to
- * {@code click_event} and {@code hover_event};</li>
- * <li>signs: {@code Text1}..{@code Text4} to {@code front_text} (1.20); banners: {@code Patterns} to {@code patterns}
- * with pattern and color names (1.20.5), the base color into the block name (1.13); skulls: {@code Owner} to
- * {@code profile}; spawners: {@code SpawnData} and {@code SpawnPotentials} as 1.18 has them; furnaces' timers (1.21.4);
- * beacons' effects by name (1.20.2); end gateways' {@code exit_portal}; locks as item predicates (1.21.2);
- * tile positions dropped, as today's templates drop them;</li>
- * <li>entities: renamed ids (1.13's and later), {@code UUID} as four ints (1.16), {@code equipment} (1.21.5), a
- * painting's {@code variant}, {@code facing} and {@code block_pos}, villager professions (1.14).</li>
- * </ul>
- */
 final class ModernNbt {
 
     private static final Map<String, String> ENTITY_RENAMES = new HashMap<String, String>();
@@ -95,17 +73,12 @@ final class ModernNbt {
     private ModernNbt() {
     }
 
-    /** Today's color name: {@code silver} is {@code light_gray}. */
     static String color(EnumDyeColor color) {
         return color == EnumDyeColor.SILVER ? "light_gray" : color.getName();
     }
 
     // ---- block entities
 
-    /**
-     * @param modernBlock today's name of the block the tile entity sits in
-     * @return today's block entity NBT, or null for a block that has none today (note blocks, flower pots, beds)
-     */
     @Nullable
     static NBTTagCompound blockEntity(String modernBlock, NBTTagCompound legacy, ModernExport.Notes notes) {
         String legacyId = ModernPalette.full(legacy.getString("id"));
@@ -231,7 +204,6 @@ final class ModernNbt {
         return legacyId;
     }
 
-    /** {@code Text1}..{@code Text4} to today's {@code front_text}; the back is empty, the sign unwaxed. */
     private static void sign(NBTTagCompound t) {
         NBTBase[] lines = new NBTBase[4];
         boolean compound = false;
@@ -274,7 +246,6 @@ final class ModernNbt {
         return out;
     }
 
-    /** 1.12.2's {@code Owner} (or {@code SkullOwner}) to today's {@code profile}: a bare name, or name, id and properties. */
     @Nullable
     private static NBTBase profile(@Nullable NBTTagCompound owner, String extraType) {
         if (owner == null) {
@@ -371,7 +342,6 @@ final class ModernNbt {
 
     // ---- flower pots
 
-    /** Today's potted plant for a 1.12.2 flower pot's {@code Item} and {@code Data}; {@code minecraft:flower_pot} if empty or unknown. */
     static String pottedName(NBTTagCompound tile) {
         Item item = tile.hasKey("Item", Constants.NBT.TAG_STRING) ? Item.getByNameOrId(tile.getString("Item"))
                 : Item.getItemById(tile.getInteger("Item"));
@@ -412,7 +382,6 @@ final class ModernNbt {
 
     // ---- item stacks
 
-    /** Converts {@code Items}, {@code Item} and {@code RecordItem} stacks in place; unknown items are left out. */
     private static void convertItems(NBTTagCompound t, ModernExport.Notes notes) {
         if (t.hasKey("Items", Constants.NBT.TAG_LIST)) {
             t.setTag("Items", stacks(t.getTagList("Items", Constants.NBT.TAG_COMPOUND), notes));
@@ -440,12 +409,6 @@ final class ModernNbt {
         return out;
     }
 
-    /**
-     * A 1.12.2 item stack ({@code id}, {@code Count}, {@code Damage}, {@code tag}, maybe {@code Slot}) in today's form
-     * ({@code id}, {@code count}, {@code components}, {@code Slot}).
-     *
-     * @return the stack, or null for an empty stack or an item neither game knows
-     */
     @Nullable
     static NBTTagCompound item(NBTTagCompound legacy, ModernExport.Notes notes) {
         String legacyId = legacy.getString("id");
@@ -482,7 +445,6 @@ final class ModernNbt {
         return out;
     }
 
-    /** Today's item id; fills {@code components} with what the metadata meant (damage, map id). */
     @Nullable
     private static String itemId(Item item, int meta, NBTTagCompound tag, NBTTagCompound components) {
         ResourceLocation rl = item.getRegistryName();
@@ -543,7 +505,6 @@ final class ModernNbt {
         return ModernIds.has("item", id) ? id : null;
     }
 
-    /** Moves what today's game keeps as components out of a 1.12.2 {@code tag}; the rest becomes {@code custom_data}. */
     private static void components(NBTTagCompound tag, NBTTagCompound c, ModernExport.Notes notes) {
         if (tag.hasKey("display", Constants.NBT.TAG_COMPOUND)) {
             NBTTagCompound display = tag.getCompoundTag("display");
@@ -674,7 +635,6 @@ final class ModernNbt {
 
     // ---- entities
 
-    /** @return today's entity NBT, or null for an entity today's game does not have (logged) */
     @Nullable
     static NBTTagCompound entity(NBTTagCompound legacy, ModernExport.Notes notes) {
         if (legacy.getString("id").isEmpty()) {
@@ -797,7 +757,6 @@ final class ModernNbt {
         t.setTag("active_effects", out);
     }
 
-    /** 1.14's VillagerData from 1.12.2's profession and career; trades' stacks converted. */
     private static void villager(NBTTagCompound t, ModernExport.Notes notes) {
         int profession = t.getInteger("Profession");
         int career = Math.max(1, t.getInteger("Career"));
@@ -843,7 +802,6 @@ final class ModernNbt {
         }
     }
 
-    /** {@code SkullAndRoses} to {@code skull_and_roses}. */
     static String snake(String camel) {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < camel.length(); i++) {
@@ -864,10 +822,6 @@ final class ModernNbt {
 
     // ---- text
 
-    /**
-     * 1.12.2's JSON text to today's NBT text: a plain string where there is only text, else a compound. Text that is
-     * not JSON is taken as it is.
-     */
     static NBTBase text(String json) {
         if (json == null || json.isEmpty()) {
             return new NBTTagString("");
@@ -1006,7 +960,6 @@ final class ModernNbt {
         return e != null && e.isJsonPrimitive() ? e.getAsString() : null;
     }
 
-    /** A text as a compound: lists of text are written as compounds, since an NBT list holds one type. */
     static NBTTagCompound asCompound(@Nullable NBTBase text) {
         if (text instanceof NBTTagCompound) {
             return (NBTTagCompound) text;
@@ -1018,11 +971,6 @@ final class ModernNbt {
 
     // ---- reading back (today's form to 1.12.2's), for ModernTemplate
 
-    /**
-     * Today's item stack ({@code id}, {@code count}, {@code components}) in 1.12.2's form, as far as {@link #item}
-     * writes it: the id and metadata through {@link ModernItems}, damage, name, lore, enchantments and the rest of
-     * {@code custom_data}. A 1.12.2 stack is left as it is.
-     */
     static void toLegacyStack(NBTTagCompound stack) {
         if (stack.hasKey("Count") || !stack.hasKey("id", Constants.NBT.TAG_STRING)) {
             return;
@@ -1107,7 +1055,6 @@ final class ModernNbt {
         }
     }
 
-    /** Today's {@code front_text} (or 1.13's JSON lines, which 1.12.2 reads as they are) to {@code Text1}..{@code Text4}. */
     static void toLegacySign(NBTTagCompound tile) {
         if (!tile.hasKey("front_text", Constants.NBT.TAG_COMPOUND) || tile.hasKey("Text1")) {
             return;
@@ -1122,7 +1069,6 @@ final class ModernNbt {
         tile.removeTag("is_waxed");
     }
 
-    /** Today's NBT text (or a 1.20 to 1.21.4 JSON string) as 1.12.2's JSON. */
     static String json(NBTBase text) {
         if (text instanceof NBTTagString) {
             String s = ((NBTTagString) text).getString();

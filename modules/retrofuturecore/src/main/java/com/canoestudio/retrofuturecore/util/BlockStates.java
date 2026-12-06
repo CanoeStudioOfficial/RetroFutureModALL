@@ -7,13 +7,11 @@ import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Block states by property name and value, as blockstate and structure files write them. */
 public final class BlockStates {
 
     private BlockStates() {
     }
 
-    /** @return the state's properties by name, as the strings a blockstate file uses */
     public static Map<String, String> props(IBlockState state) {
         Map<String, String> out = new LinkedHashMap<String, String>();
         for (Map.Entry<IProperty<?>, Comparable<?>> entry : state.getProperties().entrySet()) {
@@ -22,16 +20,11 @@ public final class BlockStates {
         return out;
     }
 
-    /** @return a property value's name, as a blockstate file writes it */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static String valueName(IProperty property, Comparable value) {
         return property.getName(value);
     }
 
-    /**
-     * @return the state with the named property set, or null if the block has no such property or
-     * does not know the value
-     */
     @Nullable
     public static IBlockState with(IBlockState state, String name, String value) {
         for (IProperty<?> property : state.getPropertyKeys()) {
@@ -42,7 +35,6 @@ public final class BlockStates {
         return null;
     }
 
-    /** @return the state with the named property set, or the state unchanged if it can't be */
     public static IBlockState withOrSame(IBlockState state, String name, String value) {
         IBlockState out = with(state, name, value);
         return out == null ? state : out;

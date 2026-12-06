@@ -25,26 +25,6 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
 import org.lwjgl.input.Keyboard;
 
-/**
- * 1.20's sign edit screens ({@code SignEditScreen} and {@code HangingSignEditScreen}, through
- * {@code AbstractSignEditScreen}), for one face of a sign.
- *
- * <ul>
- *   <li>Title "Edit Sign Message" (hanging: "Edit Hanging Sign Message") at y 40; Done at
- *       {@code height / 4 + 144}, 200 wide.</li>
- *   <li>A sign: its board (and stick, if standing) at 62.5x, centered at x, y 90 (+31 for the model); text
- *       at 0.977x, lines 10 apart, 90 wide. A hanging sign: its 16x16 {@code gui/hanging_signs/<wood>} at
- *       4.5x, centered 13 above y 125; text at 1x, lines 9 apart, 60 wide.</li>
- *   <li>The text in the face's color (full color when it glows), a blinking cursor - "_" at the end of a
- *       line, else a bar - and the selection; typing replaces the selection, a character goes in only while
- *       the line still fits its width.</li>
- *   <li>Keys: up and down (and Enter) change line; left, right, Home and End move (Shift selects); Backspace
- *       and Delete; Ctrl+A, C, X, V. Escape or Done closes.</li>
- *   <li>Each change shows on the sign in the world at once; on closing the face's lines go to the server
- *       (packet 30). The screen closes by itself if the sign goes or the player moves more than 8 blocks
- *       away.</li>
- * </ul>
- */
 public class SignEditScreen extends GuiScreen {
 
     private static final ModelSign MODEL = new ModelSign();
@@ -52,7 +32,6 @@ public class SignEditScreen extends GuiScreen {
     private final TileEntitySign sign;
     private final boolean front;
     private final boolean hanging;
-    /** 26.2's flat texture for this sign, looked up once per screen ({@link #flatTexture}). */
     private ResourceLocation flat;
     private boolean flatChecked;
     private final int lineHeight;
@@ -107,7 +86,6 @@ public class SignEditScreen extends GuiScreen {
         }
     }
 
-    /** 1.20's {@code isValid}: the sign is still there and the player within 8 blocks of it. */
     private boolean valid() {
         return this.mc.player != null && this.mc.world != null && !this.sign.isInvalid()
                 && this.mc.world.getTileEntity(this.sign.getPos()) == this.sign
@@ -210,7 +188,6 @@ public class SignEditScreen extends GuiScreen {
         return s.substring(Math.min(this.cursor, this.selection), Math.max(this.cursor, this.selection));
     }
 
-    /** Replaces the selection; kept only if the line still fits ({@code font.width(s) <= maxWidth}). */
     private void insert(String text) {
         String s = this.messages[this.line];
         int from = Math.min(this.cursor, this.selection);
@@ -222,7 +199,6 @@ public class SignEditScreen extends GuiScreen {
         }
     }
 
-    /** The line, here and on the sign in the world (1.20 shows the change at once). */
     private void set(String s) {
         this.messages[this.line] = s;
         ITextComponent[] lines = SignSides.lines(this.sign, this.front);
@@ -282,7 +258,6 @@ public class SignEditScreen extends GuiScreen {
         GlStateManager.popMatrix();
     }
 
-    /** 1.20's {@code AbstractSignEditScreen.renderSignText}. */
     private void renderText() {
         GlStateManager.translate(0.0F, 0.0F, 4.0F);
         float scale = this.hanging ? 1.0F : 0.9765628F;
@@ -315,7 +290,6 @@ public class SignEditScreen extends GuiScreen {
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
-    /** The text selection, drawn as 1.12.2's text fields draw theirs (blue, OR_REVERSE). */
     private static void highlight(int left, int top, int right, int bottom) {
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder buffer = tessellator.getBuffer();
@@ -333,14 +307,6 @@ public class SignEditScreen extends GuiScreen {
         GlStateManager.enableTexture2D();
     }
 
-    /**
-     * 26.2's flat sign texture for a standing or wall sign, {@code <namespace>:textures/gui/signs/<wood>.png} from the
-     * sign block's name ({@code retrofuturetrailsandtales:cherry_wall_sign} gives cherry, Game Drops Backport's
-     * {@code poplar_sign} poplar, 1.12.2's own sign {@code minecraft:} oak), when the newest installed version is 26.2
-     * or later and a mod or resource pack has the file, else vanilla's {@code textures/gui/signs/<wood>.png} (the
-     * newest backport's copy: Game Drops Backport supplies 26.3's twelve vanilla woods, oak among them); else null, and
-     * the sign is drawn as 1.20's model.
-     */
     @javax.annotation.Nullable
     static ResourceLocation flatTexture(Block block) {
         if (!com.canoestudio.retrofuturecore.presentation.Presentation.isAtLeast(com.canoestudio.retrofuturecore.presentation.LookArea.MENUS, "26.2")
@@ -374,7 +340,6 @@ public class SignEditScreen extends GuiScreen {
         }
     }
 
-    /** {@code gui/hanging_signs/<wood>.png}, the wood from the block's name ({@code oak_hanging_sign}). */
     static ResourceLocation hangingTexture(Block block) {
         String path = block.getRegistryName() == null ? "oak_hanging_sign" : block.getRegistryName().getPath();
         String wood = path.endsWith("_wall_hanging_sign") ? path.substring(0, path.length() - "_wall_hanging_sign".length())

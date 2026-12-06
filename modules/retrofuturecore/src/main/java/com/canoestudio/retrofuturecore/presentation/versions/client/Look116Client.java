@@ -41,24 +41,12 @@ import org.lwjgl.input.Keyboard;
 import java.lang.reflect.Field;
 import java.util.Set;
 
-/**
- * The client side of {@code versions.Look116}: 1.16's look and feel that RetroFutureCore owns since 1.4.7 (moved out of
- * Nether Update Backport): F3 + F4's game mode switcher and F3 + N's spectator and previous mode, the F3 text's spawn
- * counts and targeted block coordinates, FOV Effects, the green nausea overlay Distortion Effects brings, and the
- * title screen's Singleplayer going straight to Create New World when there is no world.
- *
- * <p>The event handlers stay off while an older Nether Update Backport jar runs its own copy
- * ({@link LegacyCopies}: its {@code lookfeel.client.LookAndFeelClient}); the F3 keys and the F3 text step dedupe by
- * themselves (a backport's key of the same code wins, a step of the same version and name is left out).
- */
 public final class Look116Client {
 
-    /** Nether Update Backport's own copy of these handlers, in its releases before 1.1.2. */
     static final String LEGACY = "com.canoestudio.retrofuturenetherupdate.lookfeel.client.LookAndFeelClient";
 
     static final ResourceLocation NAUSEA = new ResourceLocation("retrofuturecore", "look/1.16/textures/misc/nausea.png");
 
-    /** Counters for the client self-tests. */
     public static volatile int nauseaFrames;
     public static volatile int createWorldRedirects;
     public static volatile int debugEdits;
@@ -66,7 +54,6 @@ public final class Look116Client {
     private Look116Client() {
     }
 
-    /** From RetroFutureCore's client pre-init, before any backport's client code. */
     static void init() {
         Contribution v116 = Presentation.core("1.16");
         v116.debugKey(Keyboard.KEY_F4, "debug.gamemodes.help", Look116Client::gameModeSwitcher);
@@ -79,12 +66,6 @@ public final class Look116Client {
         }
     }
 
-    /**
-     * 1.16.5's {@code DebugScreenOverlay} edits of the F3 text (20w18a): "Looking at" leaves the left column, the
-     * right column's targeted block gets a "Targeted Block: x, y, z" heading (underlined), and in singleplayer the
-     * left column gains the spawn line after Local Difficulty: "SC: " the chunks the last spawn pass could use, then
-     * each spawn category's count by its initial (1.12.2's four: monster, creature, ambient, water creature).
-     */
     static void debugText(DebugText.Lines lines) {
         Minecraft mc = lines.mc;
         // 1.12.2's "Looking at: ", or 1.13's "Looking at block: " and "Looking at liquid: " when 1.13's step ran.
@@ -132,7 +113,6 @@ public final class Look116Client {
     private static Field spawner;
     private static Field eligible;
 
-    /** @return "SC: n, M: a, C: b, A: c, W: d" for the integrated server's world, or null */
     static String spawnLine(WorldServer world) {
         if (world == null) {
             return null;
@@ -154,7 +134,6 @@ public final class Look116Client {
         }
     }
 
-    /** 1.16.5 {@code KeyboardHandler}, F3+F4. Public for Core's single feature at any look (PresentationHooks). */
     public static boolean gameModeSwitcher() {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.player == null) {
@@ -168,11 +147,6 @@ public final class Look116Client {
         return true;
     }
 
-    /**
-     * 1.16.5 {@code KeyboardHandler}, F3+N: spectator, and back to the previous mode. Before any change has been
-     * seen this session the previous mode is unknown (1.12.2's server never sends it), and creative, 1.12.2's
-     * answer, is used.
-     */
     static boolean spectatorToggle() {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.player == null) {
@@ -192,7 +166,6 @@ public final class Look116Client {
         return true;
     }
 
-    /** @return true when the saves folder has no world the world list would show */
     public static boolean noWorlds(Minecraft mc) {
         try {
             return mc.getSaveLoader().getSaveList().isEmpty();
@@ -201,10 +174,8 @@ public final class Look116Client {
         }
     }
 
-    /** The event handlers, registered only while no older Nether Update Backport jar runs its own. */
     public static final class Handlers {
 
-        /** 1.16.2 {@code AbstractClientPlayer.getFieldOfViewModifier}: {@code lerp(fovEffectScale, 1, fov)}. */
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public void onFov(FOVUpdateEvent event) {
             float scale = Look116.fovEffectScale();
@@ -213,10 +184,6 @@ public final class Look116Client {
             }
         }
 
-        /**
-         * 1.16.2 {@code GameRenderer.render}: with nausea and Distortion Effects below 100%, the wobble that P70 takes
-         * away is shown as a green overlay ({@code renderConfusionOverlay}) before the HUD.
-         */
         @SubscribeEvent
         public void onOverlay(RenderGameOverlayEvent.Pre event) {
             if (event.getType() != RenderGameOverlayEvent.ElementType.ALL) {
@@ -234,7 +201,6 @@ public final class Look116Client {
             }
         }
 
-        /** 1.16 {@code WorldSelectionList}: with no world to select, Singleplayer opens Create New World. */
         @SubscribeEvent
         public void onGuiOpen(GuiOpenEvent event) {
             if (!(event.getGui() instanceof GuiWorldSelection) || !(Minecraft.getMinecraft().currentScreen instanceof GuiMainMenu)

@@ -41,66 +41,25 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
-/**
- * Stream O1: deepslate forms of every other mod's stone ores.
- *
- * <h2>Finding them</h2>
- * Candidates are picked at the last moment block registration allows - this mod's {@code Register<Block>} handler at
- * LOWEST priority, after every mod's own - by registry name (an "ore" word in it) and by state (rock, a full opaque
- * cube, breakable, no tile entity), one per metadata. Nether and End ores (by name) and this family's own ores are left
- * out, as are those in {@code deepslate.moddedOresExclude}. Every candidate gets a block and an item, since registration
- * can't wait; it becomes a <em>confirmed</em> ore once the ore dictionary lists it under an {@code ore*} name. An
- * unconfirmed candidate is never generated, has no creative tab and so is not in JEI either.
- *
- * <p>{@code deepslate.moddedOresInclude} names ores whose mods give them no {@code ore*} name (Super Ores, Scaling
- * Health's crystal ore): they skip the name test and are confirmed without the ore dictionary, here and for stream O2's
- * ore heights ({@link #includedOre}). The state test, the exclude list and the Nether and End tests still apply.
- *
- * <h2>What the form is</h2>
- * {@link BlockModdedDeepslateOre}: 1.18's deepslate ore rules (hardness 1.5 times the stone ore's, at least 4.5; same
- * harvest tool and level, drops, experience and Fortune; deepslate's sound), plus the original's ore dictionary names
- * and smelting. Its texture is made on the client ({@code deepslate.client.ModdedOreTextures}).
- *
- * <h2>Where it is placed</h2>
- * {@link DeepslateLayer} (Default worlds) swaps a confirmed ore in the deepslate layer for its form. Caves &amp; Cliffs
- * worlds ask {@link #deepslateForm(IBlockState)} where they place a modded ore in deepslate.
- *
- * <p>The list goes to the log and to {@code config/retrofuturelushcave-modded-ores.txt}.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureLushCave.MOD_ID)
 public final class ModdedOres {
 
-    /** Registry paths of the forms start with this: {@code deepslate/<modid>/<name>[_<meta>]}. */
     public static final String PREFIX = "deepslate/";
 
-    /** "Deepslate %s" in the current language; the original's name goes in. */
     public static final String FORMAT_KEY = "gui." + RetroFutureLushCave.MOD_ID + ".deepslate_ore";
-    /** "true" in languages that put the original's name after a word of their own in lower case (Dutch, Polish, ...). */
     public static final String LOWERCASE_KEY = FORMAT_KEY + ".lowercase";
 
-    /** An "ore" word in a registry path: ore, ores, ore_copper, copper_ore, oreCopper (lowered), copperore. */
     private static final Pattern ORE_WORD = Pattern.compile("(^|[_./-])ores?($|[_./-])|^ore[a-z]|[a-z]ores?$");
-    /**
-     * Words ending in "ore" that are not ores, each a whole word: at the start of the name or after {@code _ . / -}
-     * (reactor_core, spore_blossom), never the end of a longer one (crystalore, synctumore, zincore are ores).
-     */
     private static final Pattern NOT_ORE = Pattern.compile("(^|[_./-])(core|store|spore|shore|score|more|chore|snore|swore|bore|"
             + "lore|fore|adore|ignore|explore|restore|sycamore|hardcore|folklore|semaphore|sophomore)s?($|[_./-])");
-    /** Nether and End ores, by registry path or ore dictionary name. */
     private static final Pattern NETHER_END = Pattern.compile("nether|hell|(^|[_./-])end($|[_./-])|endstone|end_stone|theend|"
             + "(^|[_./-])ender_?ore|^oreend|^oreender");
 
-    /**
-     * Nether and End ores by ore dictionary name or translation key, where words run together (oreClathrateEnder,
-     * oreNetherCopper): their hosts, and glowstone, which only the Nether has.
-     */
     private static final Pattern NETHER_END_NAME = Pattern.compile("nether|hell|ender|endstone|end_stone|glowstone|soulsand|soul_sand");
 
-    /** End ores whose names don't say so (name:meta): Biomes O' Plenty's amethyst and Quark's biotite, in end stone. */
     private static final Set<String> KNOWN_END = new HashSet<String>(java.util.Arrays.asList(
             "biomesoplenty:gem_ore:0", "quark:biotite_ore:0", "synctum:obsidiansynctumore:0"));
 
-    /** A candidate: one metadata of another mod's stone ore, and its deepslate form. */
     public static final class Form {
         public final ResourceLocation originalName;
         public final int meta;
@@ -108,16 +67,12 @@ public final class ModdedOres {
         public final float originalHardness;
         BlockModdedDeepslateOre block;
         ItemModdedDeepslateOre item;
-        /** Listed under an ore* name in the ore dictionary. */
         volatile boolean confirmed;
-        /** Listed under a Nether or End ore name: never confirmed. */
         boolean netherOrEnd;
-        /** Mined with something other than a pickaxe: a sand or gravel host (oil sand), which deepslate is not. */
         boolean notStone;
         final Set<String> oreNames = new TreeSet<String>();
         private final Set<String> registeredNames = new HashSet<String>();
         boolean smelting;
-        /** Listed in deepslate.moddedOresInclude: confirmed without an ore dictionary name. */
         boolean included;
 
         Form(ResourceLocation originalName, int meta, IBlockState original, float originalHardness) {
@@ -151,19 +106,16 @@ public final class ModdedOres {
             return Item.getItemFromBlock(this.original.getBlock());
         }
 
-        /** The original's item metadata: the block's metadata when the item has subtypes. */
         int originalItemMeta() {
             Item i = originalItem();
             return i.getHasSubtypes() ? this.meta : 0;
         }
 
-        /** @return the original ore as an item, or empty if it has none */
         public ItemStack originalStack() {
             Item i = originalItem();
             return i == Items.AIR ? ItemStack.EMPTY : new ItemStack(i, 1, originalItemMeta());
         }
 
-        /** A drop that is the original ore itself becomes this form, as a deepslate ore drops itself. */
         ItemStack swapSelf(ItemStack s) {
             Item i = originalItem();
             if (!s.isEmpty() && i != Items.AIR && s.getItem() == i && (!i.getHasSubtypes() || s.getMetadata() == originalItemMeta())) {
@@ -172,7 +124,6 @@ public final class ModdedOres {
             return s;
         }
 
-        /** "Deepslate " + the original's name, in the current language (on a server, English). */
         @SuppressWarnings("deprecation")
         String displayName() {
             ItemStack o = originalStack();
@@ -204,7 +155,6 @@ public final class ModdedOres {
     private static final Map<Block, List<Form>> BY_BLOCK = new IdentityHashMap<Block, List<Form>>();
     private static final Map<IBlockState, Form> BY_STATE = new HashMap<IBlockState, Form>();
     private static final Map<Block, Form> BY_FORM = new IdentityHashMap<Block, Form>();
-    /** Left out, with why, for the report. */
     private static final Map<String, String> LEFT_OUT = new java.util.TreeMap<String, String>();
 
     private ModdedOres() {
@@ -214,12 +164,10 @@ public final class ModdedOres {
         return DeepslateContent.oresEnabled() && ModConfig.deepslate.moddedOres;
     }
 
-    /** @return every candidate, confirmed or not, in registration order */
     public static List<Form> forms() {
         return Collections.unmodifiableList(FORMS);
     }
 
-    /** @return the form a block is, or null if it is not one */
     @Nullable
     public static Form form(Block block) {
         return BY_FORM.get(block);
@@ -229,19 +177,12 @@ public final class ModdedOres {
         return BY_FORM.containsKey(block);
     }
 
-    /**
-     * The lookup for whatever places ores: the deepslate form of a stone ore state.
-     *
-     * @return the deepslate form's state, or null when the state is not another mod's confirmed stone ore (or the
-     *         setting is off)
-     */
     @Nullable
     public static IBlockState deepslateForm(IBlockState stoneOre) {
         Form f = BY_STATE.get(stoneOre);
         return f != null && f.confirmed ? f.block.getDefaultState() : null;
     }
 
-    /** Adds every confirmed ore's states to {@link DeepslateLayer}'s swaps. */
     static void addSwaps(Map<IBlockState, IBlockState> swaps) {
         for (Map.Entry<IBlockState, Form> e : BY_STATE.entrySet()) {
             if (e.getValue().confirmed && !swaps.containsKey(e.getKey())) {
@@ -267,11 +208,6 @@ public final class ModdedOres {
         return NETHER_END.matcher(name.toLowerCase(Locale.ROOT)).find();
     }
 
-    /**
-     * A Nether or End ore told by what registration already knows: the block's translation key, and the state's
-     * property values (Thermal Foundation's ore_fluid has type=glowstone and type=ender in one block with its
-     * Overworld ores).
-     */
     private static boolean netherOrEndByState(Block b, IBlockState st) {
         try {
             if (NETHER_END_NAME.matcher(b.getTranslationKey().toLowerCase(Locale.ROOT)).find()) {
@@ -289,13 +225,11 @@ public final class ModdedOres {
         return false;
     }
 
-    /** The registry name or its namespace is in the list (modid:name, modid:name:meta or modid:*). */
     private static boolean listed(Set<String> list, ResourceLocation name, int meta) {
         return list.contains(name.getNamespace() + ":*") || list.contains(name.toString())
                 || list.contains(name + ":" + meta);
     }
 
-    /** The list names the block itself, with or without a metadata (modid:* does not count). */
     private static boolean namedAnyMeta(Set<String> list, ResourceLocation name) {
         if (list.contains(name.toString())) {
             return true;
@@ -309,7 +243,6 @@ public final class ModdedOres {
         return false;
     }
 
-    /** As {@link #listed}, for some metadata of the block. */
     private static boolean listedAnyMeta(Set<String> list, ResourceLocation name) {
         if (list.isEmpty()) {
             return false;
@@ -334,7 +267,6 @@ public final class ModdedOres {
     private static Set<String> include;
     private static final Set<String> WARNED = new HashSet<String>();
 
-    /** {@code deepslate.moddedOresInclude}, lowered, read once: a change needs a restart. */
     private static synchronized Set<String> include() {
         if (include == null) {
             Set<String> s = new LinkedHashSet<String>();
@@ -355,13 +287,11 @@ public final class ModdedOres {
         return include;
     }
 
-    /** Whether {@code deepslate.moddedOresInclude} lists this block and metadata (by name, name:meta or modid:*). */
     public static boolean included(ResourceLocation name, int meta) {
         Set<String> in = include();
         return !in.isEmpty() && listed(in, name, meta);
     }
 
-    /** A full opaque cube of rock with no tile entity that can be broken: what an ore in stone is. */
     private static boolean rockCube(Block b, IBlockState st, float hardness) {
         try {
             return st.getBlock() == b && st.getMaterial() == Material.ROCK && st.isOpaqueCube() && st.isFullCube()
@@ -371,7 +301,6 @@ public final class ModdedOres {
         }
     }
 
-    /** Why a block is a Nether or End ore, by what registration knows, or null. */
     @Nullable
     private static String netherOrEndReason(ResourceLocation name, Block b, @Nullable IBlockState st, int meta) {
         if (netherOrEnd(name.getPath())) {
@@ -386,7 +315,6 @@ public final class ModdedOres {
         return null;
     }
 
-    /** An included block left out: warned once, and listed in the report. */
     private static void includedLeftOut(String what, String reason) {
         synchronized (LEFT_OUT) {
             LEFT_OUT.put(what, reason + "; listed in deepslate.moddedOresInclude, which takes only Overworld ores in stone");
@@ -399,10 +327,6 @@ public final class ModdedOres {
         RetroFutureLushCave.LOGGER.warn("deepslate.moddedOresInclude lists {}, left out: {}.", what, reason);
     }
 
-    /**
-     * Stream O2's lookup ({@link com.canoestudio.retrofuturelushcave.ores.ModdedOres}): a state the include list
-     * makes an overworld ore. As for a deepslate form, it must be a full block of rock and no Nether or End ore.
-     */
     public static boolean includedOre(Block b, IBlockState st) {
         ResourceLocation name = b.getRegistryName();
         if (name == null || familyNamespace(name.getNamespace()) || include().isEmpty()) {
@@ -635,7 +559,6 @@ public final class ModdedOres {
         }
     }
 
-    /** The original is mined with a pickaxe (or with no tool at all), as an ore in stone is. */
     private static boolean stoneHost(Form f) {
         try {
             String tool = f.original.getBlock().getHarvestTool(f.original);
@@ -655,7 +578,6 @@ public final class ModdedOres {
         }
     }
 
-    /** From post-init and load-complete: every late ore dictionary name, and the smelting results. */
     public static void postInit() {
         if (FORMS.isEmpty()) {
             return;
@@ -693,7 +615,6 @@ public final class ModdedOres {
         RawOreMachines.run();
     }
 
-    /** From load-complete: the last ore dictionary names and smelting, then the list for the log and the report. */
     public static void loadComplete() {
         if (!enabled()) {
             return;
@@ -761,12 +682,10 @@ public final class ModdedOres {
         }
     }
 
-    /** Every original ore block that has at least one form, for the client. */
     public static Set<Block> originals() {
         return new LinkedHashSet<Block>(BY_BLOCK.keySet());
     }
 
-    /** For tests: the reason an ore was left out, or null. */
     @Nullable
     public static String leftOut(String name) {
         return LEFT_OUT.get(name);

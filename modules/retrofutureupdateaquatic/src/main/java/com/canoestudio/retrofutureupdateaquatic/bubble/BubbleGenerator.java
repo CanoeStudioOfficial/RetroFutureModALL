@@ -15,20 +15,6 @@ import net.minecraftforge.fml.common.IWorldGenerator;
 
 import java.util.Random;
 
-/**
- * Columns in newly generated chunks: 1.13 starts a column over every magma block (and soul sand) that
- * world generation leaves under water, such as the magma at the bottom of underwater ravines, because its
- * magma block is post-processed when a chunk is finished. Here that is a generator that runs after all
- * the others ({@link BubbleContent#GENERATOR_WEIGHT}) and looks at the area they have just populated.
- *
- * <p>Nothing happens in dimensions where water boils away (the Nether's soul sand), or with
- * {@code bubbles.generate} off, nor in a superflat world without {@code decoration} (RetroFutureCore's
- * {@code FlatWorlds}). The scan reads block storage directly and skips empty sections.
- *
- * <p>In Caves &amp; Cliffs Backport's 1.18 worlds this still runs: 1.18.2 post-processes the magma its
- * {@code underwater_magma} feature places, so a column rises from every one with water above, below y 0 too. The
- * sections are read by their y ({@code WorldHeights}): there slots 16 to 19 hold y -64 to -1.
- */
 public final class BubbleGenerator implements IWorldGenerator {
 
     @Override
@@ -41,12 +27,6 @@ public final class BubbleGenerator implements IWorldGenerator {
         formInArea(world, chunkX * 16 + 8, chunkZ * 16 + 8);
     }
 
-    /**
-     * Starts a column over every soul sand and magma block with a water source above it in the 16x16
-     * area from {@code (x0, z0)}: the area a chunk's population writes to.
-     *
-     * @return how many columns were started
-     */
     public static int formInArea(World world, int x0, int z0) {
         int formed = 0;
         int minY = WorldHeights.minY(world) & ~15;

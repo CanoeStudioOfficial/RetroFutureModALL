@@ -19,18 +19,6 @@ import static com.canoestudio.retrofuturelushcave.height.asm.AlfheimPatches.lloa
 import static com.canoestudio.retrofuturelushcave.height.asm.AlfheimPatches.own;
 import static com.canoestudio.retrofuturelushcave.height.asm.Asm.*;
 
-/**
- * Phosphor (jellysquid's 0.2.6 and 0.2.7, and its fork Hesperus 0.2.9.1-0.2.9.3; plan {@code docs/streams/height.md},
- * "Phosphor"): its lighting engine's position key gets room for y -64..319, its sections are read by our slots, its
- * boundary flags cover two sections per bit in an extended world, and its {@code Chunk.relightBlock} overwrite gets our
- * sites back. The same design as {@link AlfheimPatches} (Alfheim is a Phosphor descendant and kept these structures);
- * in Phosphor most of the code is in plain classes ({@code LightingEngine}, {@code LightingHooks},
- * {@code LightingEngineHelpers}), and the one mixin with height code, {@code MixinChunk}, is patched as Mixin reads it.
- *
- * <p>Every site calls {@code height.PhosphorHooks}, {@code Heights} or {@code HeightLayout}; each computes Phosphor's
- * own value unless extended height is on (the key layout) or the world is extended (sections, flags, bottoms). The
- * height code of all five builds is the same bytecode; the coremod refuses any other version before this runs.
- */
 final class PhosphorPatches {
 
     static final String HOOKS = "com/canoestudio/retrofuturelushcave/height/PhosphorHooks";
@@ -56,7 +44,6 @@ final class PhosphorPatches {
         return list(new VarInsnNode(Opcodes.ALOAD, 0));
     }
 
-    /** {@code mod.world.lighting.LightingEngine}: the position key, the queue filter, the neighbor section. */
     static final class LightingEnginePatch extends ClassPatch {
         LightingEnginePatch() {
             super(PKG + "mod.world.lighting.LightingEngine", "PhosphorLightingEngine");
@@ -137,7 +124,6 @@ final class PhosphorPatches {
         }
     }
 
-    /** {@code mod.world.lighting.LightingHooks}: the sky light column, boundary flags, the block light scan. */
     static final class LightingHooksPatch extends ClassPatch {
         LightingHooksPatch() {
             super(PKG + "mod.world.lighting.LightingHooks", "PhosphorLightingHooks");
@@ -213,7 +199,6 @@ final class PhosphorPatches {
                     call("getYLocation", "func_76662_d", "()I"), op(Opcodes.IF_ICMPGT));
         }
 
-        /** {@code iconst_1; iload var; ishl} becomes {@code PhosphorHooks.flagMask(var, world)} (world: parameter 0). */
         private void flagMask(MethodNode m, String id, int var) {
             List<AbstractInsnNode> found = expect(id, m, 1, icst(1), iload(var), op(Opcodes.ISHL));
             for (AbstractInsnNode n : found) {
@@ -227,7 +212,6 @@ final class PhosphorPatches {
         }
     }
 
-    /** {@code mod.world.lighting.LightingEngineHelpers.posToState(BlockPos, Chunk)}: the section, by slot. */
     static final class LightingEngineHelpersPatch extends ClassPatch {
         LightingEngineHelpersPatch() {
             super(PKG + "mod.world.lighting.LightingEngineHelpers", "PhosphorLightingEngineHelpers");
@@ -244,12 +228,6 @@ final class PhosphorPatches {
         }
     }
 
-    /**
-     * {@code mixins.lighting.common.MixinChunk}: every light read, its {@code generateSkylightMap} redirect, and its
-     * {@code relightBlock} overwrite (which drops {@code ChunkPatch}'s {@code relightBlock.mask} and {@code .bottom}).
-     * Its other overwrites need nothing: {@code getLightFor} reads through {@code getCachedLightFor} (patched here),
-     * {@code checkLight()} goes to {@code LightingHooks}, and {@code recheckGaps} works in real heights.
-     */
     static final class MixinChunkPatch extends ClassPatch {
         MixinChunkPatch() {
             super(PKG + "mixins.lighting.common.MixinChunk", "PhosphorMixinChunk");

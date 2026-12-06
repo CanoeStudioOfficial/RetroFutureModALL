@@ -15,13 +15,6 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 import static com.canoestudio.retrofuturelushcave.height.asm.Asm.*;
 
-/**
- * Other mods' own code that assumes y 0-255 (plan {@code docs/streams/moddedores.md}, O3): BuildCraft 8.0.0 (and
- * 7.99.24.8, same classes), KAGIC X11p13 and Scape and Run: Parasites 1.9.21. One class per target. Every site calls {@code height.compat}'s
- * {@code BuildCraftHooks} or {@code KagicHooks}, which answer the mod's own value in a world of 0-255, so only a
- * Caves &amp; Cliffs world sees a change. The patched sites push only the mod's own locals and fields: no Minecraft
- * member name is emitted. A miss leaves that class as its mod wrote it ({@link ClassPatch#modCompat}).
- */
 final class ModCompatPatches {
 
     static final String BC_HOOKS = "com/canoestudio/retrofuturelushcave/height/compat/BuildCraftHooks";
@@ -62,7 +55,6 @@ final class ModCompatPatches {
         return null;
     }
 
-    /** The base of every mod-compat patch. */
     abstract static class ModPatch extends ClassPatch {
         ModPatch(String target, String label) {
             super(target, label);
@@ -74,10 +66,6 @@ final class ModCompatPatches {
         }
     }
 
-    /**
-     * {@code buildcraft.builders.tile.TileQuarry}: the mining box bottom BuildCraft clamps to a hard-coded 0 becomes the
-     * world's bottom (B1), and a saved box whose bottom is 0 only because of that clamp is lowered at load (B2).
-     */
     static final class QuarryPatch extends ModPatch {
         QuarryPatch() {
             super("buildcraft.builders.tile.TileQuarry", "BuildCraftQuarry");
@@ -160,11 +148,6 @@ final class ModCompatPatches {
         }
     }
 
-    /**
-     * {@code buildcraft.core.gen.SpringPopulate}: water springs look for bedrock in layers 0-4 of the world (B3).
-     * {@code for (i = 0; i < 5; i++) { pos = new BlockPos(x, i, z); ... y = i > 0 ? i : i - 1; ... }}: both the
-     * searched y and the spring's y are offset by the world's bottom.
-     */
     static final class SpringPopulatePatch extends ModPatch {
         SpringPopulatePatch() {
             super("buildcraft.core.gen.SpringPopulate", "BuildCraftSpringPopulate");
@@ -195,10 +178,6 @@ final class ModCompatPatches {
         }
     }
 
-    /**
-     * {@code mod.akrivus.kagic.blocks.BlockInjector}: the y-5 floor in its three methods becomes the world's bottom + 5
-     * (K1), and the "a seed is already there" 256 becomes 1024 (K2), which a taller world needs to land below the floor.
-     */
     static final class InjectorPatch extends ModPatch {
         InjectorPatch() {
             super("mod.akrivus.kagic.blocks.BlockInjector", "KagicInjector");
@@ -251,10 +230,6 @@ final class ModCompatPatches {
         }
     }
 
-    /**
-     * {@code mod.akrivus.kagic.util.injector.InjectorResult.create}: the depth bonus is {@code min(1, depth / y)}; y
-     * counts as at least 6 (KAGIC's lowest seed in a 0-255 world), so it never divides by 0 or a negative y (K3).
-     */
     static final class InjectorResultPatch extends ModPatch {
         InjectorResultPatch() {
             super("mod.akrivus.kagic.util.injector.InjectorResult", "KagicInjectorResult");
@@ -272,7 +247,6 @@ final class ModCompatPatches {
         }
     }
 
-    /** {@code mod.akrivus.kagic.init.ModEvents.onWorldTick}: meteor rubies fall from the world's top, not 256 (K4). */
     static final class MeteorRubyTickPatch extends ModPatch {
         MeteorRubyTickPatch() {
             super("mod.akrivus.kagic.init.ModEvents", "KagicMeteorRubyTick");
@@ -291,7 +265,6 @@ final class ModCompatPatches {
         }
     }
 
-    /** {@code mod.akrivus.kagic.command.CommandMeteorRuby}: {@code /meteorruby} drops it from the world's top (K4). */
     static final class MeteorRubyCommandPatch extends ModPatch {
         MeteorRubyCommandPatch() {
             super("mod.akrivus.kagic.command.CommandMeteorRuby", "KagicMeteorRubyCommand");
@@ -327,19 +300,6 @@ final class ModCompatPatches {
         }
     }
 
-    /**
-     * Not another mod's code, but patched the same soft way: {@code MapGenStructure.recursiveGenerate} hands each new
-     * structure start to {@code upgrade.StructureGuard}, which empties a start that would lie in or reach into an old
-     * chunk of an upgraded world (1.18 starts no structure in an old chunk). A miss only means no world can be
-     * upgraded this session ({@code /cavesandcliffs upgradeworld} says so).
-     */
-    /**
-     * Open Terrain Generator 1.12 (v9) {@code com.pg85.otg.forge.world.ForgeWorld.getMaterial}: it answers null for y
-     * 256 and up, which its snow and ice pass does not expect (anything built above 255 beside a chunk OTG populates
-     * crashed the server). At the method's start, y &gt;= 256 now returns {@code OtgHooks.above}: the block there as
-     * OTG's material, air where it is not loaded. A 0-255 world never builds there, so nothing changes for it. The
-     * inserted code reads only the method's own parameters and {@code this}.
-     */
     static final class OtgMaterialPatch extends ModPatch {
         static final String OTG_HOOKS = "com/canoestudio/retrofuturelushcave/height/compat/OtgHooks";
 
@@ -405,21 +365,8 @@ final class ModCompatPatches {
         }
     }
 
-    /**
-     * {@code com.dhanantry.scapeandrunparasites.world.SRPWorldEntitySpawner} (Scape and Run: Parasites 1.9.21): SRP's
-     * own spawner, on by default ("Evolution Custom Spawner"), picks each attempt's height in
-     * {@code getRandomChunkPosition}, a copy of vanilla's that draws from 0, so parasites never spawned below y 0. The
-     * draw becomes {@code ParasitesHooks.spawnY}, the same change as vanilla's spawner gets (S1).
-     */
     static final String GC_HOOKS = "micdoodle8/mods/galacticraft/core/TransformerHooks";
 
-    /**
-     * Galacticraft Legacy 4.0.x: its coremod swaps {@code Chunk.populate}'s {@code GameRegistry.generateWorld} for
-     * {@code TransformerHooks.otherModGenerate} (same arguments), which skips space stations and logs a failing
-     * generator, then calls {@code GameRegistry.generateWorld} itself. That inner call goes to {@code OreHeights}, as
-     * {@code Chunk.populate}'s own does without Galacticraft ({@code ChunkPatch.oreHeights}). A miss leaves other mods'
-     * ores in y 0-255 only.
-     */
     static final class GalacticraftGeneratePatch extends ModPatch {
         GalacticraftGeneratePatch() {
             super("micdoodle8.mods.galacticraft.core.TransformerHooks", "GalacticraftOtherModGenerate");
@@ -463,10 +410,6 @@ final class ModCompatPatches {
             }
         }
 
-        /**
-         * SRP 1.10's {@code SRPWorldEntitySpawner}: the draw is {@code 1 + nextInt(max(2, height - 2) - 1 + 1)} and the
-         * ground and water searches start at y 1. Each constant 1 becomes {@code ParasitesHooks.floor(1, world)}.
-         */
         private void applyFloors(ClassNode node) {
             MethodNode draw = method(node, "getRandomChunkPosition", "getRandomChunkPosition",
                     "(" + WORLD_DESC + "II)" + POS);
@@ -502,11 +445,6 @@ final class ModCompatPatches {
         }
     }
 
-    /**
-     * {@code com.dhanantry.scapeandrunparasites.world.SRPWorldParasiteSpawner} (SRP 1.10): the spawner SRP 1.10's world
-     * tick runs. Its {@code getRandomChunkPosition} is the same copy of vanilla's as 1.9.21's old spawner, so it gets
-     * the same {@code ParasitesHooks.spawnY} draw.
-     */
     static final class ParasitesSpawner110Patch extends ParasitesSpawnerPatch {
         ParasitesSpawner110Patch() {
             super("com.dhanantry.scapeandrunparasites.world.SRPWorldParasiteSpawner", "ParasitesSpawner110");
@@ -515,12 +453,6 @@ final class ModCompatPatches {
 
     static final String MOWZIE_HOOKS = "com/canoestudio/retrofuturelushcave/height/compat/MowzieHooks";
 
-    /**
-     * {@code com.bobmowzie.mowziesmobs.server.world.MowzieWorldGenerator} (Mowzie's Mobs 1.5.x): the ground search the
-     * Frostmaw and the Barakoa villages are placed by, {@code findGenHeight}, becomes {@code MowzieHooks.findGenHeight}
-     * (same arguments), which is Mowzie's own search outside a world with 1.18's terrain. The old body stays behind a
-     * frame as unreachable code.
-     */
     static final class MowzieGenHeightPatch extends ModPatch {
         MowzieGenHeightPatch() {
             super("com.bobmowzie.mowziesmobs.server.world.MowzieWorldGenerator", "MowzieGenHeight");

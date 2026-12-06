@@ -8,17 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * The release-jar check behind {@code tools/release/boot-server.sh}: with {@code -Dretrofuturelushcave.loadPatched=true}
- * it loads and initializes every class this mod's coremods patch, once the server has started, so the JVM verifies
- * each one, and logs {@code PATCHCHECK ok <n>} or one {@code PATCHCHECK FAIL} line per class.
- *
- * <p>Why: Mojang's classes that Forge does not patch keep ProGuard's stack-map frames, which mark a local TOP once
- * vanilla stops reading it. A patch that loads such a local is a VerifyError only in the real game, and only once the
- * class is linked: the dev runs recompile Minecraft with javac and never show it, and extended height's own start-up
- * check loads its targets without linking them. Without the property this does nothing. The check itself is
- * Backport Core's.
- */
 public final class PatchCheck {
 
     static final String PROPERTY = RetroFutureLushCave.MOD_ID + ".loadPatched";
@@ -26,7 +15,6 @@ public final class PatchCheck {
     private PatchCheck() {
     }
 
-    /** Every class a transformer of this mod patches on the given side and can load in this game. */
     public static List<String> targets(boolean client) {
         List<String> out = new ArrayList<String>(ChangesTransformer.targets(client));
         if (RetroFutureLushCavePlugin.active()) {
@@ -41,7 +29,6 @@ public final class PatchCheck {
         return out;
     }
 
-    /** Runs the check when the property asks for it (Core's {@code PatchCheck.verifyPatchedClasses}). */
     static void runIfAsked() {
         com.canoestudio.retrofuturecore.util.PatchCheck.verifyPatchedClasses(RetroFutureLushCave.MOD_ID, RetroFutureLushCave.LOGGER,
                 PatchCheck::targets, java.util.Collections.<String>emptyList(), RetroFutureLushCavePlugin.active() ? ", extended height on" : "");

@@ -38,22 +38,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Stream 11: bundles (1.21.2).
- *
- * <ul>
- *   <li>{@code bundle} and {@code <color>_bundle} for the sixteen colors ({@link ItemBundle}); string over
- *       leather, and any bundle with a dye ({@link RecipeBundleDye}).</li>
- *   <li>Screens: {@link BundleClicks}, packets 55 ({@link BundleClickMessage}) and 56
- *       ({@link BundleSelectMessage}); the client side is {@code bundle.client}.</li>
- *   <li>A bundle destroyed as an item (fire, lava, cactus, an explosion) spills what it holds, as vanilla's
- *       {@code onDestroyed}.</li>
- *   <li>1.21.5's village chests: one bundle in a third of cartographer, tannery, weaponsmith and house
- *       chests (Village &amp; Pillage's village loot tables; without it, the blacksmith's chest, 1.14's
- *       weaponsmith).</li>
- *   <li>Dispensers drop a bundle whole, as vanilla's do: 1.12.2's default.</li>
- * </ul>
- */
 @Mod.EventBusSubscriber(modid = RetroFutureTrickyTrials.MOD_ID)
 public final class BundleContent {
 
@@ -62,10 +46,8 @@ public final class BundleContent {
     public static SoundEvent removeOne;
     public static SoundEvent dropContents;
 
-    /** The plain bundle first, then the colors in vanilla's item order (white ... black). */
     public static final Map<String, ItemBundle> BUNDLES = new LinkedHashMap<String, ItemBundle>();
 
-    /** The village chests 1.21.5 adds a bundle to (Village &amp; Pillage's names). */
     static final List<String> VILLAGE_CHESTS = Arrays.asList("village_cartographer", "village_desert_house",
             "village_plains_house", "village_savanna_house", "village_snowy_house", "village_taiga_house",
             "village_tannery", "village_weaponsmith");
@@ -78,12 +60,10 @@ public final class BundleContent {
         return ModConfig.bundles.enabled;
     }
 
-    /** 1.21's color name: 1.12.2's "silver" is light gray. */
     public static String colorName(EnumDyeColor color) {
         return color == EnumDyeColor.SILVER ? "light_gray" : color.getName();
     }
 
-    /** The ore-dictionary name of a color's dye, as Forge registers it ({@code dyeLightGray}). */
     static String dyeOre(EnumDyeColor color) {
         String[] parts = colorName(color).split("_");
         StringBuilder out = new StringBuilder("dye");
@@ -143,7 +123,6 @@ public final class BundleContent {
         }
     }
 
-    /** 1.21.11's pool: one roll, a bundle (weight 1) or nothing (weight 2). */
     static LootPool villageBundlePool() {
         LootEntry bundle = new LootEntryItem(BUNDLES.get("bundle"), 1, 0, new LootFunction[0], new LootCondition[0],
                 RetroFutureTrickyTrials.MOD_ID + ":bundle");
@@ -152,7 +131,6 @@ public final class BundleContent {
                 new RandomValueRange(0.0F), RetroFutureTrickyTrials.MOD_ID + ":bundle");
     }
 
-    /** Clears every pick in a closing screen: the client clears its own, but its packet may come too late. */
     @SubscribeEvent
     public static void containerClosed(PlayerContainerEvent.Close event) {
         if (!enabled()) {
@@ -183,7 +161,6 @@ public final class BundleContent {
 
     private static Field itemHealth;
 
-    /** @return an item entity's health (1.12.2 keeps it private), or 1 if it cannot be read */
     public static int health(EntityItem item) {
         try {
             if (itemHealth == null) {
@@ -195,11 +172,6 @@ public final class BundleContent {
         }
     }
 
-    /**
-     * Vanilla's {@code BundleItem.onDestroyed} and {@code ItemUtils.onContainerDestroyed}: when a bundle item
-     * dies of damage (its health at 0, unlike one picked up, merged, despawned or fallen out of the world),
-     * every stack it held drops where it was.
-     */
     public static void spill(World world, EntityItem entity) {
         ItemStack bundle = entity.getItem();
         if (!BundleContents.isBundle(bundle) || health(entity) > 0) {

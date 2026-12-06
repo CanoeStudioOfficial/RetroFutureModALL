@@ -14,11 +14,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.registry.EntityEntry;
 
-/**
- * 1.21.4: illagers keep 8 blocks from a creaking ({@code AvoidEntityGoal(Creaking.class, 8.0F, walk, sprint)}), at
- * 1.21.11's priorities and speeds: vindicators and Village &amp; Pillage's pillagers 1 (1.0, 1.2), evokers 3 (0.6, 1.0),
- * illusioners 3 (1.0, 1.2).
- */
 @Mod.EventBusSubscriber(modid = RetroFutureTrickyTrials.MOD_ID)
 public final class IllagersFleeCreaking {
 
@@ -47,7 +42,6 @@ public final class IllagersFleeCreaking {
         return entry != null && PILLAGER.equals(entry.getRegistryName());
     }
 
-    /** Once per mob: a mob read from disk joins again on every load. */
     static void add(EntityCreature mob, int priority, double walk, double sprint) {
         for (net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry e : mob.tasks.taskEntries) {
             if (e.action instanceof Avoid) {
@@ -57,7 +51,6 @@ public final class IllagersFleeCreaking {
         mob.tasks.addTask(priority, new Avoid(mob, walk, sprint));
     }
 
-    /** 1.21.4's {@code AvoidEntityGoal<Creaking>}. */
     public static final class Avoid extends EntityAIAvoidEntity<EntityCreaking> {
         Avoid(EntityCreature mob, double walk, double sprint) {
             super(mob, EntityCreaking.class, 8.0F, walk, sprint);

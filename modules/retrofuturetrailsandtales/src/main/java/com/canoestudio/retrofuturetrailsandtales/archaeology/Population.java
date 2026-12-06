@@ -18,20 +18,6 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
-/**
- * Which chunks of a world are being populated right now, so a suspicious block placed or disturbed then gets no
- * tick ({@link BlockSuspicious}).
- *
- * <p>1.20 places the blocks of structures and features into a {@code WorldGenRegion}: no {@code onPlace}, no neighbor
- * or shape updates, so a suspicious block over air or water stays until the world itself runs and a neighbor changes.
- * 1.12.2 populates straight into the world: {@code onBlockAdded} runs for every block set, and a later structure or
- * feature setting a block next to it with a notifying flag calls {@code neighborChanged}. Both would schedule the fall.
- *
- * <p>A chunk's population is 1.12.2's {@code Chunk.populate}: the generator's {@code populate} (from Forge's
- * {@link PopulateChunkEvent.Pre}, which vanilla's and the family's generators fire first) and then every
- * {@link IWorldGenerator} (this mod's first and last ones, by weight). Only the server thread populates; the set is
- * emptied at the start of every server tick, so a generator that throws cannot leave a chunk marked.
- */
 public final class Population {
 
     private static final Map<World, Set<Long>> POPULATING = new IdentityHashMap<World, Set<Long>>();
@@ -46,7 +32,6 @@ public final class Population {
         GameRegistry.registerWorldGenerator(new Edge(false), Integer.MAX_VALUE);
     }
 
-    /** @return true while any chunk of this world is being populated */
     public static synchronized boolean active(World world) {
         if (world.isRemote) {
             return false;
@@ -65,7 +50,6 @@ public final class Population {
         }
     }
 
-    /** @return how many times a chunk was marked as populating since the game started (for the self-test) */
     public static synchronized long marked() {
         return marked;
     }
@@ -96,7 +80,6 @@ public final class Population {
         }
     }
 
-    /** The first (begin) and last (end) of the world generators {@code GameRegistry.generateWorld} runs. */
     static final class Edge implements IWorldGenerator {
         private final boolean first;
 

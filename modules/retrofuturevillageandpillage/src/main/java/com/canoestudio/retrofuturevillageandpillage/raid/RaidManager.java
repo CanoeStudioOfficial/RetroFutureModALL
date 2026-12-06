@@ -18,20 +18,12 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Every raid in one dimension: 1.14's {@code RaidManager}, saved with the world.
- *
- * <p>Saved per dimension, as 1.14 keeps a manager per world. The raids' raiders are not saved here:
- * each raider remembers its own raid (see {@link RaiderData}) and rejoins when its chunk loads.
- */
 public final class RaidManager extends WorldSavedData {
 
     private static final String NAME = RetroFutureVillageAndPillage.MOD_ID + "_raids";
 
-    /** 1.14 finds the raid covering a position within 96 blocks of its centre. */
     private static final double FIND_RADIUS_SQ = 9216.0D;
 
-    /** The game rule 1.14 added, kept by name so players can type what they know. */
     public static final String DISABLE_RAIDS = "disableRaids";
 
     private final Map<Integer, VillageRaid> byId = new LinkedHashMap<Integer, VillageRaid>();
@@ -39,7 +31,6 @@ public final class RaidManager extends WorldSavedData {
     @Nullable
     private WorldServer world;
 
-    /** Raids read back before the world was attached, waiting for it. */
     @Nullable
     private NBTTagList pending;
 
@@ -107,7 +98,6 @@ public final class RaidManager extends WorldSavedData {
         return this.byId.values();
     }
 
-    /** @return the raid nearest this position within 96 blocks, or null */
     @Nullable
     public VillageRaid findRaid(BlockPos pos) {
         VillageRaid best = null;
@@ -122,13 +112,6 @@ public final class RaidManager extends WorldSavedData {
         return best;
     }
 
-    /**
-     * Starts a raid on the village at this position, or makes the one already there stronger:
-     * 1.14's {@code badOmenTick}, run when a Raid Omen ends.
-     *
-     * @param omenLevel the omen's amplifier plus one
-     * @return the raid, or null if raids are off here or it is already at full strength
-     */
     @Nullable
     public VillageRaid startOrExtend(BlockPos at, int omenLevel) {
         if (this.world == null || this.world.getGameRules().getBoolean(DISABLE_RAIDS)
@@ -161,7 +144,6 @@ public final class RaidManager extends WorldSavedData {
         return raid;
     }
 
-    /** A raider loaded from disk finds its raid again, or forgets it if that raid is over. */
     void rejoin(EntityLiving raider) {
         int id = RaiderData.raidId(raider);
         if (id == 0) {
@@ -208,7 +190,6 @@ public final class RaidManager extends WorldSavedData {
         return nbt;
     }
 
-    /** The view villagers see this manager's raids through. */
     static final RaidView VIEW = new RaidView() {
         @Nullable
         @Override

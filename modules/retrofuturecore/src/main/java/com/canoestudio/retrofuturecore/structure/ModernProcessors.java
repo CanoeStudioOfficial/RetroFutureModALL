@@ -25,20 +25,6 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
-/**
- * Today's structure processors as Mojang's data files write them ({@code worldgen/processor_list}),
- * read into {@link TemplateProcessor}s, plus the ones ruined portals build in code.
- *
- * <p>Each works as 1.16.5's does, random for random: a processor draws from its own random seeded
- * by the block's world position ({@code new Random(Mth.getSeed(pos))}), so the same block always
- * comes out the same, whichever chunk places it. Types read: {@code rule} (with
- * {@code always_true}, {@code block_match}, {@code blockstate_match}, {@code tag_match},
- * {@code random_block_match}, {@code random_blockstate_match} tests and {@code always_true},
- * {@code linear_pos}, {@code axis_aligned_linear_pos} position tests), {@code block_ignore},
- * {@code block_rot}, {@code gravity}, {@code block_age}, {@code blackstone_replace},
- * {@code lava_submerged_block}, {@code jigsaw_replacement} and {@code nop} (both of which
- * {@link ModernTemplate} does already). An unknown type is logged once and skipped.
- */
 public final class ModernProcessors {
 
     private static final Map<String, Set<String>> TAGS = new HashMap<String, Set<String>>();
@@ -56,7 +42,6 @@ public final class ModernProcessors {
     private ModernProcessors() {
     }
 
-    /** Adds block names to a tag that {@code tag_match} tests read (1.16's {@code minecraft:doors} is built in). */
     public static synchronized void tag(String tag, String... modernNames) {
         Set<String> names = TAGS.computeIfAbsent(ModernPalette.full(tag), k -> new HashSet<String>());
         for (String name : modernNames) {
@@ -66,7 +51,6 @@ public final class ModernProcessors {
 
     // ---- the processor list
 
-    /** A processor list read from a file: its processors, built per piece (position tests need the structure's pivot). */
     public static final class ProcessorList {
         final List<Spec> specs;
         @Nullable
@@ -77,10 +61,6 @@ public final class ModernProcessors {
             this.gravity = gravity;
         }
 
-        /**
-         * @param pivot today's placement pivot: the middle of the structure's first piece at its floor
-         *              ({@code StructureStart.placeInChunk})
-         */
         public List<TemplateProcessor> build(BlockPos pivot) {
             List<TemplateProcessor> out = new ArrayList<TemplateProcessor>(this.specs.size());
             for (Spec spec : this.specs) {
@@ -89,7 +69,6 @@ public final class ModernProcessors {
             return out;
         }
 
-        /** @return the list's gravity processor ({@code terrain_matching}'s), or null */
         @Nullable
         public Gravity gravity() {
             return this.gravity;
@@ -100,7 +79,6 @@ public final class ModernProcessors {
         }
     }
 
-    /** Today's gravity processor: blocks follow the ground. */
     public static final class Gravity {
         public final String heightmap;
         public final int offset;
@@ -117,10 +95,6 @@ public final class ModernProcessors {
 
     static final ProcessorList EMPTY = new ProcessorList(Collections.<Spec>emptyList(), null);
 
-    /**
-     * Reads a processor list as a pool element's {@code processors} field has it: a list's id, an
-     * object with a {@code processors} array, or the array itself.
-     */
     public static ProcessorList parse(@Nullable JsonElement json) {
         if (json == null || json.isJsonNull()) {
             return EMPTY;
@@ -277,7 +251,6 @@ public final class ModernProcessors {
         }
     }
 
-    /** Tests on the block already in the world, a 1.12.2 state: compared with the test's block as Core reads it. */
     private static WorldTest worldTest(JsonObject p) {
         String type = ModernPalette.full(string(p, "predicate_type", "minecraft:always_true"));
         switch (type) {
@@ -366,7 +339,6 @@ public final class ModernProcessors {
 
     // ---- processors built in code (ruined portals)
 
-    /** Today's {@code block_rot}: each block kept with this chance, from its position's random. */
     public static TemplateProcessor blockRot(float integrity) {
         return (world, pos, block, random) -> {
             Random r = new Random(ModernTemplate.positionSeed(pos));
@@ -377,7 +349,6 @@ public final class ModernProcessors {
     private static final String[] HORIZONTAL = {"north", "east", "south", "west"};
     private static final String[] HALVES = {"top", "bottom"};
 
-    /** Today's {@code block_age} (ruined portals' mossiness): cracked and mossy stone, crying obsidian. */
     public static TemplateProcessor blockAge(float mossiness) {
         return (world, pos, block, random) -> {
             Random r = new Random(ModernTemplate.positionSeed(pos));
@@ -440,7 +411,6 @@ public final class ModernProcessors {
         }
     }
 
-    /** Today's {@code blackstone_replace} (nether ruined portals): stone to blackstone, iron bars to chains. */
     public static TemplateProcessor blackstoneReplace() {
         return (world, pos, block, random) -> {
             String to = BLACKSTONE.get(block.name());
@@ -458,7 +428,6 @@ public final class ModernProcessors {
         };
     }
 
-    /** Today's {@code lava_submerged_block}: a block that is not a full cube, placed into lava, is lava. */
     public static TemplateProcessor lavaSubmerged() {
         return (world, pos, block, random) -> {
             IBlockState here = world.getBlockState(pos);
@@ -497,7 +466,6 @@ public final class ModernProcessors {
         return out;
     }
 
-    /** @return {@code minecraft:name[key=value,...]} for a state as the files write it */
     static String stateText(JsonObject state) {
         String name = ModernPalette.full(state.get("Name").getAsString());
         Map<String, String> props = props(state);

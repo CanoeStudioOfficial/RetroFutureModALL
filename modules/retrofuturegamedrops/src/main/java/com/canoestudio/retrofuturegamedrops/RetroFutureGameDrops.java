@@ -12,17 +12,6 @@ import net.minecraftforge.fml.common.event.FMLServerStartedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Game Drops Backport: Minecraft's 26.x game drops (26.1 Tiny Takeover, 26.2, 26.3 and later 26.x) for 1.12.2.
- *
- * <h2>Layout</h2>
- * One package per stream of content (see {@code docs/PLAN.md}): each registers its own blocks, items,
- * entities and sounds from its own {@code @Mod.EventBusSubscriber} class, behind its own config
- * category's {@code enabled} switch. This class only calls each stream's lifecycle hooks, one line per stream.
- *
- * <h2>Behavior source</h2>
- * Current Java Edition as minecraft.wiki describes it; each 26.x release's client jar for assets and names.
- */
 @Mod(
         modid = RetroFutureGameDrops.MOD_ID,
         name = RetroFutureGameDrops.MOD_NAME,
@@ -34,16 +23,11 @@ import org.apache.logging.log4j.Logger;
 public final class RetroFutureGameDrops {
 
     public static final String MOD_ID = "retrofuturegamedrops";
-    /** From gradle.properties' mod_name, the one place the display name is written. */
     public static final String MOD_NAME = "RetroFuture Game Drops";
     public static final String VERSION = "1.3.0";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
-    /**
-     * How often each of this mod's biomes generates: its lines in Backport Core's one {@code biomes.weights} list
-     * (Core 1.6.0), set on Core's Biome Weights page. Core read this mod's own list, from before, across once.
-     */
     public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
             .register("dappled_forest", 1.0D, "retrofuturegamedrops:red_shrub|minecraft:tallgrass@1")
             .register("sulfur_caves", 1.0D, "retrofuturegamedrops:red_shrub|minecraft:tallgrass@1")
@@ -122,12 +106,6 @@ public final class RetroFutureGameDrops {
         com.canoestudio.retrofuturegamedrops.changes.Changes.serverStarting(event);
     }
 
-    /**
-     * Runs the release-jar patch check when asked ({@code tools/release/boot-server.sh}), then starts the headless
-     * self-test when a test build asks for one ({@code -Pselftest=<stream>}).
-     *
-     * <p>The self-test is reached by name, so a release jar - which has no test classes - never links against it.
-     */
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         PatchCheck.runIfAsked();

@@ -32,28 +32,11 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Bamboo, scaffolding, the bamboo jungle and pandas: everything in this package, registered.
- *
- * <p>All of it is switched by {@code bamboo.enabled}. Turned off, nothing here is registered and
- * every field below stays null. The bamboo jungle has its own switch, {@code bamboo.bambooJungle}.
- *
- * <h2>Sound types</h2>
- * Blocks are registered before sounds, and a {@link SoundType} holds its sounds from the moment it
- * is made, so the three sound types are built when the sounds are and the blocks ask for them each
- * time rather than being handed one at construction.
- *
- * <h2>Future MC</h2>
- * Which mod's bamboo and scaffolding stay visible, and whose pandas spawn, follows
- * {@code compat.futureMcDuplicates}: see {@link BambooFutureMc}.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureVillageAndPillage.MOD_ID)
 public final class BambooContent {
 
-    /** Network id within this mod; see docs/V14_COMPLETION_PLAN.md. */
     private static final int PANDA_ID = 109;
 
-    /** Bamboo and scaffolding both burn for 50 ticks, a quarter of an item, as in 1.14. */
     private static final int BURN_TIME = 50;
 
     public static final ResourceLocation PANDA_LOOT = new ResourceLocation(RetroFutureVillageAndPillage.MOD_ID, "entities/panda");
@@ -97,7 +80,6 @@ public final class BambooContent {
     private BambooContent() {
     }
 
-    /** @return true if this mod adds bamboo, scaffolding and pandas - fixed for the whole session */
     public static boolean enabled() {
         return ModConfig.bamboo.enabled;
     }
@@ -241,7 +223,6 @@ public final class BambooContent {
         LootTableList.register(PANDA_LOOT);
     }
 
-    /** Lowest priority: every item and every JSON recipe is in by now. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
         if (enabled()) {
@@ -258,7 +239,6 @@ public final class BambooContent {
         }
     }
 
-    /** Future MC's pandas are dealt with once, when the first world loads and every mod is ready. */
     @SubscribeEvent
     public static void onWorldLoad(WorldEvent.Load event) {
         if (!futureMcSpawnsChecked && enabled() && !event.getWorld().isRemote) {
@@ -267,7 +247,6 @@ public final class BambooContent {
         }
     }
 
-    /** @return true for this mod's bamboo, or Future MC's, which pandas also eat */
     public static boolean isBamboo(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -276,11 +255,6 @@ public final class BambooContent {
         return item == bambooItem || (item != null && item == BambooFutureMc.futureMcBamboo());
     }
 
-    /**
-     * Realistic Terrain Generation builds only biomes registered with it, and makes any other one plains. Backport
-     * Core's {@code RtgBiomes} (1.4.5) registers this biome on the terrain of the vanilla biome named here; reached by
-     * name, so with an older Core the biome simply stays RTG's patch biome in RTG worlds.
-     */
     private static void rtgTerrain(Biome biome, String template) {
         try {
             Class.forName("com.canoestudio.retrofuturecore.terrain.RtgBiomes").getMethod("register", Biome.class, String.class)

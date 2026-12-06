@@ -5,11 +5,6 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
-/**
- * Server to client, packet id 80 (the animals' block): a cow's, pig's or chicken's variant, sent when a player starts
- * tracking it and whenever it changes. The handler names no client type: it hands the numbers to
- * {@code animals.client.AnimalsClient}.
- */
 public final class AnimalVariantMessage implements IMessage {
 
     public static final int ID = 80;

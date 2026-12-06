@@ -13,13 +13,6 @@ import javax.annotation.Nullable;
 import java.lang.reflect.Method;
 import java.util.Random;
 
-/**
- * 26.3's dappled forest's vegetal step in the 1.18 terrain ({@link Editions#GAME_DROPS}): Game Drops Backport's
- * {@code PoplarFeatures.vegetation} (its poplars, fallen poplars and spruces, brown mushrooms, red shrubs and grass),
- * called by name at population, where it has its world. It draws its positions in the square offset by 8 that 1.12
- * populates and checks the biome at each, so it runs for a chunk whose square has the dappled forest's biome in it.
- * The rest of the biome's features (ores, lakes, springs, glow lichen) are the terrain core's, by 26.3's list.
- */
 final class DappledForest {
 
     private final Method vegetation;
@@ -32,7 +25,6 @@ final class DappledForest {
         this.id = (byte) Biome.getIdForBiome(biome);
     }
 
-    /** Game Drops' vegetation, or null for a world without its edition (or a Game Drops without the method). */
     @Nullable
     static DappledForest of(int editions) {
         if ((editions & Editions.GAME_DROPS) == 0) {
@@ -53,7 +45,6 @@ final class DappledForest {
         }
     }
 
-    /** The vegetal step for population of chunk x, z (the square from x * 16 + 8, z * 16 + 8). */
     void populate(World world, int x, int z) {
         if (!holds(world, x, z) && !holds(world, x + 1, z) && !holds(world, x, z + 1) && !holds(world, x + 1, z + 1)) {
             return;

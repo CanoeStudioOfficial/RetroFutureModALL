@@ -24,21 +24,11 @@ import net.minecraft.world.World;
 
 import java.util.Random;
 
-/**
- * Stairs, slabs and walls made from one of this mod's blocks, shared by every stream that has them.
- *
- * <p>Each is vanilla's class with the least added to make a new one exist: protected constructors, a slab's
- * one-value variant, a wall's cobblestone variant pinned. The blockstate files leave the pinned properties
- * out ({@link Content#ignore}).
- *
- * <p>All three are {@link Waterloggable}, as 1.19 makes every stair, slab and wall (a double slab holds no water).
- */
 public final class ModBuilding {
 
     private ModBuilding() {
     }
 
-    /** Stairs of a block; strength and sound come from the block's state, as vanilla's. */
     public static class Stairs extends BlockStairs implements Waterloggable {
         public Stairs(IBlockState base) {
             super(base);
@@ -46,11 +36,6 @@ public final class ModBuilding {
         }
     }
 
-    /**
-     * A wall of a block. Extending {@link BlockWall} is what makes it join vanilla's walls and fences as
-     * walls do. Vanilla's {@code variant} (cobblestone or mossy) cannot be removed, so it stays at its first
-     * value and the blockstate file ignores it.
-     */
     public static class Wall extends BlockWall implements Waterloggable {
         private final MapColor color;
 
@@ -93,14 +78,8 @@ public final class ModBuilding {
         }
     }
 
-    /**
-     * A slab, in 1.12.2's two-block form: {@link Half} and its {@link Double}. {@link BlockSlab} insists on a
-     * variant property; here it has one value. {@link #isDouble()} is answered by the subclass, because the
-     * superclass constructor asks before any field is set.
-     */
     public abstract static class Slab extends BlockSlab implements Waterloggable {
 
-        /** 1.19: a slab holds water, a double slab (a full block) does not. */
         @Override
         public boolean canHoldWater(IBlockState state, IBlockAccess world, BlockPos pos) {
             return !isDouble();
@@ -108,7 +87,6 @@ public final class ModBuilding {
 
         public static final PropertyEnum<Variant> VARIANT = PropertyEnum.create("variant", Variant.class);
 
-        /** The only variant. */
         public enum Variant implements IStringSerializable {
             DEFAULT;
 
@@ -184,7 +162,6 @@ public final class ModBuilding {
             return 0;
         }
 
-        /** The slab itself. */
         public static class Half extends Slab {
             public Half(Material material, MapColor color, float hardness, float resistance, SoundType sound) {
                 super(material, color, hardness, resistance, sound);
@@ -197,7 +174,6 @@ public final class ModBuilding {
             }
         }
 
-        /** Two slabs in one space; no item of its own, drops two halves. */
         public static class Double extends Slab {
             public Double(Half half, Material material, MapColor color, float hardness, float resistance, SoundType sound) {
                 super(material, color, hardness, resistance, sound);

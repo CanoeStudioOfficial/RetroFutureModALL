@@ -1,12 +1,5 @@
 package com.canoestudio.retrofuturethewildupdate.warden;
 
-/**
- * 1.19.2's {@code MobEffectInstance.FactorData} for Darkness (padding 22 ticks) and its {@code LightTexture} pulse, as
- * plain math so the server-side tests can check it. The client keeps one for its player.
- *
- * <p>The factor rises from 0 to 1 over the effect's first 22 ticks and falls back to 0 over its last 22; an effect
- * lengthened while it runs moves the timestamp along (1.19's {@code update}), so the factor does not jump.
- */
 public final class DarknessFactor {
 
     public static final int PADDING = 22;
@@ -19,7 +12,6 @@ public final class DarknessFactor {
     private boolean hadEffectLastTick;
     private int lastDuration = -1;
 
-    /** No effect: back to a new effect's state. */
     public void reset() {
         this.factorStart = 0.0F;
         this.factorTarget = 1.0F;
@@ -30,7 +22,6 @@ public final class DarknessFactor {
         this.lastDuration = -1;
     }
 
-    /** Once a tick while the effect runs, with its remaining duration. */
     public void tick(int duration) {
         if (this.lastDuration >= 0 && duration > this.lastDuration) {
             this.effectChangedTimestamp += duration - this.lastDuration;
@@ -53,11 +44,6 @@ public final class DarknessFactor {
         return this.factorPrevious + partialTicks * (this.factorCurrent - this.factorPrevious);
     }
 
-    /**
-     * 1.19's {@code calculateDarknessScale}: how much darker the lightmap is this frame.
-     *
-     * @param gamma the factor times the pulsing setting
-     */
     public static float pulse(int age, float partialTicks, float gamma) {
         return Math.max(0.0F, (float) Math.cos((age - partialTicks) * (float) Math.PI * 0.025F) * 0.45F * gamma);
     }

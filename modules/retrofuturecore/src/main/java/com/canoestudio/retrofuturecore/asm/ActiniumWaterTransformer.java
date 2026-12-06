@@ -14,17 +14,6 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/**
- * Patch P123: keeps RetroFutureCore's built-in waterlogging visible under Actinium's chunk renderer.
- *
- * <p>Actinium's fast path meshes a model block directly and never reaches
- * {@code BlockRendererDispatcher.renderBlock}, where P110 draws the water kept in a block. Two injections fix that:
- * {@code SnowRealMagicCompat.shouldForceVanillaRender(Block)} sends blocks that can hold kept water through the
- * vanilla dispatcher, and {@code VintageChunkBuildContext.beginVanillaBlockRender} builds the buffer context from the
- * water block for those positions, so the water quads get the water shader id and fluid material. The hooks answer
- * false / keep the state when the built-in waterlogging is off (including with Fluidlogged API installed), so vanilla
- * behavior is untouched.
- */
 public final class ActiniumWaterTransformer implements IClassTransformer {
 
     private static final String SNOW_TARGET = "com.dhj.actinium.compat.snowrealmagic.SnowRealMagicCompat";

@@ -29,13 +29,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Create World's Customize screen for the Caves &amp; Cliffs world type, in the family's settings look (Backport Core's
- * settings screen): the vanilla preset (Normal, Large Biomes, Amplified), the modded biomes' share, region size and
- * mods when a mod with overworld biomes is installed, and a way to Core's Biome Weights page. What it sets goes into the
- * world's generator options ({@link WorldOptions}), so each world keeps its own. There is deliberately no temperature,
- * rainfall or land size slider: any of those would change what a seed makes, and seeds match vanilla's.
- */
 public final class CustomizeWorldScreen extends GuiScreen {
 
     // Backport Core's settings palette (SettingsStyle).
@@ -58,7 +51,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
 
     private final GuiCreateWorld parent;
     private WorldOptions options;
-    /** Mod id to biome count, of the mods whose biomes can take part; empty hides the Modded Biomes section. */
     private final Map<String, Integer> mods;
     private final List<String> modIds = new ArrayList<String>();
     private final int color;
@@ -93,7 +85,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         this.color = m != null ? m.color : 0xA678F0;
     }
 
-    /** WorldType.onCustomizeButton. */
     public static void open(Minecraft mc, GuiCreateWorld parent) {
         mc.displayGuiScreen(new CustomizeWorldScreen(parent));
     }
@@ -342,7 +333,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         }
     }
 
-    /** A section title, as the settings screen's group rows. */
     final class Header extends Row {
         final String name;
         final String sub;
@@ -367,7 +357,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         }
     }
 
-    /** The three vanilla presets, one button each, the chosen one marked. */
     final class PresetRow extends Row {
         final GuiButton[] buttons = new GuiButton[Presets.COUNT];
         int hovered = -1;
@@ -424,7 +413,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         return "retrofuturelushcave.customize.preset." + Presets.name(preset);
     }
 
-    /** An integer slider drawn as the settings screen's: vanilla's button with a handle and a mark at the default. */
     abstract class Slider {
         final int min;
         final int max;
@@ -489,7 +477,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         }
     }
 
-    /** A named setting with a slider and a reset to the config's value. */
     final class SliderRow extends Row {
         final String key;
         final Slider slider;
@@ -543,7 +530,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         }
     }
 
-    /** One mod whose overworld biomes can take part, with its on/off. */
     final class ModRow extends Row {
         final String modid;
         final GuiButton toggle;
@@ -590,7 +576,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         }
     }
 
-    /** Opens Backport Core's Biome Weights page (the family's one list; not per world). */
     final class WeightsRow extends Row {
         final GuiButton open = new GuiButton(ID_WEIGHTS, 0, 0, 150, 20, "");
 

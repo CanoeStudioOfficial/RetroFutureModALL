@@ -8,11 +8,6 @@ import net.minecraft.util.math.MathHelper;
 
 import javax.annotation.Nullable;
 
-/**
- * 1.21's {@code TrialSpawnerConfig}: one mob pool's numbers, normal or ominous. Read from vanilla's own
- * files ({@code trial_spawner/trial_chamber/<pool>/<mob>/normal.json} and {@code ominous.json}, see
- * {@link TrialData}) or from a spawner's NBT; every field is optional, with vanilla's defaults.
- */
 public final class SpawnerConfig {
 
     public static final String CONSUMABLES = "minecraft:spawners/trial_chamber/consumables";
@@ -21,7 +16,6 @@ public final class SpawnerConfig {
 
     public static final SpawnerConfig DEFAULT = new SpawnerConfig(new JsonObject(), null);
 
-    /** The registry name this config came from (stored by name), or null for one written inline. */
     @Nullable
     final String id;
     final JsonObject json;
@@ -71,12 +65,10 @@ public final class SpawnerConfig {
         return (int) Math.floor(this.simultaneousMobs + this.simultaneousMobsAddedPerPlayer * additionalPlayers);
     }
 
-    /** Between ominous item spawners, always 8 seconds in 1.21. */
     long ticksBetweenItemSpawners() {
         return 160L;
     }
 
-    /** As 1.21's {@code withSpawning}: this config with its mobs replaced by one entity (a spawn egg's). */
     SpawnerConfig withSpawning(String entityId) {
         JsonObject copy = new com.google.gson.JsonParser().parse(this.json.toString()).getAsJsonObject();
         JsonObject entity = new JsonObject();
@@ -100,10 +92,6 @@ public final class SpawnerConfig {
         return o.has(key) ? Math.max(0.0F, o.get(key).getAsFloat()) : fallback;
     }
 
-    /**
-     * @return the registered config of that name (for example
-     * {@code minecraft:trial_chamber/melee/zombie/normal}), or null when no file has it
-     */
     @Nullable
     public static SpawnerConfig named(String id) {
         JsonElement json;
@@ -125,7 +113,6 @@ public final class SpawnerConfig {
         }
     }
 
-    /** @return this config's name, or null for one written inline */
     @Nullable
     public String id() {
         return this.id;

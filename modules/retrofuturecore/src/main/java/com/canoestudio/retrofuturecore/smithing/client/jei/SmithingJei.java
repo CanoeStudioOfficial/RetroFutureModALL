@@ -25,33 +25,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-/**
- * 1.20's smithing table in JEI and HEI, as modern JEI's Smithing category: template + base + addition make the
- * result, with 1.20's armor stand preview of the result beside the slots ({@link SmithingCategory}).
- *
- * <ul>
- * <li>Armor trims: one page per pattern ({@link TrimRecipe}). It steps through every trimmable armor piece in every
- * trim material, the slots in step and the stand wearing the result, so a template's look can be seen before it is
- * found. Looking up a template shows its page; an armor piece, every pattern on it; a material, every pattern in it;
- * a trimmed piece, its own trim.</li>
- * <li>Netherite upgrades and other transforms that take a template ({@link SmithingTemplates#list}), one page each.</li>
- * </ul>
- *
- * <p>Which armor: {@link ArmorTrims#isTrimmable}, as the table decides, so other mods' armor is on the pages and
- * what Core's {@code armor_trim_icons.json} marks untrimmable is not. Each piece is drawn by the game's own trim
- * rendering (the item model's overlay, the armor stand's trim layer), so the page shows a trim as it looks in game,
- * with the Trims on Modded Armor setting as it is.
- *
- * <p>Shown only when a smithing table with the template slot is in the game ({@link SmithingTemplates#templateSlot},
- * Trails &amp; Tales Backport's). Only JEI or HEI loads this class, on the client.
- */
 @JEIPlugin
 @SideOnly(Side.CLIENT)
 public final class SmithingJei implements IModPlugin {
 
     public static final String UID = RetroFutureCore.MOD_ID + ".smithing";
 
-    /** Smithing tables that open 1.20's three-slot screen, as their mods name them. */
     private static final String[] TABLES = {
             "retrofuturetrailsandtales:smithing_table",
             "retrofuturevillageandpillage:smithing_table",
@@ -60,7 +39,6 @@ public final class SmithingJei implements IModPlugin {
 
     static IJeiHelpers helpers;
 
-    /** @return true if the category is in the game: some mod brings templates and some table has their slot */
     public static boolean shown() {
         return SmithingTemplates.templateSlot();
     }
@@ -109,10 +87,6 @@ public final class SmithingJei implements IModPlugin {
                 trims, armor.size(), materials.size(), recipes.size() - trims);
     }
 
-    /**
-     * Every armor piece the table trims, in item registry order (1.20's {@code trimmable_armor}, with other mods'
-     * armor after it). The hidden half of a duplicated pair is left out.
-     */
     static List<ItemStack> trimmableArmor() {
         Set<Item> hidden = DuplicateBlocks.hiddenItems();
         List<ItemStack> out = new ArrayList<ItemStack>();
@@ -132,7 +106,6 @@ public final class SmithingJei implements IModPlugin {
         return out;
     }
 
-    /** The smithing tables in the game that are not hidden. */
     static List<ItemStack> tables() {
         Set<Item> hidden = DuplicateBlocks.hiddenItems();
         List<ItemStack> out = new ArrayList<ItemStack>();
@@ -150,7 +123,6 @@ public final class SmithingJei implements IModPlugin {
         return tables.isEmpty() ? new ItemStack(net.minecraft.init.Blocks.ANVIL) : tables.get(0);
     }
 
-    /** @return true if JEI hides this stack (its blacklist), so the pages leave it out as JEI's own slots would */
     static boolean hidden(ItemStack stack) {
         if (helpers == null) {
             return false;

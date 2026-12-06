@@ -18,7 +18,6 @@ import net.minecraftforge.fml.relauncher.Side;
 
 import java.util.Map;
 
-/** The stream's client setup: item models, the slabs' state mapper and the particle frames. */
 @Mod.EventBusSubscriber(modid = RetroFutureGameDrops.MOD_ID, value = Side.CLIENT)
 public final class SulfurClient {
 

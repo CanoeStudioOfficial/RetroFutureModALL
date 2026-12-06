@@ -27,51 +27,14 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-/**
- * Block states of today's Minecraft, as structure files write them, to 1.12.2 states.
- *
- * <h2>Where a block comes from</h2>
- * For {@code minecraft:<path>} with its properties, the first of these that has it:
- * <ol>
- * <li>a mapping a mod registered here ({@link #map});</li>
- * <li>the backport that owns the block, through {@link BlockOwnership} (Rule 1);</li>
- * <li>a family mod's block of the same path, from the mods listed with {@link #source}
- * ({@code retrofuturevillageandpillage} is listed already);</li>
- * <li>1.12.2's own block: Minecraft's Flattening table read backwards, plus the blocks 1.13 split out
- * of a tile entity (bed and banner colors, skull types, flower pot contents, note block notes);</li>
- * <li>a decorative copy Core supplies itself ({@code supply/SuppliedBlocks}, since 1.5.0);</li>
- * <li>a stand-in named with {@link #fallback} (a few are built in: wood trapdoors, buttons and
- * pressure plates fall back to oak's, stripped logs to logs, blue ice to packed ice, 1.14's plain
- * stone slab to the smooth one, kelp and seagrass to plain water).</li>
- * </ol>
- * Anything else is left out of the structure, and named once in the log. Properties carry across by
- * name; a hidden duplicate ({@link DuplicateBlocks}) becomes its visible twin.
- *
- * <h2>Names</h2>
- * Today's names ({@code dirt_path}, {@code short_grass}, {@code oak_sign}, {@code smooth_stone_slab},
- * {@code iron_chain}): a structure file saved before a rename is brought up to date from its
- * {@code DataVersion} first. A mapping registered for {@code minecraft:stone_slab} therefore means
- * 1.14's plain stone slab. Names without a namespace are {@code minecraft:}.
- *
- * <p>Register in pre-init or init. Resolving happens when a structure is first placed, after every
- * block is registered.
- */
 public final class ModernPalette {
 
-    /** A palette entry read into 1.12.2 terms. */
     public static final class Resolved {
-        /** The state to place, or null when nothing provides the block. */
         @Nullable
         public final IBlockState state;
-        /** Tile entity data 1.13 moved into the block name (a bed's color), to merge into the block's own. */
         @Nullable
         public final NBTTagCompound tile;
-        /** True when the block stands in water: {@code waterlogged=true}, or a block that is always in water. */
         public final boolean water;
-        /**
-         * Which step gave the block: {@code mapping}, {@code owner}, {@code family}, {@code 1.12.2}, {@code supplied},
-         * {@code stand-in <name>}; null when nothing did. For reports and tests. Since 1.5.0.
-         */
         @Nullable
         public final String via;
 
@@ -91,12 +54,10 @@ public final class ModernPalette {
         }
     }
 
-    /** Blocks that only exist in water, so a structure's copy always has its water. */
     private static final Set<String> ALWAYS_WET = new HashSet<String>(Arrays.asList(
             "minecraft:kelp", "minecraft:kelp_plant", "minecraft:seagrass", "minecraft:tall_seagrass",
             "minecraft:bubble_column"));
 
-    /** 1.12.2's double plants by today's names. */
     private static final Set<String> TALL_PLANTS = new HashSet<String>(Arrays.asList("minecraft:sunflower", "minecraft:lilac",
             "minecraft:tall_grass", "minecraft:large_fern", "minecraft:rose_bush", "minecraft:peony"));
 
@@ -131,16 +92,10 @@ public final class ModernPalette {
     private ModernPalette() {
     }
 
-    /**
-     * Builds this block with your own code. The function gets the file's properties (today's names,
-     * {@code waterlogged} included) and returns the state, or null to leave the position alone.
-     * Wins over every other source. The last mapping registered for a name is used.
-     */
     public static synchronized void map(String modernName, Function<Map<String, String>, IBlockState> to) {
         MAPPINGS.put(full(modernName), to);
     }
 
-    /** Builds this block as {@code block}, carrying properties across by name. */
     public static void map(String modernName, Supplier<Block> block) {
         map(modernName, props -> {
             Block b = block.get();
@@ -148,57 +103,33 @@ public final class ModernPalette {
         });
     }
 
-    /**
-     * Lists a family mod whose blocks are named as today's Minecraft names them: its
-     * {@code <modid>:lantern} then serves {@code minecraft:lantern} when no owner provides one. Order
-     * of listing is order of asking.
-     */
     public static synchronized void source(String modId) {
         if (!SOURCES.contains(modId)) {
             SOURCES.add(modId);
         }
     }
 
-    /**
-     * Names a stand-in, used only when nothing provides {@code modernName}: say {@code minecraft:tuff}
-     * for {@code minecraft:tuff_bricks}. The stand-in is resolved the same way, properties included.
-     */
     public static synchronized void fallback(String modernName, String insteadModernName) {
         FALLBACKS.put(full(modernName), full(insteadModernName));
     }
 
-    /**
-     * Gives a loot table a 1.12.2 name: chests a structure file names {@code from} get {@code to}.
-     * Loot tables of today's names that 1.12.2 also has (dungeons and the like) need nothing.
-     */
     public static synchronized void lootTable(String from, ResourceLocation to) {
         LOOT_TABLES.put(full(from), to.toString());
     }
 
-    /**
-     * Gives an entity of a structure file a 1.12.2 id: {@code minecraft:piglin} in a bastion's mob piece
-     * spawns as {@code to}. Since 1.1.0. Entities 1.12.2 has under the same id need nothing; others
-     * with no id here are left out, as 1.12.2 leaves out any entity it does not know.
-     */
     public static synchronized void entity(String from, ResourceLocation to) {
         ENTITIES.put(full(from), to.toString());
     }
 
-    /** @return the entity id to spawn for an id a structure file gives. Since 1.1.0. */
     public static synchronized String entity(String fromFile) {
         String mapped = ENTITIES.get(full(fromFile));
         return mapped == null ? fromFile : mapped;
     }
 
-    /** @return the names mapped with {@link #map}, for {@link ModernExport}. Since 1.6.0. */
     static synchronized Set<String> mappedNames() {
         return new HashSet<String>(MAPPINGS.keySet());
     }
 
-    /**
-     * @return the name a structure file of today's game gives the 1.12.2 loot table {@code legacy}: the {@link #lootTable}
-     * mapping read backwards, else the name itself. Since 1.6.0.
-     */
     public static synchronized String modernLootTable(String legacy) {
         String full = full(legacy);
         for (Map.Entry<String, String> e : new java.util.TreeMap<String, String>(LOOT_TABLES).entrySet()) {
@@ -209,17 +140,11 @@ public final class ModernPalette {
         return legacy;
     }
 
-    /** @return the loot table to use for a name a structure file gives */
     public static synchronized String lootTable(String fromFile) {
         String mapped = LOOT_TABLES.get(full(fromFile));
         return mapped == null ? fromFile : mapped;
     }
 
-    /**
-     * @param name a block name as the file has it
-     * @param props its properties as the file has them
-     * @param dataVersion the file's {@code DataVersion}; 0 for 1.13.2's names
-     */
     public static Resolved resolve(String name, Map<String, String> props, int dataVersion) {
         Map<String, String> p = new LinkedHashMap<String, String>(props);
         String modern = Flattening.upgrade(full(name), p, dataVersion);
@@ -231,17 +156,12 @@ public final class ModernPalette {
         return found;
     }
 
-    /**
-     * Reads a block state as today's commands and jigsaw blocks write it,
-     * {@code minecraft:oak_stairs[facing=east,half=top]}.
-     */
     public static Resolved resolve(String stateText) {
         Map<String, String> props = new LinkedHashMap<String, String>();
         String name = Flattening.parse(stateText.trim(), props);
         return resolve(name, props, Integer.MAX_VALUE);
     }
 
-    /** A name already brought up to date ({@code minecraft:iron_chain}), default properties, nothing logged. Since 1.5.0. */
     public static Resolved resolveUpToDate(String modern, Map<String, String> props) {
         return resolve(modern, new LinkedHashMap<String, String>(props), false, 0);
     }
@@ -320,11 +240,6 @@ public final class ModernPalette {
         return block == Blocks.AIR && !"minecraft:air".equals(name) ? null : block;
     }
 
-    /**
-     * 1.12.2's state for a block 1.12.2 had: the id:meta whose 1.13 form matches the most of the
-     * file's properties, then the combination of that id:meta closest to them (stairs' shapes, fence
-     * connections).
-     */
     @Nullable
     private static IBlockState flattened(String modern, Map<String, String> fileProps) {
         if (TALL_PLANTS.contains(modern) && "upper".equals(fileProps.get("half"))) {
@@ -386,10 +301,6 @@ public final class ModernPalette {
         return state;
     }
 
-    /**
-     * 2 for the same value, 1 for the opposite facing on the same axis (1.12.2 has only two floor lever
-     * orientations where today's game has four), -1 otherwise.
-     */
     private static int similarity(String key, String a, String b) {
         if (sameValue(key, a, b)) {
             return 2;
@@ -399,7 +310,6 @@ public final class ModernPalette {
         return fa != null && fb != null && fa.getAxis() == fb.getAxis() ? 1 : -1;
     }
 
-    /** Walls' sides became none/low/tall in 1.16 [schema 2503]; 1.13 wrote false/true. */
     private static boolean sameValue(String key, String a, String b) {
         return a.equals(b) || wallSide(key, a).equals(wallSide(key, b));
     }
@@ -416,11 +326,6 @@ public final class ModernPalette {
         return value;
     }
 
-    /**
-     * A family mod's block for a file's state. Slabs follow the family's 1.12.2 convention: {@code <name>_slab} is
-     * the half, with {@code half=bottom|top}, and {@code <name>_double_slab} (same mod) is the double; today's
-     * {@code type} picks between them. Every other block carries properties across by name.
-     */
     private static IBlockState family(Block block, Map<String, String> props) {
         String type = props.get("type");
         IBlockState state = block.getDefaultState();
@@ -446,7 +351,6 @@ public final class ModernPalette {
         return finish(state, rest);
     }
 
-    /** Carries properties across by name (wall sides as 1.12.2 writes them), then prefers a visible twin. */
     private static IBlockState finish(IBlockState state, Map<String, String> props) {
         return DuplicateBlocks.preferred(withProps(state, props), props);
     }
@@ -472,7 +376,6 @@ public final class ModernPalette {
         return name.indexOf(':') < 0 ? "minecraft:" + name : name;
     }
 
-    /** Blocks 1.13 split out of a tile entity: the color, type or contents moves back into the tile. */
     static final class LegacyTiles {
 
         private static final String[] SKULLS = {"skeleton_skull", "wither_skeleton_skull", "zombie_head", "player_head",

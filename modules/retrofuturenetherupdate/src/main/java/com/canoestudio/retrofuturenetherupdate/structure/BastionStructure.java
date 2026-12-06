@@ -11,14 +11,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureStart;
 
-/**
- * 1.16's bastion remnant ({@code BastionFeature}): a jigsaw structure from Mojang's {@code bastion/starts} pool, depth
- * 6, its start at y 33 on the chunk's corner, in the chunks 1.16.5's shared bastion and fortress grid gives bastions.
- */
 public final class BastionStructure extends ScatteredStructure {
 
     public static final ResourceLocation START_POOL = new ResourceLocation("minecraft", "bastion/starts");
-    /** {@code BastionFeature}'s start height and depth. */
     public static final int START_Y = 33;
     public static final int DEPTH = 6;
 
@@ -37,7 +32,6 @@ public final class BastionStructure extends ScatteredStructure {
     }
 
     public static final class Start extends StructureStart {
-        /** For loading. */
         public Start() {
         }
 
@@ -48,7 +42,6 @@ public final class BastionStructure extends ScatteredStructure {
         }
     }
 
-    /** The pieces 1.16.5 lays out for a bastion starting in this chunk of a world with this seed. Loads nothing. */
     public static java.util.List<com.canoestudio.retrofuturecore.structure.JigsawPiece> layout(World world, long seed, int chunkX, int chunkZ) {
         return Jigsaw.of(START_POOL).maxDepth(DEPTH).pieces(BastionPiece::new)
                 .assemble(world, new BlockPos(chunkX << 4, START_Y, chunkZ << 4), StructureRandoms.start(seed, chunkX, chunkZ));

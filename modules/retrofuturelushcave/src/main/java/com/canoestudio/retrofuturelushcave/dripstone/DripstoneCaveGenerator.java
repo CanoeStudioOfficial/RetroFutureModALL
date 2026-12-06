@@ -22,30 +22,6 @@ import net.minecraftforge.fml.common.IWorldGenerator;
 
 import java.util.Random;
 
-/**
- * Dripstone caves: what 1.18 puts in its dripstone caves biome, in the caves of our dripstone
- * {@link com.canoestudio.retrofuturelushcave.common.CaveRegions}.
- *
- * <h2>Features (1.18's settings)</h2>
- * <ul>
- *   <li><b>Clusters</b>: a patch 2-8 blocks each way of dripstone block on floor and ceiling (2-4 deep) with
- *       stalagmites and stalactites up to 3-6 long, taller toward the middle, and - in wet clusters - one-block
- *       <b>pools</b> of water set in the floor.</li>
- *   <li><b>Large dripstone</b>: a column of dripstone block from floor and ceiling, each a cone whose height
- *       follows 1.18's curve, leaning with a "wind" when wide and blunt.</li>
- *   <li><b>Pointed dripstone</b>: single ones, one or two long, on a small patch of dripstone block.</li>
- *   <li><b>Extra copper</b>: {@code extraCopperVeins} more tries a chunk (16) at veins of 20, most of them
- *       around y 48.</li>
- * </ul>
- * 1.18 tries each feature at random heights of its whole 384-block world and most tries land in rock; here
- * the tries are scaled to the 64 levels they are spread over, and each must start in air, underground, inside
- * a dripstone region.
- *
- * <h2>Staying inside the population window</h2>
- * Every feature starts in the middle 16x16 of the 2x2 chunks being populated and reads and writes only
- * inside them ({@link Window}), so it never loads or generates another chunk. Large dripstone is capped at a
- * radius of 7 for that.
- */
 public final class DripstoneCaveGenerator implements IWorldGenerator {
 
     private static final int MIN_Y = 6, MAX_Y = 70;
@@ -95,12 +71,10 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
         }
     }
 
-    /** 1.18's spread of single pointed dripstones around a try: a bell around 0, at most 10. */
     private static int spread(Random random) {
         return MathHelper.clamp((int) Math.round(random.nextGaussian() * 3), -10, 10);
     }
 
-    /** @return whether any of a coarse grid of points in this chunk's window is in a dripstone region */
     private static boolean regionNear(long seed, int chunkX, int chunkZ) {
         for (int dx = 4; dx < 32; dx += 12) {
             for (int dz = 4; dz < 32; dz += 12) {
@@ -114,7 +88,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
         return false;
     }
 
-    /** The 2x2 chunks being populated: nothing outside is read (it counts as bedrock) or written. */
     public static final class Window {
 
         final World world;
@@ -146,13 +119,11 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
             return new BlockPos(this.minX + 8 + random.nextInt(16), MIN_Y + random.nextInt(MAX_Y - MIN_Y), this.minZ + 8 + random.nextInt(16));
         }
 
-        /** @return a random place in the window's middle where a feature may start, or null */
         BlockPos randomStart(Random random) {
             BlockPos p = randomPos(random);
             return start(p) ? p : null;
         }
 
-        /** A feature starts in air or water, underground, in a dripstone region. */
         boolean start(BlockPos p) {
             return emptyOrWater(get(p)) && CaveRegions.dripstone(this.world, p.getX(), p.getY(), p.getZ()) && CaveRegions.underground(this.world, p);
         }
@@ -171,7 +142,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
             return emptyOrWater(s) || s.getMaterial() == Material.LAVA;
         }
 
-        /** 1.18's base stone: what dripstone replaces and grows from. */
         boolean baseStone(IBlockState s) {
             Block b = s.getBlock();
             return b == Blocks.STONE || b == this.deepslate && b != null || b == this.tuff && b != null;
@@ -189,11 +159,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
             return false;
         }
 
-        /**
-         * A stalagmite or stalactite of {@code height} from its first segment at {@code p}: base, middles,
-         * frustum, tip. Only from a dripstone base and only into air or water; a segment where water was is
-         * waterlogged (1.18.2's {@code DripstoneUtils.growPointedDripstone}: {@code isWaterAt}, flowing water too).
-         */
         void growPointed(BlockPos p, EnumFacing direction, int height, boolean mergeTip) {
             if (!canGrowPointed(p, direction, height)) {
                 return;
@@ -224,12 +189,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
             return true;
         }
 
-        /**
-         * Looks up and down an open column from {@code p}.
-         *
-         * @return {floor y, ceiling y}, each {@code Integer.MIN_VALUE} when no acceptable edge is within range;
-         * null when {@code p} itself is not open
-         */
         int[] column(BlockPos p, int range, boolean lavaEdge) {
             if (!emptyOrWater(get(p))) {
                 return null;
@@ -255,7 +214,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
 
     // ------------------------------------------------------------------------------- clusters and pools
 
-    /** @return whether anything could be tried (the start was open) */
     public static boolean cluster(Window w, Random random, BlockPos origin) {
         if (!w.emptyOrWater(w.get(origin))) {
             return false;
@@ -328,7 +286,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
         return to0 + t * (to1 - to0);
     }
 
-    /** A cluster column's dripstone length: none for most columns of a sparse cluster, longer near the middle. */
     private static int dripstoneHeight(Random random, int dx, int dz, float density, int max) {
         if (random.nextFloat() > density) {
             return 0;
@@ -337,7 +294,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
         return (int) MathHelper.clamp(mean + random.nextGaussian() * 3, 0, max);
     }
 
-    /** A pool block needs rock or water on its four sides and below, and no water on top. */
     private static boolean canPlacePool(Window w, BlockPos pos) {
         IBlockState s = w.get(pos);
         if (s.getMaterial() == Material.WATER || s.getBlock() == DripstoneContent.dripstone || BlockPointedDripstone.isPointed(s)) {
@@ -369,7 +325,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
 
     // ------------------------------------------------------------------------------- large dripstone
 
-    /** @return whether a column was built */
     public static boolean largeDripstone(Window w, Random random, BlockPos origin) {
         int[] column = w.column(origin, 30, true);
         if (column == null || column[0] == NONE || column[1] == NONE) {
@@ -401,7 +356,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
         return top || bottom;
     }
 
-    /** One half of a large dripstone column: a cone from the floor or the ceiling. */
     private static final class Large {
         BlockPos root;
         final boolean up;
@@ -420,7 +374,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
             return this.radius >= 4 && this.bluntness >= 0.6;
         }
 
-        /** 1.18's cone: how tall it is this far from its axis. */
         int heightAt(double r) {
             if (r < this.bluntness) {
                 r = this.bluntness;
@@ -435,7 +388,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
             return p.add(MathHelper.floor(windX * dy), 0, MathHelper.floor(windZ * dy));
         }
 
-        /** Pushes the root back into the rock until its whole rim is embedded, halving the radius when it never is. */
         boolean settle(Window w, int originY, double windX, double windZ) {
             while (this.radius > 1) {
                 BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(this.root);
@@ -502,7 +454,6 @@ public final class DripstoneCaveGenerator implements IWorldGenerator {
 
     // ------------------------------------------------------------------------------- single pointed dripstone
 
-    /** A single pointed dripstone on the nearest floor or ceiling, one long (two, one time in five). */
     public static boolean pointed(Window w, Random random, BlockPos origin) {
         int[] column = w.column(origin, 12, false);
         if (column == null) {

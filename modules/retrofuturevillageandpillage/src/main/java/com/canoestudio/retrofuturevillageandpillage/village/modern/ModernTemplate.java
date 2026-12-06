@@ -25,35 +25,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * One of 1.14's village structure files, converted to 1.12.2 blocks.
- *
- * <h2>Where these come from</h2>
- * Mojang's own {@code data/minecraft/structures/village/*.nbt}, run through the converter in
- * {@code tools/village-port}. That rewrites every block into 1.12.2's names and properties ahead of
- * time, so nothing here needs to know 1.14 exists, while keeping each block's original 1.14 name
- * beside it - 1.14's pool processors ("swap 80% of the cobblestone for mossy cobblestone") are
- * written against those names, and matching on the converted ones would merge blocks 1.14 told
- * apart, such as stripped and plain logs.
- *
- * <p>Jigsaw blocks are pulled out into their own list. In the world each one is replaced by its
- * final state, as 1.14's {@code JigsawReplacementStructureProcessor} does.
- *
- * <h2>1.18.2's versions</h2>
- * Mojang changed some of the files after 1.14: more jigsaws on the outpost's feature plate and on some houses
- * and streets, terminators that ask for nothing, a resized savanna mason, fixed beds, doors and snow. Where the
- * world generator lays villages out as 1.18.2 does, the same converter's output of 1.18.2's files is used
- * instead, from {@code structures/v1_18/}, which holds only the files that changed.
- */
 public final class ModernTemplate {
 
     private static final Map<String, ModernTemplate> CACHE = new HashMap<String, ModernTemplate>();
     private static final Map<String, ModernTemplate> CACHE_118 = new HashMap<String, ModernTemplate>();
 
-    /** Where 1.18.2's changed templates are kept, beside 1.14's. */
     private static final String V118 = "v1_18/";
 
-    /** A missing template, so a bad pool entry costs one log line rather than a crash. */
     private static final ModernTemplate EMPTY = new ModernTemplate("empty", new NBTTagCompound());
 
     final String location;
@@ -64,7 +42,6 @@ public final class ModernTemplate {
     private List<Jigsaw> sortedJigsaws;
     final List<EntityEntry> entities = new ArrayList<EntityEntry>();
 
-    /** One palette slot: the 1.12.2 state to place, and the 1.14 block it was. */
     static final class PaletteEntry {
         final String[] names;
         final NBTTagCompound props;
@@ -96,7 +73,6 @@ public final class ModernTemplate {
             }
         }
 
-        /** @return the state to place, or null for "place nothing" */
         @Nullable
         IBlockState state() {
             if (!this.resolved) {
@@ -135,32 +111,20 @@ public final class ModernTemplate {
         }
     }
 
-    /**
-     * A jigsaw connector, in template coordinates.
-     *
-     * <p>1.14 gives a jigsaw one attachment type, and two jigsaws join when theirs are equal. 1.16 and later give it a
-     * name and a target instead, and it joins a jigsaw named its target; Mojang's upgrade of 1.14's files sets both to
-     * the old attachment type, so a 1.14 file reads here as that. A 1.16 jigsaw also has a top, the way it is turned
-     * about its front, and a joint: a rollable one joins whatever way the other is turned, an aligned one only a
-     * jigsaw turned the same way. 1.14's horizontal jigsaws are aligned with their top up, its vertical ones rollable.
-     */
     static final class Jigsaw {
         final BlockPos pos;
         final EnumFacing facing;
         final String pool;
         final String name;
         final String target;
-        /** null where it never matters: a rollable 1.14 jigsaw. */
         @Nullable
         final EnumFacing top;
         final boolean rollable;
 
-        /** A 1.14 jigsaw. */
         Jigsaw(BlockPos pos, EnumFacing facing, String pool, String attachment) {
             this(pos, facing, pool, attachment, attachment, facing.getAxis().isHorizontal() ? EnumFacing.UP : null, "");
         }
 
-        /** @param joint 1.16's "rollable" or "aligned", or "" for the default: aligned when horizontal */
         Jigsaw(BlockPos pos, EnumFacing facing, String pool, String name, String target, @Nullable EnumFacing top,
                String joint) {
             this.pos = pos;
@@ -191,7 +155,6 @@ public final class ModernTemplate {
         }
     }
 
-    /** A jigsaw placed in the world: where it is and which way it faces after rotation. */
     static final class PlacedJigsaw {
         final BlockPos pos;
         final EnumFacing facing;
@@ -206,11 +169,6 @@ public final class ModernTemplate {
             this.source = source;
         }
 
-        /**
-         * 1.18.2's {@code JigsawBlock.canAttach}, with this the parent's jigsaw: facing each other, turned alike unless
-         * this one is rollable, and the other named this one's target. For 1.14's files that is 1.14's
-         * {@code JigsawBlock.func_220171_a}: facing each other, and the same attachment type.
-         */
         boolean attachesTo(PlacedJigsaw other) {
             return this.facing == other.facing.getOpposite()
                     && (this.source.rollable || this.top == other.top)
@@ -257,7 +215,6 @@ public final class ModernTemplate {
         }
     }
 
-    /** @param location as 1.14 names it, e.g. {@code village/plains/houses/plains_small_house_1} */
     public static synchronized ModernTemplate get(String location) {
         ModernTemplate template = CACHE.get(location);
         if (template == null) {
@@ -267,10 +224,6 @@ public final class ModernTemplate {
         return template;
     }
 
-    /**
-     * @param modern 1.18.2's version where it differs from 1.14's, for villages laid out as 1.18.2 lays them out;
-     *               1.14's file where Mojang left it alone
-     */
     public static synchronized ModernTemplate get(String location, boolean modern) {
         if (!modern) {
             return get(location);
@@ -312,7 +265,6 @@ public final class ModernTemplate {
     // Placement geometry, matching 1.14's Template with no mirror and the pivot at the origin
     // ---------------------------------------------------------------------------------------------
 
-    /** 1.14's {@code Template.getTransformedPos} for a rotation about the origin. */
     static BlockPos transform(BlockPos pos, Rotation rotation) {
         int x = pos.getX();
         int z = pos.getZ();
@@ -328,7 +280,6 @@ public final class ModernTemplate {
         }
     }
 
-    /** The bounding box the template occupies when placed at {@code at} with {@code rotation}. */
     StructureBoundingBox boundingBox(BlockPos at, Rotation rotation) {
         BlockPos a = transform(BlockPos.ORIGIN, rotation);
         BlockPos b = transform(new BlockPos(this.size.getX() - 1, this.size.getY() - 1, this.size.getZ() - 1), rotation);
@@ -339,13 +290,6 @@ public final class ModernTemplate {
                 Math.max(a.getZ(), b.getZ()) + at.getZ());
     }
 
-    /**
-     * The template's jigsaws placed at {@code at}, shuffled as 1.14 shuffles them.
-     *
-     * <p>What the shuffle starts from decides which jigsaw it lands on. 1.14 lists them as the structure file does;
-     * {@code sorted} lists them as 1.18.2 does, whose {@code StructureTemplate.buildInfoList} sorts a template's
-     * blocks by y, then x, then z, in template coordinates.
-     */
     List<PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, java.util.Random random, boolean sorted) {
         List<Jigsaw> source = sorted ? sortedJigsaws() : this.jigsaws;
         List<PlacedJigsaw> out = new ArrayList<PlacedJigsaw>(source.size());
@@ -373,10 +317,6 @@ public final class ModernTemplate {
     // Block resolution
     // ---------------------------------------------------------------------------------------------
 
-    /**
-     * Turns a converted palette entry into a state: the first of its candidate blocks that exists,
-     * with every property that block understands applied.
-     */
     @Nullable
     static IBlockState resolve(String[] names, NBTTagCompound props) {
         for (String name : names) {

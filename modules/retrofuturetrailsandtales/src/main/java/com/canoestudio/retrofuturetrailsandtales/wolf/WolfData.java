@@ -15,14 +15,6 @@ import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 
 import javax.annotation.Nullable;
 
-/**
- * What 1.20.5 adds to a wolf, kept beside 1.12.2's: its variant, its body armor and whether its health was raised
- * to 1.20.5's tamed 40.
- *
- * <p>Saved under {@code ForgeCaps/retrofuturetrailsandtales:wolf} as {@code variant} (1.20's id, such as
- * {@code minecraft:ashen}), {@code body_armor} (the item) and {@code health40}. A wolf saved before this mod has
- * none of it: its variant stays unset until it joins the world, where {@link WolfContent} makes it pale.
- */
 public final class WolfData {
 
     public static final ResourceLocation KEY = Content.id("wolf");
@@ -30,11 +22,9 @@ public final class WolfData {
     @CapabilityInject(WolfData.class)
     public static Capability<WolfData> CAPABILITY;
 
-    /** Null until decided (a new wolf by its biome, an old one pale). */
     @Nullable
     public WolfVariant variant;
     public ItemStack armor = ItemStack.EMPTY;
-    /** Set once a tamed wolf's health has been doubled to 1.20.5's scale, so it is never doubled again. */
     public boolean health40;
 
     static void register() {
@@ -53,7 +43,6 @@ public final class WolfData {
         }, WolfData::new);
     }
 
-    /** @return the wolf's data; never null while the stream is on (every wolf gets it) */
     @Nullable
     public static WolfData of(EntityWolf wolf) {
         return CAPABILITY == null ? null : wolf.getCapability(CAPABILITY, null);
@@ -90,7 +79,6 @@ public final class WolfData {
         this.health40 = tag.getBoolean("health40");
     }
 
-    /** Attaches the data to a wolf. */
     static final class Provider implements ICapabilitySerializable<NBTTagCompound> {
         private final WolfData data = new WolfData();
 

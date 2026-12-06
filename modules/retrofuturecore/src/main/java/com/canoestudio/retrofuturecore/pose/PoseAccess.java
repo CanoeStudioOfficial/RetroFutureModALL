@@ -4,7 +4,6 @@ import net.minecraft.entity.player.EntityPlayer;
 
 import java.util.function.Predicate;
 
-/** The client package's way into the engine. Internal: not for backports. */
 public final class PoseAccess {
 
     private PoseAccess() {

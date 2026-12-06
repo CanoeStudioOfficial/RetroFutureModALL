@@ -16,10 +16,6 @@ import net.minecraftforge.common.IPlantable;
 
 import java.util.Random;
 
-/**
- * Rooted dirt: dirt for plants, bone meal grows hanging roots under it, and a hoe turns it to dirt and pulls
- * the roots out ({@link LushEvents}).
- */
 public class BlockRootedDirt extends BlockBasic implements IGrowable {
 
     public BlockRootedDirt(SoundType sound) {

@@ -11,7 +11,6 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/** The client side of the presentation module: Core's pre-init calls {@link #init()} on a client only. */
 @SideOnly(Side.CLIENT)
 public final class PresentationClient {
 
@@ -83,7 +82,6 @@ public final class PresentationClient {
         net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(new PanoramaCapture.Command());
     }
 
-    /** From Core's load-complete event: the backports' vanilla text and assets take effect. */
     public static void loadComplete() {
         Minecraft mc = Minecraft.getMinecraft();
         VanillaAssetPack.afterLoading(mc);
@@ -95,10 +93,6 @@ public final class PresentationClient {
         StartupScreen.INSTANCE.onResourceManagerReload(mc.getResourceManager());
     }
 
-    /**
-     * From Core's init: the startup screen listens for the end of every resource load from here on (F3+T, the
-     * resource packs screen).
-     */
     public static void initLate() {
         net.minecraft.client.resources.IResourceManager rm = Minecraft.getMinecraft().getResourceManager();
         if (rm instanceof net.minecraft.client.resources.IReloadableResourceManager) {
@@ -118,7 +112,6 @@ public final class PresentationClient {
         SoundDistances.register(Minecraft.getMinecraft());
     }
 
-    /** Forge event handlers; public for the event bus. */
     public static final class Events {
 
         @SubscribeEvent

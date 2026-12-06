@@ -21,41 +21,6 @@ import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * RetroFutureCore - the code and assets the update backports share.
- *
- * <p>Its own blocks are only today's jigsaw block ({@code block.CoreBlocks}); its entities are the family's boats.
- * What it holds (see {@code docs/API.md}):
- * <ul>
- * <li>{@code client.ModernTextures} - vanilla's textures as the newest installed backport's version has them, and the switch back to
- * 1.12.2's look ({@code textures.modernTextures}).</li>
- * <li>{@code duplicate.DuplicateBlocks} - hiding one half of each block pair two mods both add.</li>
- * <li>{@code migrate} - turning another mod's blocks and items into the backports' own, in a world
- * that still has that mod or one it has been taken out of. Each backport adds its own pairs.</li>
- * <li>{@code ownership.BlockOwnership} - which backport owns each shared block.</li>
- * <li>{@code smithing.SmithingUpgrades} - the netherite-style upgrades a smithing table reads.</li>
- * <li>{@code trade.TradeRegistry} - villager and wandering trader trades other mods add.</li>
- * <li>{@code terrain} - where the ground will be, before a chunk exists, on vanilla, superflat and
- * modded terrain: for laying out structures ahead of generation.</li>
- * <li>{@code structure} - today's structure files read into 1.12.2 blocks, structures scattered the
- * way today's game scatters them, and finding the nearest of a kind.</li>
- * <li>{@code waterlog} - 1.13's waterlogging for the family's blocks, through Fluidlogged API when it is installed.</li>
- * <li>{@code pose} - 1.14's player poses: the swimming pose and crawling, their hitbox and eyes, sent to
- * other players and drawn; and the movement hooks a backport's swimming rules use.</li>
- * <li>{@code worldgen} - seed parity: the structure placement table each backport fills with its version's
- * numbers (newest wins), and the overworld rules 1.13 and later share (biome search, hills seeding, 1.15's
- * biome zoom, temples on four grids).</li>
- * <li>{@code creative} - the backports' blocks and items in vanilla's creative tabs, each next to its vanilla
- * neighbor.</li>
- * <li>{@code presentation} - each version's look and feel (panorama, world-loading screen, options screens,
- * splashes, menu music, F3 keys, fog), following the newest installed backport.</li>
- * </ul>
- *
- * <p>Its own small coremod ({@code asm}, every patch in {@code docs/PATCHES.md}) gives the pose engine the
- * hooks 1.12.2 lacks; each patch does exactly what vanilla does until a backport turns its rules on. No
- * Mixin. It requires no other mod. Waterlogging is built in (waterlog/builtin); Fluidlogged API, when installed,
- * gives the blocks their water instead; it and every other mod are reached by name, behind a {@code Loader.isModLoaded} check.
- */
 @Mod(
         modid = RetroFutureCore.MOD_ID,
         name = RetroFutureCore.MOD_NAME,
@@ -76,10 +41,6 @@ public final class RetroFutureCore {
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
-    /**
-     * FML builds this before it reads this mod's config for the first time, which is the one moment
-     * an older mod's setting can become this one's default (see {@link ConfigImport}).
-     */
     public RetroFutureCore() {
         // The "RetroFutureCore" section of crash reports (util/CrashCheck, with patch P93), for crashes while mods load.
         // Not in the coremod's injectData: FMLCommonHandler loads EventBus, too early for mixins on it.
@@ -89,10 +50,6 @@ public final class RetroFutureCore {
         com.canoestudio.retrofuturecore.config.BiomeWeightsImport.run();
     }
 
-    /**
-     * The texture packs go in before FML's one resource load ahead of pre-init - see ModernTextures.
-     * The call names no client type, so a dedicated server never loads that class.
-     */
     @Mod.EventHandler
     public void construct(FMLConstructionEvent event) {
         // Core's own version-feel pieces (1.4.7), before any backport registers its own and before the startup reload.
@@ -241,7 +198,6 @@ public final class RetroFutureCore {
         }
     }
 
-    /** Every mod's blocks are registered and none has been listed anywhere yet. */
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         DuplicateBlocks.hideFromCreative();
@@ -263,7 +219,6 @@ public final class RetroFutureCore {
         com.canoestudio.retrofuturecore.locate.VanillaLocate.register();
     }
 
-    /** Recipes another mod added after the recipe registry event. */
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         com.canoestudio.retrofuturecore.pose.Swimming.postInit();
@@ -274,7 +229,6 @@ public final class RetroFutureCore {
         com.canoestudio.retrofuturecore.terrain.RtgBiomes.postInit();
     }
 
-    /** Every mod has loaded: the backports' vanilla text and assets go into the client's languages and textures. */
     @Mod.EventHandler
     public void loadComplete(net.minecraftforge.fml.common.event.FMLLoadCompleteEvent event) {
         // Every backport's settings on Core's settings screen. Each backport keeps its own row in the mod list, so
@@ -308,7 +262,6 @@ public final class RetroFutureCore {
         }
     }
 
-    /** The world-loading grid records the spawn area from here (integrated and dedicated servers alike). */
     @Mod.EventHandler
     public void serverAboutToStart(FMLServerAboutToStartEvent event) {
         SpawnProgress.start();
@@ -349,7 +302,6 @@ public final class RetroFutureCore {
         SpawnProgress.stop();
     }
 
-    /** Also starts {@code -Dretrofuturecore.seeddump=<folder>}: the overworld's seed-parity dump (a dev tool). */
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         // With nothing prepared (1.21.9), a singleplayer world goes on to the chunks around the joining player.

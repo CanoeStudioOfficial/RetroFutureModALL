@@ -12,11 +12,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
-/**
- * 26.3's potent sulfur particles on 1.12.2's particle class. 26.3's {@code quadSize} is 1.12.2's {@code 0.1 *
- * particleScale}; {@link Modern} runs 26.3's {@code Particle.tick} (gravity, friction, the sideways speed-up when
- * blocked), which 1.12.2's own update lacks. Frames are stitched into the block atlas ({@link #stitch}).
- */
 final class Particles {
 
     static TextureAtlasSprite bubble;
@@ -43,7 +38,6 @@ final class Particles {
                 String.format("particle/%s_%02d", kind, i + 1)));
     }
 
-    /** 26.3's particle tick. */
     abstract static class Modern extends Particle {
         float friction = 0.98F;
         float gravity;
@@ -103,7 +97,6 @@ final class Particles {
         }
     }
 
-    /** {@code SulfurBubbleParticle}: rises until it leaves the water, three blocks up or stops rising, growing. */
     static final class Bubble extends Modern {
         private final double yStart;
         private final double yEnd;
@@ -151,14 +144,12 @@ final class Particles {
         }
     }
 
-    /** Water at a position, as the block sees it (Backport Core's kept water included). */
     static final class TilePotentSulfurAccess {
         static boolean water(World world, BlockPos pos) {
             return com.canoestudio.retrofuturecore.waterlog.Waterlogging.hasWaterSource(world, pos);
         }
     }
 
-    /** An emitter that draws nothing. */
     abstract static class Emitter extends Particle {
         Emitter(World world, double x, double y, double z) {
             super(world, x, y, z);
@@ -181,7 +172,6 @@ final class Particles {
         abstract void tick();
     }
 
-    /** {@code NoxiousGasCloudParticle}: for 20 ticks, every second tick, gas at a random reachable point. */
     static final class GasCloud extends Emitter {
         private final BlockPos source;
 
@@ -206,7 +196,6 @@ final class Particles {
         }
     }
 
-    /** 26.3's {@code BaseAshSmokeParticle} setup. */
     abstract static class AshSmoke extends Modern {
         AshSmoke(World world, double x, double y, double z, float mulX, float mulY, float mulZ, float scale, TextureAtlasSprite[] frames,
                  float colorRandom, int maxLifetime, float gravity) {
@@ -232,7 +221,6 @@ final class Particles {
         }
     }
 
-    /** {@code NoxiousGasParticle}: drifts up, fading out over its second half. */
     static final class Gas extends AshSmoke {
         private final float fadeStart;
 
@@ -253,7 +241,6 @@ final class Particles {
         }
     }
 
-    /** {@code GeyserEruptionParticle}: one second of base (every 2 ticks), plume (every tick) and poof (every 10). */
     static final class Eruption extends Emitter {
         private final int water;
 
@@ -288,7 +275,6 @@ final class Particles {
         }
     }
 
-    /** {@code GeyserBaseParticle} (and the poof, with its own frames and impulse): a burst at the surface. */
     static final class Base extends AshSmoke {
         Base(World world, double x, double y, double z, int water, float impulseBase, TextureAtlasSprite[] frames) {
             super(world, x, y, z, impulseBase + 0.25F * water, impulseBase + 0.25F * water, impulseBase + 0.25F * water,
@@ -301,7 +287,6 @@ final class Particles {
         }
     }
 
-    /** {@code GeyserPlumeParticle}: shoots up five blocks per water block, spraying outward and growing as it goes. */
     static final class Plume extends Modern {
         private final double startY;
         private final double maxY;

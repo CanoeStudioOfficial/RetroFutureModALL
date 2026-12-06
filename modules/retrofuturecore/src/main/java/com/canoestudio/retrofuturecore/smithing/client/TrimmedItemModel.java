@@ -30,22 +30,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * An armor item's model that takes trims: untrimmed it is the item's own; trimmed, 1.20's {@code <item>_<material>_trim}
- * model, which is the same layers with the trim's item overlay above them ({@code layer1}, or {@code layer2} on
- * leather), untinted.
- */
 @SideOnly(Side.CLIENT)
 final class TrimmedItemModel implements IBakedModel {
 
     private final IBakedModel base;
     private final EntityEquipmentSlot slot;
-    /** Another mod's armor in vanilla's shape ({@link IconShapes}): its trim shows only with Trims on Modded Armor. */
     private final boolean modded;
-    /** The overlay fitted to this icon ({@link TrimIcons}), or null for the slot's own. */
     @Nullable
     private final String fitted;
-    /** The overlay pixels kept on another mod's icon with no fitted overlay ({@link IconShapes#clip}), or null for all. */
     @Nullable
     private final boolean[] clip;
     private final Overrides overrides;
@@ -63,7 +55,6 @@ final class TrimmedItemModel implements IBakedModel {
         this.overrides = new Overrides();
     }
 
-    /** The item's own model this one wraps. */
     IBakedModel base() {
         return this.base;
     }
@@ -110,10 +101,8 @@ final class TrimmedItemModel implements IBakedModel {
         return this.overrides;
     }
 
-    /** Picks the base's own override first (as vanilla would), then adds the trim to whatever it picked. */
     private final class Overrides extends ItemOverrideList {
 
-        /** (picked model, palette) to the trimmed model; few combinations, built on first use. */
         private final Map<Pair<IBakedModel, ResourceLocation>, IBakedModel> cache = new HashMap<Pair<IBakedModel, ResourceLocation>, IBakedModel>();
 
         Overrides() {
@@ -143,10 +132,6 @@ final class TrimmedItemModel implements IBakedModel {
         }
     }
 
-    /**
-     * The overlay as one front and one back square per kept pixel, at the item layer's own depths (Forge's
-     * {@code ItemLayerModel}: 7.5 and 8.5 sixteenths), each showing that pixel of the sprite.
-     */
     static List<BakedQuad> pixelQuads(TextureAtlasSprite sprite, boolean[] keep) {
         List<BakedQuad> out = new ArrayList<BakedQuad>();
         for (int y = 0; y < 16; y++) {
@@ -210,7 +195,6 @@ final class TrimmedItemModel implements IBakedModel {
         }
     }
 
-    /** A model with more quads drawn after its own. */
     private static final class Layered implements IBakedModel {
 
         private final IBakedModel base;

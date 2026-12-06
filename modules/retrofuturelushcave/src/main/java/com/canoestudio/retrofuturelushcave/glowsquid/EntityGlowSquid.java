@@ -19,15 +19,10 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * The glow squid: a squid that is drawn at full brightness, sheds glow particles, spawns only in lightless
- * water deep underground, and goes dark for five seconds (and squirts glowing ink) when something hurts it.
- */
 public class EntityGlowSquid extends EntitySquid {
 
     private static final DataParameter<Integer> DARK_TICKS = EntityDataManager.createKey(EntityGlowSquid.class, DataSerializers.VARINT);
 
-    /** How long a hurt glow squid stays dark. */
     public static final int DARK_TIME = 100;
 
     public EntityGlowSquid(World world) {
@@ -84,7 +79,6 @@ public class EntityGlowSquid extends EntitySquid {
         }
     }
 
-    /** As current Java: only a hit that has an attacker behind it makes the squid squirt and go dark. */
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         boolean hurt = super.attackEntityFrom(source, amount);
@@ -95,7 +89,6 @@ public class EntityGlowSquid extends EntitySquid {
         return hurt;
     }
 
-    /** The squirt sound, and thirty ink particles on every client that sees this squid. */
     private void squirt() {
         this.playSound(GlowSquidContent.squidSquirt, this.getSoundVolume(), this.getSoundPitch());
         NetworkHandler.channel.sendToAllTracking(
@@ -114,7 +107,6 @@ public class EntityGlowSquid extends EntitySquid {
         this.setDarkTicks(compound.getInteger("DarkTicksRemaining"));
     }
 
-    /** Glow squid have their own spawn group, so they neither fill the squid's cap nor are held back by it. */
     @Override
     public boolean isCreatureType(EnumCreatureType type, boolean forSpawnCount) {
         if (forSpawnCount && this.isNoDespawnRequired()) {
@@ -123,16 +115,11 @@ public class EntityGlowSquid extends EntitySquid {
         return type == GlowSquidContent.spawnGroup();
     }
 
-    /** Current Java: in water, at least 33 blocks below sea level, where no light at all reaches. */
     @Override
     public boolean getCanSpawnHere() {
         return canSpawnAt(this.world, new BlockPos(this));
     }
 
-    /**
-     * 1.17's {@code GlowSquid.checkGlowSquideSpawnRules}: 33 or more below sea level, in water, in the dark. Also asked
-     * before a natural spawn builds the squid (Backport Core's {@code SpawnPrechecks}), as current Java orders it.
-     */
     static boolean canSpawnAt(World world, BlockPos pos) {
         return pos.getY() <= world.getSeaLevel() - 33
                 && world.getBlockState(pos).getMaterial() == Material.WATER
@@ -140,7 +127,6 @@ public class EntityGlowSquid extends EntitySquid {
                 && world.getLightFor(EnumSkyBlock.BLOCK, pos) == 0;
     }
 
-    /** Full block light, fading to the world's light over the last ten dark ticks' worth; sky light as it is. */
     @SideOnly(Side.CLIENT)
     @Override
     public int getBrightnessForRender() {

@@ -12,17 +12,8 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Stream H's start-up: decides once, in pre-init, whether extended height is on for this session, and registers the
- * Caves & Cliffs world type when it is.
- *
- * <p>It is on only when the config switch is on, the coremod ran, no mod that changes the same parts of the game is
- * installed, and every patch site was found. To know the last before any world exists, every patched class is
- * loaded here (which is when the transformer patches it) and the drift report is read.
- */
 public final class HeightContent {
 
-    /** Mod ids of the mods extended height refuses to run with (see {@code RetroFutureLushCavePlugin.CONFLICTS}). */
     private static final String[][] CONFLICT_MODS = {
             {"cubicchunks", "Cubic Chunks"},
             {"cavesnotcliffs", "Caves Not Cliffs"},
@@ -30,7 +21,6 @@ public final class HeightContent {
             {"farmers_future_delight", "Farmer's Future Delight"},
     };
 
-    /** Phosphor's and its fork Hesperus' mod id. */
     private static final String PHOSPHOR = "phosphor-lighting";
 
     private static volatile boolean allowed;
@@ -42,18 +32,15 @@ public final class HeightContent {
     private HeightContent() {
     }
 
-    /** Whether extended height is on this session. */
     public static boolean allowed() {
         return allowed;
     }
 
-    /** Why extended height is off, or null when it is on. */
     @Nullable
     public static String refusal() {
         return refusal;
     }
 
-    /** The Caves & Cliffs world type, or null when extended height is off. */
     @Nullable
     public static WorldType worldType() {
         return worldType;

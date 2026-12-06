@@ -42,48 +42,14 @@ import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Converts a world made with Farmer's Future Delight (FFD) to this mod and the other backports, the first time it
- * is opened without FFD: its own 1.18 world ({@code ffd_cac}, y -64..319) becomes a Caves &amp; Cliffs world. Runs
- * once, from the overworld's constructor ({@code HeightHooks.worldConstructed}), before any chunk is read.
- *
- * <p>What FFD saves differently, and what is done about it (docs/FFD_WORLDS.md):
- * <ul>
- *   <li>Sections below 0 and above 255 sit in vanilla's {@code Sections} with Y -4..-1 and 16..19, which neither
- *       vanilla nor this mod reads there; they move to {@code retrofuturelushcave:Sections} unchanged.</li>
- *   <li>Its blocks and biomes are saved by number. Every chunk's numbers are rewritten from the old save's table
- *       ({@code level.dat}, backed up first as {@value #BACKUP}) to the backports' blocks at the matching state
- *       ({@link FfdTable}); a block no installed backport has becomes air and is counted in the log. Its waterlogging
- *       (a {@code waterlogged} property, or a carrier block) is dropped: the block stays, dry.</li>
- *   <li>A tile entity at a converted block takes the new block's own tile entity name, with its saved data (chests,
- *       barrels and the like keep their items); one whose new block has none is removed.</li>
- *   <li>Items, mobs, enchantments and potions are renamed wherever chunks and player files hold them; the
- *       registries keep FFD's names as aliases for the rest ({@link FfdMissing}).</li>
- *   <li>Chunks FFD made but never populated (never sent to a player) are dropped and made again by this mod's
- *       terrain; the rest become old chunks of an upgraded world, already full height, so new chunks blend toward
- *       them and no new structure reaches into them.</li>
- * </ul>
- * Each region and player file is copied to {@value #BACKUP_DIR} (once, before its first rewrite), then written whole
- * to a temporary file and moved over the old one; each converted chunk carries {@value #MARK}, so a crash part way
- * leaves files either side of the line and a restart finishes the rest. A file that cannot be converted (locked by
- * another program, a full disk, a broken chunk) is listed in the state file as {@value #PARTIAL} and tried again at
- * every start until it converts; until then its chunks are converted as the game reads them ({@link #readChunk}), so
- * none loads with FFD's numbers in it.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureLushCave.MOD_ID)
 public final class FfdConversion {
 
     public static final String BACKUP = "level.dat.before-ffd-conversion";
-    /** Copies of the region and player files from before the conversion, at the same paths inside it. */
     public static final String BACKUP_DIR = "ffd-backup";
     public static final String STATE_FILE = RetroFutureLushCave.MOD_ID + "_ffd.dat";
     public static final String CONVERTED = "converted";
-    /** State of a conversion some files of which failed: they are in {@code Failed}, retried at the next start. */
     public static final String PARTIAL = "partial";
-    /**
-     * For tests: region (or player) files to fail on purpose, after their backup, as a comma-separated list of paths
-     * inside the world ({@code region/r.0.0.mca}) or file names.
-     */
     public static final String FAIL_PROPERTY = RetroFutureLushCave.MOD_ID + ".ffd.fail";
     public static final String MARK = RetroFutureLushCave.MOD_ID + ":FromFFD";
     static final String FFD_WORLD_TYPE = "ffd_cac";
@@ -91,19 +57,15 @@ public final class FfdConversion {
     private static final Pattern DIM = Pattern.compile("^DIM-?[0-9]+$");
 
     private static volatile boolean sawFfdWorld;
-    /** The conversion of the open world while some of its region files are still not converted, or null. */
     @Nullable
     private static volatile FfdConversion lazy;
 
     private final World world;
     private final File dir;
     private final boolean extended;
-    /** Old state (id << 4 | meta) to new, or -1 to keep. */
     private final int[] blocks = new int[4096 << 4];
-    /** Old states that are FFD's waterlogged form of another mod's block (vanilla's mostly), dried. */
     private final boolean[] dried = new boolean[4096 << 4];
     private long driedBlocks;
-    /** Old FFD block id to its name, for the tile entity and block-name passes. */
     private final Map<Integer, String> ffdIds = new HashMap<>();
     private final int[] biomes = new int[256];
     private final Map<IBlockState, String> tileKeys = new HashMap<>();
@@ -123,12 +85,9 @@ public final class FfdConversion {
     private int itemsRenamed;
     private final Map<String, Integer> lostItems = new TreeMap<>();
     private int players;
-    /** Files (paths inside the world) that could not be converted, with why. */
     final Map<String, String> failed = new TreeMap<>();
-    /** Of those, the ones with no backup. */
     private final List<String> notBackedUp = new ArrayList<>();
     private int retried;
-    /** Not-yet-converted regions, {@code dim:rx:rz}, whose chunks are converted as they load. */
     private final Set<String> pending = new HashSet<>();
     private final Set<String> pendingLogged = new HashSet<>();
     private int lazyChunks;
@@ -141,7 +100,6 @@ public final class FfdConversion {
         java.util.Arrays.fill(biomes, -1);
     }
 
-    /** Whether this game can convert an FFD world: FFD is not installed, and this mod's extended height is on. */
     public static boolean possible() {
         return !Loader.isModLoaded(FfdTable.MOD_ID) && WorldUpgrade.refusal() == null;
     }
@@ -150,10 +108,6 @@ public final class FfdConversion {
         sawFfdWorld = true;
     }
 
-    /**
-     * From {@code HeightHooks.worldConstructed}, the overworld on the server, before its height is read: converts
-     * an FFD world that has not been converted yet, or retries the files an earlier conversion could not convert.
-     */
     public static void worldConstructed(World world, File dir, WorldInfo info) {
         lazy = null;
         if (world.isRemote || world.provider == null || world.provider.getDimension() != 0
@@ -267,13 +221,6 @@ public final class FfdConversion {
         }
     }
 
-    /**
-     * FFD keeps a waterlogged vanilla (or other mod's) block in a meta the block does not use: the wet form of its
-     * i-th dry state (by meta) at its i-th unused meta ({@code WaterloggedBlockApi}: stairs, fences, walls, panes,
-     * trapdoors, ladders, signs, chests, leaves, rails, slabs). 1.12 reads an unused meta as air, so a shipwreck's
-     * stairs and chests would vanish: they become the dry block. Any other unused meta becomes the block's own reading
-     * of it.
-     */
     @SuppressWarnings("deprecation")
     private void wetVanilla(String name, int oldId) {
         Block b = FfdTable.present(net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS, name);
@@ -355,7 +302,6 @@ public final class FfdConversion {
         }
     }
 
-    /** Converts one region file; a failure leaves it as it was and lists it for the next start. */
     private void convertRegionSafely(File f, boolean overworld) {
         String rel = rel(f);
         try {
@@ -421,7 +367,6 @@ public final class FfdConversion {
         }
     }
 
-    /** How many chunks a region file's header lists. */
     private static int savedChunks(File f) throws IOException {
         byte[] header = new byte[4096];
         try (java.io.RandomAccessFile r = new java.io.RandomAccessFile(f, "r")) {
@@ -436,10 +381,6 @@ public final class FfdConversion {
         return n;
     }
 
-    /**
-     * Copies a file to {@value #BACKUP_DIR} at the same path, unless it is there already (a copy is made once, before
-     * the file is first rewritten: a later start must not replace it with a converted file).
-     */
     private void backup(File f) throws IOException {
         String rel = rel(f);
         File to = new File(new File(dir, BACKUP_DIR), rel);
@@ -457,7 +398,6 @@ public final class FfdConversion {
         }
     }
 
-    /** A file's path inside the world, with forward slashes. */
     private String rel(File f) {
         return dir.toPath().relativize(f.toPath()).toString().replace(File.separatorChar, '/');
     }
@@ -477,7 +417,6 @@ public final class FfdConversion {
         return false;
     }
 
-    /** The files an earlier start could not convert (paths inside the world), once more. */
     private void retry(NBTTagList list) {
         for (int i = 0; i < list.tagCount(); i++) {
             String rel = list.getStringTagAt(i);
@@ -506,7 +445,6 @@ public final class FfdConversion {
     // ---------------------------------------------------------------------------------------------
     // Regions that failed: their chunks are converted as the game reads them
 
-    /** After the state file listed failed files: their regions' chunks are converted as they load, this session. */
     private void startLazy() {
         for (String rel : failed.keySet()) {
             String[] parts = rel.split("/");
@@ -541,17 +479,10 @@ public final class FfdConversion {
         return pending.contains(key) ? key : null;
     }
 
-    /** Whether a chunk read or write must ask ({@link #readChunk}, {@link #chunkSaved}). */
     public static boolean lazyActive() {
         return lazy != null;
     }
 
-    /**
-     * From the head of {@code AnvilChunkLoader.readChunkFromNBT} ({@code HeightHooks.readChunk}), any thread: a chunk
-     * of a region file the conversion could not rewrite is converted now, before the game reads a block of it, so no
-     * chunk ever loads with FFD's block numbers, out-of-range sections or names in it. It is not dropped when FFD never
-     * populated it (the game is reading it already): this mod's decorator populates it.
-     */
     public static void readChunk(World world, @Nullable File worldDir, NBTTagCompound level) {
         FfdConversion c = lazy;
         if (c != null && !level.getBoolean(MARK)) {
@@ -577,10 +508,6 @@ public final class FfdConversion {
         }
     }
 
-    /**
-     * A chunk of a not-yet-converted region the game saves: it is the backports' now (converted as it loaded, or
-     * made new), so it is marked and the retry at the next start leaves it as it is.
-     */
     @SubscribeEvent
     public static void chunkSaved(ChunkDataEvent.Save event) {
         FfdConversion c = lazy;
@@ -595,7 +522,6 @@ public final class FfdConversion {
         }
     }
 
-    /** @return false for a chunk to drop (FFD made it but never populated it, and {@code mayDrop}) */
     private boolean convertChunk(NBTTagCompound level, boolean overworld, boolean mayDrop) {
         if (level.getBoolean(MARK)) {
             return true;
@@ -682,7 +608,6 @@ public final class FfdConversion {
         }
     }
 
-    /** The new state of an old one, or -1 to keep it; counts what is converted and lost. */
     private int map(int state) {
         if (state < 0 || state >= blocks.length) {
             return -1;
@@ -710,7 +635,6 @@ public final class FfdConversion {
         a[i >> 1] = (byte) (a[i >> 1] & ~(15 << shift) | (v & 15) << shift);
     }
 
-    /** The old state at a block position, from the chunk's (not yet converted) sections, or -1. */
     private static int oldState(NBTTagList sections, int x, int y, int z) {
         int sy = y >> 4;
         for (int i = 0; i < sections.tagCount(); i++) {
@@ -764,7 +688,6 @@ public final class FfdConversion {
         level.setTag("TileEntities", out);
     }
 
-    /** The name of the tile entity a block makes in this state, or null when it makes none. */
     @Nullable
     private String tileKey(IBlockState state) {
         if (tileKeys.containsKey(state)) {
@@ -800,7 +723,6 @@ public final class FfdConversion {
         level.setTag("Entities", out);
     }
 
-    /** Every item, mob and block name inside a tag, renamed (items with no counterpart become empty). */
     private void walk(NBTTagCompound c) {
         if (c.hasKey("id", 8)) {
             String id = c.getString("id");
@@ -857,7 +779,6 @@ public final class FfdConversion {
         itemsRenamed++;
     }
 
-    /** A block saved by name (falling blocks, endermen, minecarts), with its meta beside it. */
     @SuppressWarnings("deprecation")
     private void blockName(NBTTagCompound c, String nameKey, String metaKey) {
         if (!c.hasKey(nameKey, 8) || !FfdTable.isFfd(c.getString(nameKey))) {
@@ -893,7 +814,6 @@ public final class FfdConversion {
         }
     }
 
-    /** Scheduled block updates name their block. */
     private void ticks(NBTTagCompound level) {
         if (!level.hasKey("TileTicks", 9)) {
             return;
@@ -960,10 +880,6 @@ public final class FfdConversion {
     // ---------------------------------------------------------------------------------------------
     // State and report
 
-    /**
-     * The state file: {@value #CONVERTED} once every file is converted, otherwise {@value #PARTIAL} with the files left
-     * in {@code Failed} (tried again at the next start). A retry adds its counts to the earlier ones.
-     */
     private void writeState(File file, @Nullable NBTTagCompound prior, long ms) {
         NBTTagCompound tag = prior == null ? new NBTTagCompound() : prior.copy();
         tag.setString("State", failed.isEmpty() ? CONVERTED : PARTIAL);

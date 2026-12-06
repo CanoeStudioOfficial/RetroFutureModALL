@@ -6,24 +6,12 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-/**
- * This mod's own small coremod: the bytecode patches 1.20's behavior needs where 1.12.2 has no hook. One
- * transformer per patch, each documented in {@code docs/PATCHES.md}. No MixinBooter.
- *
- * <p>Named in the jar's manifest ({@code FMLCorePlugin}, with {@code FMLCorePluginContainsFMLMod}) and, in the dev
- * environment, by {@code -Dfml.coreMods.load} ({@code build.gradle}). Sorting index above 1000, so every class reaches
- * the transformers with SRG member names in a real instance (MCP names in dev); each transformer matches both.
- *
- * <p>Transformers only rewrite bytecode and name hook classes as strings: nothing here loads a Minecraft class or a
- * class of the mod itself. A patch is added to {@link #TRANSFORMERS}.
- */
 @IFMLLoadingPlugin.Name("Trails and Tales Backport Core")
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.TransformerExclusions("com.canoestudio.retrofuturetrailsandtales.asm.")
 @IFMLLoadingPlugin.SortingIndex(1001)
 public final class RetroFutureTrailsAndTalesPlugin implements IFMLLoadingPlugin {
 
-    /** Every patch, in PATCHES.md order. */
     public static final String[] TRANSFORMERS = {
             "com.canoestudio.retrofuturetrailsandtales.asm.StepSoundTransformer",
             "com.canoestudio.retrofuturetrailsandtales.asm.EffectParticlesTransformer", // P3

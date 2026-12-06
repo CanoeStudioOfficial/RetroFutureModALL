@@ -23,7 +23,6 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 
 import java.util.Map;
 
-/** The animals stream's renderers, called from the mod's pre-init on a client only, and the variant packet's end. */
 public final class AnimalsClient {
 
     private AnimalsClient() {
@@ -52,15 +51,8 @@ public final class AnimalsClient {
         }
     }
 
-    /** Better Animal Models (Cyber's), which replaces the cow, pig and chicken renderers at the model registry event. */
     static final String BETTER_ANIMALS = "betteranimals";
 
-    /**
-     * On the first client tick, once the render manager holds every mod's renderers: puts this mod's variant renderers
-     * back over Better Animal Models' and hands them its renderers for the temperate animal. Better Animal Models
-     * registers after this mod's pre-init, so its renderers win and draw every variant with its one texture; its
-     * models (128x64, its own parts) cannot take 1.21.5's textures, so the warm and cold animals keep 1.21.5's models.
-     */
     static final class Adopter {
         private boolean done;
 
@@ -104,7 +96,6 @@ public final class AnimalsClient {
         return r == null ? "none" : r.getClass().getSimpleName();
     }
 
-    /** From packet 80, on the network thread: sets the variant on the client's entity on the main thread. */
     public static void schedule(final int entityId, final byte variant) {
         final Minecraft mc = Minecraft.getMinecraft();
         mc.addScheduledTask(() -> {

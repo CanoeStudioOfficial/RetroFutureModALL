@@ -27,27 +27,6 @@ import java.io.InputStream;
 import java.lang.reflect.Field;
 import javax.imageio.ImageIO;
 
-/**
- * 1.21.2's clouds ({@code CloudRenderer}, as 26.3 has it), once the sky's look is 1.21.2 or later: every 12 by 12
- * texel of {@code clouds.png} is one cell, 4 blocks tall, and only the faces that can be seen are built: the top and
- * bottom (one of them when the camera is above or below the layer), and a side only where the next cell is empty and
- * only on the camera's side of it. 1.12.2 drew a wall at every texel edge, inside a cloud too, and those walls showed
- * through the clouds' undersides as a grid of thin lines, more so the farther the clouds reach (Cloud Distance).
- *
- * <p>26.3 builds the faces ring by ring from the camera out and draws them once, writing depth, so each pixel shows only
- * the nearest face. 1.12.2's fixed pipeline draws each face direction as its own display list (its shade times the
- * cloud color, 26.3's {@code faceColors}), so the order is lost; a depth-only pass first, as 1.12.2's own fancy clouds
- * do, gives the same picture. Within one cell of the camera the faces are also built facing inward (26.3's
- * {@code FLAG_INSIDE_FACE}), so the cloud around you is seen from inside. Fast clouds are 26.3's flat clouds: the
- * bottom faces only, in the top face's color, both sides drawn.
- *
- * <p>The cell grid, drift (0.03 blocks a tick, by {@code RenderGlobal.cloudTickCounter} or world time through P25),
- * the 3.96-block offset, the 0.8 alpha and the cloud height (P15's steps, 0.33 above it) are 1.12.2's and 26.3's
- * alike. The reach is the Cloud Distance (1.21.6), or the render distance before it. Fog is the one set up for the
- * clouds already (P26's cloud distance); 26.3 fades the clouds' alpha instead, which a fixed pipeline cannot do per
- * pixel. 1.12.2's clouds stay for a world with its own cloud renderer, and while a shader pack is on (its clouds
- * program expects 1.12.2's textured clouds).
- */
 @SideOnly(Side.CLIENT)
 public final class ModernClouds {
 
@@ -55,17 +34,14 @@ public final class ModernClouds {
     private static final float CELL = 12.0F;
     private static final float HEIGHT = 4.0F;
 
-    /** 26.3's {@code clouds.vsh} vertex table: four corners per face, faces in {@code Direction} order. */
     private static final int PACKED_X = 0xF03CC3;
     private static final int PACKED_Y = 0x6666F0;
     private static final int PACKED_Z = 0xC3F066;
-    /** {@code faceColors}: down, up, north, south, west, east. */
     private static final float[] SHADE = {0.7F, 1.0F, 0.8F, 0.8F, 0.9F, 0.9F};
     private static final int DOWN = 0, UP = 1, NORTH = 2, SOUTH = 3, WEST = 4, EAST = 5;
 
     private enum Relative { ABOVE, INSIDE, BELOW }
 
-    /** For the client self-test: frames drawn, and quads in the last mesh. */
     public static volatile int frames;
     public static volatile int quads;
 
@@ -84,7 +60,6 @@ public final class ModernClouds {
     private ModernClouds() {
     }
 
-    /** @return true when 1.21.2's clouds should replace 1.12.2's this frame */
     public static boolean active(Minecraft mc) {
         if (failed || mc.world == null || !mc.world.provider.isSurfaceWorld() || mc.world.provider.getCloudRenderer() != null) {
             return false;
@@ -92,11 +67,6 @@ public final class ModernClouds {
         return VanillaRevisions.modernClouds() && !shaderPack();
     }
 
-    /**
-     * At the head of {@code RenderGlobal.renderClouds}, after P26's far plane and fog.
-     *
-     * @return true when this drew the clouds and 1.12.2's must not
-     */
     public static boolean render(float partialTicks, double x, double y, double z) {
         Minecraft mc = Minecraft.getMinecraft();
         if (!active(mc)) {
@@ -210,7 +180,6 @@ public final class ModernClouds {
         }
     }
 
-    /** 26.3's {@code buildMesh}: cells in rings from the camera's cell out, within a circle of the reach. */
     private static void build(Relative relative, int centerX, int centerZ, boolean fancy, int radius) {
         if (lists < 0) {
             lists = GLAllocation.generateDisplayLists(6);
@@ -240,7 +209,6 @@ public final class ModernClouds {
         quads = count;
     }
 
-    /** 26.3's {@code tryBuildCell}, {@code buildExtrudedCell} and {@code buildFlatCell}, for one face direction. */
     private static int cell(BufferBuilder buf, int dir, Relative relative, int centerX, int centerZ, int x, int z, boolean fancy) {
         int ix = Math.floorMod(centerX + x, width);
         int iz = Math.floorMod(centerZ + z, height);
@@ -301,7 +269,6 @@ public final class ModernClouds {
         }
     }
 
-    /** 26.3's {@code prepare(ResourceManager)}: a texel is a cloud where its alpha is 10 or more. */
     private static void load(Minecraft mc) {
         if (!listening && mc.getResourceManager() instanceof IReloadableResourceManager) {
             listening = true;
@@ -329,7 +296,6 @@ public final class ModernClouds {
         }
     }
 
-    /** P25's tick count: {@code RenderGlobal.cloudTickCounter}, or world time once a step asks for it. */
     private static int cloudTicks(Minecraft mc) {
         int vanilla = 0;
         try {
@@ -346,7 +312,6 @@ public final class ModernClouds {
     private static Boolean optifineShaders;
     private static Field shaderPackLoaded;
 
-    /** @return true while an OptiFine shader pack is on */
     private static boolean shaderPack() {
         if (optifineShaders == null) {
             try {

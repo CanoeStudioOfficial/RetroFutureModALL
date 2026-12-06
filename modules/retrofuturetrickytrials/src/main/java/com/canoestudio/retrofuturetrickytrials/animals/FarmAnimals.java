@@ -19,7 +19,6 @@ import net.minecraftforge.common.util.Constants;
 import javax.annotation.Nullable;
 import java.util.Random;
 
-/** The variants' rules: which animals have one, picking by biome, saving, breeding, syncing, sheep colors. */
 public final class FarmAnimals {
 
     public enum Kind { COW, PIG, CHICKEN }
@@ -27,13 +26,11 @@ public final class FarmAnimals {
     private FarmAnimals() {
     }
 
-    /** @return true for the entities that carry {@link AnimalData}: cows (not mooshrooms), pigs, chickens, wolves */
     static boolean carries(Entity e) {
         return (e instanceof EntityCow && !(e instanceof EntityMooshroom)) || e instanceof EntityPig
                 || e instanceof EntityChicken || e instanceof EntityWolf;
     }
 
-    /** @return the kind of farm animal, whatever its switch says, or null */
     @Nullable
     public static Kind kindOf(Entity e) {
         if (e instanceof EntityMooshroom) {
@@ -51,7 +48,6 @@ public final class FarmAnimals {
         return null;
     }
 
-    /** @return whether this kind's variants are switched on */
     public static boolean on(Kind kind) {
         if (!ModConfig.animals.enabled) {
             return false;
@@ -71,7 +67,6 @@ public final class FarmAnimals {
         return d == null ? FarmVariant.TEMPERATE : d.variant;
     }
 
-    /** Sets an animal's variant; on a server, every player tracking it is told. */
     public static void setVariant(Entity e, FarmVariant v) {
         AnimalData d = AnimalData.of(e);
         if (d == null || v == null) {
@@ -96,7 +91,6 @@ public final class FarmAnimals {
         }
     }
 
-    /** 1.21.5's {@code finalizeSpawn}: the variant of the biome at the animal's block, and a wolf's random voice. */
     static void initialSpawn(Entity e) {
         if (e.world == null || e.world.isRemote || !ModConfig.animals.enabled) {
             return;
@@ -110,7 +104,6 @@ public final class FarmAnimals {
         }
     }
 
-    /** Vanilla's {@code VariantUtils.readVariant} and the wolf's {@code sound_variant}: an unknown id changes nothing. */
     static void read(Entity e, NBTTagCompound tag) {
         AnimalData d = AnimalData.of(e);
         if (d == null) {
@@ -143,7 +136,6 @@ public final class FarmAnimals {
         }
     }
 
-    /** 1.21.5's {@code getBreedOffspring}: the baby takes either parent's variant, evenly; a puppy gets a random voice. */
     static void bred(Entity a, Entity b, Entity child, Random rand) {
         Kind kind = kindOf(child);
         if (kind != null && on(kind) && kindOf(a) == kind && kindOf(b) == kind) {
@@ -154,7 +146,6 @@ public final class FarmAnimals {
         }
     }
 
-    /** 1.21.5's {@code SheepColorSpawnRules}, for warm and cold biomes; temperate is 1.12.2's own (the same weights). */
     static void sheepSpawn(EntitySheep sheep) {
         if (sheep.world == null || sheep.world.isRemote || !ModConfig.animals.enabled || !ModConfig.animals.sheepColors) {
             return;
@@ -165,7 +156,6 @@ public final class FarmAnimals {
         }
     }
 
-    /** Weights out of 100: three singles of 5, one of 3, and 82 for the common color (1 in 500 of those pink). */
     public static EnumDyeColor sheepColor(FarmVariant climate, Random rand) {
         EnumDyeColor[] singles;
         EnumDyeColor common;

@@ -20,26 +20,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static com.canoestudio.retrofuturelushcave.height.asm.Asm.*;
 
-/**
- * The "Other Changes" page's patches: 1.17 and 1.18 changes inside vanilla methods that no Forge event reaches. Unlike
- * {@link HeightTransformer} these apply whether or not extended height is on. Each puts a static call to {@code
- * changes.ChangesHooks} (or {@code changes.client.ChangesClientHooks}) between a vanilla value and its use, or before
- * a call, with no jump and no new local, so no frame changes; the mycelium patch adds one method that calls the
- * superclass and passes its answer through a hook. With a setting off, each hook gives back 1.12.2's value.
- *
- * <ul>
- *   <li>{@code EntityMinecart} (minecarts in water): the gravity in {@code onUpdate}, {@code getMaximumSpeed}'s and
- *       Forge's {@code getMaxSpeed}'s results, Forge's {@code getSlopeAdjustment}, and the end of {@code applyDrag}.</li>
- *   <li>{@code EntityItem.attackEntityFrom}: before {@code setDead}, a destroyed shulker box spills its contents.</li>
- *   <li>{@code BlockMycelium}: a {@code canSustainPlant} override (super's answer, then the hook).</li>
- *   <li>{@code NetHandlerPlayServer.processCustomPayload}: the anvil name limit 35 of {@code MC|ItemName}.</li>
- *   <li>{@code EntityLiving.updateEquipmentIfNeeded}: zombies leave glow ink sacs on the ground (1.17.1).</li>
- *   <li>Client: {@code GuiIngameForge.renderHealth}'s absorption heart texture offsets ({@code MARGIN + 144} and
- *       {@code + 153}), {@code EntityPlayerSP.onLivingUpdate}'s {@code collidedHorizontally} in the sprint test, and
- *       {@code ModelBiped.setRotationAngles}'s head and returns for the spyglass's arm pose.</li>
- * </ul>
- * A target not of the expected shape is left exactly as it was (logged), so 1.12.2's behavior stays.
- */
 public final class ChangesTransformer implements IClassTransformer {
 
     static final Logger LOG = LogManager.getLogger("Caves & Cliffs Backport Core");
@@ -57,11 +37,9 @@ public final class ChangesTransformer implements IClassTransformer {
     static final String BIPED = "net.minecraft.client.model.ModelBiped";
     static final String SPYGLASS_POSE = "com/canoestudio/retrofuturelushcave/amethyst/client/SpyglassPose";
 
-    /** Every target with its side: true for client-only classes. */
     public static final String[] COMMON = {CART, ITEM, MYCELIUM, NET, LIVING};
     public static final String[] CLIENT = {GUI, PLAYER_SP, BIPED};
 
-    /** Each target class once patched in the running game; the self-test reads it. */
     public static final Map<String, Boolean> APPLIED = new ConcurrentHashMap<String, Boolean>();
 
     private static final String CART_DESC = "Lnet/minecraft/entity/item/EntityMinecart;";
@@ -85,7 +63,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return out;
     }
 
-    /** @return the patched class, or null when the class is not a target or not of the expected shape */
     static byte[] patch(String target, byte[] bytes) {
         if (CART.equals(target)) {
             return cart(bytes);
@@ -114,7 +91,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return null;
     }
 
-    /** For the self-test: the class as given, patched (null when it would be left alone), without loading anything. */
     public static byte[] patchForTest(String target, byte[] bytes) {
         return patch(target, bytes);
     }
@@ -139,7 +115,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return list(new VarInsnNode(Opcodes.ALOAD, 0), call);
     }
 
-    /** Minecarts in water (1.17). */
     private static byte[] cart(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         MethodNode update = method(node, "onUpdate", "func_70071_h_", "()V");
@@ -165,7 +140,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /** Shulker box items spill their contents when destroyed (1.17). */
     private static byte[] item(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         MethodNode m = method(node, "attackEntityFrom", "func_70097_a", "(Lnet/minecraft/util/DamageSource;F)Z");
@@ -178,7 +152,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /** Plants on mycelium (1.17): {@code canSustainPlant} is super's answer through the hook. */
     private static byte[] mycelium(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         String desc = "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/IBlockAccess;Lnet/minecraft/util/math/BlockPos;"
@@ -203,7 +176,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /** Anvil names of 50 characters (1.17): the server's limit. */
     private static byte[] net(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         MethodNode m = method(node, "processCustomPayload", "func_147349_a", "(Lnet/minecraft/network/play/client/CPacketCustomPayload;)V");
@@ -216,10 +188,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /**
-     * Zombies leave glow ink sacs on the ground (1.17.1's {@code Zombie.wantsToPickUp}): in {@code
-     * updateEquipmentIfNeeded}, {@code canEquipItem}'s answer goes through a hook with the mob and the item entity.
-     */
     private static byte[] living(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         MethodNode m = method(node, "updateEquipmentIfNeeded", "func_175445_a", "(Lnet/minecraft/entity/item/EntityItem;)V");
@@ -233,7 +201,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /** Absorption hearts under Poison and Wither (1.17). */
     private static byte[] gui(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         MethodNode m = method(node, "renderHealth", "renderHealth", "(II)V");
@@ -248,7 +215,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /** Sprinting past walls (1.18). */
     private static byte[] playerSP(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         MethodNode m = method(node, "onLivingUpdate", "func_70636_d", "()V");
@@ -262,11 +228,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /**
-     * The spyglass's third-person pose (1.17): {@code ModelBiped.setRotationAngles} calls {@code SpyglassPose.pre(this,
-     * entity)} at its head, where every parameter is live, and {@code SpyglassPose.post(this)} before every return
-     * (only {@code this}). The hooks pose only an entity holding a spyglass up.
-     */
     private static byte[] biped(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
         MethodNode m = method(node, "setRotationAngles", "func_78087_a", "(FFFFFFLnet/minecraft/entity/Entity;)V");
@@ -290,7 +251,6 @@ public final class ChangesTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /** The names, for the self-test's report. */
     public static List<String> targets(boolean client) {
         List<String> out = new ArrayList<String>();
         Collections.addAll(out, COMMON);

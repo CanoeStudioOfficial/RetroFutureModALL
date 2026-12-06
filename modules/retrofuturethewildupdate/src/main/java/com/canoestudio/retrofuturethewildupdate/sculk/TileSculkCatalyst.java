@@ -17,12 +17,6 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-/**
- * The sculk catalyst's tile entity: 1.19.2's {@code SculkCatalystBlockEntity}. An immediate game-event listener
- * (radius 8) that hears {@code entity_die}: a living thing that has experience to give (and is not a baby) gives
- * it all to a new charge at its feet instead of dropping it (see {@link SculkExperience}), the player who last hurt
- * it earns <i>It Spreads</i>, and the catalyst blooms. Every tick the charges move ({@link SculkSpreader}).
- */
 public class TileSculkCatalyst extends TileEntity implements ITickable, GameEventListener {
 
     private final SculkSpreader spreader = SculkSpreader.createLevelSpreader();
@@ -51,13 +45,11 @@ public class TileSculkCatalyst extends TileEntity implements ITickable, GameEven
         return true;
     }
 
-    /** Wild Update Backport 1.0.0's dispatch (1.19.2's). */
     @Override
     public Rules rules() {
         return Rules.V1_19;
     }
 
-    /** Wild Update's own vibrations setting, also while another backport keeps game events running. */
     @Override
     public boolean active() {
         return com.canoestudio.retrofuturethewildupdate.ModConfig.vibrations.enabled;

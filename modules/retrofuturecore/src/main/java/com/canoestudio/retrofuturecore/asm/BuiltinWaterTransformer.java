@@ -20,43 +20,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Patches P106 to P115 (docs/PATCHES.md): RetroFutureCore's built-in waterlogging, only when Fluidlogged API is not
- * installed (with it, Fluidlogged API does the waterlogging and nothing here is applied). Every hook answers as
- * unpatched until the built-in waterlogging starts ({@code waterlog.builtin.BuiltinWater.active()}), so turning the
- * setting off leaves vanilla's behavior.
- * <ul>
- *   <li>P106 the fluid view: in {@code BlockLiquid}, {@code BlockDynamicLiquid}, {@code BlockStaticLiquid}, {@code
- *       BlockFluidRenderer}, {@code BlockFarmland.hasWater}, {@code BlockReed.canPlaceBlockAt}, {@code
- *       BlockConcretePowder.tryTouchWater}, {@code BlockLilyPad.canBlockStay}, {@code ItemLilyPad} and {@code
- *       ItemGlassBottle.onItemRightClick} and {@code BlockSponge.absorb}, each {@code getBlockState} reads kept water
- *       as still water ({@code WaterHooks.view}).</li>
- *   <li>P107 {@code World.setBlockState}: head ({@code beforeSet}) and every return ({@code afterSet}).</li>
- *   <li>P108 {@code Block}: heads of Forge's {@code isEntityInsideMaterial}, {@code isAABBInsideMaterial}, {@code
- *       isAABBInsideLiquid}, {@code getBlockLiquidHeight}, {@code getStateAtViewpoint} and vanilla's {@code
- *       modifyAcceleration}.</li>
- *   <li>P109 every class declaring {@code canRenderInLayer(IBlockState, BlockRenderLayer)}: head ({@code
- *       extraLayer}).</li>
- *   <li>P110 {@code BlockRendererDispatcher.renderBlock}: head ({@code WaterRender.renderBlock}).</li>
- *   <li>P111 {@code BlockLiquid.shouldSideBeRendered}: head ({@code WaterRender.liquidSide}).</li>
- *   <li>P112 {@code RenderChunk.rebuildChunk}: its {@code getRenderType} checks ({@code WaterRender.renderType}).</li>
- *   <li>P118 {@code BlockDynamicLiquid.updateTick}: marks the ticking liquid's position, so {@code WaterHooks.view} hides
- *   kept water whose face toward it is closed (a closed trapdoor's bottom, 26.3's {@code canPassThroughWall}), and
- *   clears it on every return and anything thrown.</li>
- *   <li>P113 {@code BlockSponge.absorb}: its {@code setBlockState} ({@code WaterHooks.spongeSet}).</li>
- *   <li>P115 {@code SwimNodeProcessor}, {@code WalkNodeProcessor}: their block reads see the water kept in a block
- *   with no collision box (kelp, seagrass) as water ({@code WaterHooks.pathView}), as 26.3's node evaluators read
- *   the fluid.</li>
- *   <li>P116 {@code BlockDynamicLiquid.isBlocked}: flowing water does not wash away a block that can hold water
- *   ({@code WaterHooks.blocksFlow}), as 26.3's water never replaces a waterloggable block.</li>
- *   <li>P117 the light engine's reads of a block's opacity in {@code World} and {@code Chunk}: a block keeping water
- *   dims light at least as water does ({@code WaterHooks.lightOpacity}, {@code chunkOpacity}); the block's own
- *   {@code getLightOpacity} answers as before. P117c: the same read in Phosphor's and Alfheim's {@code
- *   LightingEngine.getPosOpacity}, when installed.</li>
- *   <li>P114 {@code BlockPistonBase.doMove}: its {@code setBlockState} calls ({@code WaterHooks.pistonSet}), so a
- *       pushed block carries its water.</li>
- * </ul>
- */
 public final class BuiltinWaterTransformer implements IClassTransformer {
 
     private static final String HOOKS = "com/canoestudio/retrofuturecore/waterlog/builtin/WaterHooks";
@@ -440,12 +403,10 @@ public final class BuiltinWaterTransformer implements IClassTransformer {
         return n;
     }
 
-    /** Every getBlockState(pos) in the method becomes WaterHooks.view(access, pos[, this]). */
     private static int views(MethodNode m, boolean withThis) {
         return views(m, withThis, "view");
     }
 
-    /** Every getBlockState(pos) in the method becomes WaterHooks.&lt;hook&gt;(access, pos). */
     private static int views(MethodNode m, String hook) {
         return views(m, false, hook);
     }
@@ -475,12 +436,6 @@ public final class BuiltinWaterTransformer implements IClassTransformer {
         return n;
     }
 
-    /**
-     * {@code BlockFluidRenderer}: every getBlockState(pos) becomes WaterHooks.view(access, pos, fluid), the fluid being
-     * the method's first IBlockState parameter (the fluid drawn, {@code renderFluid}) or Material parameter (the fluid
-     * whose height is asked, {@code getFluidHeight}), so lava's corners never see kept water. A method with neither
-     * keeps the plain view.
-     */
     private static int fluidViews(MethodNode m) {
         org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(m.desc);
         int slot = (m.access & Opcodes.ACC_STATIC) == 0 ? 1 : 0;
@@ -518,7 +473,6 @@ public final class BuiltinWaterTransformer implements IClassTransformer {
         return n;
     }
 
-    /** Every world.setBlockState(pos, state, flags) becomes WaterHooks.hook(world, pos, state, flags). */
     private static int swapSet(MethodNode m, String hook) {
         int n = 0;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
@@ -534,7 +488,6 @@ public final class BuiltinWaterTransformer implements IClassTransformer {
         return n;
     }
 
-    /** Every state.getLightOpacity(world, pos) in the class becomes WaterHooks.lightOpacity(state, world, pos). */
     private static int swapOpacity(ClassNode node) {
         int n = 0;
         for (MethodNode m : node.methods) {
@@ -561,7 +514,6 @@ public final class BuiltinWaterTransformer implements IClassTransformer {
         return list;
     }
 
-    /** Head: {@code r = hook(args); if (r != null) return r (unboxed for a float);} */
     private static void headObject(MethodNode m, InsnList args, String hook, String desc, String type, int returnOp) {
         InsnList head = new InsnList();
         head.add(args);
@@ -579,7 +531,6 @@ public final class BuiltinWaterTransformer implements IClassTransformer {
         m.instructions.insert(head);
     }
 
-    /** Head: {@code int r = hook(locals); if (r >= 0) return r != 0;} */
     private static void headInt(MethodNode m, String owner, String hook, String desc, int... locals) {
         InsnList head = new InsnList();
         head.add(loads(locals));

@@ -3,35 +3,13 @@ package com.canoestudio.retrofuturelushcave.terrain.core;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 1.18.2's Beardifier: the terrain adaptation around structure pieces, added to the final density of every block
- * (NoiseChunk: cacheAllInCell(add(final_density, beardifier))). Pieces bury themselves (strongholds) or get a
- * beard of ground under them and air over them (every other piece of a structure with adapt_noise); jigsaw
- * junctions get a lighter beard.
- *
- * <p>Build one per chunk with {@link #forChunk}, from the pieces of every structure start that adapts noise and
- * touches the chunk, in the order vanilla's StructureFeatureManager.startsForFeature lists the starts and each
- * start lists its pieces (the sum is in that order, and floating-point addition is only commutative two terms at
- * a time). It keeps vanilla's filter: pieces within 12 blocks of the chunk, and of a jigsaw piece only rigid ones,
- * plus its junctions within 12.
- *
- * <p>Every contribution is exactly 0.0 outside a box around its piece or junction ({@link #touches}), so where no
- * box reaches a noise cell the fill keeps its whole-cell shortcuts.
- *
- * <p>{@link #BEARD_BOX} is 1.19's {@code beard_box} (ancient cities, through Backport Core's terrain adaptation): air
- * through the whole of the piece's box above its ground and ground under it, falling off past the box's sides, top
- * and bottom. It and its pieces' junctions use 1.19.2's kernel (the gaussian alone, as a float, times the slope in
- * double); the rest keep 1.18.2's.
- */
 public final class Beardifier {
     public static final int NONE = 0;
     public static final int BURY = 1;
     public static final int BEARD = 2;
-    /** 1.19's beard_box. */
     public static final int BEARD_BOX = 3;
 
     private static final float[] KERNEL = new float[24 * 24 * 24];
-    /** 1.19.2's BEARD_KERNEL: exp(-lengthSquared(x, y + 0.5, z) / 16). */
     private static final float[] KERNEL_119 = new float[24 * 24 * 24];
 
     static {
@@ -48,7 +26,6 @@ public final class Beardifier {
         }
     }
 
-    /** A structure piece: its bounding box (inclusive), noise effect and, for a jigsaw piece, its projection. */
     public static final class Piece {
         public final int minX;
         public final int minY;
@@ -56,13 +33,10 @@ public final class Beardifier {
         public final int maxX;
         public final int maxY;
         public final int maxZ;
-        /** StructurePiece.getNoiseEffect: BEARD for every piece but strongholds' (BURY). */
         public final int effect;
-        /** PoolElementStructurePiece (jigsaw), with its ground level delta, projection and junctions. */
         public final boolean jigsaw;
         public final int groundLevelDelta;
         public final boolean rigid;
-        /** Junctions: source x, source ground y, source z, three ints each. */
         public final int[] junctions;
 
         public Piece(int minX, int minY, int minZ, int maxX, int maxY, int maxZ, int effect) {
@@ -84,7 +58,6 @@ public final class Beardifier {
             this.junctions = junctions;
         }
 
-        /** StructurePiece.isCloseToChunk. */
         boolean isCloseToChunk(int cx, int cz, int distance) {
             int i = cx << 4;
             int j = cz << 4;
@@ -100,14 +73,12 @@ public final class Beardifier {
     private static final int JUNCTION = 4;
     private int junctionCount;
     private int[] junctions = new int[JUNCTION * 8];
-    /** Per rigid piece and junction: lo x, lo y, lo z, hi x, hi y, hi z (inclusive) outside which it adds 0.0. */
     private int[] reach = new int[6 * 12];
     private int reachCount;
 
     private Beardifier() {
     }
 
-    /** The Beardifier vanilla builds for chunk cx, cz from these pieces (Beardifier's constructor), or null if none apply. */
     public static Beardifier forChunk(int cx, int cz, List<Piece> pieces) {
         Beardifier b = new Beardifier();
         int i = cx << 4;
@@ -194,7 +165,6 @@ public final class Beardifier {
         reachCount++;
     }
 
-    /** Whether any contribution can be other than 0.0 in the box x0..x1, y0..y1, z0..z1 (inclusive). */
     public boolean touches(int x0, int y0, int z0, int x1, int y1, int z1) {
         int[] r = reach;
         for (int n = 0, at = 0; n < reachCount; n++, at += 6) {
@@ -205,7 +175,6 @@ public final class Beardifier {
         return false;
     }
 
-    /** Beardifier.compute at a block. */
     public double compute(int i, int j, int k) {
         double d0 = 0.0D;
         int[] r = rigids;
@@ -248,7 +217,6 @@ public final class Beardifier {
         return 0.0D;
     }
 
-    /** 1.19.2's getBeardContribution: the kernel at (x, y, z), its slope from the height above the ground. */
     private static double getBeardContribution119(int x, int y, int z, int yToGround) {
         int i = x + 12;
         int j = y + 12;
@@ -279,7 +247,6 @@ public final class Beardifier {
         return v * (1.5D - d0 * v * v);
     }
 
-    /** A hash of 1.19.2's kernel, to compare with its BEARD_KERNEL. */
     public static long kernelHash119() {
         long h = 1L;
         for (float f : KERNEL_119) {
@@ -288,7 +255,6 @@ public final class Beardifier {
         return h;
     }
 
-    /** A hash of the kernel, to compare with vanilla's BEARD_KERNEL. */
     public static long kernelHash() {
         long h = 1L;
         for (float f : KERNEL) {

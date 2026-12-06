@@ -14,16 +14,6 @@ import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 
-/**
- * The extended-height coremod (stream H, {@code docs/EXTENDED_HEIGHT.md}): our own ASM, one transformer, one small
- * patch class per target class, no mixins. Named in the jar's manifest ({@code FMLCorePlugin} with
- * {@code FMLCorePluginContainsFMLMod}, so the mod stays one jar) and, in the dev environment, by
- * {@code -Dfml.coreMods.load} ({@code build.gradle}).
- *
- * <p>It patches nothing when the config switch {@code height.enabled} is off or a mod that changes the same parts of
- * the game is installed (checked again, with a log line, in {@code height.HeightContent}). Sorting index 1500: after
- * Fluidlogged API's transformers (1401), so they see vanilla's code and ours sees theirs.
- */
 @IFMLLoadingPlugin.Name("Caves & Cliffs Backport Height")
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.TransformerExclusions("com.canoestudio.retrofuturelushcave.height.asm.")
@@ -32,10 +22,6 @@ public final class RetroFutureLushCavePlugin implements IFMLLoadingPlugin {
 
     public static final Logger LOG = LogManager.getLogger("Caves & Cliffs Backport Height");
 
-    /**
-     * Mods whose own height or lighting code covers what ours patches. Each is named by a class only it has, so the
-     * check works before any mod is loaded.
-     */
     public static final String[][] CONFLICTS = {
             {"Cubic Chunks", "io/github/opencubicchunks/cubicchunks/core/asm/coremod/CubicChunksCoreMod.class"},
             {"Caves Not Cliffs", "net/celestiald/cavesnotcliffs/core/CavesNotCliffsCorePlugin.class"},
@@ -43,13 +29,10 @@ public final class RetroFutureLushCavePlugin implements IFMLLoadingPlugin {
             {"Farmer's Future Delight", "xy177/farmersfuturedelight/core/FFDLoadingPlugin.class"},
     };
 
-    /** Whether the transformer patches anything this session. */
     static volatile boolean active;
-    /** Why not, when it does not: the config switch, or the conflicting mod's name. */
     private static volatile String refusal;
     static volatile boolean client;
 
-    /** Null when the coremod is on; else why it is off. */
     @Nullable
     public static String refusal() {
         return refusal;
@@ -125,13 +108,8 @@ public final class RetroFutureLushCavePlugin implements IFMLLoadingPlugin {
         }
     }
 
-    /** The one Alfheim version the {@code AlfheimPatches} are written for. */
     public static final String ALFHEIM_VERSION = "1.6";
 
-    /**
-     * The installed Alfheim's version (its {@code ProjectConstants.VERSION}, read from the class file: no mod is
-     * loaded yet), "unknown" when that cannot be read, or null when Alfheim is not installed.
-     */
     @Nullable
     static String alfheimVersion() {
         if (Launch.classLoader.getResource("dev/redstudio/alfheim/asm/AlfheimPlugin.class") == null) {
@@ -153,20 +131,11 @@ public final class RetroFutureLushCavePlugin implements IFMLLoadingPlugin {
         return "unknown";
     }
 
-    /**
-     * The Phosphor builds the {@code PhosphorPatches} are written for, by {@code PhosphorConstants.MOD_VERSION}:
-     * jellysquid's Phosphor 0.2.6 and 0.2.7, and its fork Hesperus 0.2.9.1-0.2.9.3 (all mod id
-     * {@code phosphor-lighting}; their height and lighting code is the same bytecode).
-     */
     public static final java.util.Set<String> PHOSPHOR_VERSIONS = java.util.Collections.unmodifiableSet(
             new java.util.HashSet<String>(java.util.Arrays.asList("1.12.2-0.2.6", "1.12.2-0.2.7", "1.12.2-0.2.9.1",
                     "1.12.2-0.2.9.2", "1.12.2-0.2.9.3")));
     public static final String PHOSPHOR_NAMES = "Phosphor 0.2.6 and 0.2.7 and Hesperus 0.2.9.1 to 0.2.9.3";
 
-    /**
-     * The installed Phosphor's (or Hesperus') version (its {@code PhosphorConstants.MOD_VERSION}, read from the class
-     * file), "unknown" when that cannot be read, or null when no Phosphor is installed.
-     */
     @Nullable
     public static String phosphorVersion() {
         if (Launch.classLoader.getResource("me/jellysquid/mods/phosphor/mod/world/lighting/LightingEngine.class") == null) {
@@ -176,7 +145,6 @@ public final class RetroFutureLushCavePlugin implements IFMLLoadingPlugin {
         return v != null ? v : "unknown";
     }
 
-    /** A {@code String} constant of a class file, read without loading the class; null when there is none. */
     @Nullable
     static String constant(String resource, String field) {
         try (java.io.InputStream in = Launch.classLoader.getResourceAsStream(resource)) {
@@ -195,7 +163,6 @@ public final class RetroFutureLushCavePlugin implements IFMLLoadingPlugin {
         return null;
     }
 
-    /** The config file's {@code height { B:enabled=... }}, read as text (Forge's config is not loaded yet). */
     static boolean configEnabled(File file) {
         if (!file.isFile()) {
             return true;

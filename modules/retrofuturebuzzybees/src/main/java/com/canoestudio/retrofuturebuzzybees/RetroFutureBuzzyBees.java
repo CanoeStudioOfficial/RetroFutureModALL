@@ -11,19 +11,6 @@ import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Buzzy Bees Backport: Minecraft 1.15's bees, hives, honey, iron golem repair and smaller changes for 1.12.2.
- *
- * <h2>Layout</h2>
- * One package per stream of content (see {@code docs/PLAN.md}): each registers its own blocks, items,
- * entities and sounds from its own {@code @Mod.EventBusSubscriber} class, behind its own config
- * category's {@code enabled} switch. {@code common} holds what several streams share. This class only
- * calls each stream's lifecycle hooks, one line per stream.
- *
- * <h2>Behavior source</h2>
- * Current Java Edition as minecraft.wiki describes it, with decompiled vanilla code for the numbers the
- * wiki leaves out. Where today's game differs from 1.15, today's wins.
- */
 @Mod(
         modid = RetroFutureBuzzyBees.MOD_ID,
         name = RetroFutureBuzzyBees.MOD_NAME,
@@ -89,11 +76,6 @@ public final class RetroFutureBuzzyBees {
     public void serverStarting(FMLServerStartingEvent event) {
     }
 
-    /**
-     * Starts the headless self-test when a test build asks for one ({@code -Pselftest=<stream>}).
-     *
-     * <p>Reached by name, so a release jar - which has no test classes - never links against them.
-     */
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         String selftest = System.getProperty(MOD_ID + ".selftest");

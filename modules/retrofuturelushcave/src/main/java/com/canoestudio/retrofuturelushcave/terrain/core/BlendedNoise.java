@@ -1,6 +1,5 @@
 package com.canoestudio.retrofuturelushcave.terrain.core;
 
-/** 1.18's BlendedNoise for the overworld (the "base 3D noise"): xz and y scale 1, factors 80 and 160, cells 4x8x4. */
 public final class BlendedNoise {
     private static final int CELL_WIDTH = 4;
     private static final int CELL_HEIGHT = 8;

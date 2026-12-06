@@ -14,26 +14,8 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * What a campfire cooks, and into what.
- *
- * <h2>1.14's list, in 1.12.2's terms</h2>
- * 1.14 gives the campfire a recipe type of its own, {@code campfire_cooking}, with nine recipes: beef,
- * chicken, mutton, porkchop, rabbit, cod, salmon, potato and kelp. Every one is a furnace recipe too,
- * and every one turns a food into a food. 1.12.2 has no recipe type to add, so the rule is that one
- * instead: <b>a furnace recipe whose input and output are both {@link ItemFood}</b>. On vanilla 1.12.2
- * that is exactly 1.14's list less kelp, which 1.12.2 does not have, and nothing else - the chorus
- * fruit's furnace recipe makes an inedible popped fruit, and iron ore is no food at all. A mod's raw
- * foods are picked up without anyone having to list them, as they would be by a datapack in 1.14.
- *
- * <h2>The config lists</h2>
- * {@code campfire.extraFoods} adds what the rule misses - an input with no furnace recipe, or one
- * whose mod does not use {@code ItemFood} - and {@code campfire.excludedFoods} takes things away. Both
- * are read once, the first time anything asks, by which point every mod's furnace recipes are in.
- */
 public final class SoulCampfireRecipes {
 
-    /** One parsed {@code extraFoods} entry. */
     private static final class Extra {
         final Item input;
         final int inputMeta;
@@ -51,7 +33,6 @@ public final class SoulCampfireRecipes {
         }
     }
 
-    /** Item and metadata, -1 for "any". */
     private static final class Key {
         final Item item;
         final int meta;
@@ -74,9 +55,6 @@ public final class SoulCampfireRecipes {
     private SoulCampfireRecipes() {
     }
 
-    /**
-     * @return what one of this cooks into, as a new stack, or empty if a campfire will not take it
-     */
     public static ItemStack result(ItemStack input) {
         if (input.isEmpty()) {
             return ItemStack.EMPTY;
@@ -87,7 +65,6 @@ public final class SoulCampfireRecipes {
         return out.isEmpty() ? ItemStack.EMPTY : out.copy();
     }
 
-    /** {@code /backporttweaks campfire <item>}: what one item cooks into. */
     public static java.util.List<String> probe(String[] args) {
         java.util.List<String> out = new java.util.ArrayList<String>();
         if (args.length == 0) {
@@ -135,7 +112,6 @@ public final class SoulCampfireRecipes {
     private static java.lang.reflect.Method ownerResult;
     private static boolean ownerLooked;
 
-    /** @return the owner's campfire result, or null when Village &amp; Pillage is absent or unreachable */
     @Nullable
     private static ItemStack fromOwner(ItemStack input) {
         if (!ownerLooked) {
@@ -159,12 +135,10 @@ public final class SoulCampfireRecipes {
         }
     }
 
-    /** @return true if a campfire takes this */
     public static boolean cooks(ItemStack input) {
         return !result(input).isEmpty();
     }
 
-    /** One input always makes the recipe's own count, as a furnace does; copied so nobody shares it. */
     private static ItemStack sized(ItemStack out) {
         return out.copy();
     }
@@ -213,7 +187,6 @@ public final class SoulCampfireRecipes {
         extras = extraList;
     }
 
-    /** {@code modid:item} or {@code modid:item:meta}. */
     @Nullable
     private static Key parse(String text) {
         String name = text;

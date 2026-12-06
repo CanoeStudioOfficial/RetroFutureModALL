@@ -24,15 +24,9 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * The client's copy of each smelting book's state (open, filter, unlocked recipes), what the server sends, and the
- * vanilla furnace's screen: once the furnace book is registered, {@code GuiFurnace} opens as {@link GuiFurnaceBook}
- * (only vanilla's own class; a mod's furnace screen is left alone).
- */
 @SideOnly(Side.CLIENT)
 public final class ClientBooks implements BookNetwork.ClientSide {
 
-    /** One book's state on this client. */
     public static final class State {
         public boolean open;
         public boolean filter;
@@ -58,7 +52,6 @@ public final class ClientBooks implements BookNetwork.ClientSide {
         return s;
     }
 
-    /** The book was opened or closed, or its filter changed: kept here and told to the server. */
     public static void changed(SmeltingBook book, boolean open, boolean filter) {
         State s = state(book.id);
         s.open = open;
@@ -131,7 +124,6 @@ public final class ClientBooks implements BookNetwork.ClientSide {
             });
         }
 
-        /** Vanilla's furnace screen, with the book. */
         @SubscribeEvent(priority = EventPriority.LOW)
         public void onOpen(GuiOpenEvent event) {
             if (event.getGui() == null || event.getGui().getClass() != GuiFurnace.class

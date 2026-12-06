@@ -5,14 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * The paintings 1.21 and 1.21.7 added, with 1.21.11's sizes in blocks ({@code data/minecraft/painting_variant}), in
- * the order of its {@code placeable} tag. All 21 are placeable. 1.12.2's own 26 are 1.21's too, unchanged, and stay
- * vanilla paintings.
- */
 public final class Paintings {
 
-    /** One painting: its name (texture {@code textures/painting/<name>.png}) and its size in blocks. */
     public static final class Variant {
         public final String name;
         public final int width;

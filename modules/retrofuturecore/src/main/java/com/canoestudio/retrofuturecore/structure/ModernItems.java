@@ -19,21 +19,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/**
- * Today's item names, as {@link ModernPalette} is for blocks: a loot table, recipe or trade read from a newer
- * game's files names {@code minecraft:cobweb}, {@code minecraft:red_dye} or {@code minecraft:short_grass}; this gives
- * 1.12.2's item and metadata ({@code web}, {@code dye:1}, {@code tallgrass:1}).
- *
- * <pre>{@code
- * ItemStack s = ModernItems.stack("minecraft:cobweb");   // 1.12.2's web, or EMPTY when 1.12.2 has none
- * ModernItems.map("minecraft:resin_clump", () -> new ItemStack(MyItems.RESIN_CLUMP));
- * }</pre>
- *
- * Resolution: a backport's own {@link #map} for the name, then the table of 1.12.2's renamed items (every item
- * whose name or metadata changed since, from Minecraft's data fixers: {@code structure/item_names.txt}, built by
- * {@code tools/flattening/items.py}), then the same name in the item registry. Items 1.12.2 never had and no
- * backport maps answer EMPTY. Ask from init or later (the registries must be filled).
- */
 public final class ModernItems {
 
     private static final Map<String, Supplier<ItemStack>> MAPPED = new HashMap<String, Supplier<ItemStack>>();
@@ -53,7 +38,6 @@ public final class ModernItems {
     private ModernItems() {
     }
 
-    /** Today's name to a backport's own item (the first mapping of a name wins). */
     public static synchronized void map(String modernName, Supplier<ItemStack> to) {
         String key = normalize(modernName);
         if (!MAPPED.containsKey(key)) {
@@ -61,7 +45,6 @@ public final class ModernItems {
         }
     }
 
-    /** @return 1.12.2's stack for today's item name (count 1), or EMPTY when there is none */
     public static ItemStack stack(String modernName) {
         String key = normalize(modernName);
         Supplier<ItemStack> mapped;
@@ -83,20 +66,12 @@ public final class ModernItems {
         return item == null ? ItemStack.EMPTY : new ItemStack(item);
     }
 
-    /** @return 1.12.2's item for today's name (its metadata is {@link #stack}'s), or null */
     @Nullable
     public static Item item(String modernName) {
         ItemStack s = stack(modernName);
         return s.isEmpty() ? null : s.getItem();
     }
 
-    /**
-     * Today's name for a 1.12.2 item and metadata, the table read backwards: {@code wool:14} is {@code red_wool}. Only
-     * items whose name or metadata changed are in it. Since 1.6.0.
-     *
-     * @param legacy {@code minecraft:wool}
-     * @return today's name ({@code minecraft:red_wool}), or null when the table does not have that id and metadata
-     */
     @Nullable
     static String modernName(String legacy, int meta) {
         Map<String, String> back;
@@ -117,9 +92,6 @@ public final class ModernItems {
         return back.get(normalize(legacy) + ":" + meta);
     }
 
-    /**
-     * Today's name a backport maps to this item ({@link #map}), or null. The mappings are asked once. Since 1.6.0.
-     */
     @Nullable
     static String mappedName(Item item, int meta) {
         Map<String, Supplier<ItemStack>> copy;
@@ -140,7 +112,6 @@ public final class ModernItems {
         return null;
     }
 
-    /** @return the table's size, for the self-tests */
     public static int tableSize() {
         return table().size();
     }

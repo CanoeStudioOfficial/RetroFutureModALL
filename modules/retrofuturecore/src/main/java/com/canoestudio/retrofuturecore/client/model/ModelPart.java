@@ -15,10 +15,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import org.lwjgl.opengl.GL11;
 
-/**
- * 26.3's {@code ModelPart} on 1.12's GL pipeline: translate by the offset, rotate Z then Y then X (as 1.12's
- * {@code ModelRenderer}), then scale, which 1.12's parts lack. Boxes go to a display list on first draw.
- */
 @SideOnly(Side.CLIENT)
 public final class ModelPart implements Posable {
 
@@ -61,7 +57,6 @@ public final class ModelPart implements Posable {
         zScale = pose.zScale;
     }
 
-    /** Back to the baked pose, this part and every descendant ({@code Model.resetPose}). */
     public void resetPoseAll() {
         loadPose(initialPose);
         for (ModelPart child : children.values()) {
@@ -69,7 +64,6 @@ public final class ModelPart implements Posable {
         }
     }
 
-    /** Copies the pose of a part of another model (armor following the body). */
     public void copyFrom(ModelPart other) {
         x = other.x;
         y = other.y;
@@ -94,10 +88,6 @@ public final class ModelPart implements Posable {
         return part;
     }
 
-    /**
-     * This part and all descendants, depth first, with their names (for keyframe animations). A name already in
-     * the map keeps its first part.
-     */
     public void collect(String name, Map<String, ModelPart> out) {
         if (!out.containsKey(name)) {
             out.put(name, this);

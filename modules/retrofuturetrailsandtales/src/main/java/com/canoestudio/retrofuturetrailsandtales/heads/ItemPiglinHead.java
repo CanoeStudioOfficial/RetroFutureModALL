@@ -20,10 +20,6 @@ import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
 
-/**
- * The piglin head item: placed as 1.12.2's {@code ItemSkull} places a head (standing on a top face, turned
- * to the player in 16 steps; on a wall facing out of it), and worn in the head slot.
- */
 public class ItemPiglinHead extends ItemBlock {
 
     public ItemPiglinHead(BlockPiglinHead block) {
@@ -70,7 +66,6 @@ public class ItemPiglinHead extends ItemBlock {
         return EnumActionResult.SUCCESS;
     }
 
-    /** 1.12.2's and 1.20's 16-step rotation from the placer's yaw. */
     public static int rotationFor(float yaw) {
         return MathHelper.floor(yaw * 16.0F / 360.0F + 0.5D) & 15;
     }

@@ -7,10 +7,6 @@ import net.minecraftforge.common.crafting.JsonContext;
 
 import java.util.function.BooleanSupplier;
 
-/**
- * {@code retrofuturevillageandpillage:cats} - true when this mod adds cats. Keeps <i>A Complete Catalogue</i> out
- * of the advancement screen when there are no cats to tame.
- */
 public final class CatCondition implements IConditionFactory {
 
     @Override

@@ -14,23 +14,6 @@ import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * Nether Update Backport: Minecraft 1.16's nether blocks, mobs and items for 1.12.2.
- *
- * <h2>Layout</h2>
- * One package per stream of content (see {@code docs/PLAN.md}): each registers its own blocks, items,
- * entities and sounds from its own {@code @Mod.EventBusSubscriber} class, behind its own config
- * category's {@code enabled} switch. {@code common} holds what several streams share. This class only
- * calls each stream's lifecycle hooks, one line per stream.
- *
- * <h2>Behavior source</h2>
- * Current Java Edition as minecraft.wiki describes it, with 1.14.4's decompiled code for the numbers the
- * wiki leaves out (1.16.5's for 1.16 content). Where today's game differs from 1.16, today's wins.
- *
- * <h2>Name</h2>
- * The display name is not final. It is substituted from {@code gradle.properties} ({@code mod_name}) at
- * build time; never write it anywhere else. The mod id is permanent.
- */
 @Mod(
         modid = RetroFutureNetherUpdate.MOD_ID,
         name = RetroFutureNetherUpdate.MOD_NAME,
@@ -49,11 +32,6 @@ public final class RetroFutureNetherUpdate {
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
-    /**
-     * How much room each nether biome takes: this mod's lines in Backport Core's one {@code biomes.weights} list (Core
-     * 1.6.0), in the Nether tab of Core's Biome Weights page. Core read this mod's own list, from before, across once.
-     * The 1.16 nether reads them as before ({@code BiomeContent.weights}).
-     */
     public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
             .register("nether_wastes", 1.0D, "minecraft:netherrack", BiomeWeights.Dimension.NETHER)
             .register("crimson_forest", 1.0D, "retrofuturenetherupdate:crimson_nylium", BiomeWeights.Dimension.NETHER)
@@ -144,11 +122,6 @@ public final class RetroFutureNetherUpdate {
         }
     }
 
-    /**
-     * Starts the headless self-test when a test build asks for one ({@code -Pselftest=<stream>}).
-     *
-     * <p>Reached by name, so a release jar - which has no test classes - never links against them.
-     */
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         String selftest = System.getProperty(MOD_ID + ".selftest");

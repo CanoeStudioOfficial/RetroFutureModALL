@@ -35,20 +35,6 @@ import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
-/**
- * Underground biomes in 1.12.2's column biomes: a backport's own regions, by column and height, that the debug screen,
- * grass, foliage and water colors and {@link #biomeAt} read in place of the column's biome. Since Core 1.4.4 (Game Drops
- * Backport's sulfur caves).
- *
- * <p>Since 1.18 a biome is three-dimensional and the client reads it at the block (F3's "Biome:", the 3 by 3 blend of
- * grass and water colors). 1.12.2's is one per column, so a backport that places a biome under ground registers each
- * column's span ({@link #set}, server side, while the column's chunk is loaded, usually from population). Spans are
- * saved with their chunk (its {@code retrofuturecore_underground} array) and sent to every player that sees the chunk,
- * again when they change. A world nobody registers into costs one map lookup per call.
- *
- * <p>Colors: patch P44 makes {@code BiomeColorHelper}'s blend read {@link #colorBiome} (the span's biome where there is
- * one); {@code water.WaterColors.at} reads {@link #at} first.
- */
 public final class UndergroundBiomes {
 
     public static final String CHANNEL = "retrofuturecore_ub";
@@ -56,15 +42,11 @@ public final class UndergroundBiomes {
 
     private static SimpleNetworkWrapper channel;
 
-    /** Server: per world, chunk key to its spans (4 ints each: column index z*16+x, from y, to y exclusive, biome id). */
     private static final Map<World, Map<Long, int[]>> SERVER = new WeakHashMap<World, Map<Long, int[]>>();
-    /** Server: chunks whose spans changed this tick, to send again. */
     private static final Map<World, Set<Long>> CHANGED = new WeakHashMap<World, Set<Long>>();
-    /** Client: the current world's chunks. Read from chunk render threads too. */
     private static final Map<Long, int[]> CLIENT = new ConcurrentHashMap<Long, int[]>();
     private static volatile int clientDimension = Integer.MIN_VALUE;
 
-    /** Set by Core's client code: redraws a chunk whose spans arrived. */
     public static volatile Consumer<long[]> redraw = k -> {
     };
 
@@ -78,10 +60,6 @@ public final class UndergroundBiomes {
 
     // ------------------------------------------------------------------------------------------------- the API
 
-    /**
-     * Sets a column's underground biome from {@code fromY} to {@code toYExclusive}, over what spans were there (null
-     * biome: clears the range). Server side; the column's chunk must be loaded (else nothing happens).
-     */
     public static void set(World world, int x, int z, int fromY, int toYExclusive, @Nullable Biome biome) {
         if (world.isRemote || toYExclusive <= fromY) {
             return;
@@ -119,10 +97,6 @@ public final class UndergroundBiomes {
         chunk.markDirty();
     }
 
-    /**
-     * Sets a column's spans of one biome from a mask over the world's height ({@code mask[i]} for y = minY + i): every
-     * run of true is one span; the rest of the column loses that biome's spans. A null mask clears them.
-     */
     public static void setColumn(World world, int x, int z, int minY, @Nullable boolean[] mask, Biome biome) {
         clearBiome(world, x, z, biome);
         if (mask == null) {
@@ -165,7 +139,6 @@ public final class UndergroundBiomes {
         }
     }
 
-    /** @return the underground biome registered at a block, or null (either side; the client knows the chunks it has) */
     @Nullable
     public static Biome at(World world, BlockPos pos) {
         int[] spans;
@@ -184,16 +157,11 @@ public final class UndergroundBiomes {
         return find(spans, pos);
     }
 
-    /** @return the underground biome at a block, else the column's ({@code world.getBiome}) */
     public static Biome biomeAt(World world, BlockPos pos) {
         Biome b = at(world, pos);
         return b != null ? b : world.getBiome(pos);
     }
 
-    /**
-     * Patch P44's hook in {@code BiomeColorHelper.getColorAtPos} (client only; chunk render threads too): the client's
-     * underground biome at the block, else what the access says.
-     */
     public static Biome colorBiome(IBlockAccess access, BlockPos pos) {
         if (!CLIENT.isEmpty()) {
             Biome b = find(CLIENT.get(key(pos.getX() >> 4, pos.getZ() >> 4)), pos);
@@ -204,7 +172,6 @@ public final class UndergroundBiomes {
         return access.getBiome(pos);
     }
 
-    /** @return how many chunks with spans the client holds (tests) */
     public static int clientChunks() {
         return CLIENT.size();
     }
@@ -230,7 +197,6 @@ public final class UndergroundBiomes {
         return null;
     }
 
-    /** @return the spans with the column's range [from, to) taken out (a span across it splits in two) */
     static int[] cut(int[] spans, int column, int from, int to) {
         List<int[]> out = new ArrayList<int[]>();
         for (int i = 0; i < spans.length; i += 4) {
@@ -290,7 +256,6 @@ public final class UndergroundBiomes {
         redraw.accept(new long[] {cx, cz, lo == Integer.MAX_VALUE ? 0 : lo, hi == Integer.MIN_VALUE ? 0 : hi});
     }
 
-    /** The client left its world or unloaded a chunk. */
     public static void clientForget(@Nullable int[] chunk) {
         if (chunk == null) {
             CLIENT.clear();
@@ -300,7 +265,6 @@ public final class UndergroundBiomes {
         }
     }
 
-    /** Server to client: one chunk's spans (all of them; none clears it). */
     public static final class SpansMessage implements IMessage {
         int dimension, cx, cz;
         int[] spans = new int[0];
@@ -357,7 +321,6 @@ public final class UndergroundBiomes {
 
     // ------------------------------------------------------------------------------------------------- events
 
-    /** Forge's events (both sides); registered by Core. */
     public static final class Events {
 
         @SubscribeEvent

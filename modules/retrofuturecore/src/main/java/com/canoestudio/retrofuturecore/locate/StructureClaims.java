@@ -11,12 +11,6 @@ import net.minecraftforge.common.util.Constants;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/**
- * The structure starts a map already points at, per dimension: today's {@code StructureStart.addReference}, which
- * an exploration map with {@code skip_existing_chunks} sets and checks so that the next map leads elsewhere. 1.12.2's
- * starts carry no reference count, so the claims are a list of start chunks by structure id, saved as
- * {@code data/retrofuturecore_structure_claims.dat} in the dimension's folder.
- */
 public final class StructureClaims extends WorldSavedData {
 
     public static final String NAME = "retrofuturecore_structure_claims";
@@ -27,7 +21,6 @@ public final class StructureClaims extends WorldSavedData {
         super(name);
     }
 
-    /** This dimension's claims. */
     public static StructureClaims of(World world) {
         MapStorage storage = world.getPerWorldStorage();
         StructureClaims data = (StructureClaims) storage.getOrLoadData(StructureClaims.class, NAME);
@@ -46,7 +39,6 @@ public final class StructureClaims extends WorldSavedData {
         return this.claims.contains(key(id, chunkX, chunkZ));
     }
 
-    /** Claims the start in this chunk; @return false if it already was */
     public synchronized boolean claim(String id, int chunkX, int chunkZ) {
         boolean added = this.claims.add(key(id, chunkX, chunkZ));
         if (added) {

@@ -16,10 +16,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/**
- * The smelting books' packets, as 1.12.2's crafting book has {@code SPacketRecipeBook}, {@code CPacketRecipeInfo},
- * {@code CPacketPlaceRecipe} and {@code SPacketPlaceGhostRecipe} (which name crafting recipes only).
- */
 public final class BookNetwork {
 
     public static final String CHANNEL = "retrofuturecore_rb";
@@ -27,7 +23,6 @@ public final class BookNetwork {
 
     private static SimpleNetworkWrapper channel;
 
-    /** Where the client side handles what the server sends (set by {@code recipe.book.client.ClientBooks}). */
     public interface ClientSide {
         void state(State message);
 
@@ -91,7 +86,6 @@ public final class BookNetwork {
         return new ResourceLocation(ByteBufUtils.readUTF8String(buf));
     }
 
-    /** Server to client, at login: the whole state of one book. */
     public static final class State implements IMessage {
         public ResourceLocation book;
         public boolean open;
@@ -125,7 +119,6 @@ public final class BookNetwork {
         }
     }
 
-    /** Server to client: newly unlocked recipes (the toast shows). */
     public static final class Unlocked implements IMessage {
         public ResourceLocation book;
         public List<String> recipes = new ArrayList<String>();
@@ -151,7 +144,6 @@ public final class BookNetwork {
         }
     }
 
-    /** Server to client: show this recipe's ghost (1.12.2's {@code SPacketPlaceGhostRecipe}). */
     public static final class Ghost implements IMessage {
         public int windowId;
         public ResourceLocation book;
@@ -181,7 +173,6 @@ public final class BookNetwork {
         }
     }
 
-    /** Client to server: the book was opened or closed, or its filter changed (1.12.2's {@code CPacketRecipeInfo}). */
     public static final class Settings implements IMessage {
         public ResourceLocation book;
         public boolean open;
@@ -211,7 +202,6 @@ public final class BookNetwork {
         }
     }
 
-    /** Client to server: a recipe clicked, with shift or not (1.12.2's {@code CPacketPlaceRecipe}). */
     public static final class Place implements IMessage {
         public int windowId;
         public ResourceLocation book;

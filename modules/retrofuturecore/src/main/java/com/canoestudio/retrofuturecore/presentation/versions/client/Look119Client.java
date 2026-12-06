@@ -9,15 +9,9 @@ import java.lang.management.ManagementFactory;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * The client side of {@code versions.Look119}: 1.19's look and feel that RetroFutureCore owns since 1.4.7. 1.19's change
- * to the F3 text (22w12a), the "Allocation rate" line under "Mem" (Wild Update Backport's until 1.1.3: the step keeps
- * its version and name, so an older Wild Update jar's copy is left out).
- */
 @SideOnly(Side.CLIENT)
 public final class Look119Client {
 
-    /** For the client self-test. */
     public static volatile int debugEdits;
 
     private static final AllocationRate RATE = new AllocationRate();
@@ -25,15 +19,10 @@ public final class Look119Client {
     private Look119Client() {
     }
 
-    /** From RetroFutureCore's client pre-init, before any backport's client code. */
     static void init() {
         DebugText.add("1.19", "allocation rate", Look119Client::debugText);
     }
 
-    /**
-     * 1.19.4's {@code DebugScreenOverlay.getSystemInformation}: "Allocation rate: %03dMB /s" between "Mem" and
-     * "Allocated", from the used heap, as {@code AllocationRateCalculator} measures it.
-     */
     static void debugText(DebugText.Lines lines) {
         int mem = DebugText.Lines.find(lines.right, "Mem: ");
         if (mem < 0 || DebugText.Lines.find(lines.right, "Allocation rate: ") >= 0) {
@@ -49,10 +38,6 @@ public final class Look119Client {
         return String.format(Locale.ROOT, "Allocation rate: %03dMB /s", bytesPerSecond / 1024L / 1024L);
     }
 
-    /**
-     * 1.19's {@code DebugScreenOverlay.AllocationRateCalculator}: every half second, the change in used heap per
-     * second, unless a garbage collection ran in between (then the last rate stays).
-     */
     public static final class AllocationRate {
         private static final List<GarbageCollectorMXBean> GC = ManagementFactory.getGarbageCollectorMXBeans();
         private long lastTime;

@@ -1,6 +1,5 @@
 package com.canoestudio.retrofuturecore.client.anim;
 
-/** A mutable three-float vector, modern Minecraft's {@code Vector3f} as the animations use it. */
 public final class Vec3f {
 
     public float x;

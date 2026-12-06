@@ -15,25 +15,8 @@ import net.minecraftforge.common.util.Constants;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * One chunk's built-in waterlogging: which positions hold a water source beside their block. Without Fluidlogged API
- * only (see {@link BuiltinWater}).
- *
- * <p>A bit per position, a 4096-bit set per 16-block section, for y -64 to 319 (Caves &amp; Cliffs Backport's extended
- * height; a plain world only uses y 0-255). Sections are made when first written. The server thread writes; the
- * client's chunk render threads read while the client thread writes, which a word read tolerates (a stale answer is
- * redrawn when the change's render update arrives).
- *
- * <p><b>Saving.</b> Saved as Fluidlogged API saves its own chunk store, under its own key ({@link WaterStore#KEY}), in
- * its version 2 format: {@code data} lists y 0-255 as whole block positions (longs, which Fluidlogged API reads too)
- * with {@code id} {@code minecraft:water}; other heights go in {@value #EXTENDED}, as RetroFutureCore's per-section
- * Fluidlogged API store has saved them since 1.3.0. So a world saved with Fluidlogged API loads here with its water,
- * and a world saved here loads in Fluidlogged API again. Entries this store does not use (another fluid, flowing water,
- * a position outside its heights) are kept as they were read and saved again unchanged.
- */
 public final class ChunkWater {
 
-    /** The NBT list of positions outside y 0-255, beside Fluidlogged API's own {@code data}. */
     public static final String EXTENDED = "retrofuturecore:extended";
 
     public static final int MIN_Y = -64;
@@ -43,7 +26,6 @@ public final class ChunkWater {
     final int chunkX;
     final int chunkZ;
     private final long[][] sections = new long[SECTIONS][];
-    /** Entries read but not used, saved again as they were. */
     private final List<NBTTagCompound> kept = new ArrayList<NBTTagCompound>();
     private volatile int count;
 
@@ -52,7 +34,6 @@ public final class ChunkWater {
         this.chunkZ = chunkZ;
     }
 
-    /** @return true for a y this store can hold */
     public static boolean inRange(int y) {
         return y >= MIN_Y && y < MAX_Y;
     }
@@ -61,7 +42,6 @@ public final class ChunkWater {
         return (y & 15) << 8 | (z & 15) << 4 | (x & 15);
     }
 
-    /** @return whether the position (any block position inside this chunk) holds water */
     public boolean has(int x, int y, int z) {
         if (this.count == 0 || !inRange(y)) {
             return false;
@@ -78,7 +58,6 @@ public final class ChunkWater {
         return has(pos.getX(), pos.getY(), pos.getZ());
     }
 
-    /** @return true if it changed; false outside the heights this store holds, or when it already was so */
     public boolean set(int x, int y, int z, boolean water) {
         if (!inRange(y)) {
             return false;
@@ -112,12 +91,10 @@ public final class ChunkWater {
         return set(pos.getX(), pos.getY(), pos.getZ(), water);
     }
 
-    /** @return how many positions hold water */
     public int size() {
         return this.count;
     }
 
-    /** Takes another store's water (the same chunk's), replacing what this one held. */
     public void copyFrom(ChunkWater other) {
         for (int s = 0; s < SECTIONS; s++) {
             long[] bits = other.sections[s];
@@ -133,7 +110,6 @@ public final class ChunkWater {
         this.count = 0;
     }
 
-    /** @return every position holding water, as block positions */
     public List<BlockPos> positions() {
         List<BlockPos> out = new ArrayList<BlockPos>(this.count);
         if (this.count == 0) {
@@ -208,16 +184,10 @@ public final class ChunkWater {
         }
     }
 
-    /** Where an unreadable entry rides along once this store saves water of its own. */
     public static final String UNREADABLE = "retrofuturecore:unreadable";
 
-    /** A whole entry this store cannot read (an unknown version), saved again in place of its own data. */
     private NBTTagCompound unreadable;
 
-    /**
-     * @return what to save: the unreadable entry when there was one and nothing was added since; else this store's
-     * data, with the unreadable entry under {@value #UNREADABLE} so it is never lost
-     */
     public NBTBase serializeForSave() {
         if (this.unreadable != null && this.count == 0 && this.kept.isEmpty()) {
             return this.unreadable.copy();
@@ -268,8 +238,6 @@ public final class ChunkWater {
         }
     }
 
-    /** @return how many entries were kept unread (another fluid, flowing water) */
-    /** @return how many 16-high sections hold a bit set (512 bytes each) */
     public int sectionCount() {
         int n = 0;
         for (long[] bits : this.sections) {
@@ -284,7 +252,6 @@ public final class ChunkWater {
         return this.kept.size();
     }
 
-    /** @return copies of the entries kept unread for Fluidlogged API (another fluid, flowing water) */
     public List<NBTTagCompound> keptEntries() {
         List<NBTTagCompound> out = new java.util.ArrayList<NBTTagCompound>(this.kept.size());
         for (NBTTagCompound tag : this.kept) {
@@ -293,7 +260,6 @@ public final class ChunkWater {
         return out;
     }
 
-    /** Drops a kept entry at this position: the block there changed, so another fluid's entry no longer applies. */
     public void dropKept(BlockPos pos) {
         if (this.kept.isEmpty()) {
             return;

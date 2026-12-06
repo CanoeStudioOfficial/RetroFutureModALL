@@ -21,21 +21,6 @@ import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * A ruined portal: 1.16.5's {@code RuinedPortalPiece}.
- *
- * <p>The template places with 1.16's processors in 1.16's order: structure blocks (and, without an air pocket, air)
- * left out; the rules (gold blocks to air three times in ten, lava to magma or netherrack by placement and coldness,
- * netherrack to magma seven times in a hundred where it is warm); {@code block_age} with the type's mossiness;
- * {@code lava_submerged_block}; and in the nether {@code blackstone_replace}. Each block draws from its own position's
- * random, as 1.16's processors do, so it is the same block for block.
- *
- * <p>After it 1.16 spreads netherrack and magma around the portal, hangs drip columns under it, and (jungle and swamp
- * types) grows vines and leaves, all from the start chunk's decoration random and reading the terrain around. 1.16 does
- * that at once from one chunk; 1.12.2 builds a chunk at a time and must not load the next, so {@link PortalExtras}
- * works it out once against the terrain as it will generate (Core's {@code NetherHeights}) and each chunk writes its
- * share.
- */
 public class RuinedPortalPiece extends TemplatePiece {
 
     RuinedPortals.Type type = RuinedPortals.Type.STANDARD;
@@ -47,11 +32,9 @@ public class RuinedPortalPiece extends TemplatePiece {
     boolean vines;
     boolean blackstone;
 
-    /** The netherrack, magma, vines and leaves around this portal, worked out on first placement. */
     @Nullable
     private transient PortalExtras extras;
 
-    /** For loading. */
     public RuinedPortalPiece() {
     }
 
@@ -68,16 +51,10 @@ public class RuinedPortalPiece extends TemplatePiece {
         this.boundingBox = withExtras(templateBox());
     }
 
-    /** The template's own box: 1.16's piece box, which the extras are measured from. */
     public StructureBoundingBox templateBox() {
         return template().boundingBox(this.origin, basePlacement());
     }
 
-    /**
-     * The box this piece is built in: the template's, widened to where the extras can reach (netherrack spread 14
-     * blocks out from the middle, drip columns 12 below the floor, leaves one above), so every chunk they touch builds
-     * its share. 1.12.2 only asks a piece for the chunks its box covers.
-     */
     static StructureBoundingBox withExtras(StructureBoundingBox t) {
         int cx = t.minX + (t.maxX - t.minX + 1) / 2;
         int cz = t.minZ + (t.maxZ - t.minZ + 1) / 2;
@@ -102,7 +79,6 @@ public class RuinedPortalPiece extends TemplatePiece {
         return this.mirror;
     }
 
-    /** The template's settings and processors, 1.16's {@code loadTemplate}. */
     @Override
     protected TemplatePlacement placement() {
         TemplatePlacement p = super.placement().ignoreAir(!this.airPocket).processor(rules());
@@ -113,7 +89,6 @@ public class RuinedPortalPiece extends TemplatePiece {
         return p;
     }
 
-    /** The rule processor: 1.16's three {@code ProcessorRule}s, read by Core as a 1.16 processor list. */
     private com.canoestudio.retrofuturecore.structure.TemplateProcessor rules() {
         JsonArray rules = new JsonArray();
         rules.add(rule("minecraft:gold_block", 0.3F, "minecraft:air"));
@@ -135,7 +110,6 @@ public class RuinedPortalPiece extends TemplatePiece {
         return ModernProcessors.parse(list).build(BlockPos.ORIGIN).get(0);
     }
 
-    /** @param chance below 0 for a plain {@code block_match} */
     private static JsonObject rule(String block, float chance, String output) {
         JsonObject input = new JsonObject();
         input.addProperty("predicate_type", chance < 0.0F ? "minecraft:block_match" : "minecraft:random_block_match");
@@ -166,12 +140,10 @@ public class RuinedPortalPiece extends TemplatePiece {
         return this.palette;
     }
 
-    /** The template alone, in one chunk (for the self-test's block for block comparison). */
     public void placeTemplate(World world, StructureBoundingBox chunk) {
         super.addComponentParts(world, new Random(0L), chunk);
     }
 
-    /** @return the netherrack, magma, vines and leaves this portal adds around itself, by position */
     public Map<BlockPos, String> extras(World world) {
         if (this.extras == null) {
             this.extras = PortalExtras.plan(world, this);

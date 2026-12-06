@@ -18,12 +18,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
 
-/**
- * A painting of 1.21's ({@link Paintings}): vanilla's painting in every respect but its picture, which 1.12.2's fixed
- * painting atlas cannot hold. It hangs, breaks, drops a painting and sounds as 1.12.2's does; the variant is saved
- * as {@code variant} (its name) and sent with the spawn packet. A custom name is kept as 1.21's and 26.3's are
- * ({@link PaintingNames}).
- */
 public class EntityModernPainting extends EntityHanging implements IEntityAdditionalSpawnData {
 
     private Paintings.Variant variant = Paintings.byIndex(0);

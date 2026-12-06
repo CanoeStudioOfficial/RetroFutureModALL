@@ -25,12 +25,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * 1.14's village template pools: {@code JigsawPattern}, its elements and its rule processors.
- *
- * <p>Read from {@code pools.json}, which the converter generates from 1.14.4's five
- * {@code *VillagePools} classes, so weights, fallbacks and processor rules are 1.14's own.
- */
 public final class ModernPools {
 
     public static final String EMPTY = "empty";
@@ -42,13 +36,10 @@ public final class ModernPools {
         TERRAIN_MATCHING
     }
 
-    /** {@code JigsawPattern}: a weighted list of elements and the pool to fall back on. */
     public static final class Pool {
         final String name;
         final String fallback;
-        /** Each element repeated by its weight, as 1.14 stores them. */
         final List<Element> expanded = new ArrayList<Element>();
-        /** Each distinct element once, in file order. Pieces save their element as an index into this. */
         final List<Element> distinct = new ArrayList<Element>();
         private int maxHeight = Integer.MIN_VALUE;
         private int maxHeight118 = Integer.MIN_VALUE;
@@ -58,21 +49,14 @@ public final class ModernPools {
             this.fallback = fallback;
         }
 
-        /** {@code func_214944_a}: one element at random, weighted. */
         Element random(Random random) {
             return this.expanded.get(random.nextInt(this.expanded.size()));
         }
 
-        /** {@code func_214943_b}: every weighted entry, shuffled. */
         List<Element> shuffled(Random random) {
             return shuffled(random, false);
         }
 
-        /**
-         * @param fastutil shuffled as 1.18.2's {@code StructureTemplatePool.getShuffledTemplates} does, with fastutil's
-         *                 {@code ObjectArrays.shuffle}: the same swaps as {@code Collections.shuffle}, but it also draws
-         *                 {@code nextInt(1)} for the last element, so the random ends one draw further on
-         */
         List<Element> shuffled(Random random, boolean fastutil) {
             List<Element> copy = new ArrayList<Element>(this.expanded);
             if (!fastutil) {
@@ -90,11 +74,6 @@ public final class ModernPools {
             return this.expanded.size();
         }
 
-        /**
-         * {@code func_214945_a}: the tallest element, for reserving room above a piece.
-         *
-         * @param modern measured on 1.18.2's templates (see {@link ModernTemplate#get(String, boolean)})
-         */
         int maxHeight(boolean modern) {
             int cached = modern ? this.maxHeight118 : this.maxHeight;
             if (cached == Integer.MIN_VALUE) {
@@ -114,10 +93,8 @@ public final class ModernPools {
         }
     }
 
-    /** {@code JigsawPiece}: one thing a pool can place. */
     public abstract static class Element {
         final Projection projection;
-        /** Set once the element is in a pool, so a piece can save it by pool and index. */
         Pool pool;
         int index;
 
@@ -125,25 +102,18 @@ public final class ModernPools {
             this.projection = projection;
         }
 
-        /**
-         * The element's jigsaws placed at {@code at}, shuffled. {@code modern}: from 1.18.2's templates (see
-         * {@link ModernTemplate#get(String, boolean)}), listed in 1.18.2's order before the shuffle (see
-         * {@link ModernTemplate#jigsaws}), not 1.14's.
-         */
         abstract List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, boolean modern);
 
         final List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random) {
             return jigsaws(at, rotation, random, false);
         }
 
-        /** @param modern the box of 1.18.2's template rather than 1.14's */
         abstract StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, boolean modern);
 
         final StructureBoundingBox boundingBox(BlockPos at, Rotation rotation) {
             return boundingBox(at, rotation, false);
         }
 
-        /** 1.14's default ground level delta, used for every element type. */
         int groundLevelDelta() {
             return 1;
         }
@@ -174,15 +144,10 @@ public final class ModernPools {
         }
     }
 
-    /** {@code SingleJigsawPiece}: one structure file, with its processors. */
     public static final class SingleElement extends Element {
         final String location;
         final List<List<Rule>> processors;
 
-        /**
-         * 1.14's {@code IntegrityProcessor}: the share of the template's blocks that are placed, each
-         * kept or dropped by a roll seeded from its position. 1 places them all.
-         */
         float integrity = 1.0F;
 
         SingleElement(String location, List<List<Rule>> processors, Projection projection) {
@@ -195,7 +160,6 @@ public final class ModernPools {
             return template(false);
         }
 
-        /** @param modern 1.18.2's version of the template, where Mojang changed it after 1.14 */
         ModernTemplate template(boolean modern) {
             return ModernTemplate.get(this.location, modern);
         }
@@ -211,7 +175,6 @@ public final class ModernPools {
         }
     }
 
-    /** {@code FeatureJigsawPiece}: a tree, a hay pile, a patch of flowers. One block, facing down. */
     public static final class FeatureElement extends Element {
         final String feature;
         private final ModernTemplate.Jigsaw jigsaw;
@@ -234,7 +197,6 @@ public final class ModernPools {
         }
     }
 
-    /** {@code ListJigsawPiece}: several elements placed together; the first supplies the jigsaws. */
     public static final class ListElement extends Element {
         final List<Element> elements;
 
@@ -267,7 +229,6 @@ public final class ModernPools {
     // Rule processors
     // ---------------------------------------------------------------------------------------------
 
-    /** {@code RuleEntry}: when the template block and the world block both match, place the output. */
     static final class Rule {
         final JsonObject input;
         final JsonObject location;
@@ -349,13 +310,6 @@ public final class ModernPools {
         return false;
     }
 
-    /**
-     * {@code RuleStructureProcessor}: the first rule that matches decides the block. Seeded from the
-     * position, as 1.14 does, so the same village rebuilt from its seed weathers the same way.
-     *
-     * @param modern seeded as 1.18.2 seeds it (see positionSeed)
-     * @return the state to place in place of the template's
-     */
     @Nullable
     static IBlockState process(List<List<Rule>> processors, ModernTemplate.PaletteEntry source, @Nullable IBlockState state,
                                World world, BlockPos pos, boolean modern) {
@@ -371,19 +325,10 @@ public final class ModernPools {
         return state;
     }
 
-    /**
-     * {@code MathHelper.getPositionRandom}, which 1.12.2 marks client-only, so a dedicated server
-     * does not have it.
-     */
-    /** @return true if 1.14's {@code IntegrityProcessor} keeps the block placed here */
     static boolean keeps(SingleElement element, BlockPos pos, boolean modern) {
         return element.integrity >= 1.0F || new Random(positionSeed(pos, modern)).nextFloat() <= element.integrity;
     }
 
-    /**
-     * @param modern 1.18.2's {@code Mth.getSeed}, which drops the low 16 bits; without it, 1.12.2's
-     *               {@code getCoordinateRandom}, as this port has always seeded 1.14's villages
-     */
     private static long positionSeed(BlockPos pos, boolean modern) {
         long seed = (long) (pos.getX() * 3129871) ^ (long) pos.getZ() * 116129781L ^ (long) pos.getY();
         seed = seed * seed * 42317861L + seed * 11L;
@@ -394,7 +339,6 @@ public final class ModernPools {
     // Loading
     // ---------------------------------------------------------------------------------------------
 
-    /** @return the pool by its 1.14 name without the namespace, or null if there is none */
     @Nullable
     public static synchronized Pool get(String name) {
         if (pools == null) {
@@ -417,7 +361,6 @@ public final class ModernPools {
         return out;
     }
 
-    /** Every jigsaw structure ported from 1.14, by its folder under {@code structures/}. */
     private static final String[] KINDS = {"village", "pillager_outpost"};
 
     private static void loadFile(String kind, Map<String, Pool> out) {

@@ -23,16 +23,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * The supplied blocks' models and colors. Walls, fences and bars use one multipart model for all their states; fence
- * gates and doors leave {@code powered} out of their model names, as today's files do. Mangrove leaves and bushes
- * are tinted as today's game tints them. Since 1.5.0.
- */
 @SideOnly(Side.CLIENT)
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID, value = Side.CLIENT)
 public final class SuppliedBlocksClient {
 
-    /** Today's {@code FoliageColor.FOLIAGE_MANGROVE}. */
     private static final int MANGROVE = 0x92C648;
 
     private SuppliedBlocksClient() {

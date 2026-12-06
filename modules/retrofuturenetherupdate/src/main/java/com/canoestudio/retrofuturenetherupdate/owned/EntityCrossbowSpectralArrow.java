@@ -10,7 +10,6 @@ import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
 
-/** A spectral arrow from a crossbow: vanilla's, able to pierce. See {@link Piercing}. */
 public class EntityCrossbowSpectralArrow extends EntitySpectralArrow implements Piercing.Arrow {
 
     private final Piercing piercing = new Piercing(this);

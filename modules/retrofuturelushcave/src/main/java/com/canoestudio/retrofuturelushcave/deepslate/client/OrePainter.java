@@ -3,25 +3,14 @@ package com.canoestudio.retrofuturelushcave.deepslate.client;
 import java.awt.image.BufferedImage;
 import java.util.List;
 
-/**
- * The image work behind modded deepslate ore textures: an ore texture minus the stone it was drawn on is the ore's
- * overlay, and the overlay drawn over deepslate is the deepslate ore. Plain {@code java.awt} images; every image is
- * read into ARGB first, so palette and keyed-transparency PNGs come out right.
- */
 final class OrePainter {
 
-    /** How far (per channel) a pixel may be from the stone under it and still count as stone. */
     static final int TOLERANCE = 14;
-    /** How far (per channel) a pixel anywhere may be from one of the stone's own shades and still count as stone. */
     static final int SHADE = 3;
-    /** A stone with more shades than this (a detailed resource pack's) is matched by place only. */
     static final int MAX_SHADES = 256;
-    /** An ore texture matches a base when at least this share of its pixels are the base's. */
     static final double MATCH = 0.25;
-    /** A texture with at least this share of see-through pixels is an overlay layer, used as it is. */
     static final double LAYER = 0.10;
 
-    /** "Undefined" in a base: matches nothing. */
     static final int NONE = 0;
 
     private OrePainter() {
@@ -33,19 +22,16 @@ final class OrePainter {
         return out;
     }
 
-    /** The side of one animation frame: frames stack downward and are square. */
     static int frame(BufferedImage img) {
         int w = img.getWidth(), h = img.getHeight();
         return h % w == 0 ? w : h;
     }
 
-    /** The first frame's pixels (w x f, row by row). */
     static int[] firstFrame(BufferedImage img) {
         int w = img.getWidth(), f = Math.min(frame(img), img.getHeight());
         return img.getRGB(0, 0, w, f, null, 0, w);
     }
 
-    /** An image scaled to w x h by nearest pixel, as Minecraft scales a 16x texture against a 32x one. */
     static int[] scaled(BufferedImage img, int w, int h) {
         int[] out = new int[w * h];
         int sw = img.getWidth(), sh = Math.min(img.getHeight(), img.getWidth());
@@ -61,7 +47,6 @@ final class OrePainter {
         return (b >>> 24) >= 128 && near(a, b, TOLERANCE);
     }
 
-    /** The largest per-channel difference of two colors. */
     static int distance(int a, int b) {
         int d = 0;
         for (int shift = 0; shift <= 16; shift += 8) {
@@ -79,7 +64,6 @@ final class OrePainter {
         return true;
     }
 
-    /** @return the share of see-through pixels */
     static double clear(int[] px) {
         int n = 0;
         for (int p : px) {
@@ -90,7 +74,6 @@ final class OrePainter {
         return n / (double) px.length;
     }
 
-    /** @return the share of the texture's pixels that are the base's */
     static double match(int[] px, int[] base) {
         int n = 0;
         for (int i = 0; i < px.length && i < base.length; i++) {
@@ -101,11 +84,6 @@ final class OrePainter {
         return n / (double) px.length;
     }
 
-    /**
-     * A mod's own stone: per pixel, the color most of its ore textures agree on (at least half of them, and two).
-     *
-     * @return the base, {@link #NONE} where they don't agree; or null when fewer than three textures are given
-     */
     static int[] consensus(List<int[]> textures) {
         if (textures.size() < 3) {
             return null;
@@ -132,18 +110,10 @@ final class OrePainter {
         return base;
     }
 
-    /**
-     * Paints the deepslate ore: every pixel of the ore that is none of the bases (and not see-through) over deepslate.
-     *
-     * @param bases the stones the ore may have been drawn on, each the size of one frame
-     */
     static BufferedImage paint(BufferedImage ore, List<int[]> bases, BufferedImage deepslate) {
         return paint(ore, bases, deepslate, null);
     }
 
-    /**
-     * @param oreMask the pixels (of one frame) to draw as ore, from the texture's family; null to tell them by color
-     */
     static BufferedImage paint(BufferedImage ore, List<int[]> bases, BufferedImage deepslate, boolean[] oreMask) {
         int w = ore.getWidth(), h = ore.getHeight(), f = frame(ore);
         int[] ds = scaled(deepslate, w, f);
@@ -187,17 +157,9 @@ final class OrePainter {
         return out;
     }
 
-    /** A pixel of this chroma (largest channel minus smallest) or less is grey and moves the whole shift. */
     static final int GREY = 8;
-    /** A pixel of this chroma or more is colored and keeps its color. */
     static final int COLORED = 64;
 
-    /**
-     * An ore pixel as 1.17 draws it on deepslate. Mojang kept the colored pixels of each speck and redrew the grey ones
-     * (the speck's shading, silver and white specks) in deepslate's own greys: each keeps its contrast with the rock
-     * around it, moved by deepslate's brightness minus the stone's (stone's 162 / 143 / 92 became 121 / 100 / 48).
-     * Here the move is weighted by how grey the pixel is.
-     */
     static int onDeepslate(int p, int shift) {
         int r = (p >> 16) & 255, g = (p >> 8) & 255, b = p & 255;
         int chroma = Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b));
@@ -206,12 +168,10 @@ final class OrePainter {
         return 0xFF000000 | channel(r, d) << 16 | channel(g, d) << 8 | channel(b, d);
     }
 
-    /** One channel moved by d; a dark one never below a quarter of itself (vanilla's coal: 37 became 10). */
     private static int channel(int c, int d) {
         return Math.min(255, Math.max(c + d, c / 4));
     }
 
-    /** The mean luminance of the defined (opaque) pixels. */
     static double meanLuma(int[] px) {
         double sum = 0;
         int n = 0;

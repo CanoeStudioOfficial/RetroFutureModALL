@@ -5,12 +5,6 @@ import net.minecraft.command.CommandReload;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.server.MinecraftServer;
 
-/**
- * 1.12.2's {@code /reload} (advancements, functions, loot tables), which since Core 1.6.0 also reads the drop-in packs
- * and every tag again, as today's {@code /reload} does.
- *
- * @since 1.6.0
- */
 public final class ReloadCommand extends CommandReload {
 
     @Override

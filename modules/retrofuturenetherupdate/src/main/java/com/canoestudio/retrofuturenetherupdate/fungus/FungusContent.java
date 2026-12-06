@@ -48,19 +48,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Stream F: crimson and warped nylium, fungi, roots, sprouts, weeping and twisting vines, the warped wart
- * block, shroomlight, and both nether wood sets.
- *
- * <p>Numbers from 1.16.5's {@code Blocks}: stems and hyphae 2, planks, slabs, stairs, fences and gates 2/3,
- * doors and trapdoors 3, signs 1, plates and buttons 0.5, nylium 0.4, wart blocks and shroomlight 1. The woods
- * use {@code Material.WOOD} so axes, fences and every wood check treat them as wood, but they are never given
- * fire spread, never burn, and are not furnace fuel (1.16's {@code NETHER_WOOD}).
- */
 @Mod.EventBusSubscriber(modid = RetroFutureNetherUpdate.MOD_ID)
 public final class FungusContent {
 
-    /** Every block of this stream, by name, in registration order. */
     private static final Map<String, Block> BLOCKS = new LinkedHashMap<String, Block>();
     private static final List<Block> WITH_ITEMS = new ArrayList<Block>();
     private static final Map<Block, Block> STRIPPED = new LinkedHashMap<Block, Block>();
@@ -68,7 +58,6 @@ public final class FungusContent {
     private static final Map<NetherWood, NetherSigns.Wall> WALL = new EnumMap<NetherWood, NetherSigns.Wall>(NetherWood.class);
     private static final Map<NetherWood, NetherSigns.SignItem> SIGN_ITEMS = new EnumMap<NetherWood, NetherSigns.SignItem>(NetherWood.class);
     private static final Map<NetherWood, Shapes.Door> DOORS = new EnumMap<NetherWood, Shapes.Door>(NetherWood.class);
-    /** Items that are not furnace fuel although 1.12.2 would burn their wood material. */
     private static final Set<Item> NOT_FUEL = new HashSet<Item>();
 
     public static BlockNetherVines.Head weepingVines;
@@ -78,11 +67,6 @@ public final class FungusContent {
 
     static final SoundEvent STRIP = Sounds.event("item.axe.strip");
 
-    /**
-     * The block a world check treats this one as: a leaves block another mod grows in a wart block's place (Dynamic
-     * Trees - Backport's dynamic fungus hats, whose pick-block item is the wart block) counts as that wart block, so
-     * vines hang from it and mobs keep off it as they do from vanilla hats. Any other block is itself.
-     */
     public static Block wart(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos, Block block) {
         if (!(block instanceof net.minecraft.block.BlockLeaves)) {
             return block;
@@ -95,7 +79,6 @@ public final class FungusContent {
         }
     }
 
-    /** {@link #wart(net.minecraft.world.World, net.minecraft.util.math.BlockPos, Block)} of the block there. */
     public static Block wart(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos) {
         return wart(world, pos, world.getBlockState(pos).getBlock());
     }
@@ -107,7 +90,6 @@ public final class FungusContent {
         return ModConfig.fungus.enabled;
     }
 
-    /** @return this stream's block by name, or null */
     public static Block block(String name) {
         return BLOCKS.get(name);
     }
@@ -133,7 +115,6 @@ public final class FungusContent {
         return item != null ? item : net.minecraft.init.Items.AIR;
     }
 
-    /** @return every block name this stream registers */
     public static List<String> names() {
         List<String> names = new ArrayList<String>();
         for (NetherWood w : NetherWood.values()) {
@@ -260,7 +241,6 @@ public final class FungusContent {
         }
     }
 
-    /** 1.16's composter chances, for the composter's owner (Rule 2). */
     private static void compost() {
         for (NetherWood w : NetherWood.values()) {
             Content.COMPOST.add(0.65F, Item.getItemFromBlock(BLOCKS.get(w.name + "_fungus")));
@@ -287,7 +267,6 @@ public final class FungusContent {
     // Behavior
     // ---------------------------------------------------------------------------------------------
 
-    /** An axe strips a stem or hyphae, keeping its axis (1.16, as 1.13's logs). */
     @SubscribeEvent
     public static void strip(PlayerInteractEvent.RightClickBlock event) {
         World world = event.getWorld();
@@ -308,10 +287,6 @@ public final class FungusContent {
         event.setCancellationResult(net.minecraft.util.EnumActionResult.SUCCESS);
     }
 
-    /**
-     * Bone meal on netherrack beside nylium spreads the nylium (1.16's {@code NetherrackBlock}): any nylium in
-     * the 3x3x3 around it and air above; with both kinds about, either at random.
-     */
     @SubscribeEvent
     public static void bonemealNetherrack(BonemealEvent event) {
         if (event.getBlock().getBlock() != Blocks.NETHERRACK || !event.getWorld().isAirBlock(event.getPos().up())) {
@@ -340,7 +315,6 @@ public final class FungusContent {
         }
     }
 
-    /** Nether wood is not furnace fuel, although 1.12.2 burns anything of wood material. */
     @SubscribeEvent
     public static void fuel(FurnaceFuelBurnTimeEvent event) {
         if (NOT_FUEL.contains(event.getItemStack().getItem())) {
@@ -348,7 +322,6 @@ public final class FungusContent {
         }
     }
 
-    /** A wood's stems and hyphae, stripped and not: 1.16's {@code #crimson_stems} or {@code #warped_stems}. */
     public static List<Block> logs(NetherWood w) {
         List<Block> logs = new ArrayList<Block>();
         for (String s : new String[] {w.name + "_stem", "stripped_" + w.name + "_stem", w.name + "_hyphae", "stripped_" + w.name + "_hyphae"}) {
@@ -357,11 +330,6 @@ public final class FungusContent {
         return logs;
     }
 
-    /**
-     * Stems and hyphae are {@code logWood}, so they make campfires, soul campfires and smokers as 1.16's
-     * {@code #logs} does. They are not in 1.16's {@code #logs_that_burn}, so they never smelt into charcoal:
-     * once every mod has loaded, any furnace recipe another mod gave them through {@code logWood} is taken out.
-     */
     public static void noCharcoal() {
         if (!enabled()) {
             return;
@@ -381,7 +349,6 @@ public final class FungusContent {
         }
     }
 
-    /** @return the stripped form of a stem or hyphae block, or null */
     public static Block stripped(Block block) {
         return STRIPPED.get(block);
     }

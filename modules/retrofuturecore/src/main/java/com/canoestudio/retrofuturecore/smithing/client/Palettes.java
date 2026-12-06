@@ -13,14 +13,9 @@ import org.apache.commons.io.IOUtils;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-/**
- * 1.20's {@code paletted_permutations}: a grayscale texture whose colors are the key palette's is redrawn in a
- * material's palette, color for color, keeping each pixel's alpha. Colors not in the key stay as they are.
- */
 @SideOnly(Side.CLIENT)
 final class Palettes {
 
-    /** The key: 1.20's {@code trims/color_palettes/trim_palette}. */
     static final ResourceLocation KEY = new ResourceLocation(RetroFutureCore.MOD_ID, "textures/trims/color_palettes/trim_palette.png");
 
     private Palettes() {
@@ -30,7 +25,6 @@ final class Palettes {
         return new ResourceLocation(palette.getNamespace(), "textures/trims/color_palettes/" + palette.getPath() + ".png");
     }
 
-    /** @return the source redrawn in the palette, as ARGB pixels, row by row */
     static BufferedImage permute(IResourceManager manager, ResourceLocation source, ResourceLocation palette) throws IOException {
         BufferedImage image = read(manager, source);
         int[] key = colors(read(manager, KEY));
@@ -66,7 +60,6 @@ final class Palettes {
         }
     }
 
-    /** A palette's colors, left to right along its top row. */
     private static int[] colors(BufferedImage palette) {
         int[] c = new int[palette.getWidth()];
         for (int x = 0; x < c.length; x++) {

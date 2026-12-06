@@ -22,10 +22,8 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
-/** Stream Hd's client: the piglin head's block and item renderers and the worn-head layer. */
 public final class HeadsClient {
 
-    /** Renderers already given a {@link LayerPiglinHead} (or found to need none). */
     private final Set<RenderLivingBase<?>> seen = Collections.newSetFromMap(new IdentityHashMap<RenderLivingBase<?>, Boolean>());
 
     private HeadsClient() {
@@ -46,11 +44,6 @@ public final class HeadsClient {
         }
     }
 
-    /**
-     * Before an entity is drawn: remembers it (for the item renderer) and, the first time its renderer is
-     * seen, adds a worn-piglin-head layer beside each {@code LayerCustomHead} it has. Renderers are reached
-     * as they are used, so those another mod adds late get the layer too.
-     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void preRender(RenderLivingEvent.Pre<?> event) {
         RenderPiglinHead.drawing = event.getEntity();

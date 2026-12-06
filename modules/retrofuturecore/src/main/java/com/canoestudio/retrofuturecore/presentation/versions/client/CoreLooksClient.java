@@ -1,6 +1,5 @@
 package com.canoestudio.retrofuturecore.presentation.versions.client;
 
-/** The client side of {@code versions.CoreLooks}: from RetroFutureCore's client pre-init (PresentationClient.init). */
 public final class CoreLooksClient {
 
     private static boolean registered;

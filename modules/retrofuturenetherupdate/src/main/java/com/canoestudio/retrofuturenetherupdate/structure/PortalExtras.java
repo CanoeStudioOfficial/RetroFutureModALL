@@ -25,24 +25,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * What 1.16.5's {@code RuinedPortalPiece.postProcess} does after the template: {@code spreadNetherrack},
- * {@code addNetherrackDripColumnsBelowPortal}, then vines and leaves over the piece's box, in 1.16's order and drawing
- * from 1.16's random: the start chunk's decoration seed with the ruined portal's feature index (5 in
- * {@code SURFACE_STRUCTURES}), after the template's chest took its loot seed from it.
- *
- * <p>1.16 reads the world as it stands when the start chunk is decorated. Here that is worked out ahead, without
- * loading a chunk: the terrain as it will generate (Core's {@link NetherHeights#forWorld}) under the portal's own blocks
- * (the template run through the piece's processors), then each write the extras make. Each chunk writes its share.
- */
 final class PortalExtras {
 
-    /** {@code GenerationStage.Decoration.SURFACE_STRUCTURES} and ruined portals' place in it (outposts, mansions, jungle temples, desert temples, igloos first). */
     static final int STEP = 4;
     static final int INDEX = 5;
 
     private static final float[] SPREAD = {1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, 0.9F, 0.9F, 0.8F, 0.7F, 0.6F, 0.4F, 0.2F};
-    /** {@code Direction.Plane.HORIZONTAL}'s order. */
     private static final EnumFacing[] HORIZONTAL = {EnumFacing.NORTH, EnumFacing.EAST, EnumFacing.SOUTH, EnumFacing.WEST};
 
     final Map<BlockPos, String> writes = new LinkedHashMap<BlockPos, String>();
@@ -66,7 +54,6 @@ final class PortalExtras {
         this.random = new Random(featureSeed(decorationSeed(world.getSeed(), at.getX() >> 4 << 4, at.getZ() >> 4 << 4), INDEX, STEP));
     }
 
-    /** 1.16's {@code WorldgenRandom.setDecorationSeed}. */
     static long decorationSeed(long worldSeed, int blockX, int blockZ) {
         Random r = new Random(worldSeed);
         long a = r.nextLong() | 1L;
@@ -74,7 +61,6 @@ final class PortalExtras {
         return (long) blockX * a + (long) blockZ * b ^ worldSeed;
     }
 
-    /** 1.16's {@code WorldgenRandom.setFeatureSeed}. */
     static long featureSeed(long decorationSeed, int index, int step) {
         return decorationSeed + (long) index + (long) (10000 * step);
     }
@@ -141,7 +127,6 @@ final class PortalExtras {
         }
     }
 
-    /** The piece's rule processor, the way 1.16's draws: one random per position, first matching rule wins. */
     private TemplateBlock rules(BlockPos pos, TemplateBlock block) {
         Random r = new Random(positionSeed(pos));
         if (block.is("minecraft:gold_block") && r.nextFloat() < 0.3F) {
@@ -164,7 +149,6 @@ final class PortalExtras {
         return block;
     }
 
-    /** {@code MathHelper.getSeed}: the processors' per-position random. */
     static long positionSeed(BlockPos pos) {
         long l = (long) (pos.getX() * 3129871) ^ (long) pos.getZ() * 116129781L ^ (long) pos.getY();
         l = l * l * 42317861L + l * 11L;
@@ -297,7 +281,6 @@ final class PortalExtras {
         return Cell.PLANT;
     }
 
-    /** {@code getHeight(WORLD_SURFACE_WG, x, z)}, or {@code OCEAN_FLOOR_WG} for an ocean floor portal. */
     private int height(int x, int z) {
         boolean floor = this.piece.verticalPlacement == RuinedPortals.Placement.ON_OCEAN_FLOOR;
         int top = this.terrain == null ? NetherHeights.UNKNOWN : floor ? this.terrain.floor(x, z) : this.terrain.height(x, z);
@@ -315,7 +298,6 @@ final class PortalExtras {
         return 0;
     }
 
-    /** A block as the extras test it: its 1.16 name, and the 1.12.2 state where one is known. */
     private static final class Cell {
         static final Cell AIR = new Cell("minecraft:air", Blocks.AIR.getDefaultState());
         static final Cell LAVA = new Cell("minecraft:lava", Blocks.LAVA.getDefaultState());
@@ -358,7 +340,6 @@ final class PortalExtras {
             return com.canoestudio.retrofuturecore.structure.ModernPalette.resolve(this.name).state;
         }
 
-        /** {@code Block.isFaceFull(state.getCollisionShape(...), direction)}. */
         boolean fullFace(EnumFacing direction) {
             IBlockState s = state();
             if (s == null) {
@@ -372,7 +353,6 @@ final class PortalExtras {
         }
     }
 
-    /** A world of air, for asking a lone block about its faces. */
     private static final IBlockAccess EMPTY = new IBlockAccess() {
         @Nullable
         @Override

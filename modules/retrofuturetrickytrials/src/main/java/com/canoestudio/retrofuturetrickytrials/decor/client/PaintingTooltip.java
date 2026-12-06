@@ -15,10 +15,6 @@ import net.minecraftforge.fml.relauncher.Side;
 
 import java.util.List;
 
-/**
- * 1.19.4's painting tooltip ({@code HangingEntityItem.appendHoverText}): a painting with a variant shows its title in
- * yellow, its author in gray and its size; a random one shows "Random variant" in gray, in creative only.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureTrickyTrials.MOD_ID, value = Side.CLIENT)
 public final class PaintingTooltip {
 

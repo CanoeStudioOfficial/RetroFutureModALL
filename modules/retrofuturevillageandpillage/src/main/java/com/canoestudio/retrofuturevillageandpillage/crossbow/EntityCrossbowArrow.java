@@ -10,7 +10,6 @@ import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
 
-/** An arrow or tipped arrow from a crossbow: vanilla's, able to pierce. See {@link Piercing}. */
 public class EntityCrossbowArrow extends EntityTippedArrow implements Piercing.Arrow {
 
     private final Piercing piercing = new Piercing(this);

@@ -27,30 +27,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/**
- * Every block name the structure files Core can read would place: each {@code .nbt} template's palettes (and its
- * jigsaws' final states), and each processor's output state in {@code data/<ns>/worldgen/}. Names are brought up to
- * date from the file's {@code DataVersion} ({@link Flattening#upgrade}) first.
- *
- * <p>Read once at startup, before the block registry event, so Core knows which modern blocks it has to supply
- * ({@code supply/SuppliedBlocks}). The result is cached in {@code config/retrofuturecore/cache/modern_block_scan.txt}
- * against the size and date of every jar, folder and drop-in pack, so an unchanged game reads no structure files.
- *
- * <p>{@link #report} writes {@code config/retrofuturecore/modern_blocks_report.txt} once every mod's blocks are in: for
- * each name, how many blocks the files place and what it becomes in this game (a backport's block, 1.12.2's, a block
- * Core supplies, a stand-in, or nothing).
- *
- * @since 1.5.0
- */
 public final class ModernBlockScan {
 
-    /** What the files hold of one block name. */
     public static final class Use {
-        /** Positions the templates fill with it (each palette counted), plus one per processor output. */
         public int blocks;
-        /** Files naming it. */
         public int files;
-        /** The first file seen naming it. */
         public String example = "";
     }
 
@@ -62,12 +43,10 @@ public final class ModernBlockScan {
     private ModernBlockScan() {
     }
 
-    /** @return every name the files use (today's names), most used first. Empty before {@link #scan}. */
     public static synchronized Map<String, Use> uses() {
         return uses;
     }
 
-    /** Reads every structure file, or the cache if nothing changed. */
     public static synchronized void scan() {
         long start = System.currentTimeMillis();
         StringBuilder stamp = new StringBuilder();
@@ -166,7 +145,6 @@ public final class ModernBlockScan {
         return out;
     }
 
-    /** Every {@code output_state} in a processor list, or a pool's inline processors. */
     private static void json(JsonElement e, Map<String, Integer> names) {
         if (e.isJsonArray()) {
             for (JsonElement c : e.getAsJsonArray()) {
@@ -193,7 +171,6 @@ public final class ModernBlockScan {
         names.put(name, had == null ? n : had + n);
     }
 
-    /** Air, and the blocks a template never places. */
     static boolean ignored(String name) {
         switch (name) {
             case "minecraft:air":
@@ -265,12 +242,6 @@ public final class ModernBlockScan {
 
     // ---- report
 
-    /**
-     * Writes {@code config/retrofuturecore/modern_blocks_report.txt}: every name, what this game makes of it. Call once
-     * every mod's blocks are registered.
-     *
-     * @return the outcome per name ({@code ModernPalette.Resolved#via}, or {@code missing})
-     */
     public static synchronized Map<String, String> report() {
         Map<String, String> outcome = new LinkedHashMap<String, String>();
         Map<String, int[]> totals = new TreeMap<String, int[]>();

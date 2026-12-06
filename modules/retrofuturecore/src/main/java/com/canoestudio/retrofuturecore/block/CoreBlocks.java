@@ -12,9 +12,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-/**
- * Core's own blocks: today's jigsaw block ({@code retrofuturecore:jigsaw}, with its tile entity and item). Since 1.4.5.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID)
 public final class CoreBlocks {
 
@@ -46,7 +43,6 @@ public final class CoreBlocks {
         event.getRegistry().register(jigsawItem);
     }
 
-    /** Today's game-master rule: only a player who may use operator blocks breaks one, even in creative mode. */
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
         if (event.getState().getBlock() instanceof BlockJigsaw && !event.getPlayer().canUseCommandBlock()) {

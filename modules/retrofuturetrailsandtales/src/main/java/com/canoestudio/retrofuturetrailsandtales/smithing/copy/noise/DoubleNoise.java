@@ -1,7 +1,6 @@
 // Copied from CavesAndCliffsBackport/src/main/java/com/canoestudio/cavesandcliffsbackport/terrain/core/DoubleNoise.java by tools/smithing/copy_from_owner.py; edit the owner's file, not this one.
 package com.canoestudio.retrofuturetrailsandtales.smithing.copy.noise;
 
-/** 1.18's NormalNoise: two octave stacks, the second sampled slightly scaled. */
 public final class DoubleNoise {
     private static final double INPUT_FACTOR = 1.0181268882175227D;
 
@@ -10,7 +9,6 @@ public final class DoubleNoise {
     private final double valueFactor;
     private final double maxValue;
 
-    /** NormalNoise.create over a LegacyRandomSource (GeodeFeature). */
     public DoubleNoise(LegacyRandom random, int firstOctave, double... amplitudes) {
         this(OctaveNoise.create(random, firstOctave, amplitudes), OctaveNoise.create(random, firstOctave, amplitudes), amplitudes);
     }

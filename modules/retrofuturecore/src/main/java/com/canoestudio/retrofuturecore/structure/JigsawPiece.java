@@ -14,27 +14,15 @@ import net.minecraft.world.gen.structure.template.TemplateManager;
 import java.util.Random;
 import java.util.function.IntBinaryOperator;
 
-/**
- * One piece of a jigsaw structure: today's {@code PoolElementStructurePiece}. Made by
- * {@link Jigsaw#assemble}, saved with the world, and placed chunk by chunk as each chunk is
- * populated (the chunk is the clip; no neighbor is loaded).
- *
- * <p>Core registers this class as {@code BCJigsaw}. Subclass it for a structure that fills data
- * markers or does more ({@link #handleDataMarker}); a subclass needs a public no-argument
- * constructor, its own {@code MapGenStructureIO} name, and a {@link Jigsaw.PieceFactory}.
- */
 public class JigsawPiece extends StructureComponent {
 
     protected JigsawElement element;
     protected BlockPos position = BlockPos.ORIGIN;
     protected int groundLevelDelta;
     protected Rotation pieceRotation = Rotation.NONE;
-    /** Today's placement pivot: the middle of the structure's first piece at its floor. */
     protected BlockPos pivot = BlockPos.ORIGIN;
-    /** Today's {@code keepJigsaws} (a jigsaw block's Generate): jigsaw blocks stay, not turned into their final state. */
     protected boolean keepJigsaws;
 
-    /** For loading only. */
     public JigsawPiece() {
     }
 
@@ -71,7 +59,6 @@ public class JigsawPiece extends StructureComponent {
         this.pivot = pivot;
     }
 
-    /** @return whether the piece places its jigsaw blocks as they are (not saved: a jigsaw block's Generate sets it) */
     public boolean keepJigsaws() {
         return this.keepJigsaws;
     }
@@ -86,22 +73,10 @@ public class JigsawPiece extends StructureComponent {
         this.position = this.position.add(x, y, z);
     }
 
-    /**
-     * Today's {@code liquid_settings}: true ({@code apply_waterlogging}, the default) keeps a water source already there
-     * in a block of the template that can hold it; false ({@code ignore_waterlogging}) places the template dry.
-     *
-     * @since 1.4.5
-     */
     protected boolean applyWaterlogging() {
         return true;
     }
 
-    /**
-     * Fills a data marker of the piece's template in the chunk being placed. Called after the
-     * template's blocks, once per marker inside {@code chunk}; vanilla's jigsaw pieces have none.
-     *
-     * @param pos the marker's position in the world
-     */
     protected void handleDataMarker(String metadata, BlockPos pos, World world, Random random, StructureBoundingBox chunk) {
     }
 
@@ -114,10 +89,6 @@ public class JigsawPiece extends StructureComponent {
         return true;
     }
 
-    /**
-     * The ground for {@code terrain_matching} elements at placement: the column's height in its
-     * chunk, which is loaded (only columns inside the chunk being placed are asked).
-     */
     protected IntBinaryOperator surface(World world) {
         return (x, z) -> {
             Chunk c = world.getChunkProvider().getLoadedChunk(x >> 4, z >> 4);

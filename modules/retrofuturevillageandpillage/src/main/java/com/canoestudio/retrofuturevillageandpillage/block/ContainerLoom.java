@@ -22,26 +22,6 @@ import net.minecraftforge.oredict.DyeUtils;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * Applies one banner pattern: a banner, a dye, and a design picked from a list.
- *
- * <p>A third slot takes a {@link ItemBannerPattern banner pattern}, which is how the four designs
- * that are not in the list are reached. That item is read and not consumed - only the banner and the
- * dye are spent - so one pattern serves any number of banners, which is the whole reason 1.14
- * introduced it.
- *
- * <h2>How the choice travels</h2>
- * The same route the stonecutter uses: clicking a design goes over vanilla's enchantment-button
- * channel, which carries any container's button presses, and the chosen index comes back as a window
- * property. 1.14's loom uses that same channel for the same reason. So there are no packets of this
- * mod's own here.
- *
- * <h2>What the index means</h2>
- * A position in {@link BannerPatterns}, where zero is "nothing chosen" and anything above
- * {@link BannerPatterns#FREE_COUNT} is a design only a pattern item can select. Both of those are
- * 1.14's arrangement - see that class for why the ordering had to be rebuilt rather than taken from
- * the enum.
- */
 public class ContainerLoom extends Container {
 
     public static final int SLOT_BANNER = 0;
@@ -49,10 +29,8 @@ public class ContainerLoom extends Container {
     public static final int SLOT_PATTERN = 2;
     public static final int SLOT_RESULT = 3;
 
-    /** Where the player's own inventory starts. The four slots above come first. */
     private static final int PLAYER_START = 4;
 
-    /** Window property id for the chosen design. Numbering is per-container, so 0 is free. */
     private static final int PROPERTY_SELECTED = 0;
 
     private final World world;
@@ -66,7 +44,6 @@ public class ContainerLoom extends Container {
     private int selected = BannerPatterns.NONE;
     private int lastSentSelected = Integer.MIN_VALUE;
 
-    /** Lets the screen rebuild its preview when anything changes. Client only. */
     private Runnable listener;
 
     private final IInventory inputs = new InventoryBasic("Loom", true, 3) {
@@ -78,10 +55,6 @@ public class ContainerLoom extends Container {
         }
     };
 
-    /**
-     * The result, kept apart from the inputs so that writing to it cannot re-enter
-     * {@link #onCraftMatrixChanged}. It is worked out rather than stored, and never saved anywhere.
-     */
     private final IInventory result = new InventoryBasic("LoomResult", true, 1) {
         @Override
         public void markDirty() {
@@ -165,13 +138,6 @@ public class ContainerLoom extends Container {
         return this.resultSlot;
     }
 
-    /**
-     * Works out what the loom can produce now, and forgets the choice when it no longer can.
-     *
-     * <p>A pattern item overrides whatever was chosen from the list, which is what makes dropping one
-     * in switch the display straight to its design without a click. A banner already carrying six
-     * patterns takes no more, and clears the choice instead.
-     */
     @Override
     public void onCraftMatrixChanged(IInventory inventory) {
         ItemStack banner = this.bannerSlot.getStack();
@@ -196,13 +162,6 @@ public class ContainerLoom extends Container {
         detectAndSendChanges();
     }
 
-    /**
-     * Handles a click on one of the designs.
-     *
-     * <p>Named for enchanting because that is what vanilla built the channel for; it carries any
-     * container's button presses. Only the designs in the list are accepted here, so a client cannot
-     * ask for one of the four that need a pattern item without holding one.
-     */
     @Override
     public boolean enchantItem(EntityPlayer player, int id) {
         if (!BannerPatterns.isFree(id)) {
@@ -215,7 +174,6 @@ public class ContainerLoom extends Container {
         return true;
     }
 
-    /** Builds the patterned banner, leaving the result slot empty while anything is missing. */
     private void updateResult() {
         if (this.selected == BannerPatterns.NONE) {
             return;
@@ -255,7 +213,6 @@ public class ContainerLoom extends Container {
         }
     }
 
-    /** @return true if this banner already carries as many patterns as one can hold */
     private static boolean isFull(ItemStack banner) {
         return !banner.isEmpty() && TileEntityBanner.getPatterns(banner) >= BannerPatterns.MAX_PATTERNS;
     }
@@ -361,13 +318,6 @@ public class ContainerLoom extends Container {
         return original;
     }
 
-    /**
-     * Taking the banner spends the banner and the dye, and nothing else.
-     *
-     * <p>The pattern item stays where it is, which is what lets one design be applied to a whole
-     * chest of banners. Emptying either of the other two clears the choice, so the loom does not go
-     * on offering a design it can no longer produce.
-     */
     private class ResultSlot extends Slot {
 
         ResultSlot(IInventory inventory, int index, int x, int y) {

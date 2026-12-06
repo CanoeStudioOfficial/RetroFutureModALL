@@ -11,13 +11,6 @@ import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Patch P41 (docs/PATCHES.md): a jukebox's comparator signal for discs added after 1.12.2. 1.12.2's
- * {@code BlockJukebox.getComparatorInputOverride} counts from the disc's item id, right for vanilla's twelve discs
- * only. Since 1.21 each song carries its own {@code comparator_output}; a backport's {@code ItemRecord} subclass gives
- * it by declaring {@code public int comparatorSignal()} (found by name, no Core type to implement). Other discs keep
- * 1.12.2's answer.
- */
 public final class JukeboxSignal {
 
     private static final Map<Class<?>, Method> METHODS = new ConcurrentHashMap<Class<?>, Method>();
@@ -34,7 +27,6 @@ public final class JukeboxSignal {
     private JukeboxSignal() {
     }
 
-    /** @return the disc's own signal, 0 to 15, or -1 when the jukebox holds no disc that gives one */
     public static int signal(World world, BlockPos pos) {
         TileEntity te = world.getTileEntity(pos);
         if (!(te instanceof BlockJukebox.TileEntityJukebox)) {
@@ -43,7 +35,6 @@ public final class JukeboxSignal {
         return signal(((BlockJukebox.TileEntityJukebox) te).getRecord());
     }
 
-    /** @return this disc's own signal, 0 to 15, or -1 when it gives none */
     public static int signal(ItemStack disc) {
         if (disc == null || disc.isEmpty()) {
             return -1;
@@ -59,7 +50,6 @@ public final class JukeboxSignal {
         }
     }
 
-    /** Hook of P41: true when {@link #signal(World, BlockPos)} answers. */
     public static boolean has(World world, BlockPos pos) {
         return signal(world, pos) >= 0;
     }

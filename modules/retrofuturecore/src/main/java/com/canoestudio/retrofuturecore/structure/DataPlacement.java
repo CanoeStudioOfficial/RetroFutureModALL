@@ -10,25 +10,12 @@ import java.util.Locale;
 import java.util.Random;
 import java.util.function.Function;
 
-/**
- * A structure set's {@code random_spread} placement as 26.3 reads it ({@code RandomSpreadStructurePlacement} and its
- * {@code AbstractSpreadingStructurePlacement}): the grid ({@link ScatteredPlacement}: spacing, separation, salt,
- * spread type), then {@code frequency} with its {@code frequency_reduction_method}, then the {@code exclusion_zone}
- * around another set's chunks; and the {@code locate_offset}. Pure arithmetic on the world seed.
- *
- * @since 1.4.5
- */
 public final class DataPlacement {
 
-    /** Today's {@code FrequencyReductionMethod}, each with 26.3's random. */
     public enum FrequencyReduction {
-        /** {@code probabilityReducer}: 26.3 passes the salt where the region x goes (its argument order), kept. */
         DEFAULT,
-        /** {@code legacyPillagerOutpostReducer}. */
         LEGACY_TYPE_1,
-        /** {@code legacyArbitrarySaltProbabilityReducer}: salt 10387320. */
         LEGACY_TYPE_2,
-        /** {@code legacyProbabilityReducerWithDouble}: the large feature seed's {@code nextDouble}. */
         LEGACY_TYPE_3;
 
         public static FrequencyReduction of(String name) {
@@ -77,11 +64,6 @@ public final class DataPlacement {
         this.exclusionChunks = exclusionChunks;
     }
 
-    /**
-     * Reads a set's {@code placement}.
-     *
-     * @throws IllegalArgumentException for another placement type (the caller logs it) or a value 26.3 refuses
-     */
     public static DataPlacement read(JsonObject p) {
         String type = ModernPalette.full(p.get("type").getAsString());
         if (!"minecraft:random_spread".equals(type)) {
@@ -152,21 +134,14 @@ public final class DataPlacement {
         return this.exclusionSet;
     }
 
-    /** Today's {@code applyAdditionalChunkRestrictions}: the frequency roll. */
     public boolean passesFrequency(long seed, int chunkX, int chunkZ) {
         return !(this.frequency < 1.0F) || this.reduction.shouldGenerate(seed, this.grid.salt(), chunkX, chunkZ, this.frequency);
     }
 
-    /**
-     * Today's {@code isStructureChunk}: the grid's candidate, the frequency roll and the exclusion zone.
-     *
-     * @param sets the placement of a set by id (for the exclusion zone), or null for one not known
-     */
     public boolean isStructureChunk(long seed, int chunkX, int chunkZ, Function<ResourceLocation, DataPlacement> sets) {
         return this.grid.isCandidate(seed, chunkX, chunkZ) && passesRestrictions(seed, chunkX, chunkZ, sets, 0);
     }
 
-    /** The frequency roll and the exclusion zone, for a chunk known to be the grid's candidate. */
     public boolean passesRestrictions(long seed, int chunkX, int chunkZ, Function<ResourceLocation, DataPlacement> sets) {
         return passesRestrictions(seed, chunkX, chunkZ, sets, 0);
     }

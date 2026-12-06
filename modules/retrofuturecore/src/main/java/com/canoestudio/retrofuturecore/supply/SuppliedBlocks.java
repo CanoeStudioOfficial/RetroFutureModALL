@@ -29,65 +29,31 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Modern blocks Core supplies itself (docs/PLAN_MODERN_BLOCKS.md): decorative copies, {@code retrofuturecore:<name>}, of
- * the blocks the structure files use that nothing else in the game provides.
- *
- * <h2>Which blocks</h2>
- * A row of {@link SuppliedTable} is registered when a structure file names it ({@link ModernBlockScan}) or
- * {@code config/retrofuturecore/supplied_blocks.txt} lists it, and
- * <ul>
- * <li>its owner (the backport the table names) has not registered the block: when the owner has, structures place
- * the owner's block, with its behavior, and Core registers nothing;</li>
- * <li>and, for a block Core has never supplied, no other source gives it ({@link ModernPalette}'s mappings, a family
- * mod's block, 1.12.2's own).</li>
- * </ul>
- * Every block Core registers goes into {@code supplied_blocks.txt} and stays there, so removing a structure pack never
- * removes those blocks from a world.
- *
- * <h2>Names</h2>
- * Core's copies have their owner's metadata layout. When the owner is added to a world, Core's names go missing and
- * become the owner's ({@code retrofuturecore:deepslate} to {@code retrofuturelushcave:deepslate}); when the owner is
- * removed, its names become Core's copies, for every block Core registers. Items follow their blocks.
- *
- * @since 1.5.0
- */
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID)
 public final class SuppliedBlocks {
 
-    /** Registered this game: name to block (slabs' doubles under their own path). */
     private static final Map<String, Block> BLOCKS = new LinkedHashMap<String, Block>();
-    /** Each block's item; a door's is an ItemDoor, which {@code Item.getItemFromBlock} does not know. */
     private static final Map<Block, Item> ITEMS = new java.util.HashMap<Block, Item>();
-    /** For the self-test and the log. */
     public static volatile int remapped;
 
     private SuppliedBlocks() {
     }
 
-    /** @return Core's registered copy of this block (today's path, or a slab's {@code _double_slab}), or null */
     @Nullable
     public static synchronized Block block(String path) {
         return BLOCKS.get(path);
     }
 
-    /** @return every block Core supplies in this game, by path */
     public static synchronized Map<String, Block> blocks() {
         return Collections.unmodifiableMap(new LinkedHashMap<String, Block>(BLOCKS));
     }
 
-    /** @return the file listing every block Core has supplied in this instance */
     public static File listFile() {
         return new File(Loader.instance().getConfigDir(), "retrofuturecore/supplied_blocks.txt");
     }
 
     // ---- registering
 
-    /**
-     * Since 1.6.0, subscribed from Core's pre-init ({@link #subscribeLate}), after every mod's subscriber classes: at the
-     * lowest priority among those, so an owner that registers its blocks at the lowest priority too (Tricky Trials'
-     * shelves) has them in before Core asks.
-     */
     public static final class Late {
         private Late() {
         }
@@ -98,12 +64,10 @@ public final class SuppliedBlocks {
         }
     }
 
-    /** Called once from Core's pre-init. */
     public static void subscribeLate() {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(Late.class);
     }
 
-    /** Late, so every other mod's blocks are in and the owners' are known. */
     static synchronized void registerBlocks(RegistryEvent.Register<Block> event) {
         long start = System.nanoTime();
         BLOCKS.clear();
@@ -151,11 +115,6 @@ public final class SuppliedBlocks {
         }
     }
 
-    /**
-     * Since 1.6.0: a block wanted for another's sake. A floor sign goes with its wall sign (the wall sign's item is the
-     * floor sign's) and the other way round; a torch with today's wall torch of the same kind, which is the torch with
-     * its facing.
-     */
     private static boolean wantedWith(SuppliedTable.Row row, Set<String> listed, Map<String, ModernBlockScan.Use> used) {
         String other;
         switch (row.shape) {
@@ -222,23 +181,17 @@ public final class SuppliedBlocks {
         }
     }
 
-    /** @return the table row of one of Core's copies (a double slab has none), or null */
     @Nullable
     public static SuppliedTable.Row row(Block block) {
         ResourceLocation id = block.getRegistryName();
         return id == null || !RetroFutureCore.MOD_ID.equals(id.getNamespace()) ? null : SuppliedTable.rows().get(id.getPath());
     }
 
-    /** @return the block's item (a door's ItemDoor), or AIR */
     public static Item itemOf(Block block) {
         Item item = ITEMS.get(block);
         return item != null ? item : Item.getItemFromBlock(block);
     }
 
-    /**
-     * A structure file's properties in this block's terms: today's {@code face=floor|ceiling} on a button is 1.12.2's
-     * {@code facing=up|down}.
-     */
     public static Map<String, String> props(Block block, Map<String, String> props) {
         if (!(block instanceof SuppliedShapes.Button)) {
             return props;
@@ -253,13 +206,6 @@ public final class SuppliedBlocks {
         return out;
     }
 
-    /**
-     * {@code -Dretrofuturecore.suppliedcheck=true}: once every block is in, Core's copy of each row whose owner is installed
-     * is built (not registered) and every state's metadata compared with the owner's state of the same properties. A
-     * difference would turn blocks into the wrong state on a rename. Logs each and the total.
-     *
-     * @return the number of states that differ
-     */
     public static int checkLayouts() {
         int rows = 0;
         int states = 0;
@@ -281,13 +227,6 @@ public final class SuppliedBlocks {
         return bad;
     }
 
-    /**
-     * Builds (never registers) Core's copy of one row and compares every stored state's metadata with {@code owner}'s
-     * state of the same properties.
-     *
-     * @return {states compared, states that differ}
-     * @since 1.5.1
-     */
     public static int[] checkLayout(SuppliedTable.Row row, Block owner) {
         int states = 0;
         int bad = 0;
@@ -323,12 +262,10 @@ public final class SuppliedBlocks {
         block.setTranslationKey(RetroFutureCore.MOD_ID + "." + path);
     }
 
-    /** @return true when the row's owner is installed and registered its block */
     static boolean ownerHas(SuppliedTable.Row row) {
         return row.owner != null && Loader.isModLoaded(row.owner) && registered(new ResourceLocation(row.owner, row.ownerName)) != null;
     }
 
-    /** @return true if a structure would get this block from another source today */
     private static boolean providedElsewhere(SuppliedTable.Row row) {
         try {
             ModernPalette.Resolved r = ModernPalette.resolveUpToDate("minecraft:" + row.name, Collections.<String, String>emptyMap());
@@ -383,7 +320,6 @@ public final class SuppliedBlocks {
 
     // ---- renames between Core's copies and their owners'
 
-    /** Core's copy, missing because the owner now has the block, becomes the owner's; the owner's, missing, becomes Core's. */
     @SubscribeEvent
     public static void missingBlocks(RegistryEvent.MissingMappings<Block> event) {
         for (RegistryEvent.MissingMappings.Mapping<Block> m : event.getAllMappings()) {
@@ -408,7 +344,6 @@ public final class SuppliedBlocks {
         }
     }
 
-    /** @return the name a missing one becomes: Core's to the owner's, the owner's to Core's; null for anything else */
     @Nullable
     static ResourceLocation target(ResourceLocation missing) {
         String ns = missing.getNamespace();

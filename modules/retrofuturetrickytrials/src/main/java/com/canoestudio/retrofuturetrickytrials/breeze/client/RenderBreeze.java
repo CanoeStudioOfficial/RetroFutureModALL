@@ -10,10 +10,6 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.util.ResourceLocation;
 
-/**
- * The breeze: body texture, full-bright eyes, and the translucent tornado with its texture drifting
- * sideways, as 1.21 draws the wind.
- */
 public final class RenderBreeze extends RenderLiving<EntityBreeze> {
 
     static final ResourceLocation TEXTURE = Content.id("textures/entity/breeze/breeze.png");

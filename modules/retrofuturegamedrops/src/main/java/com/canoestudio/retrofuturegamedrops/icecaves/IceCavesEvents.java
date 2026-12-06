@@ -12,17 +12,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-/**
- * What the ice cave blocks do outside their own methods:
- * <ul>
- *   <li>Brittle ice's {@code stepOn}: 26.4 calls it each tick something stands on the block; 1.12.2's
- *       {@code onEntityWalk} only on a step, so a living thing on the ground is checked here every tick, at
- *       {@code getOnPos} (0.2 below the feet).</li>
- *   <li>26.4's {@code LiquidBlock.shouldSpreadLiquid}: water (any level) with blue ice beside it, on one of the four
- *       horizontal sides, becomes brittle ice (age 0). 1.12.2 runs it from the water's own block update; here, from
- *       Forge's neighbor notification of the water or of the blue ice. Any mod's {@code blue_ice}.</li>
- * </ul>
- */
 public final class IceCavesEvents {
 
     @SubscribeEvent
@@ -38,7 +27,6 @@ public final class IceCavesEvents {
         }
     }
 
-    /** Under ground in the ice caves, 26.4's spawn lists (monsters, bats) instead of the column biome's. */
     @SubscribeEvent
     public void potentialSpawns(net.minecraftforge.event.world.WorldEvent.PotentialSpawns event) {
         net.minecraft.entity.EnumCreatureType type = event.getType();
@@ -71,7 +59,6 @@ public final class IceCavesEvents {
         }
     }
 
-    /** @return whether the water at {@code pos} turned into brittle ice */
     public static boolean freezeNextToBlueIce(World world, BlockPos pos) {
         if (!isWater(world.getBlockState(pos))) {
             return false;
@@ -89,7 +76,6 @@ public final class IceCavesEvents {
         return state.getMaterial() == Material.WATER && state.getBlock() instanceof net.minecraft.block.BlockLiquid;
     }
 
-    /** Any installed mod's blue ice (Update Aquatic's in the family). */
     static boolean isBlueIce(Block block) {
         return block.getRegistryName() != null && "blue_ice".equals(block.getRegistryName().getPath());
     }

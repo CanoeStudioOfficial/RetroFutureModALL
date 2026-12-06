@@ -30,14 +30,9 @@ import net.minecraftforge.registries.IForgeRegistry;
 
 import java.util.Random;
 
-/**
- * Stream Dr: the dripstone block, pointed dripstone ({@link BlockPointedDripstone}, Backport Core's speleothem), the lava cauldron, and dripstone caves ({@link DripstoneCaveGenerator}
- * in the {@link com.canoestudio.retrofuturelushcave.common.CaveRegions}).
- */
 @Mod.EventBusSubscriber(modid = RetroFutureLushCave.MOD_ID)
 public final class DripstoneContent {
 
-    /** This stream's entity ids are 1-4. */
     public static final int FALLING_STALACTITE_ID = 1;
 
     public static Block dripstone;
@@ -45,7 +40,6 @@ public final class DripstoneContent {
     public static BlockLavaCauldron lavaCauldron;
     public static SoundEvent land, dripWater, dripLava, dripWaterIntoCauldron, dripLavaIntoCauldron;
 
-    /** Every block name this stream registers, for Core's ownership table. */
     public static final String[] BLOCK_NAMES = {"dripstone_block", "pointed_dripstone", "lava_cauldron"};
 
     private DripstoneContent() {
@@ -55,10 +49,6 @@ public final class DripstoneContent {
         return ModConfig.dripstone.enabled;
     }
 
-    /**
-     * From the mod's pre-init: block ownership, and 1.1.7's falling stalactite entity, kept only so one saved in flight
-     * loads and turns into Backport Core's falling segment ({@link EntityFallingStalactite}); never sent to clients.
-     */
     public static void preInit() {
         Owners.declare(enabled(), BLOCK_NAMES);
         if (enabled()) {
@@ -106,7 +96,6 @@ public final class DripstoneContent {
         event.getRegistry().register(recipe);
     }
 
-    /** From the mod's init: events and dripstone caves. */
     public static void init() {
         if (enabled()) {
             MinecraftForge.EVENT_BUS.register(new DripstoneEvents());

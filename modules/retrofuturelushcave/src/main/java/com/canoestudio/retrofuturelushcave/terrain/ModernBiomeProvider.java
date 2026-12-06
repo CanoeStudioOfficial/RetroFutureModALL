@@ -13,14 +13,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Random;
 
-/**
- * The 1.12 biome provider of a Caves &amp; Cliffs world: 1.18.2's biome source, read at each column's surface (the
- * noise's preliminary surface level, as 1.18 structures read it), mapped to 1.12 biomes ({@link BiomeMap}). It answers
- * for places no chunk exists yet: 1.12 structures' biome checks, the spawn search, other mods. Generated chunks keep
- * their own column biomes (the zoomed biome at each column's top block), which {@code World.getBiome} reads first.
- *
- * <p>Thread safe: every thread gets its own biome source over the shared noise and climate.
- */
 public final class ModernBiomeProvider extends BiomeProvider {
 
     private final OverworldNoise noise;
@@ -37,7 +29,6 @@ public final class ModernBiomeProvider extends BiomeProvider {
         final ColumnCache columns = new ColumnCache(noise);
         final BiomeSource biomes = new BiomeSource(noise, columns, climate);
 
-        /** The 1.18 biome at the quart holding block x, z, at the column's surface. */
         int modern(int x, int z) {
             int y = columns.preliminarySurfaceLevel(x, z);
             return biomes.biome(x >> 2, y >> 2, z >> 2);
@@ -50,7 +41,6 @@ public final class ModernBiomeProvider extends BiomeProvider {
         this.map = map;
     }
 
-    /** The 1.18 biome id at block x, z (the quart at its surface). */
     public int modernBiome(int x, int z) {
         return kits.get().modern(x, z);
     }

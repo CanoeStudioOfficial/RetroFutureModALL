@@ -8,11 +8,6 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * A model part as 1.19's {@code ModelPart}: a pose it resets to before each frame's animation, a scale
- * (1.12.2's parts have none), and 1.19's rotation order (x, then y, then z, applied as one quaternion),
- * so keyframe animations made for 1.19's models look as they do there.
- */
 @SideOnly(Side.CLIENT)
 public class Part extends ModelRenderer {
 
@@ -30,7 +25,6 @@ public class Part extends ModelRenderer {
         this.setTextureOffset(texX, texY);
     }
 
-    /** Sets and remembers the initial pose (1.19's {@code PartPose.offset}). */
     public Part pose(float x, float y, float z) {
         this.setRotationPoint(x, y, z);
         this.px = x;
@@ -44,7 +38,6 @@ public class Part extends ModelRenderer {
         return this;
     }
 
-    /** 1.19's {@code resetPose}. */
     public void reset() {
         this.rotationPointX = this.px;
         this.rotationPointY = this.py;

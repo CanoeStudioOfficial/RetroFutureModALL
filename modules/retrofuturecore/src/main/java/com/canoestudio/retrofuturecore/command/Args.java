@@ -12,21 +12,11 @@ import net.minecraft.server.MinecraftServer;
 
 import java.util.List;
 
-/**
- * Brigadier's argument types that today's commands use, parsed from one 1.12.2 command word, with 26.3's error
- * messages (vanilla keys, translated by Mojang's files).
- */
 public final class Args {
 
     private Args() {
     }
 
-    /**
-     * 26.3's {@code EntityArgument.entity()}: one entity, by selector, player name or UUID. A selector that matches
-     * more than one fails with "Only one entity is allowed, but the provided selector allows more than one", none
-     * with "No entity was found". The command must not name this word in {@code isUsernameIndex}, or 1.12.2's
-     * command handler runs it once per match.
-     */
     public static Entity entity(MinecraftServer server, ICommandSender sender, String word) throws CommandException {
         if (EntitySelector.isSelector(word)) {
             List<Entity> found = EntitySelector.matchEntities(sender, word, Entity.class);
@@ -45,7 +35,6 @@ public final class Args {
         }
     }
 
-    /** 26.3's {@code EntityArgument.player()}: one player ("Only one player is allowed..."; "No player was found"). */
     public static EntityPlayerMP player(MinecraftServer server, ICommandSender sender, String word) throws CommandException {
         if (EntitySelector.isSelector(word)) {
             List<EntityPlayerMP> found = EntitySelector.matchEntities(sender, word, EntityPlayerMP.class);
@@ -64,7 +53,6 @@ public final class Args {
         }
     }
 
-    /** 26.3's {@code CommandSourceStack.getPlayerOrException}: "A player is required to run this command here". */
     public static EntityPlayerMP self(ICommandSender sender) throws CommandException {
         if (sender.getCommandSenderEntity() instanceof EntityPlayerMP) {
             return (EntityPlayerMP) sender.getCommandSenderEntity();
@@ -72,7 +60,6 @@ public final class Args {
         throw new CommandException("permissions.requires.player");
     }
 
-    /** Brigadier's {@code StringReader.readFloat} prefix: digits, '.', '-'. */
     private static int numberEnd(String word) {
         int i = 0;
         while (i < word.length()) {
@@ -86,7 +73,6 @@ public final class Args {
         return i;
     }
 
-    /** {@code FloatArgumentType.floatArg(min, max)}. */
     public static float floatArg(String word, float min, float max) throws CommandException {
         if (word.isEmpty() || numberEnd(word) != word.length()) {
             throw new CommandException(word.isEmpty() ? "parsing.float.expected" : "parsing.float.invalid", word);
@@ -106,7 +92,6 @@ public final class Args {
         return value;
     }
 
-    /** {@code IntegerArgumentType.integer()}. */
     public static int intArg(String word) throws CommandException {
         try {
             return Integer.parseInt(word);
@@ -115,7 +100,6 @@ public final class Args {
         }
     }
 
-    /** {@code BoolArgumentType.bool()}. */
     public static boolean boolArg(String word) throws CommandException {
         if ("true".equals(word)) {
             return true;
@@ -126,7 +110,6 @@ public final class Args {
         throw new CommandException(word.isEmpty() ? "parsing.bool.expected" : "parsing.bool.invalid", word);
     }
 
-    /** {@code TimeArgument.time(minimum)}: a number of ticks, or of seconds ({@code s}) or days ({@code d}). */
     public static int time(String word, int minimum) throws CommandException {
         int end = numberEnd(word);
         String number = word.substring(0, end);
@@ -151,7 +134,6 @@ public final class Args {
         return ticks;
     }
 
-    /** {@code RangeArgument.intRange()}: {@code n}, {@code a..b}, {@code a..} or {@code ..b}; null bounds are open. */
     public static Integer[] intRange(String word) throws CommandException {
         if (word.isEmpty()) {
             throw new CommandException("argument.range.empty");

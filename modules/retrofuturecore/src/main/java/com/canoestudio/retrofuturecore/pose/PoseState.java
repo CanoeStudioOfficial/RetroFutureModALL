@@ -1,13 +1,10 @@
 package com.canoestudio.retrofuturecore.pose;
 
-/** One player's pose on one side. */
 final class PoseState {
 
     Pose pose = Pose.STANDING;
-    /** The library has shrunk this player's box and lowered their eyes, and owes them a restore. */
     boolean resized;
 
-    /** 1.14's swim animation, client side: rises by 0.09 a tick in the swimming pose, falls by 0.09 out of it. */
     float swim;
     float prevSwim;
 

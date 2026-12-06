@@ -16,12 +16,6 @@ import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * Trims after another mod's own armor layer (a biped armor layer subclass, or Mo' Bends' own), which this mod cannot
- * step inside: each trimmed piece is drawn
- * again with its trim texture on the layer's armor model. The armor layer's glint is already drawn by then, so the
- * trim itself shows none; {@link TrimmedArmorLayer} (every vanilla armor layer) gets that right.
- */
 @SideOnly(Side.CLIENT)
 final class TrimLayer implements LayerRenderer<EntityLivingBase> {
 
@@ -36,7 +30,6 @@ final class TrimLayer implements LayerRenderer<EntityLivingBase> {
         this.armor = armor;
     }
 
-    /** The armor layer this one follows. */
     LayerArmorBase<?> armor() {
         return this.armor;
     }
@@ -82,10 +75,6 @@ final class TrimLayer implements LayerRenderer<EntityLivingBase> {
     private static java.lang.reflect.Method visibleMethod;
     private static boolean reflectFailed;
 
-    /**
-     * {@code LayerArmorBase.getArmorModelHook} on the layer itself: the model it draws this piece with (Forge's hook
-     * gives the item's own model; a layer may wrap it, as Mo' Bends' does). Forge's hook when it cannot be asked.
-     */
     private static ModelBase hook(LayerArmorBase<?> layer, EntityLivingBase entity, ItemStack stack, EntityEquipmentSlot slot,
                                   ModelBiped plain) {
         if (!reflectFailed) {
@@ -106,7 +95,6 @@ final class TrimLayer implements LayerRenderer<EntityLivingBase> {
         return ForgeHooksClient.getArmorModel(entity, stack, slot, plain);
     }
 
-    /** {@code LayerArmorBase.setModelSlotVisible} on the layer itself; {@link #visible} when it cannot be asked. */
     private static void slotVisible(LayerArmorBase<?> layer, ModelBase model, EntityEquipmentSlot slot) {
         if (!reflectFailed) {
             try {
@@ -125,7 +113,6 @@ final class TrimLayer implements LayerRenderer<EntityLivingBase> {
         }
     }
 
-    /** One trim on its piece's model, which is already posed and shows only that piece. */
     static void draw(RenderLivingBase<?> renderer, EntityLivingBase entity, ItemStack stack, EntityEquipmentSlot slot,
                      ArmorTrims.Trim trim, ModelBase model, float limbSwing, float limbSwingAmount, float ageInTicks,
                      float netHeadYaw, float headPitch, float scale) {
@@ -142,18 +129,10 @@ final class TrimLayer implements LayerRenderer<EntityLivingBase> {
         }
     }
 
-    /** Vanilla's armor shapes a little larger, for a trim over armor that draws its own model. */
     private static ModelBiped outerArmor;
     private static ModelBiped outerLeggings;
-    /** How much larger than vanilla's armor (1 and 0.5), in model pixels. */
     static final float OVER = 0.25F;
 
-    /**
-     * Trims on Modded Armor: a trim on armor that draws its own model, whose texture layout is not vanilla's. Painted
-     * onto that model's own faces ({@link ProjectedTrim}) and drawn with the model the armor was drawn with
-     * ({@code drawn}: the item's own, or a layer's wrapper of it); where that cannot be done, on vanilla's armor shape a
-     * quarter pixel outside it, posed as the wearer.
-     */
     static void drawOver(RenderLivingBase<?> renderer, EntityLivingBase entity, ItemStack stack, EntityEquipmentSlot slot,
                          ArmorTrims.Trim trim, ModelBiped own, ModelBase drawn, float limbSwing, float limbSwingAmount,
                          float partialTicks, float ageInTicks, float netHeadYaw, float headPitch, float scale) {
@@ -172,7 +151,6 @@ final class TrimLayer implements LayerRenderer<EntityLivingBase> {
         draw(renderer, entity, stack, slot, trim, model, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
     }
 
-    /** {@code LayerBipedArmor.setModelSlotVisible}, which is protected there. */
     static void visible(ModelBiped model, EntityEquipmentSlot slot) {
         model.setVisible(false);
         switch (slot) {

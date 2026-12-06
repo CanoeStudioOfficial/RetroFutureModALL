@@ -7,6 +7,7 @@
 	"authorList": ["${mod_authors}"],
 	"credits": "${mod_credits}",
 	"url": "${mod_url}",
+	"logoFile": "${mod_logo_path}",
 	"requiredMods": ["retrofuturecore"],
 	"dependencies": ["retrofuturecore"]
 }]

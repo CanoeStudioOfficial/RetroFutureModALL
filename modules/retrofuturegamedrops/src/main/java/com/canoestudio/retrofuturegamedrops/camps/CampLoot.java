@@ -32,27 +32,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-/**
- * The camps' chests, barrels and copper chests name 26.3's loot tables ({@code LootTable} in their block entity
- * data). Backport Core's palette renames each to ours, {@code retrofuturegamedrops:camps/<path>}, an empty 1.12.2 table
- * that this fills at load with one entry: a roll of 26.3's own file ({@code camps/loot_table/<path>.json}), every
- * item looked up when the container is opened, so an item no installed mod has (a copper spear without Tricky Trials)
- * takes no part in its pool.
- *
- * <p>What the camp tables use: item entries, {@code set_count}, {@code set_name} (the camp maps' names),
- * {@code set_potion}, {@code exploration_map} with {@code filtered} (no structure: no map), and the
- * {@code inverted location_check} on the biome. The origin is the container's block, as 26.3's {@code ORIGIN}
- * (patch P6, {@link LootOrigin}); a roll outside a container (a minecart's, a command's) falls back to the opening
- * player's block.
- */
 public final class CampLoot {
 
     private static final LootCondition[] NONE = new LootCondition[0];
     static final String[] TABLES = {"barrels/abandoned_camp_barrel", "chests/abandoned_camp_common_chest",
             "chests/abandoned_camp_secret_chest"};
-    /** Our 1.12.2 table names to 26.3's paths. */
     static final Map<ResourceLocation, String> OURS = new HashMap<ResourceLocation, String>();
-    /** For the self-test: the origin of the last container roll. */
     public static volatile BlockPos lastOrigin;
     CampLoot() {
     }
@@ -74,7 +59,6 @@ public final class CampLoot {
         }
     }
 
-    /** One entry that adds a whole roll of a 26.3 table. */
     static final class Modern extends LootEntry {
         final String table;
 
@@ -100,7 +84,6 @@ public final class CampLoot {
         }
     }
 
-    /** @return a roll of the 26.3 table at {@code path} ({@code chests/abandoned_camp_common_chest}) */
     public static List<ItemStack> roll(World world, @Nullable BlockPos origin, String path, Random random) {
         List<ItemStack> out = new ArrayList<ItemStack>();
         JsonObject table = CampSettings.read("camps/loot_table/" + path + ".json");
@@ -217,7 +200,6 @@ public final class CampLoot {
         return stack;
     }
 
-    /** 26.3's {@code inverted} and {@code location_check} (biomes) conditions. */
     static boolean condition(@Nullable JsonElement c, World world, @Nullable BlockPos origin) {
         if (c == null) {
             return true;
@@ -262,11 +244,6 @@ public final class CampLoot {
         }
     }
 
-    /**
-     * Today's item name to a stack of one: our own item (the explorer maps, the soft blocks stream's cushions and
-     * straw beds), the family owner's (Backport Core's item ownership), then 1.12.2's item and metadata under today's
-     * name (Backport Core's {@code ModernItems}: {@code cobweb} is {@code web}); EMPTY when there is none.
-     */
     public static ItemStack stack(String name) {
         String path = name.substring(name.indexOf(':') + 1);
         Item owned = ItemOwnership.item(path, RetroFutureGameDrops.MOD_ID);

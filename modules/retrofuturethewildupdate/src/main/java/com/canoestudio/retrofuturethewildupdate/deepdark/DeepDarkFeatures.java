@@ -27,26 +27,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/**
- * The deep dark's two features of its own (1.19.2's {@code CavePlacements}, step {@code underground_decoration}), placed
- * in each chunk from the populate step, a half chunk in as 1.12.2 decorates:
- *
- * <ul>
- *   <li>{@code sculk_vein}: 204 to 250 tries, spread in the chunk, uniform from the bottom of the world to y 256, kept
- *       where the deep dark is; each a {@code MultifaceGrowthFeature} of sculk vein, search range 20, on floors, walls
- *       and ceilings of stone, andesite, diorite, granite, dripstone, calcite, tuff and deepslate, always spreading.</li>
- *   <li>{@code sculk_patch_deep_dark}: 256 tries, spread in the chunk, uniform from the bottom to y 256, kept where
- *       the deep dark is, each placed right there (no environment scan): stream S's {@link SculkPatch#DEEP_DARK},
- *       which starts only in air or water beside a full block.</li>
- * </ul>
- * Heights are 1.19's, moved by {@link DeepDark#shift}. With Caves &amp; Cliffs' 1.18 terrain these run after its own
- * decoration (it places no sculk) rather than at their place in 1.19's feature order. They run, with the city's sculk
- * patches before them, once the chunks they can reach are loaded ({@link DeepDarkPending}), from a random of the
- * chunk's own.
- *
- * <p>{@link Spawns}: nothing spawns naturally in the deep dark (1.19's empty {@code MobSpawnSettings}). Spawners and
- * shriekers' wardens are not natural spawns.
- */
 public final class DeepDarkFeatures implements IWorldGenerator {
 
     static final int SEARCH_RANGE = 20;
@@ -80,12 +60,10 @@ public final class DeepDarkFeatures implements IWorldGenerator {
         pending.runReady(world, chunkX, chunkZ, DeepDarkFeatures::decorate);
     }
 
-    /** @return whether the deep dark is under this column of a 1.12 map ({@link DeepDark#column}) */
     private static boolean column(World world, int x, int z) {
         return DeepDark.column(world, x, z, world.getBiomeProvider().getBiome(new BlockPos(x, 0, z), null));
     }
 
-    /** A populate area's deep dark decoration, its chunks all generated: the city's patches, then the features. */
     static void decorate(World world, int chunkX, int chunkZ, DeepDarkPending.Entry entry) {
         Random random = chunkRandom(world.getSeed(), chunkX, chunkZ);
         int x0 = (chunkX << 4) + 8;
@@ -106,7 +84,6 @@ public final class DeepDarkFeatures implements IWorldGenerator {
         }
     }
 
-    /** A random of the chunk's own (Forge's populate seeding, salted), the same whenever its decoration runs. */
     static Random chunkRandom(long worldSeed, int chunkX, int chunkZ) {
         Random r = new Random(worldSeed);
         long a = (r.nextLong() >> 2) + 1L;
@@ -188,7 +165,6 @@ public final class DeepDarkFeatures implements IWorldGenerator {
         return state.getMaterial() == Material.AIR || state.getBlock() == Blocks.WATER || state.getBlock() == Blocks.FLOWING_WATER;
     }
 
-    /** 1.19's {@code can_be_placed_on}: stone, andesite, diorite, granite, dripstone block, calcite, tuff, deepslate. */
     static boolean canBePlacedOn(IBlockState state) {
         Block b = state.getBlock();
         if (b == Blocks.STONE) {
@@ -213,7 +189,6 @@ public final class DeepDarkFeatures implements IWorldGenerator {
         return out;
     }
 
-    /** Runs the deep dark decoration left waiting once its chunks are loaded together ({@link DeepDarkPending#tick}). */
     public static final class Waiting {
         @SubscribeEvent
         public void worldTick(net.minecraftforge.fml.common.gameevent.TickEvent.WorldTickEvent event) {
@@ -226,7 +201,6 @@ public final class DeepDarkFeatures implements IWorldGenerator {
         }
     }
 
-    /** No natural spawns in the deep dark. */
     public static final class Spawns {
         @SubscribeEvent
         public void checkSpawn(LivingSpawnEvent.CheckSpawn event) {

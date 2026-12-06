@@ -2,10 +2,6 @@ package com.canoestudio.retrofuturelushcave.terrain.core;
 
 import java.util.Random;
 
-/**
- * 1.18.2's PerlinSimplexNoise (2D only) for a contiguous octave list firstOctave..0, seeded the way Biome's static
- * noises are: new WorldgenRandom(new LegacyRandomSource(seed)), which draws exactly like java.util.Random.
- */
 final class PerlinSimplexNoise {
     private final SimplexNoise[] levels;
     private final double highestFreqInputFactor;
@@ -26,7 +22,6 @@ final class PerlinSimplexNoise {
         highestFreqValueFactor = 1.0D / (Math.pow(2.0D, (double) k) - 1.0D);
     }
 
-    /** getValue(x, y, false). */
     double getValue(double x, double y) {
         double d0 = 0.0D;
         double d1 = highestFreqInputFactor;
@@ -39,7 +34,6 @@ final class PerlinSimplexNoise {
         return d0;
     }
 
-    /** SimplexNoise, the 2D half. */
     static final class SimplexNoise {
         private static final int[][] GRADIENT = {{1, 1, 0}, {-1, 1, 0}, {1, -1, 0}, {-1, -1, 0}, {1, 0, 1}, {-1, 0, 1},
             {1, 0, -1}, {-1, 0, -1}, {0, 1, 1}, {0, -1, 1}, {0, 1, -1}, {0, -1, -1}, {1, 1, 0}, {0, -1, 1}, {-1, 1, 0},

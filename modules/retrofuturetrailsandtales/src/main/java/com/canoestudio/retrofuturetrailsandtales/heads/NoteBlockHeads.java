@@ -36,31 +36,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/**
- * 1.20's mob heads on note blocks, for 1.12.2's own note block.
- *
- * <p>A head on top of a note block makes it play that mob's sound instead of a note (1.20's
- * {@code NoteBlockInstrument} mob-head instruments: pitch 1, volume 3, record category, no note particle):
- * skeleton, wither skeleton, zombie, creeper, ender dragon, piglin. A player head is an instrument too, but
- * with no sound of its own (1.20 reads one from the head's {@code note_block_sound}, which 1.12.2's heads
- * cannot carry), so it plays nothing. 1.12.2's note block plays nothing at all with a block above it, so
- * every case here is added, none replaced:
- * <ul>
- *   <li><b>Using it</b> (right click): vanilla still tunes it; the head's sound plays.</li>
- *   <li><b>Hitting it</b> (survival left click): the head's sound plays.</li>
- *   <li><b>Powering it</b>: note blocks with a head on top are tracked per world (found when a chunk loads
- *       and when a head or note block is placed) and the head's sound plays on each rising edge of power,
- *       read at the end of the world tick - 1.20's {@code POWERED} property, kept here instead of in the
- *       block state.</li>
- *   <li><b>Placing a head</b>: a head item used on a note block's top face goes on it without sneaking
- *       (1.20's {@code note_block_top_instruments} tag: the note block skips its own use).</li>
- * </ul>
- */
 public final class NoteBlockHeads {
 
-    /** Per world: tracked note block positions and whether each was powered at the last look. */
     private static final Map<World, Map<BlockPos, Boolean>> TRACKED = new WeakHashMap<World, Map<BlockPos, Boolean>>();
-    /** Per world: positions to start tracking at the next tick, once neighbors can be read safely. */
     private static final Map<World, Set<BlockPos>> PENDING = new WeakHashMap<World, Set<BlockPos>>();
 
     private NoteBlockHeads() {
@@ -68,16 +46,11 @@ public final class NoteBlockHeads {
 
     // --- what plays ------------------------------------------------------------------------------
 
-    /** @return true if the block above a note block makes it a mob head instrument (player heads included) */
     public static boolean isHead(IBlockState state) {
         Block block = state.getBlock();
         return block == Blocks.SKULL || (HeadsContent.head != null && block == HeadsContent.head);
     }
 
-    /**
-     * @return the sound a note block at {@code pos} plays with this head on top, or null when the head has
-     * none (a player head) or there is no head
-     */
     @Nullable
     public static SoundEvent soundFor(World world, BlockPos notePos) {
         BlockPos up = notePos.up();
@@ -108,20 +81,14 @@ public final class NoteBlockHeads {
         }
     }
 
-    /** @return true if a note block at this position has a head (any head) on top */
     public static boolean hasHead(World world, BlockPos notePos) {
         return world.getBlockState(notePos).getBlock() == Blocks.NOTEBLOCK && isHead(world.getBlockState(notePos.up()));
     }
 
-    /** {@link #play(World, BlockPos, net.minecraft.entity.Entity)} with no one playing it (redstone). */
     public static boolean play(World world, BlockPos notePos) {
         return play(world, notePos, null);
     }
 
-    /**
-     * 1.20's {@code playNote} and {@code NoteBlock.triggerEvent} for a mob head: {@code note_block_play} from the
-     * player (any head, the silent player head too), then the sound at the block's center, pitch 1.
-     */
     public static boolean play(World world, BlockPos notePos, @Nullable net.minecraft.entity.Entity player) {
         Vibrations.block(world, GameEvent.NOTE_BLOCK_PLAY, notePos, player);
         SoundEvent sound = soundFor(world, notePos);
@@ -133,7 +100,6 @@ public final class NoteBlockHeads {
         return true;
     }
 
-    /** @return true for the items 1.20's {@code note_block_top_instruments} tag holds: every head */
     public static boolean isHeadItem(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -164,7 +130,6 @@ public final class NoteBlockHeads {
         play(world, pos, event.getEntityPlayer());
     }
 
-    /** 1.12.2's rule for whether a right click reaches the block: not sneaking, or sneaking empty-handed. */
     static boolean activates(EntityPlayer player) {
         if (!player.isSneaking()) {
             return true;
@@ -247,7 +212,6 @@ public final class NoteBlockHeads {
         tick(event.world);
     }
 
-    /** Starts tracking what is pending, then plays every tracked note block whose power just rose. */
     public static void tick(World world) {
         Set<BlockPos> pending = PENDING.get(world);
         Map<BlockPos, Boolean> tracked = TRACKED.get(world);
@@ -291,7 +255,6 @@ public final class NoteBlockHeads {
         return set;
     }
 
-    /** @return whether this note block is tracked, and its last power reading (null when not tracked) */
     @Nullable
     public static Boolean trackedPower(World world, BlockPos pos) {
         Map<BlockPos, Boolean> tracked = TRACKED.get(world);

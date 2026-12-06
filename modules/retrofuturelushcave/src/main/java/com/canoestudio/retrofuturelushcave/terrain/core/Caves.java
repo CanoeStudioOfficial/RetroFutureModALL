@@ -6,10 +6,6 @@ import java.util.List;
 import static com.canoestudio.retrofuturelushcave.terrain.core.BlockCodes.*;
 import static com.canoestudio.retrofuturelushcave.terrain.core.Decorator.*;
 
-/**
- * Lava lakes (MiscOverworldPlacements LAKE_LAVA_UNDERGROUND / LAKE_LAVA_SURFACE, Feature.LAKE) and monster rooms
- * (CavePlacements MONSTER_ROOM / MONSTER_ROOM_DEEP, MonsterRoomFeature) as 1.18.2 places them.
- */
 final class Caves {
     private Caves() {
     }
@@ -18,7 +14,6 @@ final class Caves {
     static final int COBBLESTONE = register("cobblestone");
     static final int MOSSY_COBBLESTONE = register("mossy_cobblestone");
     static final int SPAWNER = register("spawner");
-    /** chest[facing=north|east|south|west,type=single,waterlogged=false], by Direction's 2D data value order. */
     static final int[] CHEST = new int[4];
     private static final String[] HORIZONTAL_NAMES = {"south", "west", "north", "east"};
 
@@ -57,10 +52,6 @@ final class Caves {
                 Decorator.COUNT, 4, IN_SQUARE, HEIGHT_UNIFORM, -58, -1, BIOME));
     }
 
-    /**
-     * EnvironmentScanPlacement.scanningFor(DOWN, allOf(not(ONLY_IN_AIR), insideWorld(0, -5, 0)), 32), the search
-     * condition always true: up to 32 steps down, then one last test.
-     */
     private static void scanDownToNotAir(Region level, XoroRandom random, Next next, int x, int y, int z) {
         for (int i = 0; i < 32; i++) {
             if (notAirAndFiveAboveBottom(level, x, y, z)) {
@@ -81,12 +72,10 @@ final class Caves {
         return level.get(x, y, z) != AIR && !Region.outsideBuildHeight(y - 5);
     }
 
-    /** BlockTags.FEATURES_CANNOT_REPLACE: bedrock, spawner, chest, end portal frame. */
     static boolean featuresCannotReplace(int code) {
         return code == BEDROCK || code == SPAWNER || name(code).equals("chest") || name(code).equals("end_portal_frame");
     }
 
-    /** BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE: features_cannot_replace, leaves, logs. */
     private static boolean lavaPoolStoneCannotReplace(int code) {
         if (featuresCannotReplace(code)) {
             return true;
@@ -96,7 +85,6 @@ final class Caves {
             || n.endsWith("_hyphae");
     }
 
-    /** LakeFeature with simple fluid and barrier providers (no draws for either). */
     static final class Lake implements Feature {
         final int fluid;
         final int barrier;
@@ -194,7 +182,6 @@ final class Caves {
         }
     }
 
-    /** MonsterRoomFeature (the spawner's mob drawn last: no block depends on it, the later attempts' positions do). */
     static final class MonsterRoom implements Feature {
         @Override
         public boolean place(Region level, XoroRandom random, int x, int y, int z) {
@@ -291,7 +278,6 @@ final class Caves {
         return code == CHEST[0] || code == CHEST[1] || code == CHEST[2] || code == CHEST[3];
     }
 
-    /** StructurePiece.reorient for a chest facing north. */
     private static int reorientChest(Region level, int x, int y, int z) {
         int direction = -1;
         for (int d : PLANE) {

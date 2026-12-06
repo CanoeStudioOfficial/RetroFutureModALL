@@ -10,18 +10,6 @@ import net.minecraft.util.math.Vec3d;
 
 import javax.annotation.Nullable;
 
-/**
- * 1.21.11's {@code SpearUseGoal}: a mob holding a spear walks up to its target, starts a charge within the approach
- * distance (10 blocks), runs at the target, and once within 2 blocks (or stuck) turns away to a spot 6-7 blocks off;
- * when the charge has run out (the tier's delay and damage window) it backs off 9-11 blocks, for at most 5 seconds,
- * and starts again. Riding, the distances are 2 blocks longer and the vehicle's {@link SpearAttacks#chargeSpeed}
- * scales the pace.
- *
- * <p>1.21.11's goals run every other tick and halve their timers to match; 1.12.2 runs a running task every tick, so
- * the timers here are the real tick counts.
- *
- * <p>Public so that other code can give it to its own mobs: {@code tasks.addTask(1, new EntityAISpearUse(mob, 1, 1, 10, 2))}.
- */
 public class EntityAISpearUse extends EntityAIBase {
 
     private static final int MAX_FLEEING_TIME = 100;
@@ -131,7 +119,6 @@ public class EntityAISpearUse extends EntityAIBase {
         }
     }
 
-    /** 1.21.11's {@code LandRandomPos.getPosAway}; 1.12.2's generator takes whole blocks. */
     @Nullable
     private Vec3d away(EntityLivingBase target, double range, int vertical) {
         int r = Math.max(1, (int) Math.ceil(range));

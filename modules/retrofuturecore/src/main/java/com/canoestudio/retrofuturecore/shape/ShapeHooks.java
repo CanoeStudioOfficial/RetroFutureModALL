@@ -13,19 +13,6 @@ import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
 
-/**
- * Patch P99's hooks in {@code EntityArrow.onUpdate} (docs/PATCHES.md). For any block that is not a {@link ShapedBlock}
- * both do exactly what 1.12.2 does.
- *
- * <ul>
- * <li>{@link #arrowTrace}: the arrow's {@code world.rayTraceBlocks}, with a flag set while it runs so
- * {@link ShapedBlocks#rayTrace} traces the collision shape, as today's projectiles do
- * ({@code ClipContext.Block.COLLIDER}).</li>
- * <li>{@link #arrowStuckBox}: 1.12.2 sticks an arrow when its position is inside the block's one collision box. For a
- * shaped block that box is the bounds of all its boxes, so an arrow flying through a gap (a lectern's open front)
- * would stop in the air. The hook answers with the one collision box holding the arrow, or none.</li>
- * </ul>
- */
 public final class ShapeHooks {
 
     private static final ThreadLocal<Entity> PROJECTILE = new ThreadLocal<Entity>();
@@ -33,7 +20,6 @@ public final class ShapeHooks {
     private ShapeHooks() {
     }
 
-    /** True while an arrow's block trace runs on this thread. */
     static boolean projectileTrace() {
         return PROJECTILE.get() != null;
     }
@@ -43,7 +29,6 @@ public final class ShapeHooks {
         return PROJECTILE.get();
     }
 
-    /** P99: in place of {@code world.rayTraceBlocks(start, end, stopOnLiquid, ignoreNoBox, returnLast)} in {@code EntityArrow.onUpdate}. */
     @Nullable
     public static RayTraceResult arrowTrace(World world, Vec3d start, Vec3d end, boolean stopOnLiquid, boolean ignoreNoBox,
                                             boolean returnLast, EntityArrow arrow) {
@@ -56,7 +41,6 @@ public final class ShapeHooks {
         }
     }
 
-    /** P99: in place of {@code state.getCollisionBoundingBox(world, pos)} in {@code EntityArrow.onUpdate}'s stuck check. */
     @Nullable
     public static AxisAlignedBB arrowStuckBox(IBlockState state, IBlockAccess world, BlockPos pos, EntityArrow arrow) {
         Block block = state.getBlock();

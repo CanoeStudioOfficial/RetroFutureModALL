@@ -28,11 +28,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Random;
 
-/**
- * A whole cake with one candle on it, made by using a candle on an uneaten cake. The candle lights and goes
- * out as a candle does (light 3); eating a slice leaves a cake with one slice gone and drops the candle.
- * Breaking it gives the candle only, as a cake gives nothing.
- */
 public class BlockCandleCake extends BlockAbstractCandle {
 
     private static final AxisAlignedBB CAKE = new AxisAlignedBB(1 / 16.0, 0, 1 / 16.0, 15 / 16.0, 8 / 16.0, 15 / 16.0);
@@ -49,7 +44,6 @@ public class BlockCandleCake extends BlockAbstractCandle {
         setDefaultState(this.blockState.getBaseState().withProperty(LIT, false));
     }
 
-    /** @return the candle on this cake */
     public Block candle() {
         return this.candle;
     }
@@ -173,7 +167,6 @@ public class BlockCandleCake extends BlockAbstractCandle {
         return true;
     }
 
-    /** A whole cake's signal. */
     @Override
     public int getComparatorInputOverride(IBlockState state, World world, BlockPos pos) {
         return 14;

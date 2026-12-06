@@ -18,42 +18,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * Whole terrain columns, for structures laid out before their chunks exist: the nether's several
- * floors, and the overworld's sea bed. {@link TerrainHeights} answers one surface per column; a
- * nether column has a lava sea, cave floors and a ceiling, so this keeps every block's kind.
- *
- * <h2>Two kinds of column</h2>
- * <ul>
- * <li>{@link #forWorld}: the terrain as the chunk will be generated, before decoration. In the nether
- * that is a copy of the world's own {@code ChunkGeneratorHell} building the chunk (noise, soul sand and
- * gravel, caves), so it matches the generated chunk block for block until population adds glowstone,
- * fire, lava falls and fortresses.</li>
- * <li>{@link #baseForWorld}: 1.16's {@code getBaseColumn}, the bare noise (netherrack, the lava sea and
- * air; in the overworld stone and water), which is what 1.16's ruined portals measure their corners
- * against. Use it where vanilla 1.16 does, for parity.</li>
- * </ul>
- *
- * <p>Both need a generator this can copy: vanilla's nether generator (or a subclass with its
- * constructor), or vanilla's overworld generator. Anywhere else, columns are read from chunks that are
- * already loaded, and a column of a chunk that is not answers {@link #UNKNOWN} ({@link #predicts} is
- * false): such a structure is best laid out at a fixed height, as 1.16's bastions are (y 33).
- *
- * <p>Call {@code forWorld} once per structure start on the server thread, as with
- * {@link TerrainHeights}: it drops the previous layout's columns (and, in the overworld, starts a fresh
- * {@code TerrainHeights} layout too).
- */
 public final class NetherHeights {
 
-    /** A column with no floor in the range. */
     public static final int NONE = -1;
-    /** A column this cannot know: no prediction, and its chunk is not loaded. */
     public static final int UNKNOWN = Integer.MIN_VALUE;
 
     private static final byte AIR = 0;
     private static final byte LIQUID = 1;
     private static final byte SOLID = 2;
-    /** Neither: fire, mushrooms, plants. Not solid, not liquid, not air. */
     private static final byte OTHER = 3;
 
     private static final Map<World, NetherHeights> GENERATED = new WeakHashMap<World, NetherHeights>();
@@ -65,7 +37,6 @@ public final class NetherHeights {
     private final IChunkGenerator copy;
     private final int height;
     private final Map<Long, byte[]> chunks = new HashMap<Long, byte[]>();
-    /** The overworld's surface planner for this layout, where it has one. */
     @Nullable
     private TerrainHeights terrain;
 
@@ -76,13 +47,11 @@ public final class NetherHeights {
         this.height = world.getHeight();
     }
 
-    /** @return the columns as generated (caves included), or null on a client world */
     @Nullable
     public static synchronized NetherHeights forWorld(World world) {
         return of(world, false);
     }
 
-    /** @return 1.16's base columns (bare noise), or null on a client world */
     @Nullable
     public static synchronized NetherHeights baseForWorld(World world) {
         return of(world, true);
@@ -128,22 +97,14 @@ public final class NetherHeights {
         return null;
     }
 
-    /** @return true if columns of chunks that do not exist yet are known */
     public boolean predicts() {
         return this.copy != null;
     }
 
-    /** @return true if this column can be read now */
     public boolean known(int x, int z) {
         return column(x >> 4, z >> 4) != null;
     }
 
-    /**
-     * The lowest floor in a range: the lowest {@code y} from {@code minY} to {@code maxY} whose block
-     * is open (not solid, not liquid) and stands on a solid one. Lava is no floor and no air.
-     *
-     * @return that y (where something standing there has its feet), {@link #NONE}, or {@link #UNKNOWN}
-     */
     public int floor(int x, int z, int minY, int maxY) {
         byte[] c = column(x >> 4, z >> 4);
         if (c == null) {
@@ -158,7 +119,6 @@ public final class NetherHeights {
         return NONE;
     }
 
-    /** @return every floor from {@code minY} to {@code maxY}, lowest first (see {@link #floor(int, int, int, int)}), or null if unknown */
     @Nullable
     public int[] floors(int x, int z, int minY, int maxY) {
         byte[] c = column(x >> 4, z >> 4);
@@ -179,13 +139,6 @@ public final class NetherHeights {
         return java.util.Arrays.copyOf(out, n);
     }
 
-    /**
-     * The ocean-floor variant, 1.16's {@code OCEAN_FLOOR_WG}: one above the highest solid block, water
-     * and lava ignored. In the overworld, where {@link TerrainHeights} can plan the world it answers
-     * (so every terrain it reads works); else from these columns.
-     *
-     * @return that y, or {@link #UNKNOWN}
-     */
     public int floor(int x, int z) {
         if (this.terrain != null) {
             return this.terrain.floor(x, z);
@@ -203,11 +156,6 @@ public final class NetherHeights {
         return 0;
     }
 
-    /**
-     * 1.16's {@code WORLD_SURFACE_WG}: one above the highest block that is not air (liquids
-     * included). In the nether that is the bedrock ceiling. In the overworld, {@link TerrainHeights}
-     * where it can plan the world.
-     */
     public int height(int x, int z) {
         if (this.terrain != null) {
             return this.terrain.height(x, z);
@@ -225,17 +173,14 @@ public final class NetherHeights {
         return 0;
     }
 
-    /** @return true if the block blocks movement (false where unknown) */
     public boolean isSolid(int x, int y, int z) {
         return kind(x, y, z) == SOLID;
     }
 
-    /** @return true for water or lava (false where unknown) */
     public boolean isLiquid(int x, int y, int z) {
         return kind(x, y, z) == LIQUID;
     }
 
-    /** @return true for air (false where unknown); fire and plants are not air */
     public boolean isAir(int x, int y, int z) {
         return kind(x, y, z) == AIR;
     }

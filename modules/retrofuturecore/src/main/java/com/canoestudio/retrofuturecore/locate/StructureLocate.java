@@ -25,81 +25,39 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
-/**
- * The family's {@code /locate structure}: every backport registers the structures it builds, under today's ids
- * ({@code minecraft:shipwreck}, {@code minecraft:village_plains}), and Core's {@code /locate} finds them the way
- * today's game does ({@code ChunkGenerator.findNearestMapStructure}).
- *
- * <h2>Registering</h2>
- * Most structures sit on a grid ({@link ScatteredPlacement}): one candidate chunk per region, and a rule that says
- * which structure (if any) starts there. Register the grid once per structure set, with every id it can start, in
- * init:
- * <pre>
- * StructureLocate.placement("minecraft:shipwrecks", world -&gt; ..., "minecraft:shipwreck", "minecraft:shipwreck_beached");
- * StructureLocate.tag("minecraft:shipwreck", "minecraft:shipwreck", "minecraft:shipwreck_beached");
- * </pre>
- * A {@link ScatteredStructure} kind has a shortcut, {@link #scattered}. Structures that are not on a grid
- * (strongholds, 1.12.2's own searches) register a {@link Finder} instead. An id can have both: the finder answers
- * in worlds where the placement has nothing (the world's generator is another mod's, say).
- *
- * <h2>Searching (today's rules)</h2>
- * Finders are asked first. Then the grids ring by ring outwards from the region holding the sender's chunk, up to
- * 100 rings: in each ring every grid is walked x outer, z inner, and its first candidate chunk that starts one of
- * the wanted structures counts. The first ring where any grid found one ends the search, with the nearest of what
- * was found (finders included). The position is the start chunk's lowest corner plus the grid's locate offset, as
- * today's {@code StructurePlacement.getLocatePos}; nothing is loaded or generated.
- */
 public final class StructureLocate {
 
-    /** Today's {@code /locate} search radius, in regions. */
     public static final int RINGS = 100;
 
-    /** One structure set's grid in one world. */
     public interface Placement {
         ScatteredPlacement grid();
 
-        /**
-         * Asked only of the grid's candidate chunks. Must not load or generate chunks.
-         *
-         * @return the id of the structure that starts in this chunk, or null for none
-         */
         @Nullable
         String startAt(int chunkX, int chunkZ);
 
-        /** Today's {@code getLocatePos}: the chunk's lowest corner plus the set's {@code locate_offset}. */
         default BlockPos locatePos(int chunkX, int chunkZ) {
             return new BlockPos(chunkX << 4, 0, chunkZ << 4);
         }
     }
 
-    /** Gives a world's {@link Placement}. */
     @FunctionalInterface
     public interface PlacementFactory {
-        /**
-         * @return the set's placement in this world, or null where the world has none of it
-         * @throws Unavailable with the reason, where a player would otherwise wonder why nothing is found
-         */
         @Nullable
         Placement in(WorldServer world) throws Unavailable;
     }
 
-    /** Finds a structure that is not on a grid. */
     @FunctionalInterface
     public interface Finder {
-        /** @return a position of the nearest one, or null for none */
         @Nullable
         BlockPos nearest(WorldServer world, BlockPos from) throws Unavailable;
     }
 
-    /** What decides a {@link ScatteredStructure} start's id. */
     @FunctionalInterface
     public interface StartName {
-        /** @return the id of what starts in this chunk (which does start one of the kind), or null */
         @Nullable
         String idAt(World world, ScatteredStructure structure, int chunkX, int chunkZ);
     }
 
-    /** Why a world has none of a structure, said to the player instead of "could not find". */
     public static final class Unavailable extends Exception {
         private static final long serialVersionUID = 1L;
         private final ITextComponent reason;
@@ -118,7 +76,6 @@ public final class StructureLocate {
         }
     }
 
-    /** A grid-placed structure set's placement made from parts. */
     public static final class Grid implements Placement {
         private final ScatteredPlacement grid;
         private final StartRule rule;
@@ -126,7 +83,6 @@ public final class StructureLocate {
         private final int offsetY;
         private final int offsetZ;
 
-        /** Which id starts in a candidate chunk. */
         @FunctionalInterface
         public interface StartRule {
             @Nullable
@@ -137,7 +93,6 @@ public final class StructureLocate {
             this(grid, rule, 0, 0, 0);
         }
 
-        /** @param offsetX today's {@code locate_offset} (buried treasure's is 9, 0, 9) */
         public Grid(ScatteredPlacement grid, StartRule rule, int offsetX, int offsetY, int offsetZ) {
             this.grid = grid;
             this.rule = rule;
@@ -163,11 +118,9 @@ public final class StructureLocate {
         }
     }
 
-    /** A located structure: where, and which id (a tag search says which of its members it found). */
     public static final class Found {
         public final BlockPos pos;
         public final String id;
-        /** The start chunk, for a grid's answer; null for a finder's. */
         @Nullable
         public final ChunkPos chunk;
 
@@ -200,9 +153,7 @@ public final class StructureLocate {
     }
 
     private static final Map<String, SetEntry> SETS = new LinkedHashMap<String, SetEntry>();
-    /** id -> the set that places it. */
     private static final Map<String, SetEntry> SET_OF = new LinkedHashMap<String, SetEntry>();
-    /** id or "#tag" -> its finder. */
     private static final Map<String, Finder> FINDERS = new LinkedHashMap<String, Finder>();
     private static final Map<String, Set<String>> TAGS = new LinkedHashMap<String, Set<String>>();
 
@@ -211,13 +162,6 @@ public final class StructureLocate {
 
     // ---- registering
 
-    /**
-     * Registers a structure set's grid. Call in init. A set registered again replaces the earlier one.
-     *
-     * @param set the set's name (today's {@code worldgen/structure_set}, {@code minecraft:shipwrecks}); only
-     *            used to tell sets apart
-     * @param ids every structure id the set can start
-     */
     public static synchronized void placement(String set, PlacementFactory factory, String... ids) {
         Set<String> names = new LinkedHashSet<String>();
         for (String id : ids) {
@@ -236,19 +180,10 @@ public final class StructureLocate {
         }
     }
 
-    /**
-     * Registers a {@link ScatteredStructure} kind's grid: a chunk starts {@code ids[0]} (or the id {@code name}
-     * gives) where the kind's own {@code canStartAt} says it starts one. A start laid out and found empty is
-     * skipped, as today's game skips an invalid start. The world's instance comes from
-     * {@link ScatteredStructure#of}, so a world without the kind has none.
-     *
-     * @param name gives the id when the kind starts several (warm and cold ocean ruins); null for {@code ids[0]}
-     */
     public static void scattered(String set, String kind, @Nullable StartName name, String... ids) {
         scattered(set, kind, name, 0, 0, 0, ids);
     }
 
-    /** {@link #scattered} with today's {@code locate_offset} for the set. */
     public static void scattered(String set, final String kind, @Nullable final StartName name,
                                  final int offsetX, final int offsetY, final int offsetZ, String... ids) {
         final String only = normalize(ids[0]);
@@ -270,16 +205,10 @@ public final class StructureLocate {
         }, ids);
     }
 
-    /**
-     * Registers a finder for an id, or for a tag ({@code "#minecraft:village"}). An id's finder answers in worlds
-     * where its grid gives no placement; a tag's finder answers in worlds where none of its members can be
-     * searched (1.12.2's own villages, say).
-     */
     public static synchronized void finder(String idOrTag, Finder finder) {
         FINDERS.put(normalize(idOrTag), finder);
     }
 
-    /** Adds members to a tag ({@code "minecraft:village"} or {@code "#minecraft:village"}); a tag can be built up by several mods. */
     public static synchronized void tag(String tag, String... members) {
         String name = normalize(tag.startsWith("#") ? tag.substring(1) : tag);
         Set<String> set = TAGS.get(name);
@@ -294,7 +223,6 @@ public final class StructureLocate {
 
     // ---- asking
 
-    /** @return today's id form: lower case, {@code minecraft:} where no namespace is given; a leading '#' is kept */
     public static String normalize(String id) {
         boolean tag = id.startsWith("#");
         String bare = (tag ? id.substring(1) : id).toLowerCase(Locale.ROOT);
@@ -302,7 +230,6 @@ public final class StructureLocate {
         return tag ? "#" + full : full;
     }
 
-    /** @return every registered structure id, sorted */
     public static synchronized List<String> ids() {
         Set<String> all = new TreeSet<String>(SET_OF.keySet());
         for (String key : FINDERS.keySet()) {
@@ -313,7 +240,6 @@ public final class StructureLocate {
         return new ArrayList<String>(all);
     }
 
-    /** @return every tag with at least one member, as {@code #namespace:path}, sorted */
     public static synchronized List<String> tags() {
         Set<String> all = new TreeSet<String>();
         for (Map.Entry<String, Set<String>> e : TAGS.entrySet()) {
@@ -324,13 +250,11 @@ public final class StructureLocate {
         return new ArrayList<String>(all);
     }
 
-    /** @return a tag's members (without '#'), empty for an unknown tag */
     public static synchronized Set<String> members(String tag) {
         Set<String> set = TAGS.get(normalize(tag.startsWith("#") ? tag.substring(1) : tag));
         return set == null ? Collections.<String>emptySet() : new LinkedHashSet<String>(set);
     }
 
-    /** @return true if this id or tag names anything that can be searched for */
     public static synchronized boolean known(String idOrTag) {
         String key = normalize(idOrTag);
         if (key.startsWith("#")) {
@@ -339,36 +263,16 @@ public final class StructureLocate {
         return SET_OF.containsKey(key) || FINDERS.containsKey(key);
     }
 
-    /**
-     * The nearest of an id or a tag's members, by today's search.
-     *
-     * @return what was found, or null for none
-     * @throws Unavailable when nothing was found and a placement or finder said why
-     */
     @Nullable
     public static Found nearest(WorldServer world, BlockPos from, String idOrTag) throws Unavailable {
         return nearest(world, from, idOrTag, RINGS, false);
     }
 
-    /**
-     * The nearest of an id or a tag's members within so many rings, as today's {@code findNearestMapStructure} with
-     * a search radius and {@code skipKnownStructures} (the {@code exploration_map} function's {@code search_radius}
-     * and {@code skip_existing_chunks}). With {@code skipClaimed}, a grid start some map already claimed is passed
-     * over, and the start found is claimed for this world ({@link StructureClaims}); a finder's answer is never
-     * skipped or claimed (finders search 1.12.2's way and know no starts).
-     *
-     * @param rings regions out from the sender's, 0 to {@link #RINGS}
-     */
     @Nullable
     public static Found nearest(WorldServer world, BlockPos from, String idOrTag, int rings, boolean skipClaimed) throws Unavailable {
         return nearest(world, from, idOrTag, rings, skipClaimed, skipClaimed);
     }
 
-    /**
-     * As {@link #nearest(WorldServer, BlockPos, String, int, boolean)}, choosing whether the start found is claimed:
-     * a caller comparing several searches (one per member of its own list) passes false and claims the one it keeps
-     * with {@link StructureClaims#claim}.
-     */
     @Nullable
     public static Found nearest(WorldServer world, BlockPos from, String idOrTag, int rings, boolean skipClaimed, boolean claim) throws Unavailable {
         rings = Math.max(0, Math.min(RINGS, rings));
@@ -502,7 +406,6 @@ public final class StructureLocate {
         }
     }
 
-    /** Today's ring walk over the random-spread sets ({@code findNearestMapStructure}). */
     @Nullable
     static Found searchGrids(long seed, BlockPos from, List<Placement> placements, List<Set<String>> ids,
                              @Nullable Found best, double bestDistance) {
@@ -534,7 +437,6 @@ public final class StructureLocate {
         return best;
     }
 
-    /** Today's {@code getNearestGeneratedStructure} for one ring of one grid: the first start, x outer, z inner. */
     @Nullable
     private static Found firstInRing(long seed, int originX, int originZ, int radius, Placement placement, Set<String> ids,
                                      @Nullable StructureClaims claims) {
@@ -563,7 +465,6 @@ public final class StructureLocate {
         return null;
     }
 
-    /** @return true if the string reads as a resource location (letters, digits, {@code _-./:}) */
     static boolean isIdLike(String s) {
         String body = s.startsWith("#") ? s.substring(1) : s;
         if (body.isEmpty()) {
@@ -577,7 +478,6 @@ public final class StructureLocate {
         return body.matches("[a-zA-Z0-9_.\\-]+(:[a-zA-Z0-9_./\\-]+)?");
     }
 
-    /** @return the grid sets placing any of these ids, by set name */
     static synchronized Map<String, PlacementFactory> factoriesFor(Collection<String> ids) {
         Map<String, PlacementFactory> out = new LinkedHashMap<String, PlacementFactory>();
         for (String id : ids) {
@@ -589,7 +489,6 @@ public final class StructureLocate {
         return out;
     }
 
-    /** @return every grid set name, for the self-tests and the log */
     public static synchronized List<String> sets() {
         return new ArrayList<String>(SETS.keySet());
     }

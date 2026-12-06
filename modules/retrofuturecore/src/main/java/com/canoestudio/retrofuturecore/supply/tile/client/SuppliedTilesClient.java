@@ -28,13 +28,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * The supplied tile blocks' client side (Core 1.6.0): renderers, the state mappers of blocks whose state has more than
- * today's blockstate file keys on (a lectern's book and power, a campfire's signal fire, the chests' and pot's facing,
- * which their renderers draw), the items drawn by renderers, and the soul and copper torches' flames.
- *
- * @since 1.6.0
- */
 @SideOnly(Side.CLIENT)
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID, value = Side.CLIENT)
 public final class SuppliedTilesClient {
@@ -85,7 +78,6 @@ public final class SuppliedTilesClient {
         }
     }
 
-    /** A soul or copper torch's flame: 1.12.2's torch flame with today's texture. */
     public static void flame(World world, double x, double y, double z, boolean soul) {
         TextureAtlasSprite sprite = soul ? soulFlame : copperFlame;
         if (sprite == null) {
@@ -95,7 +87,6 @@ public final class SuppliedTilesClient {
     }
 
     private static final class Flame extends ParticleFlame {
-        /** Null while 1.12.2's constructor sets its own flame from the particle sheet (layer 0), the atlas's after. */
         private TextureAtlasSprite sprite;
 
         Flame(World world, double x, double y, double z, TextureAtlasSprite sprite) {

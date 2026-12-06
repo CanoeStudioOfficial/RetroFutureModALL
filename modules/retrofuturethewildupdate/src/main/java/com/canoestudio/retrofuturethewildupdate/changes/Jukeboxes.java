@@ -36,24 +36,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/**
- * 1.19.4's jukebox, on 1.12.2's: it knows when a disc is playing and when the song is over, shows a note above itself
- * every second while playing, gives a redstone signal of 15 while playing (patch P5 reads {@link #isPlaying}), and
- * hoppers and droppers put discs in and take them out.
- *
- * <p>1.12.2's jukebox tile does not tick, so every jukebox tile is remembered when Forge gathers its capabilities and
- * ticked from the world tick, as 1.19.4's {@code JukeboxBlockEntity.tick} does. Its state is 1.19.4's three fields
- * ({@code IsPlaying}, {@code RecordStartTick}, {@code TickCount}) plus whether the current disc has been seen yet,
- * kept in the tile's Forge data so it is saved with the jukebox. A disc put in by any means (a player, a hopper,
- * another mod) starts playing on the tick it is seen.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureWildUpdate.MOD_ID)
 public final class Jukeboxes {
 
     static final String KEY = RetroFutureWildUpdate.MOD_ID + ":jukebox";
     private static final ResourceLocation CAPABILITY = new ResourceLocation(RetroFutureWildUpdate.MOD_ID, "jukebox_disc");
 
-    /** 1.19.4's {@code RecordItem} lengths in seconds (later discs from their versions' {@code jukebox_song} files). */
     private static final Map<String, Integer> SECONDS = new HashMap<String, Integer>();
 
     static {
@@ -65,7 +53,6 @@ public final class Jukeboxes {
         }
     }
 
-    /** 1.19.4's {@code SONG_END_PADDING}. */
     private static final int SONG_END_PADDING = 20;
 
     private static final Set<TileEntityJukebox> TILES = Collections.synchronizedSet(
@@ -78,9 +65,6 @@ public final class Jukeboxes {
         return ChangesHooks.on(ModConfig.changes.jukeboxes);
     }
 
-    /**
-     * @return the song's length in ticks, or -1 for a disc whose length is unknown (it plays until taken out)
-     */
     public static int lengthInTicks(Item item) {
         ResourceLocation id = item.getRegistryName();
         if (id == null) {
@@ -96,7 +80,6 @@ public final class Jukeboxes {
         return -1;
     }
 
-    /** @return true while the tile's disc is playing (1.19.4's {@code isRecordPlaying}) */
     public static boolean isPlaying(@Nullable TileEntity te) {
         if (!(te instanceof TileEntityJukebox) || ((TileEntityJukebox) te).getRecord().isEmpty()) {
             return false;
@@ -142,7 +125,6 @@ public final class Jukeboxes {
         }
     }
 
-    /** One tick of 1.19.4's {@code JukeboxBlockEntity.tick} (which only runs while the jukebox has a disc). */
     public static void tick(TileEntityJukebox te) {
         ItemStack record = te.getRecord();
         NBTTagCompound d = data(te);
@@ -188,7 +170,6 @@ public final class Jukeboxes {
         te.getWorld().notifyNeighborsOfStateChange(te.getPos(), Blocks.JUKEBOX, false);
     }
 
-    /** 1.19.4's {@code spawnMusicParticles}: one note 1.2 above the block's bottom center, its color one of four. */
     private static void particles(TileEntityJukebox te) {
         World world = te.getWorld();
         if (world instanceof WorldServer) {
@@ -221,10 +202,6 @@ public final class Jukeboxes {
         }
     }
 
-    /**
-     * 1.19.4's jukebox as a one-slot container: a disc goes in only when it is empty ({@code canPlaceItem}) and starts
-     * playing ({@code setItem}); taking it out stops it ({@code removeItem}) without popping it into the world.
-     */
     static final class Discs implements IItemHandler {
 
         private final TileEntityJukebox te;

@@ -26,10 +26,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/**
- * A list setting, one entry per row. Each row says whether the id it names exists (a block, item, mob or biome,
- * by {@code @Setting.ListOf} or by what the defaults name), and typing an id suggests matching ones.
- */
 @SideOnly(Side.CLIENT)
 final class ListEditScreen extends GuiScreen {
 
@@ -100,7 +96,6 @@ final class ListEditScreen extends GuiScreen {
         }
     }
 
-    /** @return the id an entry names: the text before the first {@code =}, space or {@code @}, as modid:name */
     static ResourceLocation id(String entry) {
         String s = entry.trim();
         int cut = s.length();
@@ -212,7 +207,6 @@ final class ListEditScreen extends GuiScreen {
 
     // --- checks and suggestions ---------------------------------------------------------------------------------
 
-    /** @return the row's state: null when fine, else a lang key; {@code notInstalled} is gray, the rest red */
     private String state(String text) {
         String s = text.trim();
         if (s.isEmpty()) {

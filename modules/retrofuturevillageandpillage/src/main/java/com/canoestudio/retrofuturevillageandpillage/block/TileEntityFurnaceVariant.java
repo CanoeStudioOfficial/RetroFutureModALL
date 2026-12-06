@@ -16,34 +16,8 @@ import net.minecraft.world.World;
 
 import java.util.Locale;
 
-/**
- * A furnace that is faster but pickier.
- *
- * <h2>Built on vanilla's furnace</h2>
- * Inventory, fuel handling, hopper wiring, experience accounting and saving are all identical to a
- * furnace, so this extends {@link TileEntityFurnace} and inherits every bit of it.
- *
- * <h2>Except the tick, which has to be rewritten</h2>
- * Vanilla's {@code update()} cannot be reused, and not for stylistic reasons. When the burn state
- * changes it calls {@code BlockFurnace.setState}, which reads {@code BlockFurnace.FACING} off
- * whatever block is at the position and then <em>replaces that block with a vanilla furnace</em>. On
- * a smoker the property read alone throws - a block property is identified by object, and this block
- * carries its own - and had it succeeded, the block would have turned into a furnace the moment it
- * lit.
- *
- * <p>So the loop is written out here. It reads and writes the same four values through
- * {@code getField} and {@code setField} rather than reaching for private fields, so what is
- * duplicated is only the sequencing, and the lit state goes onto a property of this block instead of
- * swapping the block for a different one.
- *
- * <h2>Where the recipe restriction is enforced</h2>
- * On the way in, not on the way through: the screen's input slot via {@link ContainerFurnaceVariant},
- * and hoppers via {@link #isItemValidForSlot}. Between them nothing disallowed can get in, so the
- * loop below does not need to test it again.
- */
 public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
 
-    /** Field ids as vanilla numbers them, named so the loop reads as something. */
     private static final int BURN_TIME = 0;
     private static final int CURRENT_ITEM_BURN_TIME = 1;
     private static final int COOK_TIME = 2;
@@ -55,10 +29,8 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
 
     public abstract FurnaceKind kind();
 
-    /** Shown on the screen, and the fallback when this mod's language file is not loaded. */
     protected abstract String plainName();
 
-    /** Half a furnace's time - the reason to build one. */
     @Override
     public int getCookTime(ItemStack stack) {
         return FurnaceKind.COOK_TIME;
@@ -107,7 +79,6 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
         }
     }
 
-    /** Burns a piece of fuel, but only if there is something worth burning it for. */
     private boolean tryLight(ItemStack fuel) {
         if (isBurning() || !canSmelt()) {
             return false;
@@ -132,7 +103,6 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
         return true;
     }
 
-    /** Advances the cook, and finishes it when the time is up. */
     private boolean cook() {
         if (!isBurning() || !canSmelt()) {
             setField(COOK_TIME, 0);
@@ -151,12 +121,6 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
         return true;
     }
 
-    /**
-     * @return true if the input has a recipe and the result will fit
-     *
-     * <p>Vanilla's is private, so this is the same test written out: a recipe exists, and the output
-     * slot is either empty or already holds the same thing with room to spare.
-     */
     private boolean canSmelt() {
         ItemStack input = getStackInSlot(INPUT);
         if (input.isEmpty()) {
@@ -199,7 +163,6 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
         input.shrink(1);
     }
 
-    /** Writes the burn state onto the block, which is what vanilla swaps whole blocks to achieve. */
     private void setLit(boolean lit) {
         IBlockState state = this.world.getBlockState(this.pos);
 
@@ -209,12 +172,6 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
         }
     }
 
-    /**
-     * Keeps this tile entity alive when only the lit flag changes.
-     *
-     * <p>Without it, lighting the fire would discard the contents and the burn progress with them -
-     * the same trap the barrel hit when its lid opened.
-     */
     @Override
     public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
         return oldState.getBlock() != newState.getBlock();
@@ -243,7 +200,6 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
                 + plainName().toLowerCase(Locale.ENGLISH).replace(' ', '_');
     }
 
-    /** Cooks food at double speed. */
     public static class Smoker extends TileEntityFurnaceVariant {
         @Override
         public FurnaceKind kind() {
@@ -256,7 +212,6 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
         }
     }
 
-    /** Smelts ores at double speed. */
     public static class Blast extends TileEntityFurnaceVariant {
         @Override
         public FurnaceKind kind() {

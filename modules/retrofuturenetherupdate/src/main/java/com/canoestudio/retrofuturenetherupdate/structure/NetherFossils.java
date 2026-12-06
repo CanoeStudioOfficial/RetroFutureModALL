@@ -19,14 +19,8 @@ import net.minecraft.world.gen.structure.StructureStart;
 import javax.annotation.Nullable;
 import java.util.Random;
 
-/**
- * 1.16.5's nether fossils ({@code NetherFossilStructure}): in soul sand valleys, a candidate every two chunks (salt
- * 14357921), a random column of the chunk, the first floor of 1.16's base column going down from a random height
- * between the lava sea and the roof; a random rotation and one of fourteen bone templates, air left out.
- */
 public final class NetherFossils extends ScatteredStructure {
 
-    /** The nether's sea level and {@code getGenDepth}. */
     static final int SEA_LEVEL = 32;
     static final int GEN_DEPTH = 128;
 
@@ -45,7 +39,6 @@ public final class NetherFossils extends ScatteredStructure {
     }
 
     public static final class Start extends StructureStart {
-        /** For loading. */
         public Start() {
         }
 
@@ -59,18 +52,15 @@ public final class NetherFossils extends ScatteredStructure {
         }
     }
 
-    /** What 1.16.5's start decides. */
     public static final class Layout {
         public BlockPos position;
         public Rotation rotation;
         public int template;
-        /** The column and the height the search starts from, as the random decides them alone. */
         public int x;
         public int z;
         public int startY;
     }
 
-    /** {@code NetherFossilStructure.Start.generatePieces}, line for line; null when the column has no floor above the lava sea. */
     @Nullable
     public static Layout layout(long seed, int chunkX, int chunkZ, @Nullable NetherHeights base) {
         Random random = StructureRandoms.start(seed, chunkX, chunkZ);
@@ -100,10 +90,6 @@ public final class NetherFossils extends ScatteredStructure {
         return l;
     }
 
-    /**
-     * The same start with the floor search's answer given: the draws after it (rotation, template) do not depend on
-     * the terrain, so this compares them with another game's fossil at its own height.
-     */
     @Nullable
     public static Layout layoutAtFloor(long seed, int chunkX, int chunkZ, int floorY) {
         Random random = StructureRandoms.start(seed, chunkX, chunkZ);
@@ -120,9 +106,7 @@ public final class NetherFossils extends ScatteredStructure {
         return l;
     }
 
-    /** A fossil: one template, turned about its corner, air left out ({@code STRUCTURE_AND_AIR}). */
     public static class Piece extends TemplatePiece {
-        /** For loading. */
         public Piece() {
         }
 

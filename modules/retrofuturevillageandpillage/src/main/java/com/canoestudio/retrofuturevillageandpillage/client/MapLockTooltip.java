@@ -8,7 +8,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/** 1.14's grey "Locked" line under a locked map's name. */
 @SideOnly(Side.CLIENT)
 public final class MapLockTooltip {
 

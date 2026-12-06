@@ -9,14 +9,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * The patches of one target class. Each site is found by an exact pattern with an exact number of matches; if any
- * site of the class is not found, the class is left exactly as it was (no half-patched class) and the miss is
- * reported, which turns extended height off for the session.
- */
 public abstract class ClassPatch {
 
-    /** Dotted class name. */
     public final String target;
     private final String label;
     private boolean complete;
@@ -25,20 +19,13 @@ public abstract class ClassPatch {
         this(target, target.substring(target.lastIndexOf('.') + 1));
     }
 
-    /** With a report label of its own, for a class whose simple name another patch's target already has. */
     protected ClassPatch(String target, String label) {
         this.target = target;
         this.label = label;
     }
 
-    /** Finds and applies every site, recording each with {@link #site} or {@link #expect}. */
     protected abstract void apply(ClassNode node);
 
-    /**
-     * A patch of another mod's own code that only makes that mod work with the extra height (package
-     * {@code height.compat}): its sites go to the mod-compat report, and a miss leaves that class as the mod wrote it
-     * while extended height stays on.
-     */
     protected boolean modCompat() {
         return false;
     }
@@ -69,7 +56,6 @@ public abstract class ClassPatch {
         return AsmUtil.write(node);
     }
 
-    /** Records one site as found or not. */
     protected final boolean site(String id, boolean found) {
         if (modCompat()) {
             PatchReport.compatSite(this.label + "." + id, found);
@@ -87,10 +73,6 @@ public abstract class ClassPatch {
         return found;
     }
 
-    /**
-     * The matches of a pattern in a method, recorded as one site that is found when there are exactly {@code count}
-     * matches. Returns no matches when the site is missed, so callers can apply whatever comes back.
-     */
     protected final List<AbstractInsnNode> expect(String id, MethodNode m, int count, Asm.P... pattern) {
         List<AbstractInsnNode> found = m == null ? new ArrayList<AbstractInsnNode>() : Asm.find(m, pattern);
         if (!site(id, found.size() == count)) {
@@ -105,10 +87,6 @@ public abstract class ClassPatch {
         return found;
     }
 
-    /**
-     * The usual range check: {@code pos.getY() <cmp> 0} becomes a compare with the world's bottom ({@code mins}
-     * matches), and {@code pos.getY() <cmp> 256} with its top ({@code maxes} matches).
-     */
     protected final void range(MethodNode m, String id, int mins, int maxes,
                                java.util.function.Supplier<org.objectweb.asm.tree.InsnList> pushWorld) {
         for (AbstractInsnNode n : expect(id + ".min", m, mins, Asm.getY(), Asm.zeroJump())) {
@@ -121,7 +99,6 @@ public abstract class ClassPatch {
         }
     }
 
-    /** A method that must exist, recorded as a site of its own when it does not. */
     protected final MethodNode method(ClassNode node, String mcp, String srg, String desc) {
         MethodNode m = Asm.method(node, mcp, srg, desc);
         if (m == null) {

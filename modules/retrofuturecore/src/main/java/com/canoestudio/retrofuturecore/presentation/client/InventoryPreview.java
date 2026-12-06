@@ -14,34 +14,16 @@ import org.lwjgl.opengl.GL11;
 
 import java.nio.IntBuffer;
 
-/**
- * The player in the survival and creative inventories as 1.20.2 draws it ({@link VanillaRevisions#inventoryPreviewClipped},
- * 26.3's {@code InventoryScreen.extractEntityInInventoryFollowsMouse}): in a box, centered on the box by half its
- * bounding box plus 0.0625, looking toward the cursor from the box's center, and clipped to the box. An elytra, a
- * swim or a ride no longer spreads the model over the armor slots and the hotbar. Before 1.20.2 it is 1.12.2's
- * {@code drawEntityOnScreen}, unchanged.
- *
- * <p>Patch P78 sends both screens' {@code GuiInventory.drawEntityOnScreen} calls here with their arguments. The screen's
- * left and top and the mouse come back out of them: the survival inventory passes {@code (i + 51, j + 75, 30,
- * i + 51 - mouseX, j + 25 - mouseY)}, the creative Inventory tab {@code (i + 88, j + 45, 20, i + 88 - mouseX,
- * j + 15 - mouseY)}. Other mods' calls of {@code drawEntityOnScreen} are not patched.
- */
 @SideOnly(Side.CLIENT)
 public final class InventoryPreview {
 
-    /** 26.3's {@code InventoryScreen.extractBackground}: the box, from the screen's left and top. */
     static final int[] SURVIVAL_BOX = {26, 8, 75, 78};
-    /** 26.3's {@code CreativeModeInventoryScreen.extractBackground}, the Inventory tab. */
     static final int[] CREATIVE_BOX = {73, 6, 105, 49};
-    /** 1.20.2's {@code yOffset} below half the bounding box. */
     static final float Y_OFFSET = 0.0625F;
 
-    /** For the client self-test: previews drawn by Core's 1.20.2 path. */
     public static volatile int drawn;
-    /** For the client self-test: the last box (GUI x0, y0, x1, y1) and its scissor (window pixels x, y, w, h). */
     public static volatile int[] lastBox = new int[0];
     public static volatile int[] lastScissor = new int[0];
-    /** For the client self-test: whether the scissor test was on while the model was drawn, and the model's feet (GUI y). */
     public static volatile boolean lastClipped;
     public static volatile float lastFeetY;
     public static volatile float lastHeight;
@@ -51,7 +33,6 @@ public final class InventoryPreview {
     private InventoryPreview() {
     }
 
-    /** P78, the survival inventory. */
     public static void survival(int posX, int posY, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
         if (!VanillaRevisions.inventoryPreviewClipped()) {
             GuiInventory.drawEntityOnScreen(posX, posY, scale, mouseX, mouseY, entity);
@@ -62,7 +43,6 @@ public final class InventoryPreview {
         draw(left, top, SURVIVAL_BOX, scale, posX - mouseX, posY - 50 - mouseY, entity);
     }
 
-    /** P78, the creative Inventory tab. */
     public static void creative(int posX, int posY, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
         if (!VanillaRevisions.inventoryPreviewClipped()) {
             GuiInventory.drawEntityOnScreen(posX, posY, scale, mouseX, mouseY, entity);
@@ -73,7 +53,6 @@ public final class InventoryPreview {
         draw(left, top, CREATIVE_BOX, scale, posX - mouseX, posY - 30 - mouseY, entity);
     }
 
-    /** 1.20.2's {@code renderEntityInInventoryFollowsMouse}, with 1.12.2's own drawing of the entity. */
     static void draw(int left, int top, int[] box, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
         int x0 = left + box[0];
         int y0 = top + box[1];
@@ -129,12 +108,6 @@ public final class InventoryPreview {
         drawn++;
     }
 
-    /**
-     * {@code drawEntityOnScreen} at the origin. A gliding player's roll is the angle between its look and its motion
-     * ({@code RenderPlayer.applyRotations}); the preview turns the look to face the screen but not the motion, so the
-     * roll followed the way the player faced in the world. The horizontal motion is turned by the same angle for the
-     * drawing, so the preview banks as the player does.
-     */
     static void drawFacing(int scale, float mouseX, float mouseY, EntityLivingBase entity) {
         double motionX = entity.motionX;
         double motionZ = entity.motionZ;

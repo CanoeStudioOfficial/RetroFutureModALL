@@ -18,16 +18,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Core's settings screen: one screen for every backport's {@code @Config} settings. Every installed family mod is
- * on it without doing anything; {@link #register} adds another mod, or names a family mod's config classes
- * explicitly. The {@code .cfg} files stay Forge's: the screen sets Forge's properties and syncs them as Forge's own
- * config screen does, so each mod's config-changed handler still runs.
- */
 public final class RetroFutureSettings {
 
     private static final Map<String, Class<?>[]> REGISTERED = new LinkedHashMap<String, Class<?>[]>();
-    /** Mods that build their own {@link Configuration}: the file, and the categories in their order. */
     private static final Map<String, Configuration> CONFIGURATIONS = new LinkedHashMap<String, Configuration>();
     private static final Map<String, String[]> CATEGORIES = new LinkedHashMap<String, String[]>();
     private static final Map<String, Map<String, String[]>> HINTS = new LinkedHashMap<String, Map<String, String[]>>();
@@ -38,12 +31,6 @@ public final class RetroFutureSettings {
     private RetroFutureSettings() {
     }
 
-    /**
-     * Puts a mod's settings on the screen. Call in pre-init or init. A family mod is listed even without this; the
-     * call only matters to name its config classes, or for a mod outside the family.
-     *
-     * @param configClasses its {@code @Config} classes; none for all of them
-     */
     public static synchronized void register(String modid, Class<?>... configClasses) {
         if (built) {
             RetroFutureCore.LOGGER.warn("Settings: {} registered after loading finished; ignored", modid);
@@ -52,13 +39,6 @@ public final class RetroFutureSettings {
         REGISTERED.put(modid, configClasses);
     }
 
-    /**
-     * Puts a mod that builds its own {@link Configuration} (no {@code @Config}) on the screen. Call in pre-init or
-     * init, after the Configuration is made. Each category is a feature row; the file stays the mod's own, and
-     * Done saves it and posts the config-changed events the mod already listens for.
-     *
-     * @param categories its top-level categories in the order the screen lists them; none for all of them
-     */
     public static synchronized void register(String modid, Configuration config, String... categories) {
         if (built) {
             RetroFutureCore.LOGGER.warn("Settings: {} registered after loading finished; ignored", modid);
@@ -68,14 +48,6 @@ public final class RetroFutureSettings {
         CATEGORIES.put(modid, categories);
     }
 
-    /**
-     * What {@link Setting}'s annotations say, for a mod registered with a {@link Configuration}.
-     *
-     * @param path  a category ({@code items}) or one property ({@code items/KEEP_ARMOR})
-     * @param hints for a property {@code client}, {@code hidden} (not on the screen), {@code newChunks}, {@code vanilla=<value>} or
-     *              {@code list=block|item|entity|biome}; for a category {@code icon=<item id>} and
-     *              {@code toggle=<boolean property>}
-     */
     public static synchronized void hint(String modid, String path, String... hints) {
         Map<String, String[]> m = HINTS.get(modid);
         if (m == null) {
@@ -85,7 +57,6 @@ public final class RetroFutureSettings {
         m.put(path, hints);
     }
 
-    /** At load complete, on both sides: builds every page and records the values the game started with. */
     public static synchronized void build() {
         if (built) {
             return;
@@ -150,13 +121,6 @@ public final class RetroFutureSettings {
         return BY_ID.get(id);
     }
 
-    /**
-     * Sets settings and saves them, then tells each mod, as Forge's config screen does.
-     *
-     * @param changes      setting to new value; every value must already pass {@link SettingsModel.Entry#check}
-     * @param worldRunning whether a world is open (Forge's {@code isWorldRunning})
-     * @return the mods whose settings changed
-     */
     public static Set<String> apply(Map<SettingsModel.Entry, String[]> changes, boolean worldRunning) {
         Map<String, Boolean> mods = new LinkedHashMap<String, Boolean>();
         for (Map.Entry<SettingsModel.Entry, String[]> c : changes.entrySet()) {

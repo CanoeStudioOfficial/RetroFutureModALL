@@ -9,18 +9,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * The running world's own structure files, for what a jigsaw block builds in game: templates a 1.12.2 structure block
- * saved ({@code <world>/structures/<path>.nbt}), today's {@code <world>/generated/<namespace>/structures/<path>.nbt},
- * and folder data packs ({@code <world>/datapacks/<pack>/data/<namespace>/...}), where today's game reads a world's
- * template pools and templates. Asked only for a name no mod's jar has. Since 1.4.5.
- */
 final class WorldFiles {
 
     private WorldFiles() {
     }
 
-    /** @return the world's save folder, or null with no server running */
     @Nullable
     private static File root() {
         try {
@@ -30,7 +23,6 @@ final class WorldFiles {
         }
     }
 
-    /** @return the world's file of a template, or null */
     @Nullable
     static File template(ResourceLocation id) {
         File root = root();
@@ -54,7 +46,6 @@ final class WorldFiles {
         return null;
     }
 
-    /** @return a world data pack's file of {@code folder} ({@code worldgen/template_pool}) and id, or null */
     @Nullable
     static File data(String folder, ResourceLocation id, String ext) {
         File root = root();
@@ -70,7 +61,6 @@ final class WorldFiles {
         return null;
     }
 
-    /** Folder data packs in name order (zipped ones are not read). */
     private static List<File> packs(File root) {
         File[] packs = new File(root, "datapacks").listFiles(File::isDirectory);
         if (packs == null) {

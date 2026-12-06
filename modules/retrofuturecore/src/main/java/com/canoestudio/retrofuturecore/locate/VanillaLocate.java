@@ -5,21 +5,6 @@ import com.canoestudio.retrofuturecore.structure.VanillaPlacements;
 import com.canoestudio.retrofuturecore.worldgen.ModernTemples;
 import com.canoestudio.retrofuturecore.worldgen.StructurePlacements;
 
-/**
- * The structures 1.12.2 already has, under today's ids, so {@code /locate structure minecraft:stronghold} works
- * beside {@code /locate Stronghold}. Registered by Core in init.
- *
- * <ul>
- *   <li>Strongholds, monuments, mansions, end cities and mineshafts: 1.12.2's own search, whichever generator the
- *       world has.</li>
- *   <li>Fortresses: on 1.16.5's shared nether grid when a backport turned it on ({@link NetherStructureSlots}),
- *       else 1.12.2's search.</li>
- *   <li>Desert pyramids, jungle temples, swamp huts and igloos: only when the world's temples are Core's
- *       {@link ModernTemples} (a 1.13 or later backport installed), each on its own grid. 1.12.2's temples share
- *       one grid and are found with {@code /locate Temple}.</li>
- *   <li>{@code #minecraft:village}: 1.12.2's village search until a backport registers today's village types.</li>
- * </ul>
- */
 public final class VanillaLocate {
 
     private VanillaLocate() {

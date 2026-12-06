@@ -23,23 +23,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * The world generation hooks, all Forge events, registered only when the stream is on.
- *
- * <ul>
- *   <li>{@link Generation} on the terrain bus: the biome map ({@link OceanLayers}), the underwater carvers
- *       ({@link UnderwaterCarvers}, wrapping the ravine generator), the monument rule
- *       ({@link OceanMonuments}), and the freezing pass for the frozen oceans.</li>
- *   <li>{@link Population} on the main bus: makes carved water next to air flow once its chunk is
- *       populated, and forgets a world's notes when it unloads.</li>
- * </ul>
- */
 public final class OceanTerrain {
 
-    /** Chunks remembered at most per world; chunks generated but never populated fall off the end. */
     private static final int MAX_PENDING = 4096;
 
-    /** world -> chunk -> packed positions (x | z << 4 | y << 8) of carved water next to air */
     private static final Map<World, Map<Long, int[]>> PENDING = new WeakHashMap<World, Map<Long, int[]>>();
 
     private OceanTerrain() {
@@ -69,18 +56,11 @@ public final class OceanTerrain {
         return chunks == null ? null : chunks.remove(ChunkPos.asLong(chunkX, chunkZ));
     }
 
-    /** @return how many chunks of this world still wait for their water to be set flowing (for the self-test) */
     public static synchronized int pendingChunks(World world) {
         Map<Long, int[]> chunks = PENDING.get(world);
         return chunks == null ? 0 : chunks.size();
     }
 
-    /**
-     * Turns noted water that now has air beside or below it into flowing water with a tick scheduled, as
-     * 1.13 schedules a fluid tick when its carver puts water there.
-     *
-     * @return how many blocks were set flowing
-     */
     public static int flow(World world, int chunkX, int chunkZ) {
         int[] positions = takeFlowing(world, chunkX, chunkZ);
         if (positions == null) {
@@ -115,12 +95,6 @@ public final class OceanTerrain {
         return flowed;
     }
 
-    /**
-     * Vanilla's population freezing pass (the 16 x 16 columns offset by 8) with 1.13's patchy temperature in
-     * the frozen oceans, run instead of vanilla's when any of those columns is a frozen ocean.
-     *
-     * @return true if this pass ran in place of vanilla's
-     */
     static boolean freeze(World world, int chunkX, int chunkZ) {
         int x0 = chunkX * 16 + 8;
         int z0 = chunkZ * 16 + 8;
@@ -163,7 +137,6 @@ public final class OceanTerrain {
         return true;
     }
 
-    /** Terrain bus. */
     public static final class Generation {
         private Generation() {
         }
@@ -193,7 +166,6 @@ public final class OceanTerrain {
         }
     }
 
-    /** Main bus. */
     public static final class Population {
         private Population() {
         }

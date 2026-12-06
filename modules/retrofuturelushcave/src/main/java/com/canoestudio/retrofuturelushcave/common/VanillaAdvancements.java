@@ -35,23 +35,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * 1.17's and 1.18's changes to vanilla advancements, the family's way (Buzzy Bees' {@code AdvancementTweaks}):
- * <ul>
- *   <li><i>Two by Two</i> ({@code husbandry/bred_all_animals}) also needs an axolotl and a goat bred (1.17's criteria
- *       {@code minecraft:axolotl} and {@code minecraft:goat}); <i>A Balanced Diet</i> ({@code husbandry/balanced_diet})
- *       also glow berries eaten ({@code glow_berries}). 1.12.2 cannot add to another namespace's advancement file, so
- *       the loaded advancements get the criteria by reflection whenever the server has loaded new ones (start,
- *       {@code /reload}), and players' progress is read again so their listeners include them. Criteria other mods
- *       add the same way are kept.</li>
- *   <li>1.18's <i>Sound of Music</i> ({@code adventure/play_jukebox_in_meadows}, under <i>Sweet Dreams</i>): a music
- *       disc put in a jukebox in a meadow. A meadow is 1.18's, where the world has 1.18 terrain.</li>
- *   <li>1.18's <i>Star Trader</i> ({@code adventure/trade_at_world_height}, under <i>What a Deal!</i>): a trade with a
- *       villager while standing at y 319 or higher, as 1.18's criterion. 1.12.2 has no trade trigger, so a trade is
- *       seen as a rise in the uses of the open trade screen's offers (Village &amp; Pillage reads trades the same way).</li>
- * </ul>
- * The two new ones are this mod's files with the {@code code} criterion ({@link Advancements}).
- */
 @Mod.EventBusSubscriber(modid = RetroFutureLushCave.MOD_ID)
 public final class VanillaAdvancements {
 
@@ -62,7 +45,6 @@ public final class VanillaAdvancements {
     public static final String GLOW_BERRIES_CRITERION = "glow_berries";
     public static final String SOUND_OF_MUSIC = "adventure/play_jukebox_in_meadows";
     public static final String STAR_TRADER = "adventure/trade_at_world_height";
-    /** 1.18's Star Trader: the player at y 319 or above. */
     public static final double STAR_TRADER_Y = 319.0D;
 
     private static final Field CRITERIA = ReflectionHelper.findField(Advancement.class, "criteria", "field_192080_e");
@@ -72,7 +54,6 @@ public final class VanillaAdvancements {
     private static Advancement balancedDiet;
     private static boolean failed;
 
-    /** Per player with a trade screen open: its merchant and the total uses of its offers when last looked at. */
     private static final Map<EntityPlayer, Object[]> TRADING = new WeakHashMap<EntityPlayer, Object[]>();
 
     private VanillaAdvancements() {
@@ -89,7 +70,6 @@ public final class VanillaAdvancements {
         }
     }
 
-    /** Changes the loaded Two by Two and A Balanced Diet if they are new; public for the self-test. */
     public static void check(MinecraftServer server) {
         if (failed || server.worlds.length == 0 || server.worlds[0] == null) {
             return;
@@ -125,7 +105,6 @@ public final class VanillaAdvancements {
         }
     }
 
-    /** One more bred_animals criterion with a child of this type, when the entity is registered. */
     private static boolean bred(Advancement two, String name, ResourceLocation entity) throws IllegalAccessException {
         if (!ForgeRegistries.ENTITIES.containsKey(entity)) {
             return false;
@@ -137,7 +116,6 @@ public final class VanillaAdvancements {
         return add(two, name, CriteriaTriggers.BRED_ANIMALS.deserializeInstance(conditions, null));
     }
 
-    /** @return true if the criterion was added (false if the advancement already had it) */
     @SuppressWarnings("unchecked")
     private static boolean add(Advancement advancement, String name, ICriterionInstance instance) throws IllegalAccessException {
         Map<String, Criterion> criteria = (Map<String, Criterion>) CRITERIA.get(advancement);
@@ -169,7 +147,6 @@ public final class VanillaAdvancements {
         }
     }
 
-    /** @return whether 1.18's biome here is the meadow (a world with 1.18 terrain only) */
     public static boolean inMeadow(World world, net.minecraft.util.math.BlockPos pos) {
         return com.canoestudio.retrofuturelushcave.terrain.ModernTerrain.biomeAt(world, pos.getX(), pos.getY(), pos.getZ())
                 == com.canoestudio.retrofuturelushcave.terrain.core.Biomes.MEADOW;
@@ -210,7 +187,6 @@ public final class VanillaAdvancements {
         }
     }
 
-    /** @return the total uses of everything this merchant offers the player */
     public static int uses(IMerchant merchant, EntityPlayer player) {
         MerchantRecipeList recipes = merchant.getRecipes(player);
         int total = 0;

@@ -41,45 +41,11 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import javax.annotation.Nullable;
 
-/**
- * 1.14's cat.
- *
- * <h2>The animal</h2>
- * Ten hearts' worth of half-hearts (10 health), the ocelot's speed and bite, no fall damage. A stray
- * cat runs from players who come near and slinks after one holding raw cod or salmon, meowing
- * to beg; fed one, it is tamed one time in three, and sits. A tamed cat:
- * <ul>
- *   <li>follows its owner, and sits or stands when its owner uses an empty hand (or anything that is
- *       not food or dye) on it;</li>
- *   <li>is healed by fish, and breeds with another tamed cat on fish; a kitten takes one parent's
- *       coat and, if its parent is tamed, its owner and one parent's collar;</li>
- *   <li>has a collar - red to start with - that its owner can dye;</li>
- *   <li>sits on chests (which then cannot be opened), lit furnaces and the foot of beds, and lies down
- *       on beds;</li>
- *   <li>curls up on its owner's bed while they sleep, and in the morning has seven chances in ten of
- *       having brought them something ({@code gameplay/cat_morning_gift}).</li>
- * </ul>
- * Untamed cats hunt rabbits (1.14 adds baby turtles, which 1.12.2 has none of), and despawn like any
- * other passing animal unless they came with their village or witch hut.
- *
- * <h2>Coats</h2>
- * Eleven, numbered as 1.14 numbers them (its {@code CatType}), so a world, a template and
- * 1.14's own data agree: tabby, tuxedo ({@code black}), red, Siamese, British shorthair, calico,
- * Persian, ragdoll, white, Jellie, and black ({@code all_black}). The last is the witch's cat, and
- * otherwise turns up only on a full moon.
- *
- * <h2>Why not a subclass of the ocelot</h2>
- * It would have been less code - the model and half the goals are the ocelot's - but everything that
- * looks for ocelots would then find cats: other mods' taming tweaks, 1.12.2's own ocelot code reading
- * a skin field cats do not use, and this mod's {@link OcelotTrust}, which must leave cats alone.
- */
 public class EntityCat extends EntityTameable {
 
-    /** The coats, by 1.14's numbering; each is also a texture and an advancement criterion. */
     public static final String[] TYPES = {"tabby", "black", "red", "siamese", "british_shorthair", "calico",
             "persian", "ragdoll", "white", "jellie", "all_black"};
 
-    /** The witch's cat. */
     public static final int ALL_BLACK = 10;
 
     public static final ResourceLocation MORNING_GIFT = LootTableList.register(
@@ -93,7 +59,6 @@ public class EntityCat extends EntityTameable {
     private static final DataParameter<Boolean> RELAXED = EntityDataManager.createKey(EntityCat.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Integer> COLLAR = EntityDataManager.createKey(EntityCat.class, DataSerializers.VARINT);
 
-    /** The pose blends, 0 to 1, kept on both sides from the synced flags; the model reads them. */
     private float lieDown;
     private float lieDownO;
     private float lieDownTail;
@@ -103,7 +68,6 @@ public class EntityCat extends EntityTameable {
 
     private EntityAICatTempt temptGoal;
 
-    /** See {@link #orderSit}. */
     private boolean orderedToSit;
 
     public EntityCat(World world) {
@@ -137,11 +101,6 @@ public class EntityCat extends EntityTameable {
         this.targetTasks.addTask(1, new EntityAITargetNonTamed<EntityRabbit>(this, EntityRabbit.class, false, null));
     }
 
-    /**
-     * 1.14 swaps this goal in and out as a cat is tamed. Here it stays and asks instead: editing the
-     * goal list from code a goal can reach (taming happens inside an interaction a goal may be
-     * mid-way through) is how entities get deleted by a ConcurrentModificationException.
-     */
     private static final class AvoidPlayers extends EntityAIAvoidEntity<EntityPlayer> {
         private final EntityCat cat;
 
@@ -205,7 +164,6 @@ public class EntityCat extends EntityTameable {
         this.dataManager.set(LYING, lying);
     }
 
-    /** 1.14's "relax state one": the head tilted down, while it settles on its owner's bed. */
     public boolean isRelaxed() {
         return this.dataManager.get(RELAXED);
     }
@@ -222,11 +180,6 @@ public class EntityCat extends EntityTameable {
         this.dataManager.set(COLLAR, color.getMetadata());
     }
 
-    /**
-     * Gives or withdraws the order to sit. 1.12.2's sit goal keeps its order private, and the sitting
-     * flag is only the pose - which a cat on a chest has without having been told to sit - so the
-     * order is mirrored here for the goals that need to tell the two apart.
-     */
     void orderSit(boolean sitting) {
         this.orderedToSit = sitting;
         if (this.aiSit != null) {
@@ -259,7 +212,6 @@ public class EntityCat extends EntityTameable {
     // Ticking
     // ---------------------------------------------------------------------------------------------
 
-    /** 1.14's {@code customServerAiStep}: creeping while tempted, running while it flees. */
     @Override
     public void updateAITasks() {
         if (this.getMoveHelper().isUpdating()) {
@@ -402,7 +354,6 @@ public class EntityCat extends EntityTameable {
         return CatContent.isFish(stack);
     }
 
-    /** 1.14's {@code usePlayerItem}: eating a fish has its own sound. */
     @Override
     protected void consumeItemFromStack(EntityPlayer player, ItemStack stack) {
         if (isBreedingItem(stack) && CatContent.eat != null) {
@@ -465,7 +416,6 @@ public class EntityCat extends EntityTameable {
         return super.processInteract(player, hand);
     }
 
-    /** Taming, with the advancements 1.14 hangs off it. */
     void tameBy(EntityPlayer player) {
         // setTamedBy fires vanilla's tame_animal trigger itself.
         this.setTamedBy(player);
@@ -476,16 +426,11 @@ public class EntityCat extends EntityTameable {
         }
     }
 
-    /**
-     * Sets the owner without the advancement - for conversions and kittens. 1.12.2's
-     * {@code setTamedBy} also fires the tame trigger, so this goes round it.
-     */
     void setOwnerQuietly(java.util.UUID owner) {
         this.setTamed(true);
         this.setOwnerId(owner);
     }
 
-    /** @return the dye this stack is - vanilla's or any mod's, by ore name - or null */
     @Nullable
     static EnumDyeColor dyeColorOf(ItemStack stack) {
         if (stack.isEmpty()) {
@@ -507,7 +452,6 @@ public class EntityCat extends EntityTameable {
         return null;
     }
 
-    /** {@code light_blue} to {@code LightBlue}, the ore dictionary's spelling. */
     private static String oreSuffix(EnumDyeColor color) {
         StringBuilder out = new StringBuilder();
         for (String part : color.getName().split("_")) {
@@ -545,10 +489,6 @@ public class EntityCat extends EntityTameable {
         return child;
     }
 
-    /**
-     * A random coat - black only under a full moon - and the witch's black cat if this is a witch
-     * hut. Spawn eggs come here too, so an egg used in a witch hut gives a black cat, as in 1.14.
-     */
     @Override
     @Nullable
     public IEntityLivingData onInitialSpawn(DifficultyInstance difficulty, @Nullable IEntityLivingData data) {
@@ -565,10 +505,6 @@ public class EntityCat extends EntityTameable {
         return data;
     }
 
-    /**
-     * A cat for one of 1.14's village pieces: the piece's coat, stray, and staying put - 1.14 saves
-     * them with {@code PersistenceRequired}. Null when this mod adds no cats.
-     */
     @Nullable
     public static EntityCat fromTemplate(World world, int type) {
         if (!CatContent.enabled()) {

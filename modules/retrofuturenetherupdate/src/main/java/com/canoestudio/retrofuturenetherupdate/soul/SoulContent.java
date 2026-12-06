@@ -28,19 +28,6 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Stream L: soul soil, soul fire, the soul torch, the soul lantern, the soul campfire ({@code campfire}
- * subpackage) and Soul Speed.
- *
- * <p>Numbers from 1.16.5: soul soil 0.5 (shovel, no slowdown, unlike soul sand), soul lantern 3.5, light 10
- * for every soul light source.
- *
- * <h2>Fire turning to soul fire</h2>
- * In 1.16 any fire placed on soul sand or soul soil is soul fire. 1.12.2's flint and steel, fire charges,
- * lava and spreading fire all place vanilla's fire; it is changed into soul fire at the end of the tick in
- * which it appeared over a soul block (found through Forge's neighbor-notify event, as stream S's basalt
- * generator does), so no vanilla fire code is touched.
- */
 @Mod.EventBusSubscriber(modid = RetroFutureNetherUpdate.MOD_ID)
 public final class SoulContent {
 
@@ -85,10 +72,6 @@ public final class SoulContent {
         Content.registerBlockItem(event.getRegistry(), soulLantern);
     }
 
-    /**
-     * These enchantments go by vanilla's ids ({@code minecraft:soul_speed}), as current Java lists them: a world saved
-     * with this mod's old ids keeps its enchanted items.
-     */
     @SubscribeEvent
     public static void remapEnchantments(RegistryEvent.MissingMappings<Enchantment> event) {
         java.util.List<String> names = java.util.Arrays.asList("soul_speed");
@@ -146,7 +129,6 @@ public final class SoulContent {
         }
     }
 
-    /** Turns vanilla fire standing on a soul block into soul fire. @return true if it did */
     public static boolean convert(World world, BlockPos pos) {
         if (world.isBlockLoaded(pos) && world.getBlockState(pos).getBlock() == Blocks.FIRE
                 && BlockSoulFire.isBase(world.getBlockState(pos.down()).getBlock())) {
@@ -161,7 +143,6 @@ public final class SoulContent {
         PENDING.remove(event.getWorld());
     }
 
-    /** Punching soul fire puts it out, as vanilla's {@code extinguishFire} does only for its own fire. */
     @SubscribeEvent
     public static void punch(PlayerInteractEvent.LeftClickBlock event) {
         if (soulFire == null || event.getFace() == null) {

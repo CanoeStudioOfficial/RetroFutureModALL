@@ -6,32 +6,16 @@ import com.google.gson.JsonObject;
 import javax.annotation.Nullable;
 import java.util.Locale;
 
-/**
- * One entry of a tag file's {@code values}: an id, or {@code #tag}, written as a string or as
- * {@code {"id": ..., "required": false}}. After the id, an entry may narrow it to metadata:
- *
- * <ul>
- *     <li>{@code minecraft:wool@14}: metadata 14 (blocks and items); {@code @*} is any metadata, as is no suffix.</li>
- *     <li>{@code minecraft:log[variant=oak]}: the block's metadata whose state has these properties (blocks).</li>
- * </ul>
- *
- * @since 1.6.0
- */
 public final class TagEntry {
 
-    /** Any metadata. */
     public static final int ANY = -1;
 
-    /** {@code namespace:path}, lower case, without {@code #}, metadata or properties. */
     public final String id;
     public final boolean tag;
     public final boolean required;
-    /** The metadata after {@code @}, or {@link #ANY}. */
     public final int meta;
-    /** The text between {@code [} and {@code ]}, or null. */
     @Nullable
     public final String properties;
-    /** Where it was read, for the log. */
     public final String source;
 
     private TagEntry(String id, boolean tag, boolean required, int meta, @Nullable String properties, String source) {
@@ -43,10 +27,6 @@ public final class TagEntry {
         this.source = source;
     }
 
-    /**
-     * @param text {@code ns:path}, {@code #ns:path}, {@code ns:path@3}, {@code ns:path[k=v]}; no namespace is
-     *             {@code minecraft:}
-     */
     public static TagEntry parse(String text, boolean required, String source) {
         String s = text.trim();
         boolean tag = s.startsWith("#");
@@ -82,7 +62,6 @@ public final class TagEntry {
         return new TagEntry(id, tag, required, meta, props == null || props.isEmpty() ? null : props, source);
     }
 
-    /** A {@code values} element: a string, or an object with {@code id} and {@code required}. */
     public static TagEntry read(JsonElement e, String source) {
         if (e.isJsonObject()) {
             JsonObject o = e.getAsJsonObject();

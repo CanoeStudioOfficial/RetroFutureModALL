@@ -23,23 +23,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Coral reefs in warm oceans, from 1.14.4's {@code CoralTreeFeature}, {@code CoralClawFeature},
- * {@code CoralMushroomFeature} and {@code SeaPickleFeature}, as the warm ocean places them:
- *
- * <ul>
- *   <li>{@code ceil(noise(x/400, z/400) * 20)} reef pieces per chunk, each a tree, claw or mushroom of one
- *       random living coral block, rising from the ocean floor;</li>
- *   <li>on each coral block placed, a quarter of the time a coral or fan on top, else 5% a sea pickle, and
- *       on each open side 20% a wall fan;</li>
- *   <li>one chunk in 16 gets up to 20 sea pickles scattered on the floor.</li>
- * </ul>
- * Sea pickles are RetroFutureCore's (its shared blocks, since 1.3.1), whatever else is installed.
- *
- * <p>Not in a world whose generator runs today's generation ({@link ModernWorlds}: Caves &amp; Cliffs Backport's 1.18
- * terrain), which places 1.18.2's reefs and sea pickles itself, with this mod's blocks. Nor in a superflat world
- * without {@code decoration}, as vanilla's own features ({@code FlatWorlds}).
- */
 public final class CoralGenerator implements IWorldGenerator {
 
     private static final NoiseGeneratorPerlin INFO_NOISE = new NoiseGeneratorPerlin(new Random(2345L), 1);
@@ -90,7 +73,6 @@ public final class CoralGenerator implements IWorldGenerator {
         }
     }
 
-    /** @return the first position above the highest block that blocks movement other than coral */
     static BlockPos floor(World world, int x, int z) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, world.getHeight(x, z), z);
         while (pos.getY() > 0) {
@@ -103,10 +85,6 @@ public final class CoralGenerator implements IWorldGenerator {
         return new BlockPos(x, 0, z);
     }
 
-    /**
-     * A sea pickle state with this many pickles, waterlogged: this mod's own pickle, matched by property
-     * name.
-     */
     @Nullable
     @SuppressWarnings({"rawtypes", "unchecked"})
     static IBlockState seaPickle(int count) {
@@ -136,7 +114,6 @@ public final class CoralGenerator implements IWorldGenerator {
     // 1.14.4's CoralFeature pieces
     // ------------------------------------------------------------------------------------------
 
-    /** 1.14.4's func_204624_b: one coral block here, with what grows on and around it. */
     public static boolean coralAt(World world, Random random, BlockPos pos, IBlockState coral) {
         IBlockState here = world.getBlockState(pos);
         boolean open = BlockCoral.isVanillaWaterSource(world, pos)

@@ -10,13 +10,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/**
- * The horse model 1.13 brought (18w03a), as 1.14.4's {@code HorseModel} has it (1.14 added only the inflate for its
- * armor layer): one box per leg, no hoof or shin segments, a head box with the
- * neck, mane, mouth and ears as its children, a straight tail on the body, and the saddle, bridle and reins as parts
- * of their own, shown only on a saddled horse (the reins only when ridden). Laid out for 1.14's 64x64 textures.
- * Transcribed box for box from 1.14.4's code: {@code ModelPart} is 1.12.2's {@link ModelRenderer}.
- */
 @SideOnly(Side.CLIENT)
 public class ModernHorseModel extends ModelBase {
 
@@ -30,7 +23,6 @@ public class ModernHorseModel extends ModelBase {
     private final ModelRenderer[] saddleParts;
     private final ModelRenderer[] ridingParts;
 
-    /** @param inflate how far the boxes that take it grow (0 for the horse, 0.1 for its armor) */
     public ModernHorseModel(float inflate) {
         this.textureWidth = 64;
         this.textureHeight = 64;
@@ -96,7 +88,6 @@ public class ModernHorseModel extends ModelBase {
         this.ridingParts = new ModelRenderer[] {leftSaddleLine, rightSaddleLine};
     }
 
-    /** The horse's ears; a donkey's and a mule's are longer ({@link ModernChestedHorseModel}). */
     protected void addEarModels(ModelRenderer headParts) {
         ModelRenderer leftEar = new ModelRenderer(this, 19, 16);
         leftEar.addBox(0.55F, -13.0F, 4.0F, 2, 3, 1, -0.001F);
@@ -150,7 +141,6 @@ public class ModernHorseModel extends ModelBase {
         }
     }
 
-    /** 1.14's {@code prepareMobModel}: grazing, rearing, the mouth, the gait, the tail swish. */
     @Override
     public void setLivingAnimations(EntityLivingBase entity, float limbSwing, float limbSwingAmount, float partialTicks) {
         super.setLivingAnimations(entity, limbSwing, limbSwingAmount, partialTicks);

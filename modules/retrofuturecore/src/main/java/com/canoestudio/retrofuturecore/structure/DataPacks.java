@@ -34,24 +34,11 @@ import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-/**
- * Today's datapack files ({@code data/<namespace>/...}) as 1.12.2 can have them: in any mod jar on the class path, and
- * in the drop-in folder {@code config/retrofuturecore/structures/}, where each folder, {@code .zip} or {@code .jar} is
- * laid out like a datapack ({@code data/} at its root, or inside one top folder). 1.12.2 itself reads nothing under
- * {@code data/}, so these files are only what Core reads: {@link JigsawPools}' pools, processor lists and templates,
- * and {@link DataStructures}' structures, structure sets and tags.
- *
- * <p>A drop-in file takes the place of a jar's file of the same path.
- *
- * @since 1.4.5
- */
 public final class DataPacks {
 
-    /** The drop-in folder, under the config folder. */
     public static final String DROP_IN = "retrofuturecore/structures";
 
     private static final List<Root> DROP_INS = new ArrayList<Root>();
-    /** Each mod jar's {@code data/} files, read once per {@link #scanDropIns}. */
     private static final Map<File, List<String>> JAR_NAMES = new java.util.HashMap<File, List<String>>();
     @Nullable
     private static List<File> classPathRoots;
@@ -60,7 +47,6 @@ public final class DataPacks {
     private DataPacks() {
     }
 
-    /** A pack: a folder or an archive, its {@code data/} folder under {@code base}. */
     private abstract static class Root {
         final String name;
         final String base;
@@ -73,7 +59,6 @@ public final class DataPacks {
         @Nullable
         abstract InputStream open(String path) throws IOException;
 
-        /** Every file path (from {@code data/}) under the prefix, sorted. */
         abstract List<String> list(String prefix) throws IOException;
 
         @Override
@@ -193,12 +178,10 @@ public final class DataPacks {
 
     // ---- the drop-in folder
 
-    /** @return the drop-in folder ({@code config/retrofuturecore/structures}) */
     public static File dropInFolder() {
         return new File(Loader.instance().getConfigDir(), DROP_IN);
     }
 
-    /** Reads the drop-in folder again (at startup, and for tests). Creates it, empty, if it is missing. */
     public static synchronized void scanDropIns() {
         DROP_INS.clear();
         synchronized (JAR_NAMES) {
@@ -232,7 +215,6 @@ public final class DataPacks {
         return new ArrayList<Root>(DROP_INS);
     }
 
-    /** @return the names of the drop-in packs read */
     public static List<String> dropInNames() {
         List<String> out = new ArrayList<String>();
         for (Root r : dropIns()) {
@@ -241,12 +223,6 @@ public final class DataPacks {
         return out;
     }
 
-    /**
-     * One pack of a drop-in folder: a folder or a {@code .zip} or {@code .jar}, its {@code data/} at its root or inside
-     * one top folder.
-     *
-     * @return the pack, or null when it is none (logged when it looks like one but cannot be read)
-     */
     @Nullable
     private static Root openPack(File pack, String what) {
         String n = pack.getName().toLowerCase(Locale.ROOT);
@@ -271,17 +247,6 @@ public final class DataPacks {
         return null;
     }
 
-    /**
-     * Every {@code data/<ns>/<folder>/...json} that {@link #list} finds (mod jars, class path folders, the structure
-     * packs), then the packs of a feature's own drop-in folder, laid out the same way, whose files replace earlier
-     * ones of the same id. Used by {@code loot.LootModifierFiles} for {@code config/retrofuturecore/loot_modifiers/}.
-     *
-     * @param dropIns the feature's drop-in folder; created, empty, when it is missing
-     * @param what    how log lines name one of its packs ({@code "Loot modifier pack"})
-     * @return id ({@code <ns>:<path>} without {@code .json}) to the file's JSON, in the order found; unreadable files
-     *         are logged and left out
-     * @since 1.6.0
-     */
     public static Map<ResourceLocation, JsonElement> listJson(String folder, File dropIns, String what) {
         Map<ResourceLocation, JsonElement> out = new LinkedHashMap<ResourceLocation, JsonElement>();
         for (Map.Entry<ResourceLocation, String> e : list(folder, ".json").entrySet()) {
@@ -328,10 +293,6 @@ public final class DataPacks {
 
     // ---- reading one file
 
-    /**
-     * @param path from the pack's root, {@code data/<namespace>/...}
-     * @return the file: a drop-in pack's, else the class path's; null if none has it
-     */
     @Nullable
     public static InputStream open(String path) {
         for (Root r : dropIns()) {
@@ -347,7 +308,6 @@ public final class DataPacks {
         return DataPacks.class.getResourceAsStream("/" + path);
     }
 
-    /** @return true if {@link #open} finds the file */
     public static boolean exists(String path) {
         InputStream in = open(path);
         if (in == null) {
@@ -361,7 +321,6 @@ public final class DataPacks {
         return true;
     }
 
-    /** @return the file as JSON, or null (missing, or logged as unreadable) */
     @Nullable
     public static JsonElement json(String path) {
         InputStream in = open(path);
@@ -378,9 +337,6 @@ public final class DataPacks {
         }
     }
 
-    /**
-     * Every copy of a file, class path first (in its order), then the drop-in packs: what a tag merges.
-     */
     public static List<JsonElement> jsonAll(String path) {
         List<JsonElement> out = new ArrayList<JsonElement>();
         try {
@@ -416,13 +372,6 @@ public final class DataPacks {
 
     // ---- listing
 
-    /**
-     * Every file of a datapack folder in every namespace: {@code list("worldgen/structure", ".json")} finds
-     * {@code data/<ns>/worldgen/structure/<path>.json} in every mod jar and class path folder, then in the drop-in packs
-     * (which replace a jar's file of the same id).
-     *
-     * @return id ({@code <ns>:<path>}, without the extension) to the file's path from the pack root, in the order found
-     */
     public static Map<ResourceLocation, String> list(String folder, String ext) {
         Map<ResourceLocation, String> out = new LinkedHashMap<ResourceLocation, String>();
         for (File root : classPathRoots()) {
@@ -473,7 +422,6 @@ public final class DataPacks {
         }
     }
 
-    /** The jar's {@code data/} files and {@code assets/} structure files, read once per {@link #scanDropIns}. */
     private static List<String> jarNames(File jar) throws IOException {
         List<String> names;
         synchronized (JAR_NAMES) {
@@ -499,15 +447,12 @@ public final class DataPacks {
         return names;
     }
 
-    /** {@code assets/<ns>/structure(s)/...nbt}: where 1.12.2 mods (and Core) keep their templates. */
     private static boolean isAssetStructure(String n) {
         return n.startsWith("assets/") && n.endsWith(".nbt") && (n.contains("/structures/") || n.contains("/structure/"));
     }
 
-    /** One file found by {@link #everyFile}: its path from the pack root, and where it is. */
     public static final class Found {
         public final String path;
-        /** The jar, folder or drop-in pack holding it. */
         public final String root;
         private final Root dropIn;
 
@@ -517,7 +462,6 @@ public final class DataPacks {
             this.dropIn = dropIn;
         }
 
-        /** @return the file's bytes, or null if it cannot be read */
         @Nullable
         public InputStream open() throws IOException {
             if (this.dropIn != null) {
@@ -527,14 +471,6 @@ public final class DataPacks {
         }
     }
 
-    /**
-     * Every structure file ({@code .nbt} under {@code data/<ns>/structure(s)/} or {@code assets/<ns>/structure(s)/})
-     * and every {@code .json} under {@code data/<ns>/worldgen/}, in every mod jar, class path folder and drop-in pack,
-     * for {@link ModernBlockScan}. A drop-in's file replaces a jar's of the same path.
-     *
-     * @param stamp gets each root's name, size and date, to tell whether anything changed since a cached scan
-     * @since 1.5.0
-     */
     public static List<Found> everyFile(StringBuilder stamp) {
         Map<String, Found> out = new LinkedHashMap<String, Found>();
         for (File root : classPathRoots()) {
@@ -606,7 +542,6 @@ public final class DataPacks {
         return n;
     }
 
-    /** Adds {@code data/<ns>/<folder>/<rest><ext>} as {@code <ns>:<rest>}; any other path is skipped. */
     private static void add(String path, String folder, String ext, Map<ResourceLocation, String> out) {
         if (!path.startsWith("data/") || !path.endsWith(ext)) {
             return;
@@ -630,10 +565,6 @@ public final class DataPacks {
         }
     }
 
-    /**
-     * Mod jars and folders, and the class path's folders (a development workspace's resources): where a mod's
-     * {@code data/} can be. Other jars on the class path (libraries) are not looked through.
-     */
     private static synchronized List<File> classPathRoots() {
         if (classPathRoots == null) {
             Set<File> roots = new LinkedHashSet<File>();

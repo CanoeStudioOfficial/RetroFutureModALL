@@ -31,19 +31,12 @@ import java.nio.FloatBuffer;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * What 1.21.6 to 1.21.11's Video Settings change in the drawing: Cloud Distance (P26), Weather Effect Radius (P27),
- * Chunk Fade (P28), Show Vignette and Anisotropic Filtering (no patch). Each takes effect only once the newest
- * installed version shows its option; until then 1.12.2 draws as it does.
- */
 @SideOnly(Side.CLIENT)
 public final class RenderOptions {
 
-    /** For the client self-test: frames each hook changed something. */
     public static volatile int cloudFrames;
     public static volatile int fadedChunks;
     public static volatile int vignettes;
-    /** For the client self-test: the anisotropy last set on the block atlas (0 until set). */
     public static volatile float anisotropy;
 
     private static Method renderVignette;
@@ -53,11 +46,6 @@ public final class RenderOptions {
     private RenderOptions() {
     }
 
-    /**
-     * @return true when OptiFine is installed and has a setting of its own for this option
-     *         ({@link com.canoestudio.retrofuturecore.presentation.VideoSections#OPTIFINE_HAS}): the option is not on
-     *         Video Settings then, and OptiFine's setting does the drawing
-     */
     static boolean leftToOptiFine(com.canoestudio.retrofuturecore.presentation.option.PresentationOption option) {
         return FMLClientHandler.instance().hasOptifine()
                 && com.canoestudio.retrofuturecore.presentation.VideoSections.optiFineHas(option.id());
@@ -65,16 +53,10 @@ public final class RenderOptions {
 
     // ---- P26: Cloud Distance (1.21.6) ----
 
-    /** @return the cloud distance in blocks, or -1 while 1.12.2's clouds stand */
     static int cloudBlocks() {
         return Presentation.CLOUD_RANGE.isShown() ? (int) Math.round(Presentation.CLOUD_RANGE.get()) * 16 : -1;
     }
 
-    /**
-     * P26, at the head of {@code RenderGlobal.renderClouds}: the clouds' far plane reaches the cloud distance, and
-     * they fade out by it (1.21.6's {@code FogCloudsEnd}, from the camera to the cloud distance) instead of by the
-     * render distance. Not under water, in lava, while blind, or for a world with its own cloud renderer.
-     */
     static void cloudsBegin() {
         int blocks = cloudBlocks();
         Minecraft mc = Minecraft.getMinecraft();
@@ -107,7 +89,6 @@ public final class RenderOptions {
         cloudFrames++;
     }
 
-    /** P26: 1.12.2's fast clouds run from -256 to 256 blocks; from 1.21.6, to the cloud distance (in 32-block steps). */
     static int cloudFast(int vanilla) {
         int blocks = cloudBlocks();
         if (blocks < 0) {
@@ -117,7 +98,6 @@ public final class RenderOptions {
         return vanilla < 0 ? -r : r;
     }
 
-    /** P26: 1.12.2's fancy clouds draw cells -3 to 4 (each 96 blocks); from 1.21.6, enough to reach the cloud distance. */
     static int cloudFancy(int vanilla) {
         int blocks = cloudBlocks();
         if (blocks < 0) {
@@ -129,14 +109,12 @@ public final class RenderOptions {
 
     // ---- P27: Weather Effect Radius (1.21.11) ----
 
-    /** P27: {@code renderRainSnow}'s radius, 5 (Fast) or 10 (Fancy) in 1.12.2; the option's 3 to 10 from 1.21.11. */
     static int weatherRadius(int vanilla) {
         return Presentation.WEATHER_RADIUS.isShown() ? (int) Math.round(Presentation.WEATHER_RADIUS.get()) : vanilla;
     }
 
     // ---- P28: Chunk Fade (1.21.11) ----
 
-    /** Each render chunk's position and the time it was first drawn there. */
     private static final Map<RenderChunk, long[]> FIRST_DRAWN = new WeakHashMap<RenderChunk, long[]>();
     private static boolean fogCoord;
     private static int fogMode = -1;
@@ -152,12 +130,6 @@ public final class RenderOptions {
         return supported;
     }
 
-    /**
-     * P28, at the head of {@code ChunkRenderContainer.preRenderChunk}: 1.21.11's terrain shader mixes a section with the
-     * fog color by its visibility ({@code ChunkVisibility}, 0 to 1 over the fade time after it is first drawn). 1.12.2's
-     * fixed pipeline gives the chunk one fog coordinate for that frame: the fog it would have at its center, times
-     * its visibility.
-     */
     static void chunkPre(RenderChunk chunk) {
         double seconds = Presentation.CHUNK_FADE.isShown() ? Presentation.CHUNK_FADE.get() : 0.0;
         if (seconds <= 0.0 || !fadeSupported()) {
@@ -199,10 +171,6 @@ public final class RenderOptions {
         fadedChunks++;
     }
 
-    /**
-     * @return the fog coordinate whose fog factor (1 none, 0 all fog) is {@code visibility} times the factor at
-     *         {@code distance}, for 1.12.2's linear, exp and exp2 fog
-     */
     public static float fogCoordinate(int mode, float start, float end, float density, double distance, double visibility) {
         double f;
         if (mode == GL11.GL_EXP) {
@@ -223,7 +191,6 @@ public final class RenderOptions {
         return (float) (end - f * (end - start));
     }
 
-    /** P28, after {@code RenderGlobal.renderBlockLayer}'s {@code renderChunkLayer}: depth fog again for everything else. */
     static void chunkLayerEnd() {
         endFog();
         fogMode = -1;
@@ -238,7 +205,6 @@ public final class RenderOptions {
 
     // ---- Anisotropic Filtering (1.21.11) ----
 
-    /** Sets the block atlas' anisotropy: the option's 2x to 8x with Anisotropic filtering, else none. */
     public static void applyAnisotropy() {
         if (!Presentation.TEXTURE_FILTERING.isShown() || leftToOptiFine(Presentation.TEXTURE_FILTERING)) {
             return;
@@ -261,14 +227,8 @@ public final class RenderOptions {
         }
     }
 
-    /** Texture Filtering or Anisotropic Filtering changed while Video Settings was open: applied when it closes. */
     private static boolean filteringPending;
 
-    /**
-     * From Core's client init. Like vanilla's Mipmap Levels, a change made on Video Settings waits for the screen to
-     * close (Done or Esc), then applies once: the anisotropy, and one atlas rebuild when P120's border no longer fits.
-     * Clicking through the values rebuilds nothing. A change made anywhere else applies at once.
-     */
     static void init() {
         Presentation.TEXTURE_FILTERING.onChange(v -> filteringChanged());
         Presentation.MAX_ANISOTROPY.onChange(v -> filteringChanged());
@@ -288,10 +248,8 @@ public final class RenderOptions {
         com.canoestudio.retrofuturecore.render.client.AtlasPadding.optionChanged();
     }
 
-    /** Forge event handlers; public for the event bus. */
     public static final class Events {
 
-        /** Video Settings closing: a Texture Filtering change made on it applies now. */
         @SubscribeEvent
         public void onGuiOpen(net.minecraftforge.client.event.GuiOpenEvent event) {
             if (filteringPending && !(event.getGui() instanceof net.minecraft.client.gui.GuiVideoSettings)) {
@@ -306,7 +264,6 @@ public final class RenderOptions {
             }
         }
 
-        /** 1.21.11's Show Vignette: off takes it away; on draws it with Fast graphics too (1.12.2 drew it only with Fancy). */
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public void onOverlay(RenderGameOverlayEvent.Pre event) {
             if (!Presentation.VIGNETTE.isShown() || leftToOptiFine(Presentation.VIGNETTE)) {

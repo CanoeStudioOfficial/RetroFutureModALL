@@ -16,17 +16,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-/**
- * What today's game accepts, for {@link ModernExport}: every block with its properties and default state, and the
- * ids of its items, block entities, entities, enchantments and potions. Read from {@code structure/modern_blocks.txt}
- * and {@code structure/modern_ids.txt}, built by {@code tools/flattening/modern.py} from the newest release's data
- * report (26.3, DataVersion 5023). Since 1.6.0.
- */
 public final class ModernIds {
 
-    /** One block of today's game. */
     static final class BlockDef {
-        /** Each property's values, in the game's order. */
         final Map<String, List<String>> values;
         final Map<String, String> defaults;
 
@@ -44,19 +36,16 @@ public final class ModernIds {
     private ModernIds() {
     }
 
-    /** @return the DataVersion the tables are from (26.3's 5023): what an exported file says it is */
     public static int dataVersion() {
         blocks();
         return dataVersion;
     }
 
-    /** @return the game version the tables are from, {@code 26.3} */
     public static String version() {
         blocks();
         return version;
     }
 
-    /** @return true if today's game has this block */
     public static boolean hasBlock(String name) {
         return blocks().containsKey(name);
     }
@@ -66,19 +55,11 @@ public final class ModernIds {
         return blocks().get(name);
     }
 
-    /** @return true if today's game has this id of the kind ({@code item}, {@code block_entity}, {@code entity}, {@code enchantment}, {@code potion}) */
     public static boolean has(String kind, String name) {
         Set<String> set = ids().get(kind);
         return set != null && set.contains(name);
     }
 
-    /**
-     * Today's properties for a block: every property it has, the given value where today's game accepts it, else the
-     * default. Walls' {@code true}/{@code false} sides (1.13 to 1.15) become {@code low}/{@code none}. Sorted by key, as
-     * today's game writes them.
-     *
-     * @return the properties; the given ones, sorted, for a block today's game does not have
-     */
     public static Map<String, String> normalize(String name, Map<String, String> props) {
         BlockDef def = block(name);
         Map<String, String> out = new TreeMap<String, String>();
@@ -97,7 +78,6 @@ public final class ModernIds {
         return out;
     }
 
-    /** @return true if every given property is one today's block has, with a value it accepts */
     static boolean accepts(String name, Map<String, String> props) {
         BlockDef def = block(name);
         if (def == null) {

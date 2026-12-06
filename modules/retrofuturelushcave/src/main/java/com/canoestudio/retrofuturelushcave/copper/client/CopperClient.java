@@ -13,7 +13,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import java.util.Random;
 
-/** Copper on the client: the wax and scrape particles. Registered from {@code ClientSetup} only when the stream is on. */
 public final class CopperClient {
 
     private static final ResourceLocation GLOW = new ResourceLocation(RetroFutureLushCave.MOD_ID, "particle/glow");
@@ -33,7 +32,6 @@ public final class CopperClient {
         }
     }
 
-    /** From the network thread: 3 to 5 particles on each face of the block, as 1.18.2's spawnParticlesOnBlockFaces. */
     public static void particles(final BlockPos pos, final int kind) {
         final Minecraft mc = Minecraft.getMinecraft();
         mc.addScheduledTask(new Runnable() {
@@ -46,7 +44,6 @@ public final class CopperClient {
         });
     }
 
-    /** @return how many particles were added */
     public static int spawn(Minecraft mc, BlockPos pos, int kind) {
         Random rand = mc.world.rand;
         int added = 0;

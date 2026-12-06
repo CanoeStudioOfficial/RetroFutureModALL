@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.util.ResourceLocation;
 
-/** 1.14.4's {@code PhantomRenderer}: scaled by size, pitched with its flight, glowing eyes. */
 public class RenderPhantom extends RenderLiving<EntityPhantom> {
 
     private static final ResourceLocation TEXTURE = Content.id("textures/entity/phantom.png");
@@ -41,7 +40,6 @@ public class RenderPhantom extends RenderLiving<EntityPhantom> {
         GlStateManager.rotate(pitch, 1.0F, 0.0F, 0.0F);
     }
 
-    /** 1.14.4's {@code PhantomEyesLayer}, drawn the way 1.12.2 draws a spider's eyes: full bright, additive. */
     static final class Eyes implements LayerRenderer<EntityPhantom> {
         private final RenderPhantom renderer;
 

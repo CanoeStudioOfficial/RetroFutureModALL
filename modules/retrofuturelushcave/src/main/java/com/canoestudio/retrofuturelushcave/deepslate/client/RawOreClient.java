@@ -45,30 +45,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * How other mods' raw ores look ({@link ModdedRawOres}).
- *
- * <p>Each raw ore's item texture {@code retrofuturelushcave:item/raw_ores/raw_<metal>} and block texture
- * {@code block/raw_ores/raw_<metal>_block} are made at every resource load and served, with their models and
- * blockstates, by an in-memory pack below every resource pack, so a resource pack can replace them by name:
- * <ul>
- *   <li>a texture from the newer version of the mod whose ore it is, where that mod's art license allows it
- *       ({@link #LICENSED}, shipped in {@code textures/item/raw_ores/<modid>/} with the license beside it,
- *       docs/MODDED_RAW_ORES.md);</li>
- *   <li>otherwise vanilla's raw iron (and raw iron block) recolored with the metal's own colors, from its ingot's
- *       texture, or, with no ingot texture, from its ore's texture minus the stone.</li>
- * </ul>
- */
 public final class RawOreClient {
 
-    /** Licensed art, by the mod whose ore it is, in order of preference when several mods' ores drop one raw ore. */
     static final String[] LICENSED = {"mekanism", "techreborn", "forestry", "galacticraftcore", "iceandfire"};
 
     static final String ITEMS = "item/raw_ores/";
     static final String BLOCKS = "block/raw_ores/";
 
     private static final Map<ResourceLocation, byte[]> FILES = new ConcurrentHashMap<ResourceLocation, byte[]>();
-    /** Metal -> where its item texture came from at the last load ("licensed:mekanism", "ingot", "ore", "none"). */
     private static final Map<String, String> SOURCES = new LinkedHashMap<String, String>();
 
     private RawOreClient() {
@@ -89,7 +73,6 @@ public final class RawOreClient {
         }
     }
 
-    /** @return where each metal's texture came from at the last resource load, for the log and tests */
     public static Map<String, String> sources() {
         return Collections.unmodifiableMap(SOURCES);
     }
@@ -170,9 +153,6 @@ public final class RawOreClient {
 
     private static String lastPaletteSource = "none";
 
-    /**
-     * The metal's colors, lightest last: the ingot's texture, or the ore's texture minus stone. Null if neither.
-     */
     @Nullable
     private static int[] palette(Minecraft mc, IResourceManager rm, ModdedRawOres.Metal m, @Nullable BufferedImage stone) {
         List<ItemStack> ingots = new ArrayList<ItemStack>();
@@ -206,7 +186,6 @@ public final class RawOreClient {
         return null;
     }
 
-    /** The first texture of an item's model. */
     @Nullable
     private static BufferedImage itemTexture(IResourceManager rm, ItemStack stack) {
         ModelResourceLocation mrl = null;
@@ -251,7 +230,6 @@ public final class RawOreClient {
         return null;
     }
 
-    /** The first texture of a block state's model. */
     @Nullable
     private static BufferedImage blockTexture(Minecraft mc, IResourceManager rm, IBlockState st) {
         try {
@@ -298,10 +276,6 @@ public final class RawOreClient {
         return (((argb >> 16) & 0xFF) * 299 + ((argb >> 8) & 0xFF) * 587 + (argb & 0xFF) * 114) / 1000;
     }
 
-    /**
-     * A texture's opaque pixels, darkest first, without the darkest 10% (outlines) and the lightest 5% (shine). With a
-     * stone, only the pixels unlike the stone under them (scaled to the same size): the ore bits.
-     */
     static int[] pixels(BufferedImage img, @Nullable BufferedImage stone) {
         int w = img.getWidth();
         int h = Math.min(img.getHeight(), w);
@@ -331,10 +305,6 @@ public final class RawOreClient {
         return p;
     }
 
-    /**
-     * The shape with the palette: its shades, darkest to lightest, each get the average color of the same share of
-     * the palette, so light and dark spots stay where the shape has them.
-     */
     static BufferedImage recolor(BufferedImage shape, int[] palette) {
         int w = shape.getWidth();
         int h = shape.getHeight();
@@ -419,13 +389,11 @@ public final class RawOreClient {
         }
     }
 
-    /** For the client self-test: a served file. */
     @Nullable
     public static byte[] served(ResourceLocation file) {
         return FILES.get(file);
     }
 
-    /** Serves the raw ores' blockstates, models and the textures made at the last stitch. Below every resource pack. */
     static final class Pack implements IResourcePack {
 
         @Nullable

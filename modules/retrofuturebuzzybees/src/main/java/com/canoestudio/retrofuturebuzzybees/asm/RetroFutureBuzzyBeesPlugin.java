@@ -8,13 +8,6 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import javax.annotation.Nullable;
 import java.util.Map;
 
-/**
- * This mod's own small coremod: the bytecode patches 1.15's behavior needs where 1.12.2 has no hook.
- * One transformer per patch, each documented in {@code docs/PATCHES.md}. No MixinBooter.
- *
- * <p>Named in the jar's manifest ({@code FMLCorePlugin}, with {@code FMLCorePluginContainsFMLMod}) and, in the
- * dev environment, by {@code -Dfml.coreMods.load}.
- */
 @IFMLLoadingPlugin.Name("Buzzy Bees Backport Core")
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.TransformerExclusions("com.canoestudio.retrofuturebuzzybees.asm.")

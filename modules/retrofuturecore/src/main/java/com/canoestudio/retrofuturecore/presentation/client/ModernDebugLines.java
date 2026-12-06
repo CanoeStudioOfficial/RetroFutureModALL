@@ -11,23 +11,14 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * 26.1's F3 text ({@code DebugEntryLocalDifficulty}, {@code DebugEntryDayCount}, {@code DebugEntryPlayerSpeed},
- * {@code DebugEntrySpawnCounts}): Local Difficulty loses its "(Day n)", which becomes a "Day #n" line of its own
- * after it; the position group ends with "Speed: n blocks/tick"; the spawn line names each of 26.1's mob categories
- * by its debug abbreviation (MO, C, AM, AX, UWC, WC, WA, MI), 0 for those 1.12.2 and the installed mods lack.
- * Each is its own Debug Options entry, Off in both profiles as in 26.3.
- */
 @SideOnly(Side.CLIENT)
 public final class ModernDebugLines {
 
     private static final Pattern DAY = Pattern.compile("^(Local Difficulty: .*?) \\(Day (-?\\d+)\\)$");
     private static final Pattern CHUNKS = Pattern.compile("^SC: (\\d+)");
-    /** 26.3's {@code MobCategory} order: the creature type's name, then its abbreviation. */
     private static final String[][] CATEGORIES = {{"MONSTER", "MO"}, {"CREATURE", "C"}, {"AMBIENT", "AM"}, {"AXOLOTLS", "AX"},
             {"UNDERGROUND_WATER_CREATURE", "UWC"}, {"WATER_CREATURE", "WC"}, {"WATER_AMBIENT", "WA"}, {"MISC", "MI"}};
 
-    /** For the client self-test. */
     public static volatile int edits;
 
     private ModernDebugLines() {
@@ -61,7 +52,6 @@ public final class ModernDebugLines {
         edits++;
     }
 
-    /** 26.1's "Speed: %.3f blocks/tick": the camera entity's movement over its last tick. */
     static String speed(Entity e) {
         double dx = e.posX - e.prevPosX;
         double dy = e.posY - e.prevPosY;
@@ -69,7 +59,6 @@ public final class ModernDebugLines {
         return String.format(Locale.ROOT, "Speed: %.3f blocks/tick", Math.sqrt(dx * dx + dy * dy + dz * dz));
     }
 
-    /** @return the spawn line with 26.1's categories, or null to keep the line as it is */
     static String spawnLine(String line, DebugText.Lines lines) {
         Matcher m = CHUNKS.matcher(line);
         IntegratedServer server = lines.mc.getIntegratedServer();

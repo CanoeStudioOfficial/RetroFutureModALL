@@ -8,10 +8,8 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
-/** Packet 20: whether the player is in the sulfur caves, sent when it changes. */
 public final class SulfurNet {
 
-    /** On the client: the server's last word. */
     public static volatile boolean inside;
 
     private SulfurNet() {

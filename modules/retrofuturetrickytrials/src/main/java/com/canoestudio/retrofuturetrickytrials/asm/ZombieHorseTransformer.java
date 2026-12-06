@@ -14,18 +14,6 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/**
- * Patch P24a (docs/PATCHES.md): 1.21.11's zombie horse (stream 24, mounts).
- *
- * <p>{@code EntityZombieHorse} gets three methods it did not override, each returning the hook's answer:
- * {@code wearsArmor()} ({@code MountsHooks.zombieHorseWearsArmor()}), {@code isArmor(stack)}
- * ({@code zombieHorseIsArmor(stack)}) and {@code canDespawn()} ({@code zombieHorseCanDespawn(this)}). Its
- * {@code processInteract} gets, at the head, {@code switch (MountsHooks.zombieHorseInteract(this, player, hand))}: 1
- * returns true, 2 returns false, 0 runs 1.12.2's body. A fourth new override, {@code onInitialSpawn(difficulty, data)},
- * runs {@code AbstractHorse}'s and returns {@code MountsHooks.zombieHorseInitialSpawn(this, ageBefore, result)}, which
- * undoes 1.12.2's one-in-five baby. Every hook answers 1.12.2's way while {@code mounts.zombieHorses} is off (false,
- * false, false, 0, the age 1.12.2 rolled).
- */
 public final class ZombieHorseTransformer implements IClassTransformer {
 
     private static final String TARGET = "net.minecraft.entity.passive.EntityZombieHorse";
@@ -35,7 +23,6 @@ public final class ZombieHorseTransformer implements IClassTransformer {
     private static final String SPAWN_DESC = "(Lnet/minecraft/world/DifficultyInstance;Lnet/minecraft/entity/IEntityLivingData;)"
             + "Lnet/minecraft/entity/IEntityLivingData;";
 
-    /** Set once the class has been patched; the self-test reads it. */
     public static volatile boolean applied;
 
     @Override
@@ -92,10 +79,6 @@ public final class ZombieHorseTransformer implements IClassTransformer {
         return AsmUtil.write(node);
     }
 
-    /**
-     * {@code int age = this.getGrowingAge(); IEntityLivingData r = super.onInitialSpawn(difficulty, data);
-     * return MountsHooks.zombieHorseInitialSpawn(this, age, r);} (straight-line, so no frames).
-     */
     private static MethodNode initialSpawn(boolean dev) {
         String name = dev ? "onInitialSpawn" : "func_180482_a";
         MethodNode m = new MethodNode(Opcodes.ACC_PUBLIC, name, SPAWN_DESC, null, null);
@@ -117,7 +100,6 @@ public final class ZombieHorseTransformer implements IClassTransformer {
         return m;
     }
 
-    /** {@code return MountsHooks.hook(<local load or nothing>);} */
     private static MethodNode simple(int access, String name, String desc, String hook, String hookDesc, int load) {
         MethodNode m = new MethodNode(access, name, desc, null, null);
         if (load >= 0) {

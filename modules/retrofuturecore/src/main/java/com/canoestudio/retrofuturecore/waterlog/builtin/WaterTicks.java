@@ -28,12 +28,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/**
- * Kept water flowing out of its block, as a water source does: five ticks (water's tick rate) after a neighbor
- * changes, or after live water was added, the water spreads down if it can, and otherwise sideways the ways vanilla's
- * source would (its own slope search, {@code BlockDynamicLiquid.getPossibleFlowDirections}), never through a face the
- * block closes ({@link Waterloggable#waterFlowsThrough}, otherwise a solid face: 26.3's {@code canPassThroughWall}).
- */
 public final class WaterTicks {
 
     static final int DELAY = 5;
@@ -45,7 +39,6 @@ public final class WaterTicks {
     private static Method tryFlowInto;
     private static volatile boolean reflected;
 
-    /** Five ticks from now, the kept water at the position spreads. */
     static void schedule(World world, BlockPos pos) {
         if (world.isRemote) {
             return;
@@ -97,10 +90,6 @@ public final class WaterTicks {
         }
     }
 
-    /**
-     * A server chunk loads: its kept water with a face open to air (imported, or set without block flag 1) flows, as
-     * 26.3 post-processes a loaded chunk's fluid ticks. Water beside a neighbor chunk not loaded waits for a change.
-     */
     @SubscribeEvent
     public void chunkLoad(ChunkEvent.Load event) {
         net.minecraft.world.chunk.Chunk chunk = event.getChunk();
@@ -173,7 +162,6 @@ public final class WaterTicks {
         }
     }
 
-    /** The longest one world tick spent on kept water's ticks since {@link #resetTiming} (for the benchmark). */
     private static volatile long maxTickNanos;
 
     public static long maxTickNanos() {
@@ -192,7 +180,6 @@ public final class WaterTicks {
         WaterHooks.unload(event.getWorld());
     }
 
-    /** @return whether water may cross this face of the block holding it */
     static boolean passes(World world, BlockPos pos, IBlockState holder, EnumFacing side) {
         if (holder.getBlock() instanceof Waterloggable) {
             Boolean flows = ((Waterloggable) holder.getBlock()).waterFlowsThrough(holder, world, pos, side);
@@ -206,11 +193,6 @@ public final class WaterTicks {
         return holder.getBlockFaceShape(world, pos, side) != BlockFaceShape.SOLID;
     }
 
-    /**
-     * 26.3's trapdoor shapes: closed, a plate at the bottom or the top of the block (its DOWN or UP face is closed); open,
-     * a plate against the side it was hinged from, the opposite of its facing (that face is closed). Water crosses
-     * every other face, as {@code canPassThroughWall} works it out from the shapes.
-     */
     static EnumFacing trapdoorClosedFace(IBlockState trapdoor) {
         if (trapdoor.getValue(net.minecraft.block.BlockTrapDoor.OPEN)) {
             return trapdoor.getValue(net.minecraft.block.BlockTrapDoor.FACING).getOpposite();
@@ -241,7 +223,6 @@ public final class WaterTicks {
         return possible != null;
     }
 
-    /** One step of a water source's spread, from kept water. */
     @SuppressWarnings("unchecked")
     static void spread(World world, BlockPos pos) {
         if (!reflect() || world.provider.doesWaterVaporize()) {
@@ -291,7 +272,6 @@ public final class WaterTicks {
         }
     }
 
-    /** For self-tests: still water's level, read at a position, or -1 for no water. */
     public static int level(World world, BlockPos pos) {
         IBlockState s = world.getBlockState(pos);
         if (s.getBlock() instanceof BlockLiquid) {

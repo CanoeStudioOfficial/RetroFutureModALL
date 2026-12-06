@@ -11,10 +11,6 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.ResourceLocation;
 
-/**
- * 1.21.11's {@code NautilusInventoryScreen}: its background, the slot frames and empty-slot icons for the saddle and
- * the armor (only for a tamed adult), and the nautilus following the mouse.
- */
 public class GuiNautilus extends GuiContainer {
 
     static final ResourceLocation BACKGROUND = Content.id("textures/gui/container/nautilus.png");

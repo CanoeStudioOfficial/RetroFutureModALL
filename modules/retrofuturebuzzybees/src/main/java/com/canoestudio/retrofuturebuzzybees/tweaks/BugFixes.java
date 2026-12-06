@@ -29,16 +29,6 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.util.ArrayList;
 
-/**
- * 1.15 bug fixes that events and reflection can make (docs/streams/tweaks.md):
- * <ul>
- *   <li>Curse of Vanishing items in a horse's, donkey's, mule's or llama's inventory vanish when it dies (19w37a).</li>
- *   <li>An ender pearl whose thrower logs out waits for them: it no longer dies with the old player object, and
- *       teleports them if they are back before it lands (19w38a).</li>
- *   <li>A water or lava bucket can't wash an end portal block away (19w35a); {@link DispenserTweaks} does the
- *       dispensers' half.</li>
- * </ul>
- */
 @Mod.EventBusSubscriber(modid = RetroFutureBuzzyBees.MOD_ID)
 public final class BugFixes {
 
@@ -47,11 +37,6 @@ public final class BugFixes {
 
     // ---- Curse of Vanishing in a horse's inventory ----
 
-    /**
-     * {@code AbstractHorse.onDeath} drops every stack of its inventory after Forge's death event; 1.15's
-     * {@code dropInventory} skips Curse of Vanishing ones. Lowest priority, and not when another mod cancelled the
-     * death.
-     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void horseDied(LivingDeathEvent event) {
         if (!Tweaks.on() || event.isCanceled() || !(event.getEntityLiving() instanceof AbstractHorse)
@@ -80,12 +65,6 @@ public final class BugFixes {
 
     // ---- ender pearls and a thrower who logs out ----
 
-    /**
-     * 1.12.2's pearl keeps the thrower's player object; once that player logs out it is dead, and the pearl's next
-     * tick kills the pearl. Each loaded pearl of the leaving player gets the player's name (1.12.2 writes it only
-     * when the pearl is saved) and forgets the object, so it looks the thrower up by name again: no one while they
-     * are away (the pearl lands and is gone, as 1.15's does), the new player object once they are back.
-     */
     @SubscribeEvent
     public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         if (!Tweaks.on()) {
@@ -116,10 +95,6 @@ public final class BugFixes {
 
     // ---- buckets and end portals ----
 
-    /**
-     * 1.12.2's {@code ItemBucket.tryPlaceContainedLiquid} breaks any block whose material isn't solid, the end
-     * portal's included; 1.15's {@code EndPortalBlock} says a fluid can't replace it, so the bucket does nothing.
-     */
     @SubscribeEvent
     public static void bucket(FillBucketEvent event) {
         ItemStack held = event.getEmptyBucket();
@@ -137,7 +112,6 @@ public final class BugFixes {
         }
     }
 
-    /** True for the blocks 1.15 won't let a bucket's fluid replace: the end portal. */
     public static boolean keepsFluidOut(World world, BlockPos pos) {
         return Tweaks.on() && world.getBlockState(pos).getBlock() == Blocks.END_PORTAL;
     }

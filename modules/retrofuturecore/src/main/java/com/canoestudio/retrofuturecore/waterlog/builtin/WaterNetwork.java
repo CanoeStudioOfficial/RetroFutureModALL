@@ -19,38 +19,24 @@ import net.minecraftforge.fml.relauncher.Side;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * The built-in waterlogging's sync: a chunk's water when a player starts watching it, and each change to its
- * watchers. The client only ever takes the server's word (it never infers water from block changes).
- */
 public final class WaterNetwork {
 
     public static final String CHANNEL = "retrofuturecore_water";
 
-    /**
-     * The server's {@code waterlogging.builtIn}, at login. Its own channel, so a client without it (Core 1.7.0) never
-     * gets a message it cannot read.
-     */
     public static final String MODE_CHANNEL = "retrofuturecore_wmode";
 
     private static SimpleNetworkWrapper channel;
     private static SimpleNetworkWrapper mode;
 
-    /** The client's handler: applies a message to the client world (set by the client side). */
     static volatile Consumer<IMessage> client;
 
     private WaterNetwork() {
     }
 
-    /** Client side only: what takes the server's messages. */
     public static void setClient(Consumer<IMessage> handler) {
         client = handler;
     }
 
-    /**
-     * Both channels, and the login message. Called without Fluidlogged API whatever the setting, so a server with it
-     * off still tells its clients, and a client with it off still hears a server with it on.
-     */
     public static synchronized void init() {
         if (channel != null) {
             return;
@@ -63,7 +49,6 @@ public final class WaterNetwork {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new Login());
     }
 
-    /** Server: tells each player at login whether this server runs the built-in waterlogging. */
     public static final class Login {
         @SubscribeEvent
         public void login(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent event) {
@@ -74,7 +59,6 @@ public final class WaterNetwork {
         }
     }
 
-    /** The server's {@code waterlogging.builtIn} as it runs (false also when an older backport holds it off). */
     public static final class Mode implements IMessage {
         public boolean on;
 
@@ -104,13 +88,10 @@ public final class WaterNetwork {
         }
     }
 
-    /** Client: forgets the last server's word (on connecting, before the new one speaks). */
     public static void forgetServer() {
         BuiltinWater.serverSaid(null);
     }
 
-    /** Tells every player watching the position's chunk that its water changed. */
-    /** @return the bytes one change message takes on the wire, its discriminator included (for the benchmark) */
     public static int changeSize() {
         io.netty.buffer.ByteBuf buf = io.netty.buffer.Unpooled.buffer();
         new Change(BlockPos.ORIGIN, true).toBytes(buf);
@@ -131,7 +112,6 @@ public final class WaterNetwork {
         }
     }
 
-    /** Sends a whole chunk's water to one player (also when it has none: the client may hold an older copy). */
     static void sendChunk(EntityPlayerMP player, Chunk chunk, ChunkWater water) {
         if (channel != null) {
             channel.sendTo(new ChunkData(chunk.x, chunk.z, water.positions()), player);
@@ -153,7 +133,6 @@ public final class WaterNetwork {
         }
     }
 
-    /** One chunk's water, every position. */
     public static final class ChunkData implements IMessage {
         public int chunkX;
         public int chunkZ;
@@ -196,7 +175,6 @@ public final class WaterNetwork {
             }
         }
 
-        /** Puts this message's water into the chunk's store, replacing what it held. */
         public void applyTo(ChunkWater water) {
             water.clear();
             for (int p : this.positions) {
@@ -205,7 +183,6 @@ public final class WaterNetwork {
         }
     }
 
-    /** One position's water came or went. */
     public static final class Change implements IMessage {
         public long pos;
         public boolean water;

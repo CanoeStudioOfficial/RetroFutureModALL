@@ -26,26 +26,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * 26.4's jukebox playlists ({@code JukeboxBlockEntity}): a jukebox under a single chest, trapped chest or copper chest
- * ({@code #jukebox_containers}; a double chest turns it off) plays the discs in that chest.
- *
- * <ul>
- *   <li>When a song ends, the jukebox swaps its disc for the next disc in the chest: the first slot after the one it
- *       last took ({@code playlist_position}), wrapping round, skipping anything that isn't a disc. With no other disc
- *       the same one plays again: the playlist loops forever.</li>
- *   <li>An empty jukebox in playlist mode takes the next disc at once (every tick), so ejecting one skips to the
- *       next.</li>
- *   <li>Taking a disc out in playlist mode is a {@code block_change} game event (26.4 Pre-Release 2; putting one
- *       in is not).</li>
- * </ul>
- * 1.12.2's jukebox doesn't know when a song ends; 26.4's lengths ({@code jukebox_song/*.json}) tell it, by the disc's
- * song name ({@code record_13}'s 13, {@code music_disc_otherside}'s otherside). A disc with no known length (another
- * mod's) never ends, as in 1.12.2. Checked every tick, for the jukeboxes in loaded chunks.
- */
 public final class Playlists {
 
-    /** 26.4's {@code length_in_seconds} by song. */
     static final Map<String, Float> LENGTHS = new HashMap<String, Float>();
 
     static {
@@ -62,7 +44,6 @@ public final class Playlists {
     static final String POSITION = "retrofuturegamedrops:playlist_position";
     static final String STARTED = "retrofuturegamedrops:song_started";
 
-    /** @return the song a disc plays, by its registry name, or null */
     @Nullable
     static String song(Item item) {
         ResourceLocation id = item.getRegistryName();
@@ -73,14 +54,12 @@ public final class Playlists {
         return p.startsWith("record_") ? p.substring(7) : p.startsWith("music_disc_") ? p.substring(11) : null;
     }
 
-    /** @return the song's length in ticks, or -1 when unknown */
     public static int lengthTicks(ItemStack disc) {
         String song = disc.isEmpty() ? null : song(disc.getItem());
         Float s = song == null ? null : LENGTHS.get(song);
         return s == null ? -1 : (int) (s * 20.0F);
     }
 
-    /** {@code #jukebox_containers}: chests, trapped chests and any mod's copper chests. */
     static boolean container(Block block) {
         if (block instanceof BlockChest) {
             return true;
@@ -89,7 +68,6 @@ public final class Playlists {
         return id != null && id.getPath().endsWith("copper_chest");
     }
 
-    /** {@code isInPlaylistMode}: a single container above. */
     @Nullable
     public static IInventory playlistChest(World world, BlockPos jukebox) {
         BlockPos up = jukebox.up();
@@ -106,7 +84,6 @@ public final class Playlists {
         return te instanceof IInventory ? (IInventory) te : null;
     }
 
-    /** {@code findNextPlaylistPosition}: the first disc slot after {@code start}, wrapping; -1 when none. */
     public static int nextPosition(IInventory chest, int start) {
         int size = chest.getSizeInventory();
         int from = Math.max(-1, Math.min(start, size));
@@ -120,10 +97,6 @@ public final class Playlists {
         return -1;
     }
 
-    /**
-     * {@code tryToAdvancePlaylist}: swaps the jukebox's disc (or nothing) into the next disc's slot and plays that one;
-     * with no next disc and {@code replay}, the same disc again.
-     */
     public static boolean advance(World world, BlockPos pos, BlockJukebox.TileEntityJukebox jukebox, IInventory chest, boolean replay) {
         NBTTagCompound data = jukebox.getTileData();
         int at = data.hasKey(POSITION) ? data.getInteger(POSITION) : -1;
@@ -156,7 +129,6 @@ public final class Playlists {
         world.playEvent(null, 1010, pos, Item.getIdFromItem(disc.getItem()));
     }
 
-    /** Every jukebox in loaded chunks, every tick, on the server. */
     public static final class Events {
         private final Map<World, List<BlockPos>> scratch = new HashMap<World, List<BlockPos>>();
 

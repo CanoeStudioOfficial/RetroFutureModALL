@@ -7,13 +7,6 @@ import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 
-/**
- * Configuration, defaulting to 1.14's own numbers.
- *
- * <p>Everything here is server-side behavior, so the values that matter are the ones on the
- * host. Nothing is synced to clients yet because nothing in this phase is visible client-side -
- * the client only ever sees the resulting trade list, which vanilla already sends.
- */
 @Config(modid = RetroFutureVillageAndPillage.MOD_ID, name = "retrofuturevillageandpillage")
 public final class ModConfig {
 
@@ -1400,10 +1393,6 @@ public final class ModConfig {
         public boolean useModernVillagerSkins = true;
     }
 
-    /**
-     * Writes edits made through the in-game config screen back onto the static fields.
-     * Without this, changes only take effect after a restart.
-     */
     public static final class Mechanics {
 
         @Config.Comment({
@@ -1528,14 +1517,12 @@ public final class ModConfig {
             }
         }
 
-        /** Present so the class has a server-side reason to exist on a dedicated server. */
         @SubscribeEvent
         public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
             // No client sync needed in this phase - see the class comment on ModConfig.
         }
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Trader {
 
         @Config.Comment("Whether this mod adds the wandering trader and trader llamas.")
@@ -1601,7 +1588,6 @@ public final class ModConfig {
         public boolean oneAtATime = true;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Cats {
 
         @Config.Comment("Whether this mod adds cats, and 1.14's ocelots.")
@@ -1633,7 +1619,6 @@ public final class ModConfig {
         public boolean phantomsFearCats = true;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Foxes {
 
         @Config.Comment({
@@ -1716,7 +1701,6 @@ public final class ModConfig {
         public String[] foxBiomeBlacklist = {};
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Bamboo {
 
         @Config.Comment({
@@ -1778,7 +1762,6 @@ public final class ModConfig {
         public int pandaBambooJungleWeight = 80;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Campfire {
 
         // No "enabled" since 2.8.1: the campfire is Backport Core's (its shared blocks), in every game.
@@ -1810,7 +1793,6 @@ public final class ModConfig {
         public String[] excludedFoods = {};
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Flora {
 
         @Config.Comment({
@@ -1860,7 +1842,6 @@ public final class ModConfig {
         public boolean witherKillsPlantRoses = true;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Building {
 
         @Config.Comment({
@@ -1892,10 +1873,6 @@ public final class ModConfig {
         public boolean vanillaRecipeChanges = true;
     }
 
-    /**
-     * The last blocks 1.14's villages place that 1.12.2 lacks, Backport Core's since 2.8.1 (its shared blocks). Extends
-     * {@code Object}, as every category must.
-     */
     public static final class VillageBlocks {
 
         // No "enabled" since 2.8.1: these blocks are Backport Core's (its shared blocks), in every game.

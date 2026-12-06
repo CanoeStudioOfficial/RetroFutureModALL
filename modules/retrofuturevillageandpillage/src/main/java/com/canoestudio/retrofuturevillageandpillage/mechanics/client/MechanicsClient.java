@@ -15,14 +15,12 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/** The client side of {@code mechanics}: 1.14's horse armor drawing and book editor. */
 @SideOnly(Side.CLIENT)
 public final class MechanicsClient {
 
     private MechanicsClient() {
     }
 
-    /** Client pre-init. */
     public static void init() {
         HorseArmorClient.init();
         MinecraftForge.EVENT_BUS.register(new MechanicsClient.Events());
@@ -30,10 +28,6 @@ public final class MechanicsClient {
 
     public static final class Events {
 
-        /**
-         * A book and quill opens in 1.14's editor. Only vanilla's own screen for an unsigned book is replaced (a mod's
-         * own book screen is left alone); lowest priority, so a mod that swaps the screen first keeps its own.
-         */
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public void onGuiOpen(GuiOpenEvent event) {
             GuiScreen gui = event.getGui();

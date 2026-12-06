@@ -11,20 +11,12 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * A block tag. An entry is a block ({@code minecraft:wool}), one metadata of it ({@code minecraft:wool@14}), or the
- * metadata whose state has some properties ({@code minecraft:log[variant=oak]}, every axis of oak logs). Properties
- * are matched on the state each metadata reads as, so only properties kept in metadata narrow an entry.
- *
- * @since 1.6.0
- */
 public final class BlockTag extends Tag<Block> {
 
     BlockTag(ResourceLocation id) {
         super(TagRegistry.BLOCK, id);
     }
 
-    /** @return true if this state's metadata is in the tag */
     public boolean contains(IBlockState state) {
         if (state == null) {
             return false;

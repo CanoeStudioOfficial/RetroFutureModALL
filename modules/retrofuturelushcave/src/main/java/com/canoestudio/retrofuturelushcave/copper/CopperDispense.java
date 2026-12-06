@@ -19,12 +19,6 @@ import net.minecraftforge.oredict.OreDictionary;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/**
- * 1.17: a dispenser with honeycomb waxes the copper block in front of it (any mod's copper in Backport Core's table),
- * using one honeycomb, with the wax particles, as 1.18.2's honeycomb dispense behavior. Anything else goes to the
- * behavior registered before (by default, dropping the honeycomb). Every wax item is covered: those with the ore name
- * honeycomb and those in {@code copper.waxItems}.
- */
 public final class CopperDispense implements IBehaviorDispenseItem {
 
     private final IBehaviorDispenseItem previous;
@@ -33,7 +27,6 @@ public final class CopperDispense implements IBehaviorDispenseItem {
         this.previous = previous;
     }
 
-    /** From the mod's post-init, once every mod's honeycomb and ore names exist. */
     public static void register() {
         Set<Item> wax = new LinkedHashSet<Item>();
         for (ItemStack s : OreDictionary.getOres("honeycomb", false)) {

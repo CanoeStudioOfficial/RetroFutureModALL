@@ -20,11 +20,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * The two advancement triggers 1.13 added for fish, which 1.12.2 lacks: {@code filled_bucket} (a mob
- * scooped into a bucket) and {@code fishing_rod_hooked} (an item reeled in). Both take 1.12.2's item
- * predicate ({@code {"item": "...", "data": n}}) under {@code "item"}, as 1.13's do.
- */
 public final class FishTriggers {
 
     public static final ItemTrigger FILLED_BUCKET = new ItemTrigger(Content.id("filled_bucket"));
@@ -35,7 +30,6 @@ public final class FishTriggers {
     private FishTriggers() {
     }
 
-    /** Registers both triggers with the advancement system; before any server loads advancements. */
     static void register() {
         if (!registered) {
             registered = true;
@@ -44,7 +38,6 @@ public final class FishTriggers {
         }
     }
 
-    /** A trigger that fires with an item and passes when the criterion's item predicate matches it. */
     public static final class ItemTrigger implements ICriterionTrigger<ItemTrigger.Instance> {
 
         private final ResourceLocation id;
@@ -107,7 +100,6 @@ public final class FishTriggers {
             }
         }
 
-        /** One criterion: an item predicate. */
         public static final class Instance extends AbstractCriterionInstance {
             private final ItemPredicate item;
 

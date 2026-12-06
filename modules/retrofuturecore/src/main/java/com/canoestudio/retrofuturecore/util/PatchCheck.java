@@ -11,18 +11,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
-/**
- * A Core patch that found its target looking different (another coremod or a mixin changed it first) is skipped, and
- * the feature falls back to 1.12.2's behavior. This names who else changes that class: the other mods' transformers
- * that change it before Core's (or, if that cannot be worked out, all that run before Core's), and the mixin configs
- * aimed at it. Logged at load complete and when a server starts, so the
- * mods are known by then; one line per skipped patch.
- *
- * <p>Also the backports' release-jar check ({@link #verifyPatchedClasses}), which loads every class a coremod patches.
- */
 public final class PatchCheck {
 
-    /** Patches already reported: each class is put through the other transformers once. */
     private static final java.util.Set<String> DONE = java.util.Collections.newSetFromMap(
             new java.util.concurrent.ConcurrentHashMap<String, Boolean>());
 
@@ -49,22 +39,6 @@ public final class PatchCheck {
         });
     }
 
-    /**
-     * The release-jar check behind each backport's {@code tools/release/boot-server.sh}: with
-     * {@code -D<modId>.loadPatched=true} it loads and initializes every class that mod's coremod patches, so the JVM
-     * verifies each one, and logs {@code PATCHCHECK ok <n>} or one {@code PATCHCHECK FAIL} line per class through the
-     * mod's own logger. Call it once the server has started. Without the property it does nothing.
-     *
-     * <p>Why: Mojang's classes that Forge does not patch keep ProGuard's stack-map frames, which mark a local TOP once
-     * vanilla stops reading it. A patch that loads such a local is a VerifyError only in the real game, and only once
-     * the class loads: the dev runs recompile Minecraft with javac and never show it, and some targets may never load
-     * during a short boot.
-     *
-     * @param targets  the mod's patched classes on a side (true for the client)
-     * @param optional other mods' patched classes, checked only when their bytes are on the class path
-     * @param note     added after the side in the ok line (", extended height on"), or ""
-     * @since 1.6.0
-     */
     public static void verifyPatchedClasses(String modId, org.apache.logging.log4j.Logger log,
                                             java.util.function.Function<Boolean, List<String>> targets,
                                             List<String> optional, String note) {
@@ -96,7 +70,6 @@ public final class PatchCheck {
         }
     }
 
-    /** {@link #verifyPatchedClasses(String, org.apache.logging.log4j.Logger, java.util.function.Function, List, String)} with no other mods' classes and no note. */
     public static void verifyPatchedClasses(String modId, org.apache.logging.log4j.Logger log,
                                             java.util.function.Function<Boolean, List<String>> targets) {
         verifyPatchedClasses(modId, log, targets, java.util.Collections.<String>emptyList(), "");
@@ -106,13 +79,6 @@ public final class PatchCheck {
         return list.isEmpty() ? "none" : String.join("; ", list);
     }
 
-    /**
-     * Which of the other mods' transformers that run before Core's change this class: the class's own bytes are put
-     * through each transformer before Core's again, in order, and those whose output differs from their input are
-     * named. Mixin's transformer is left out (it applies mixins once). Only run for a skipped patch's class, once.
-     *
-     * @return the transformers that changed it, with their mods; null when its bytes cannot be read
-     */
     static List<String> changedBefore(String className) {
         if (Launch.classLoader == null) {
             return null;
@@ -160,10 +126,6 @@ public final class PatchCheck {
         return out;
     }
 
-    /**
-     * The mods whose transformers run before Core's first one (other than Minecraft's, Forge's and Mixin's), each with
-     * its transformer, or how many it has.
-     */
     static List<String> transformersBeforeCore() {
         Map<String, List<String>> byMod = new java.util.LinkedHashMap<String, List<String>>();
         if (Launch.classLoader == null) {
@@ -187,7 +149,6 @@ public final class PatchCheck {
         return out;
     }
 
-    /** FML wraps each coremod's transformer in a generated class; the wrapped class's name. */
     private static String transformerName(IClassTransformer t) {
         String name = t.getClass().getName();
         try {
@@ -215,7 +176,6 @@ public final class PatchCheck {
         return null;
     }
 
-    /** Mixin configs whose targets include this class, with their mods (empty without Mixin). */
     static List<String> mixinConfigsFor(String className) {
         List<String> out = new ArrayList<String>();
         try {

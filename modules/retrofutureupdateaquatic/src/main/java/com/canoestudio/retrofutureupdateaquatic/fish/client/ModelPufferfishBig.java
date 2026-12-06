@@ -7,7 +7,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/** 1.14.4's {@code PufferFishBigModel}: fully puffed. */
 @SideOnly(Side.CLIENT)
 public class ModelPufferfishBig extends ModelBase {
 
