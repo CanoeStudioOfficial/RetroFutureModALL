@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -60,8 +59,6 @@ public class SettingsScreen extends GuiScreen {
     private final Set<Group> expanded = new HashSet<Group>();
     private final List<Row> rows = new ArrayList<Row>();
 
-    private GuiTextField search;
-    private String query = "";
     private int scroll;
     private boolean scrollToBiomes;
     private int contentHeight;
@@ -70,8 +67,6 @@ public class SettingsScreen extends GuiScreen {
     private FieldControl focused;
     private long askedAt;
 
-    private int sideX;
-    private int sideW;
     private int mainX;
     private int mainW;
     private int top;
@@ -84,6 +79,7 @@ public class SettingsScreen extends GuiScreen {
     private GuiButton resetPage;
     private GuiButton getIt;
     private final GuiButton[] chips = new GuiButton[3];
+    private final List<GuiButton> categories = new ArrayList<GuiButton>();
 
     private List<String> hoverLines = new ArrayList<String>();
     private int hoverColor = SettingsStyle.MUTED;
@@ -187,24 +183,27 @@ public class SettingsScreen extends GuiScreen {
     public void initGui() {
         Keyboard.enableRepeatEvents(true);
         SettingsClient.open = this;
-        this.sideW = this.width >= 400 ? 120 : 92;
-        this.sideX = 6;
-        this.mainX = this.sideX + this.sideW + 4;
-        this.mainW = this.width - this.mainX - 6;
-        this.top = 26;
+        this.mainX = 6;
+        this.mainW = this.width - 12;
         this.bottom = this.height - 30;
         this.infoY = this.bottom - 24;
-        this.headerH = this.mainW >= 290 ? 26 : 48;
-        this.listTop = this.top + this.headerH;
-        this.listBottom = this.infoY - 2;
-
-        int sw = Math.min(160, this.width / 3);
-        String text = this.search == null ? "" : this.search.getText();
-        this.search = new GuiTextField(0, this.fontRenderer, this.width - 6 - sw, 5, sw, 16);
-        this.search.setMaxStringLength(64);
-        this.search.setText(text);
 
         this.buttonList.clear();
+        this.categories.clear();
+        int cols = 6;
+        int gap = 2;
+        int catW = (this.width - 16 - gap * (cols - 1)) / cols;
+        int rows = (this.side.size() + cols - 1) / cols;
+        this.top = 4 + rows * 22 + 4;
+        this.headerH = 26;
+        this.listTop = this.top + this.headerH;
+        this.listBottom = this.infoY - 2;
+        for (int i = 0; i < this.side.size(); i++) {
+            GuiButton b = new GuiButton(100 + i, 8 + (i % cols) * (catW + gap), 4 + (i / cols) * 22, catW, 20,
+                    categoryLabel(this.side.get(i), catW - 6));
+            this.buttonList.add(b);
+            this.categories.add(b);
+        }
         int bw = this.mainW >= 290 ? 90 : 66;
         int by = this.height - 25;
         int bx = this.mainX + this.mainW - bw;
@@ -214,11 +213,11 @@ public class SettingsScreen extends GuiScreen {
         this.resetPage = new GuiButton(ID_RESET_PAGE, bx - 2 * (bw + 4), by, bw, 20, I18n.format("retrofuturecore.settings.resetPage"));
         this.buttonList.add(this.resetPage);
         String[] views = {"retrofuturecore.settings.view.features", "retrofuturecore.settings.view.all", "retrofuturecore.settings.view.changed"};
-        int cw = 54;
-        int cx = this.headerH == 26 ? this.mainX + this.mainW - 6 - 3 * cw - 4 : this.mainX + 4;
-        int cy = this.headerH == 26 ? this.top + 3 : this.top + 25;
+        int chipW = 54;
+        int cx = this.mainX + this.mainW - 6 - 3 * chipW - 4;
+        int cy = this.top + 3;
         for (int i = 0; i < 3; i++) {
-            this.chips[i] = new GuiButton(ID_VIEW + i, cx + i * (cw + 2), cy, cw, 20, I18n.format(views[i]));
+            this.chips[i] = new GuiButton(ID_VIEW + i, cx + i * (chipW + 2), cy, chipW, 20, I18n.format(views[i]));
             this.buttonList.add(this.chips[i]);
         }
         this.getIt = new GuiButton(ID_GET, this.mainX + this.mainW / 2 - 75, this.top + 110, 150, 20, I18n.format("retrofuturecore.settings.getIt"));
@@ -243,30 +242,32 @@ public class SettingsScreen extends GuiScreen {
 
     private void updateButtons() {
         boolean installed = page() != null;
-        boolean searching = !this.query.isEmpty();
         String[] views = {"retrofuturecore.settings.view.features", "retrofuturecore.settings.view.all", "retrofuturecore.settings.view.changed"};
         List<com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension> tabs = biomeTabs();
         for (int i = 0; i < 3; i++) {
             if (tabs != null) {
                 // The Biome Weights page: the chips are its dimension tabs.
-                this.chips[i].visible = !searching && i < tabs.size();
+                this.chips[i].visible = i < tabs.size();
                 this.chips[i].enabled = i < tabs.size() && tabs.get(i) != biomeTab();
                 this.chips[i].displayString = i < tabs.size() ? I18n.format(tabs.get(i).langKey()) : "";
                 continue;
             }
             this.chips[i].displayString = I18n.format(views[i]);
-            this.chips[i].visible = installed && !searching;
-            this.chips[i].enabled = this.view.ordinal() != i;
+            this.chips[i].visible = false;
         }
-        this.getIt.visible = !installed && !searching && Family.get(this.selected) != null;
-        this.resetPage.visible = installed || searching;
+        this.getIt.visible = !installed && Family.get(this.selected) != null;
+        this.resetPage.visible = installed;
         this.done.displayString = this.staged.isEmpty() ? I18n.format("gui.done")
                 : I18n.format("retrofuturecore.settings.doneCount", this.staged.size());
+        for (int i = 0; i < this.categories.size(); i++) {
+            GuiButton b = this.categories.get(i);
+            b.packedFGColour = this.side.get(i).equals(this.selected) ? 0xFFFF55 : 0;
+        }
     }
 
     private List<com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension> biomeTabs() {
         Page page = page();
-        return page != null && BiomeWeightsPage.ID.equals(page.modid) && this.query.isEmpty() ? BiomeWeightsPage.dimensions(page) : null;
+        return page != null && BiomeWeightsPage.ID.equals(page.modid) ? BiomeWeightsPage.dimensions(page) : null;
     }
 
     com.canoestudio.retrofuturecore.worldgen.BiomeWeights.Dimension biomeTab() {
@@ -288,13 +289,9 @@ public class SettingsScreen extends GuiScreen {
     void rebuild() {
         this.rows.clear();
         this.focused = null;
-        if (!this.query.isEmpty()) {
-            buildSearch();
-        } else {
-            Page page = page();
-            if (page != null) {
-                buildPage(page);
-            }
+        Page page = page();
+        if (page != null) {
+            buildPage(page);
         }
         int y = 0;
         for (Row r : this.rows) {
@@ -389,42 +386,6 @@ public class SettingsScreen extends GuiScreen {
         return false;
     }
 
-    private void buildSearch() {
-        String q = this.query.toLowerCase(Locale.ROOT);
-        int found = 0;
-        for (Page page : SettingsModel.pages()) {
-            String mod = SettingsClient.modName(page.modid);
-            for (Group g : page.groups) {
-                String gName = SettingsStyle.name(g);
-                if (g.toggle != null && matches(q, gName, SettingsStyle.description(g), g.path)) {
-                    this.rows.add(new GroupRow(g, mod));
-                    found++;
-                }
-                for (Entry e : g.entries) {
-                    if (matches(q, SettingsStyle.name(e), SettingsStyle.description(e), e.id)) {
-                        this.rows.add(new EntryRow(e, 0, mod + " › " + gName));
-                        found++;
-                    }
-                }
-                if (found >= 300) {
-                    return;
-                }
-            }
-        }
-        if (found == 0) {
-            this.rows.add(new MessageRow(I18n.format("retrofuturecore.settings.noMatch", this.query), SettingsStyle.MUTED));
-        }
-    }
-
-    private static boolean matches(String q, String... texts) {
-        for (String t : texts) {
-            if (t != null && t.toLowerCase(Locale.ROOT).contains(q)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     private void clampScroll() {
         int max = Math.max(0, this.contentHeight - (this.listBottom - this.listTop));
         this.scroll = MathHelper.clamp(this.scroll, 0, max);
@@ -439,19 +400,6 @@ public class SettingsScreen extends GuiScreen {
         this.hoverFull = "";
         this.hoverColor = SettingsStyle.MUTED;
 
-        // Title and search.
-        Family.Member core = Family.get(RetroFutureCore.MOD_ID);
-        SettingsStyle.familyIcon(this.mc, core, 6, 5, 16, 1.0F);
-        this.fontRenderer.drawStringWithShadow(I18n.format("retrofuturecore.settings.title"), 26, 9, SettingsStyle.CORE);
-        this.search.drawTextBox();
-        if (this.search.getText().isEmpty() && !this.search.isFocused()) {
-            this.fontRenderer.drawString(I18n.format("retrofuturecore.settings.search"), this.search.x + 4, this.search.y + 4, SettingsStyle.DIM);
-        }
-
-        // Panels.
-        Gui.drawRect(this.sideX, this.top, this.sideX + this.sideW, this.bottom, SettingsStyle.PANEL);
-        Gui.drawRect(this.mainX, this.top, this.mainX + this.mainW, this.bottom, SettingsStyle.PANEL);
-        drawSide(mouseX, mouseY);
         drawHeader();
         drawList(mouseX, mouseY, partialTicks);
         drawInfo();
@@ -464,83 +412,45 @@ public class SettingsScreen extends GuiScreen {
         }
     }
 
-    private int sideItemHeight() {
-        int avail = this.bottom - this.top - 8;
-        return MathHelper.clamp(avail / Math.max(1, this.side.size()), 12, 22);
-    }
-
-    private void drawSide(int mouseX, int mouseY) {
-        int ih = sideItemHeight();
-        int y = this.top + 4;
-        for (String id : this.side) {
-            Family.Member m = Family.get(id);
-            boolean installed = RetroFutureSettings.page(id) != null;
-            boolean sel = id.equals(this.selected) && this.query.isEmpty();
-            boolean hover = mouseX >= this.sideX && mouseX < this.sideX + this.sideW && mouseY >= y && mouseY < y + ih;
-            if (sel) {
-                Gui.drawRect(this.sideX + 2, y, this.sideX + this.sideW - 2, y + ih, SettingsStyle.SELECTED);
-            } else if (hover) {
-                Gui.drawRect(this.sideX + 2, y, this.sideX + this.sideW - 2, y + ih, SettingsStyle.ROW_HOVER);
-            }
-            int iconSize = ih >= 20 ? 16 : ih - 2;
-            if (m != null) {
-                SettingsStyle.familyIcon(this.mc, m, this.sideX + 6, y + (ih - iconSize) / 2, iconSize, installed ? 1.0F : 0.35F);
-            } else if (LookFeelPage.ID.equals(id) && ih >= 18) {
-                SettingsStyle.item(this.mc, SettingsStyle.icon("minecraft:item_frame"), this.sideX + 6, y + (ih - 16) / 2);
-            } else if (BiomeWeightsPage.ID.equals(id) && ih >= 16) {
-                SettingsStyle.item(this.mc, SettingsStyle.icon("minecraft:sapling"), this.sideX + 6, y + (ih - 16) / 2);
-            }
-            int tx = this.sideX + 8 + iconSize;
-            int tw = this.sideX + this.sideW - 4 - tx;
-            String name = SettingsClient.modName(id);
-            if (ih >= 20) {
-                this.fontRenderer.drawString(SettingsStyle.trim(this.fontRenderer, name, tw), tx, y + 2, installed ? SettingsStyle.TEXT : SettingsStyle.DIM);
-                String newer = installed ? com.canoestudio.retrofuturecore.settings.Updates.newer(id) : null;
-                String sub = LookFeelPage.ID.equals(id) ? I18n.format("retrofuturecore.settings.look.sub")
-                        : BiomeWeightsPage.ID.equals(id) ? I18n.format("retrofuturecore.settings.biomes.sub")
-                        : newer != null ? I18n.format("retrofuturecore.settings.update.short", newer)
-                        : installed ? (m != null && !m.version.isEmpty() ? m.version + "  " : "") + modVersion(id)
-                        : I18n.format("retrofuturecore.settings.notInstalled");
-                this.fontRenderer.drawString(SettingsStyle.trim(this.fontRenderer, sub, tw), tx, y + 11, newer != null ? SettingsStyle.CHANGED : SettingsStyle.DIM);
-            } else {
-                this.fontRenderer.drawString(SettingsStyle.trim(this.fontRenderer, name, tw), tx, y + (ih - 8) / 2, installed ? SettingsStyle.TEXT : SettingsStyle.DIM);
-            }
-            if (hover && !installed) {
-                this.hoverLines.add(I18n.format("retrofuturecore.settings.notInstalled"));
-            }
-            y += ih;
-        }
-    }
-
     private static String modVersion(String modid) {
         ModContainer mc = Loader.instance().getIndexedModList().get(modid);
         return mc != null ? mc.getVersion() : "";
     }
 
-    private void drawHeader() {
-        if (!this.query.isEmpty()) {
-            this.fontRenderer.drawString(I18n.format("retrofuturecore.settings.searchTitle"), this.mainX + 8, this.top + 5, SettingsStyle.TEXT);
-            this.fontRenderer.drawString(I18n.format("retrofuturecore.settings.searchSub"), this.mainX + 8, this.top + 15, SettingsStyle.MUTED);
-            Gui.drawRect(this.mainX, this.listTop - 1, this.mainX + this.mainW, this.listTop, SettingsStyle.LINE);
-            return;
+    private String categoryLabel(String id, int width) {
+        Family.Member m = Family.get(id);
+        String label;
+        if (RetroFutureCore.MOD_ID.equals(id)) {
+            label = "Core";
+        } else if (m != null && !m.version.isEmpty()) {
+            label = m.version;
+        } else if (LookFeelPage.ID.equals(id)) {
+            label = "Look";
+        } else if (BiomeWeightsPage.ID.equals(id)) {
+            label = "Biomes";
+        } else {
+            label = SettingsClient.modName(id);
         }
+        return SettingsStyle.trim(this.fontRenderer, label, width);
+    }
+
+    private void drawHeader() {
         Family.Member m = Family.get(this.selected);
         int tx = this.mainX + 6;
         if (m != null) {
-            SettingsStyle.familyIcon(this.mc, m, this.mainX + 4, this.top + 3, 20, page() != null ? 1.0F : 0.5F);
-            tx = this.mainX + 28;
+            SettingsStyle.familyIcon(this.mc, m, this.mainX + 4, this.top + 5, 16, page() != null ? 1.0F : 0.5F);
+            tx = this.mainX + 24;
         }
-        int nameW = (this.headerH == 26 ? this.chips[0].x - 4 : this.mainX + this.mainW - 4) - tx;
-        this.fontRenderer.drawString(SettingsStyle.trim(this.fontRenderer, SettingsClient.modName(this.selected), nameW), tx, this.top + 4, SettingsStyle.TEXT);
+        int nameW = (this.chips[0].visible ? this.chips[0].x - 4 : this.mainX + this.mainW - 4) - tx;
+        this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(this.fontRenderer, SettingsClient.modName(this.selected), nameW), tx, this.top + 4, SettingsStyle.TEXT);
         String sub = LookFeelPage.ID.equals(this.selected) ? I18n.format("retrofuturecore.settings.look.sub")
                 : BiomeWeightsPage.ID.equals(this.selected) ? I18n.format("retrofuturecore.settings.biomes.sub")
                 : (m != null && !m.version.isEmpty() ? m.version + "  " : "") + modVersion(this.selected);
-        this.fontRenderer.drawString(SettingsStyle.trim(this.fontRenderer, sub, nameW), tx, this.top + 14, SettingsStyle.MUTED);
-        Gui.drawRect(this.mainX, this.listTop - 1, this.mainX + this.mainW, this.listTop, SettingsStyle.LINE);
+        this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(this.fontRenderer, sub, nameW), tx, this.top + 14, SettingsStyle.MUTED);
     }
 
     private void drawList(int mouseX, int mouseY, float partialTicks) {
-        if (this.query.isEmpty() && page() == null) {
+        if (page() == null) {
             drawNotInstalled();
             return;
         }
@@ -582,10 +492,10 @@ public class SettingsScreen extends GuiScreen {
             return;
         }
         int cx = this.mainX + this.mainW / 2;
-        SettingsStyle.familyIcon(this.mc, m, cx - 24, this.listTop + 10, 48, 1.0F);
-        drawCenteredString(this.fontRenderer, I18n.format("retrofuturecore.settings.notInstalled"), cx, this.listTop + 64, SettingsStyle.MUTED);
+        SettingsStyle.familyIcon(this.mc, m, cx - 16, this.listTop + 6, 32, 1.0F);
+        drawCenteredString(this.fontRenderer, I18n.format("retrofuturecore.settings.notInstalled"), cx, this.listTop + 44, SettingsStyle.MUTED);
         List<String> about = this.fontRenderer.listFormattedStringToWidth(I18n.format(m.aboutKey()), this.mainW - 24);
-        int y = this.listTop + 78;
+        int y = this.listTop + 56;
         for (String line : about) {
             drawCenteredString(this.fontRenderer, line, cx, y, SettingsStyle.TEXT);
             y += 10;
@@ -594,12 +504,11 @@ public class SettingsScreen extends GuiScreen {
     }
 
     private void drawInfo() {
-        Gui.drawRect(this.mainX, this.infoY - 2, this.mainX + this.mainW, this.infoY - 1, SettingsStyle.LINE);
         int y = this.infoY + 1;
-        if (this.hoverLines.isEmpty() && (page() != null || !this.query.isEmpty())) {
+        if (this.hoverLines.isEmpty() && page() != null) {
             List<String> hint = this.fontRenderer.listFormattedStringToWidth(I18n.format("retrofuturecore.settings.hint"), this.mainW - 12);
             for (int i = 0; i < Math.min(2, hint.size()); i++) {
-                this.fontRenderer.drawString(hint.get(i), this.mainX + 6, y + i * 10, SettingsStyle.DIM);
+                this.fontRenderer.drawStringWithShadow(hint.get(i), this.mainX + 6, y + i * 10, SettingsStyle.DIM);
             }
             return;
         }
@@ -609,7 +518,7 @@ public class SettingsScreen extends GuiScreen {
                 line = SettingsStyle.trim(this.fontRenderer, line + " ...", this.mainW - 12 - this.fontRenderer.getStringWidth(I18n.format("retrofuturecore.settings.shiftMore")))
                         + " " + I18n.format("retrofuturecore.settings.shiftMore");
             }
-            this.fontRenderer.drawString(line, this.mainX + 6, y, i == 0 ? this.hoverColor : SettingsStyle.MUTED);
+            this.fontRenderer.drawStringWithShadow(line, this.mainX + 6, y, i == 0 ? this.hoverColor : SettingsStyle.MUTED);
             y += 10;
         }
     }
@@ -618,11 +527,11 @@ public class SettingsScreen extends GuiScreen {
         int n = SettingsClient.waitingForRestart();
         if (n > 0) {
             String text = I18n.format(n == 1 ? "retrofuturecore.settings.restart.one" : "retrofuturecore.settings.restart.many", n);
-            int w = this.resetPage.x - this.sideX - 6;
+            int w = this.resetPage.x - 6;
             List<String> lines = this.fontRenderer.listFormattedStringToWidth(text, Math.max(40, w));
             int y = lines.size() > 1 ? this.height - 25 : this.height - 19;
             for (int i = 0; i < Math.min(2, lines.size()); i++) {
-                this.fontRenderer.drawString(lines.get(i), this.sideX, y + i * 10, SettingsStyle.RESTART);
+                this.fontRenderer.drawStringWithShadow(lines.get(i), 6, y + i * 10, SettingsStyle.RESTART);
             }
         }
     }
@@ -645,7 +554,7 @@ public class SettingsScreen extends GuiScreen {
         } else if (button.id == ID_RESET_PAGE) {
             List<Entry> entries = new ArrayList<Entry>();
             // The Biome Weights page resets the tab shown, as the rows show it.
-            if (this.query.isEmpty() && page() != null && biomeTabs() == null) {
+            if (page() != null && biomeTabs() == null) {
                 entries.addAll(page().entries);
             } else {
                 for (Row r : this.rows) {
@@ -664,10 +573,12 @@ public class SettingsScreen extends GuiScreen {
             this.biomeTab = biomeTabs().get(button.id - ID_VIEW);
             this.scroll = 0;
             rebuild();
-        } else if (button.id >= ID_VIEW && button.id < ID_VIEW + 3) {
-            this.view = View.values()[button.id - ID_VIEW];
+        } else if (button.id >= 100 && button.id < 100 + this.side.size()) {
+            this.selected = this.side.get(button.id - 100);
+            this.view = View.FEATURES;
             this.scroll = 0;
             rebuild();
+            playClick();
         } else if (button.id == ID_GET) {
             Family.Member m = Family.get(this.selected);
             if (m != null) {
@@ -693,30 +604,11 @@ public class SettingsScreen extends GuiScreen {
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
         super.mouseClicked(mouseX, mouseY, mouseButton);
-        this.search.mouseClicked(mouseX, mouseY, mouseButton);
-        if (this.search.isFocused() && this.focused != null) {
-            this.focused.field.setFocused(false);
-            this.focused = null;
-        }
         if (mouseButton != 0) {
             return;
         }
-        // The side list.
-        if (mouseX >= this.sideX && mouseX < this.sideX + this.sideW && mouseY >= this.top + 4) {
-            int i = (mouseY - this.top - 4) / sideItemHeight();
-            if (i >= 0 && i < this.side.size()) {
-                this.selected = this.side.get(i);
-                this.search.setText("");
-                this.query = "";
-                this.view = View.FEATURES;
-                this.scroll = 0;
-                rebuild();
-                playClick();
-            }
-            return;
-        }
         // The scroll bar.
-        int bx = this.mainX + this.mainW - 6;
+        int bx = this.mainX + this.mainW - 7;
         if (mouseX >= bx && mouseX < bx + 6 && mouseY >= this.listTop && mouseY < this.listBottom
                 && this.contentHeight > this.listBottom - this.listTop) {
             this.draggingBar = true;
@@ -736,7 +628,6 @@ public class SettingsScreen extends GuiScreen {
                     fc.field.mouseClicked(mouseX, mouseY, mouseButton);
                     if (fc.field.isFocused()) {
                         this.focused = fc;
-                        this.search.setFocused(false);
                     }
                 }
             }
@@ -790,29 +681,13 @@ public class SettingsScreen extends GuiScreen {
             finish();
             return;
         }
-        if (this.search.isFocused()) {
-            this.search.textboxKeyTyped(typedChar, keyCode);
-            String q = this.search.getText().trim();
-            if (!q.equals(this.query)) {
-                this.query = q;
-                this.scroll = 0;
-                rebuild();
-                this.search.setFocused(true);
-            }
-            return;
-        }
         if (this.focused != null) {
             this.focused.key(typedChar, keyCode);
-            return;
-        }
-        if (keyCode == Keyboard.KEY_F && isCtrlKeyDown()) {
-            this.search.setFocused(true);
         }
     }
 
     @Override
     public void updateScreen() {
-        this.search.updateCursorCounter();
         if (this.focused != null) {
             this.focused.field.updateCursorCounter();
         }
@@ -894,7 +769,7 @@ public class SettingsScreen extends GuiScreen {
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
             String t = SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.text, w - 12);
-            SettingsScreen.this.fontRenderer.drawString(hover ? "§n" + t : t, x + 6, y + 4, SettingsStyle.CHANGED);
+            SettingsScreen.this.fontRenderer.drawStringWithShadow(hover ? "§n" + t : t, x + 6, y + 4, SettingsStyle.CHANGED);
         }
 
         @Override
@@ -923,7 +798,7 @@ public class SettingsScreen extends GuiScreen {
 
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
-            SettingsScreen.this.fontRenderer.drawString(SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.text, w - 12), x + 6, y + 4, this.color);
+            SettingsScreen.this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.text, w - 12), x + 6, y + 4, this.color);
         }
 
         @Override
@@ -1021,13 +896,15 @@ public class SettingsScreen extends GuiScreen {
 
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
-            Gui.drawRect(x, y + 1, x + w, y + this.h - 1, hover ? SettingsStyle.ROW_HOVER : SettingsStyle.ROW);
+            if (hover) {
+                Gui.drawRect(x, y + 1, x + w, y + this.h - 1, SettingsStyle.ROW_HOVER);
+            }
             int left = placeControls(x, y, w, this.h, mouseX, mouseY, partialTicks);
             if (openable()) {
                 boolean open = SettingsScreen.this.expanded.contains(this.g);
-                SettingsScreen.this.fontRenderer.drawString(open ? "▾" : "▸", x + 3, y + 8, SettingsStyle.MUTED);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow(open ? "▾" : "▸", x + 3, y + 8, SettingsStyle.MUTED);
             } else if (!this.g.entries.isEmpty() && SettingsScreen.this.view == View.ALL) {
-                SettingsScreen.this.fontRenderer.drawString("▾", x + 3, y + 8, SettingsStyle.DIM);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow("▾", x + 3, y + 8, SettingsStyle.DIM);
             }
             ItemStack icon = SettingsStyle.icon(this.g.icon);
             if (icon != null) {
@@ -1042,29 +919,29 @@ public class SettingsScreen extends GuiScreen {
                 dirty |= SettingsScreen.this.staged.containsKey(e);
             }
             if (this.crumb != null) {
-                SettingsScreen.this.fontRenderer.drawString(SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.crumb, left - tx - 4), tx, y + 2, SettingsStyle.DIM);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.crumb, left - tx - 4), tx, y + 2, SettingsStyle.DIM);
                 drawName(name, dirty, tx, y + 12, left);
                 return;
             }
             drawName(name, dirty, tx, y + 3, left);
             String desc = SettingsStyle.shortLine(this.g);
             if (this.g.entries.isEmpty() || SettingsScreen.this.view == View.ALL || alwaysOpen() || SettingsScreen.this.expanded.contains(this.g)) {
-                SettingsScreen.this.fontRenderer.drawString(SettingsStyle.trim(SettingsScreen.this.fontRenderer, desc, left - tx - 4), tx, y + 13, SettingsStyle.MUTED);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(SettingsScreen.this.fontRenderer, desc, left - tx - 4), tx, y + 13, SettingsStyle.MUTED);
             } else {
                 String more = this.g.entries.size() == 1 ? I18n.format("retrofuturecore.settings.more.one")
                         : I18n.format("retrofuturecore.settings.more", this.g.entries.size());
                 int mw = SettingsScreen.this.fontRenderer.getStringWidth(more);
-                SettingsScreen.this.fontRenderer.drawString(SettingsStyle.trim(SettingsScreen.this.fontRenderer, desc, left - tx - 10 - mw), tx, y + 13, SettingsStyle.MUTED);
-                SettingsScreen.this.fontRenderer.drawString(more, left - 4 - mw, y + 13, SettingsStyle.DIM);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(SettingsScreen.this.fontRenderer, desc, left - tx - 10 - mw), tx, y + 13, SettingsStyle.MUTED);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow(more, left - 4 - mw, y + 13, SettingsStyle.DIM);
             }
         }
 
         private void drawName(String name, boolean dirty, int tx, int ty, int left) {
             String shown = SettingsStyle.trim(SettingsScreen.this.fontRenderer, name, left - tx - 8);
-            SettingsScreen.this.fontRenderer.drawString(shown, tx, ty, SettingsStyle.TEXT);
+            SettingsScreen.this.fontRenderer.drawStringWithShadow(shown, tx, ty, SettingsStyle.TEXT);
             int end = tx + SettingsScreen.this.fontRenderer.getStringWidth(shown);
             if (dirty) {
-                SettingsScreen.this.fontRenderer.drawString("*", end + 1, ty, SettingsStyle.CHANGED);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow("*", end + 1, ty, SettingsStyle.CHANGED);
                 end += 6;
             }
             if (this.g.toggle != null) {
@@ -1118,29 +995,26 @@ public class SettingsScreen extends GuiScreen {
             if (hover) {
                 Gui.drawRect(x + this.indent, y + 1, x + w, y + this.h - 1, SettingsStyle.ROW_HOVER);
             }
-            if (this.indent > 0) {
-                Gui.drawRect(x + 8, y, x + 9, y + this.h, SettingsStyle.LINE);
-            }
             int left = placeControls(x, y, w, this.h, mouseX, mouseY, partialTicks);
             int tx = x + 6 + this.indent;
             String name = SettingsStyle.name(this.e);
             int nameY = y + 2;
             if (this.crumb != null) {
-                SettingsScreen.this.fontRenderer.drawString(SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.crumb, left - tx - 4), tx, y + 2, SettingsStyle.DIM);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(SettingsScreen.this.fontRenderer, this.crumb, left - tx - 4), tx, y + 2, SettingsStyle.DIM);
                 nameY = y + 12;
             }
             String shown = SettingsStyle.trim(SettingsScreen.this.fontRenderer, name, left - tx - 8);
             boolean locked = lockReason(this.e) != null || offByMaster(this.e);
-            SettingsScreen.this.fontRenderer.drawString(shown, tx, nameY, locked ? SettingsStyle.MUTED : SettingsStyle.TEXT);
+            SettingsScreen.this.fontRenderer.drawStringWithShadow(shown, tx, nameY, locked ? SettingsStyle.MUTED : SettingsStyle.TEXT);
             int end = tx + SettingsScreen.this.fontRenderer.getStringWidth(shown);
             if (SettingsScreen.this.staged.containsKey(this.e)) {
-                SettingsScreen.this.fontRenderer.drawString("*", end + 1, nameY, SettingsStyle.CHANGED);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow("*", end + 1, nameY, SettingsStyle.CHANGED);
                 end += 6;
             }
             badges(this.e, end + 4, nameY, left - 4);
             if (this.crumb == null) {
                 String desc = SettingsStyle.shortLine(this.e);
-                SettingsScreen.this.fontRenderer.drawString(SettingsStyle.trim(SettingsScreen.this.fontRenderer, desc, left - tx - 4), tx, y + 12, SettingsStyle.MUTED);
+                SettingsScreen.this.fontRenderer.drawStringWithShadow(SettingsStyle.trim(SettingsScreen.this.fontRenderer, desc, left - tx - 4), tx, y + 12, SettingsStyle.MUTED);
             }
         }
 

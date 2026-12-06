@@ -26,10 +26,7 @@ import java.util.Map;
 final class SettingsStyle {
 
     static final int PANEL = 0x80000000;
-    static final int ROW = 0x30000000;
     static final int ROW_HOVER = 0x30FFFFFF;
-    static final int SELECTED = 0x40FFFFFF;
-    static final int LINE = 0xFF404040;
     static final int TEXT = 0xFFFFFF;
     static final int MUTED = 0xA0A0A0;
     static final int DIM = 0x707070;
@@ -177,17 +174,9 @@ final class SettingsStyle {
 
     // --- drawing ----------------------------------------------------------------------------------------------
 
-    static void frame(int x0, int y0, int x1, int y1, int color) {
-        Gui.drawRect(x0, y0, x1, y0 + 1, color);
-        Gui.drawRect(x0, y1 - 1, x1, y1, color);
-        Gui.drawRect(x0, y0, x0 + 1, y1, color);
-        Gui.drawRect(x1 - 1, y0, x1, y1, color);
-    }
-
     static int badge(FontRenderer font, String text, int x, int y, int color) {
         int w = font.getStringWidth(text) + 4;
-        frame(x, y, x + w, y + 10, 0xFF000000 | color);
-        font.drawString(text, x + 2, y + 1, color);
+        font.drawStringWithShadow(text, x + 2, y + 1, color);
         return w;
     }
 
@@ -200,7 +189,7 @@ final class SettingsStyle {
         mc.getTextureManager().bindTexture(rl);
         ITextureObject tex = mc.getTextureManager().getTexture(rl);
         if (tex != null) {
-            tex.setBlurMipmap(true, false);
+            tex.setBlurMipmap(false, false);
         }
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
