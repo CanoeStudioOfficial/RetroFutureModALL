@@ -2,7 +2,6 @@ package com.canoestudio.retrofuturelushcave.client;
 
 import com.canoestudio.retrofuturecore.settings.RetroFutureSettings;
 import com.canoestudio.retrofuturecore.settings.BiomeWeightsPage;
-import com.canoestudio.retrofuturecore.settings.Family;
 import com.canoestudio.retrofuturecore.settings.client.SettingsScreen;
 import com.canoestudio.retrofuturelushcave.RetroFutureLushCave;
 import com.canoestudio.retrofuturelushcave.ModConfig;
@@ -17,7 +16,6 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ModContainer;
@@ -31,34 +29,22 @@ import java.util.Map;
 
 public final class CustomizeWorldScreen extends GuiScreen {
 
-    // Backport Core's settings palette (SettingsStyle).
-    private static final int PANEL = 0xC8110E17;
-    private static final int ROW = 0x40231E2F;
-    private static final int ROW_HOVER = 0x902D2740;
-    private static final int SELECTED = 0xB02D2740;
-    private static final int LINE = 0xFF3A3350;
-    private static final int TEXT = 0xECE8F6;
-    private static final int MUTED = 0x9A92B0;
-    private static final int DIM = 0x5E5870;
-    private static final int CHANGED = 0xFFD34D;
+    private static final int TEXT = 0xFFFFFF;
+    private static final int MUTED = 0xA0A0A0;
 
     private static final int ID_DONE = 1;
     private static final int ID_CANCEL = 2;
     private static final int ID_RESET = 3;
     private static final int ID_WEIGHTS = 4;
-    private static final int ID_PRESET = 10;
     private static final int ID_MOD = 100;
 
     private final GuiCreateWorld parent;
     private WorldOptions options;
     private final Map<String, Integer> mods;
     private final List<String> modIds = new ArrayList<String>();
-    private final int color;
 
     private int panelX;
     private int panelW;
-    private int top;
-    private int bottom;
     private int listTop;
     private int listBottom;
     private int scroll;
@@ -81,8 +67,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
         }
         this.mods = found;
         this.modIds.addAll(found.keySet());
-        Family.Member m = Family.get(RetroFutureLushCave.MOD_ID);
-        this.color = m != null ? m.color : 0xA678F0;
     }
 
     public static void open(Minecraft mc, GuiCreateWorld parent) {
@@ -95,10 +79,8 @@ public final class CustomizeWorldScreen extends GuiScreen {
     public void initGui() {
         this.panelW = Math.min(420, this.width - 12);
         this.panelX = (this.width - this.panelW) / 2;
-        this.top = 26;
-        this.bottom = this.height - 30;
-        this.listTop = this.top + 2;
-        this.listBottom = this.bottom - 26;
+        this.listTop = 30;
+        this.listBottom = this.height - 34;
         this.buttonList.clear();
         int bw = Math.min(100, (this.panelW - 8) / 3);
         int by = this.height - 25;
@@ -112,7 +94,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
     private void rebuild() {
         this.rows.clear();
         int y = 0;
-        y = add(new Header("retrofuturelushcave.customize.preset", "retrofuturelushcave.customize.preset.sub"), y);
         y = add(new PresetRow(), y);
         if (!this.mods.isEmpty()) {
             y = add(new Header("retrofuturelushcave.customize.modded", "retrofuturelushcave.customize.modded.sub"), y);
@@ -120,11 +101,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
                 @Override
                 int value() {
                     return options.moddedShare >= 0 ? options.moddedShare : defaultShare();
-                }
-
-                @Override
-                int mark() {
-                    return defaultShare();
                 }
 
                 @Override
@@ -137,17 +113,11 @@ public final class CustomizeWorldScreen extends GuiScreen {
                     return I18n.format("retrofuturelushcave.customize.share.value", v);
                 }
             };
-            y = add(new SliderRow("retrofuturelushcave.customize.share", this.share, () -> this.options.moddedShare >= 0,
-                    () -> this.options = this.options.withModdedShare(-1)), y);
+            y = add(new SliderRow("retrofuturelushcave.customize.share", this.share), y);
             this.regionSize = new Slider(2, 6, 1) {
                 @Override
                 int value() {
                     return options.regionSize > 0 ? options.regionSize : ModConfig.height.terraBlenderRegionSize;
-                }
-
-                @Override
-                int mark() {
-                    return ModConfig.height.terraBlenderRegionSize;
                 }
 
                 @Override
@@ -160,8 +130,7 @@ public final class CustomizeWorldScreen extends GuiScreen {
                     return I18n.format("retrofuturelushcave.customize.regionSize.value", v);
                 }
             };
-            y = add(new SliderRow("retrofuturelushcave.customize.regionSize", this.regionSize, () -> this.options.regionSize > 0,
-                    () -> this.options = this.options.withRegionSize(-1)), y);
+            y = add(new SliderRow("retrofuturelushcave.customize.regionSize", this.regionSize), y);
             for (int i = 0; i < this.modIds.size(); i++) {
                 y = add(new ModRow(this.modIds.get(i), ID_MOD + i), y);
             }
@@ -190,13 +159,7 @@ public final class CustomizeWorldScreen extends GuiScreen {
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         drawDefaultBackground();
         this.info = "";
-        Family.Member m = Family.get(RetroFutureLushCave.MOD_ID);
-        if (m != null) {
-            icon(m, this.panelX, 5, 16);
-        }
-        this.fontRenderer.drawStringWithShadow(I18n.format("retrofuturelushcave.customize.title"), this.panelX + 20, 9, this.color);
-        Gui.drawRect(this.panelX, this.top, this.panelX + this.panelW, this.bottom, PANEL);
-        Gui.drawRect(this.panelX, this.top, this.panelX + this.panelW, this.top + 1, 0xFF000000 | this.color);
+        drawCenteredString(this.fontRenderer, I18n.format("retrofuturelushcave.customize.title"), this.width / 2, 8, TEXT);
 
         int x = this.panelX + 4;
         int w = this.panelW - 12;
@@ -220,25 +183,19 @@ public final class CustomizeWorldScreen extends GuiScreen {
         GlStateManager.clear(GL11.GL_DEPTH_BUFFER_BIT);
         int view = this.listBottom - this.listTop;
         if (this.contentHeight > view) {
+            int trackX = this.panelX + this.panelW - 6;
             int barH = Math.max(12, view * view / this.contentHeight);
             int barY = this.listTop + (view - barH) * this.scroll / Math.max(1, this.contentHeight - view);
-            Gui.drawRect(this.panelX + this.panelW - 5, barY, this.panelX + this.panelW - 2, barY + barH, LINE);
+            Gui.drawRect(trackX, this.listTop, trackX + 6, this.listBottom, 0xFF000000);
+            Gui.drawRect(trackX, barY, trackX + 6, barY + barH, 0xFF808080);
+            Gui.drawRect(trackX, barY, trackX + 5, barY + barH - 1, 0xFFC0C0C0);
         }
 
-        // The info line: what the row under the mouse does.
-        Gui.drawRect(this.panelX, this.listBottom + 1, this.panelX + this.panelW, this.listBottom + 2, LINE);
-        List<String> lines = this.fontRenderer.listFormattedStringToWidth(this.info, this.panelW - 12);
-        for (int i = 0; i < Math.min(2, lines.size()); i++) {
-            this.fontRenderer.drawString(lines.get(i), this.panelX + 6, this.listBottom + 4 + i * 10, MUTED);
-        }
         super.drawScreen(mouseX, mouseY, partialTicks);
-    }
-
-    private void icon(Family.Member m, int x, int y, int size) {
-        this.mc.getTextureManager().bindTexture(new ResourceLocation("retrofuturecore", "textures/gui/family/" + m.icon + ".png"));
-        GlStateManager.enableBlend();
-        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        Gui.drawModalRectWithCustomSizedTexture(x, y, 0, 0, size, size, size, size);
+        if (!this.info.isEmpty()) {
+            List<String> lines = this.fontRenderer.listFormattedStringToWidth(this.info, 200);
+            drawHoveringText(lines, mouseX, mouseY);
+        }
     }
 
     private String trim(String text, int width) {
@@ -340,15 +297,12 @@ public final class CustomizeWorldScreen extends GuiScreen {
         Header(String name, String sub) {
             this.name = name;
             this.sub = sub;
-            this.h = 26;
+            this.h = 22;
         }
 
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
-            Gui.drawRect(x, y + 2, x + w, y + this.h - 1, ROW);
-            Gui.drawRect(x, y + 2, x + 2, y + this.h - 1, 0xFF000000 | color);
-            fontRenderer.drawString(I18n.format(this.name), x + 8, y + 5, TEXT);
-            fontRenderer.drawString(trim(I18n.format(this.sub), w - 12), x + 8, y + 15, MUTED);
+            fontRenderer.drawStringWithShadow(I18n.format(this.name), x + 2, y + 6, TEXT);
         }
 
         @Override
@@ -358,54 +312,32 @@ public final class CustomizeWorldScreen extends GuiScreen {
     }
 
     final class PresetRow extends Row {
-        final GuiButton[] buttons = new GuiButton[Presets.COUNT];
-        int hovered = -1;
+        final GuiButton button = new GuiButton(-1, 0, 0, 150, 20, "");
 
         PresetRow() {
-            this.h = 46;
-            for (int p = 0; p < Presets.COUNT; p++) {
-                this.buttons[p] = new GuiButton(ID_PRESET + p, 0, 0, 100, 20, I18n.format(presetKey(p)));
-            }
+            this.h = 28;
         }
 
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
-            int bw = (w - 16) / Presets.COUNT;
-            this.hovered = -1;
-            for (int p = 0; p < Presets.COUNT; p++) {
-                GuiButton b = this.buttons[p];
-                b.x = x + 6 + p * (bw + 2);
-                b.y = y + 3;
-                b.width = bw;
-                boolean chosen = options.preset == p;
-                b.displayString = (chosen ? "§l" : "") + I18n.format(presetKey(p));
-                b.drawButton(mc, mouseX, mouseY, partialTicks);
-                if (chosen) {
-                    Gui.drawRect(b.x, b.y + 20, b.x + bw, b.y + 22, 0xFF000000 | color);
-                }
-                if (hover && mouseX >= b.x && mouseX < b.x + bw && mouseY >= b.y && mouseY < b.y + 20) {
-                    this.hovered = p;
-                }
-            }
-            fontRenderer.drawString(trim(I18n.format(presetKey(options.preset) + ".sub"), w - 12), x + 6, y + 30, MUTED);
+            this.button.x = x + 2;
+            this.button.y = y + 3;
+            this.button.width = Math.min(200, w - 8);
+            this.button.displayString = I18n.format("retrofuturelushcave.customize.preset") + ": "
+                    + I18n.format(presetKey(options.preset));
+            this.button.drawButton(mc, mouseX, mouseY, partialTicks);
         }
 
         @Override
         void click(int mouseX, int mouseY) {
-            for (int p = 0; p < Presets.COUNT; p++) {
-                GuiButton b = this.buttons[p];
-                if (mouseX >= b.x && mouseX < b.x + b.width && mouseY >= b.y && mouseY < b.y + 20) {
-                    playClick();
-                    options = options.withPreset(p);
-                    return;
-                }
+            if (this.button.mousePressed(mc, mouseX, mouseY)) {
+                options = options.withPreset((options.preset + 1) % Presets.COUNT);
             }
         }
 
         @Override
         String info() {
-            int p = this.hovered >= 0 ? this.hovered : options.preset;
-            return I18n.format(presetKey(p) + ".info");
+            return I18n.format(presetKey(options.preset) + ".info");
         }
     }
 
@@ -443,8 +375,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
 
         abstract int value();
 
-        abstract int mark();
-
         abstract void set(int v);
 
         abstract String label(int v);
@@ -467,8 +397,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
             this.button.width = w;
             this.button.displayString = label(value());
             this.button.drawButton(mc, mouseX, mouseY, partialTicks);
-            int tx = x + 4 + (int) (fraction(mark()) * (w - 8));
-            Gui.drawRect(tx - 1, y + 17, tx + 1, y + 20, 0xFF000000 | CHANGED);
         }
 
         boolean inside(int mouseX, int mouseY) {
@@ -480,37 +408,21 @@ public final class CustomizeWorldScreen extends GuiScreen {
     final class SliderRow extends Row {
         final String key;
         final Slider slider;
-        final java.util.function.BooleanSupplier changed;
-        final Runnable reset;
-        final GuiButton resetButton = new GuiButton(-1, 0, 0, 20, 20, "↺");
 
-        SliderRow(String key, Slider slider, java.util.function.BooleanSupplier changed, Runnable reset) {
+        SliderRow(String key, Slider slider) {
             this.key = key;
             this.slider = slider;
-            this.changed = changed;
-            this.reset = reset;
             this.h = 24;
         }
 
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
-            if (hover) {
-                Gui.drawRect(x, y + 1, x + w, y + this.h - 1, ROW_HOVER);
-            }
-            int sw = Math.min(140, w / 2 - 10);
-            int sx = x + w - sw - 26;
+            int sw = Math.min(150, w / 2);
+            int sx = x + w - sw;
             this.slider.draw(sx, y + 2, sw, mouseX, mouseY, partialTicks);
-            this.resetButton.x = x + w - 22;
-            this.resetButton.y = y + 2;
-            this.resetButton.enabled = this.changed.getAsBoolean();
-            this.resetButton.drawButton(mc, mouseX, mouseY, partialTicks);
             String name = I18n.format(this.key);
-            int nameW = sx - x - 14;
-            fontRenderer.drawString(trim(name, nameW), x + 8, y + 3, TEXT);
-            if (this.changed.getAsBoolean()) {
-                fontRenderer.drawString("*", x + 9 + Math.min(nameW, fontRenderer.getStringWidth(name)), y + 3, CHANGED);
-            }
-            fontRenderer.drawString(trim(I18n.format(this.key + ".sub"), nameW), x + 8, y + 13, MUTED);
+            int nameW = sx - x - 6;
+            fontRenderer.drawStringWithShadow(trim(name, nameW), x + 2, y + 6, TEXT);
         }
 
         @Override
@@ -518,9 +430,6 @@ public final class CustomizeWorldScreen extends GuiScreen {
             if (this.slider.inside(mouseX, mouseY)) {
                 dragging = this.slider;
                 this.slider.setFrom(mouseX);
-            } else if (this.resetButton.enabled && this.resetButton.mousePressed(mc, mouseX, mouseY)) {
-                playClick();
-                this.reset.run();
             }
         }
 
@@ -546,20 +455,14 @@ public final class CustomizeWorldScreen extends GuiScreen {
 
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
-            if (hover) {
-                Gui.drawRect(x, y + 1, x + w, y + this.h - 1, ROW_HOVER);
-            }
-            Gui.drawRect(x + 8, y, x + 9, y + this.h, LINE);
-            this.toggle.x = x + w - 70;
+            this.toggle.x = x + w - 50;
             this.toggle.y = y + 2;
             this.toggle.displayString = I18n.format(on() ? "options.on" : "options.off");
             this.toggle.drawButton(mc, mouseX, mouseY, partialTicks);
             ModContainer container = Loader.instance().getIndexedModList().get(this.modid);
             String name = container != null ? container.getName() : this.modid;
-            int nameW = this.toggle.x - x - 20;
-            fontRenderer.drawString(trim(name, nameW), x + 14, y + 3, on() ? TEXT : MUTED);
-            fontRenderer.drawString(trim(I18n.format("retrofuturelushcave.customize.mod.biomes", mods.get(this.modid)), nameW),
-                    x + 14, y + 13, DIM);
+            int nameW = this.toggle.x - x - 6;
+            fontRenderer.drawStringWithShadow(trim(name, nameW), x + 2, y + 6, on() ? TEXT : MUTED);
         }
 
         @Override
@@ -585,9 +488,9 @@ public final class CustomizeWorldScreen extends GuiScreen {
 
         @Override
         void draw(int x, int y, int w, int mouseX, int mouseY, boolean hover, float partialTicks) {
-            this.open.x = x + 6;
+            this.open.x = x + 2;
             this.open.y = y + 3;
-            this.open.width = Math.min(180, w - 12);
+            this.open.width = Math.min(200, w - 8);
             this.open.displayString = I18n.format("retrofuturelushcave.customize.weights.open");
             this.open.drawButton(mc, mouseX, mouseY, partialTicks);
         }
