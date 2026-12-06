@@ -48,7 +48,7 @@ import java.util.function.Supplier;
  * <p>Each copy has its owner's metadata: a standing or ceiling sign's rotation, a wall sign's facing, as 1.12.2's
  * signs store them. The tile is a {@link Tile}, a {@link TileEntitySign}: the front lines are 1.12.2's
  * {@code Text1}-{@code Text4}, the front color Village &amp; Pillage's dye key in the tile's Forge data, and the back side,
- * the glow and the wax Trails &amp; Tales' sign data ({@code ForgeCaps/trailsandtalesbackport:sign}), which Core keeps
+ * the glow and the wax Trails &amp; Tales' sign data ({@code ForgeCaps/retrofuturetrailsandtales:sign}), which Core keeps
  * and writes back itself while Trails &amp; Tales is absent. So a sign keeps both sides through a rename to its owner
  * in either direction. Boards are today's block models; the text is drawn by {@code client.SignTextRenderer}.
  *
@@ -59,9 +59,9 @@ import java.util.function.Supplier;
 public final class SuppliedSigns {
 
     /** Trails &amp; Tales' sign data key in {@code ForgeCaps}. */
-    public static final String SIDES_KEY = "trailsandtalesbackport:sign";
+    public static final String SIDES_KEY = "retrofuturetrailsandtales:sign";
     /** Village &amp; Pillage's front color key in the tile's Forge data (a dye name). */
-    public static final String COLOR_KEY = "villagerbackport:Color";
+    public static final String COLOR_KEY = "retrofuturevillageandpillage:Color";
 
     private SuppliedSigns() {
     }
@@ -151,31 +151,31 @@ public final class SuppliedSigns {
         }
     }
 
-    /** Village &amp; Pillage's woods (spruce, birch, jungle, acacia, dark oak): {@code villagerbackport:wood_sign}. */
+    /** Village &amp; Pillage's woods (spruce, birch, jungle, acacia, dark oak): {@code retrofuturevillageandpillage:wood_sign}. */
     public static final class TileVillage extends Tile {
     }
 
-    /** Nether Update's crimson and warped: {@code netherupdatebackport:nether_sign}. */
+    /** Nether Update's crimson and warped: {@code retrofuturenetherupdate:nether_sign}. */
     public static final class TileNether extends Tile {
     }
 
-    /** Wild Update's mangrove: {@code wildupdatebackport:mangrove_sign}. */
+    /** Wild Update's mangrove: {@code retrofuturethewildupdate:mangrove_sign}. */
     public static final class TileMangrove extends Tile {
     }
 
-    /** Trails &amp; Tales' cherry and bamboo: {@code trailsandtalesbackport:sign}. */
+    /** Trails &amp; Tales' cherry and bamboo: {@code retrofuturetrailsandtales:sign}. */
     public static final class TileTrails extends Tile {
     }
 
-    /** Tricky Trials' pale oak: {@code trickytrialsbackport:sign}. */
+    /** Tricky Trials' pale oak: {@code retrofuturetrickytrials:sign}. */
     public static final class TileTricky extends Tile {
     }
 
-    /** Game Drops' poplar: {@code gamedropsbackport:sign}. */
+    /** Game Drops' poplar: {@code retrofuturegamedrops:sign}. */
     public static final class TileDrops extends Tile {
     }
 
-    /** Every hanging sign Trails &amp; Tales has: {@code trailsandtalesbackport:hanging_sign}, with its {@code Attached}. */
+    /** Every hanging sign Trails &amp; Tales has: {@code retrofuturetrailsandtales:hanging_sign}, with its {@code Attached}. */
     public static class TileHanging extends Tile {
         private boolean attached;
 

@@ -21,12 +21,12 @@ import net.minecraft.util.ResourceLocation;
  *   <li>vanilla's own text as 1.15.2 words it ({@code look/1.15/vanilla_text});</li>
  *   <li>client side: 1.15.2's window title, 19w38a's F3 text ("chunk updates" gone).</li>
  * </ul>
- * The ids stay Buzzy Bees' ({@code buzzybeesbackport:toggle_crouch}), so saved values carry over. The bee panorama
+ * The ids stay Buzzy Bees' ({@code retrofuturebuzzybees:toggle_crouch}), so saved values carry over. The bee panorama
  * stays in Buzzy Bees.
  */
 public final class Look115 {
 
-    private static final String BB = "buzzybeesbackport";
+    private static final String BB = "retrofuturebuzzybees";
     private static final String[] NAMES = {"hold", "toggle"};
     private static final String[] VALUE_KEYS = {"options.key.hold", "options.key.toggle"};
 

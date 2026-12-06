@@ -11,6 +11,9 @@
     "axis=z": {
       "model": "retrofuturethewildupdate:mangrove_log_horizontal",
       "x": 90
+    },
+    "axis=none": {
+      "model": "retrofuturethewildupdate:mangrove_wood"
     }
   }
 }

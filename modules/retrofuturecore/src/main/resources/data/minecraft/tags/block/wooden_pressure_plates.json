@@ -22,7 +22,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:pale_oak_pressure_plate",
+      "id": "retrofuturetrickytrials:pale_oak_pressure_plate",
       "required": false
     },
     {
@@ -30,7 +30,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_pressure_plate",
+      "id": "retrofuturenetherupdate:crimson_pressure_plate",
       "required": false
     },
     {
@@ -38,7 +38,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_pressure_plate",
+      "id": "retrofuturenetherupdate:warped_pressure_plate",
       "required": false
     },
     {
@@ -46,7 +46,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_pressure_plate",
+      "id": "retrofuturethewildupdate:mangrove_pressure_plate",
       "required": false
     },
     {
@@ -54,7 +54,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_pressure_plate",
+      "id": "retrofuturetrailsandtales:bamboo_pressure_plate",
       "required": false
     },
     {
@@ -62,7 +62,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_pressure_plate",
+      "id": "retrofuturetrailsandtales:cherry_pressure_plate",
       "required": false
     },
     {
@@ -70,7 +70,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_pressure_plate",
+      "id": "retrofuturegamedrops:poplar_pressure_plate",
       "required": false
     },
     {

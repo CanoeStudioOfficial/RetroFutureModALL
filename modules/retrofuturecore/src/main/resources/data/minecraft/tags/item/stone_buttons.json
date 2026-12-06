@@ -2,7 +2,7 @@
   "values": [
     "minecraft:stone_button",
     {
-      "id": "netherupdatebackport:polished_blackstone_button",
+      "id": "retrofuturenetherupdate:polished_blackstone_button",
       "required": false
     },
     {

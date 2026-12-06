@@ -2,7 +2,7 @@
   "values": [
     "minecraft:planks",
     {
-      "id": "trickytrialsbackport:pale_oak_planks",
+      "id": "retrofuturetrickytrials:pale_oak_planks",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_planks",
+      "id": "retrofuturenetherupdate:crimson_planks",
       "required": false
     },
     {
@@ -18,7 +18,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_planks",
+      "id": "retrofuturenetherupdate:warped_planks",
       "required": false
     },
     {
@@ -26,7 +26,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_planks",
+      "id": "retrofuturethewildupdate:mangrove_planks",
       "required": false
     },
     {
@@ -34,7 +34,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_planks",
+      "id": "retrofuturetrailsandtales:bamboo_planks",
       "required": false
     },
     {
@@ -42,7 +42,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_planks",
+      "id": "retrofuturetrailsandtales:cherry_planks",
       "required": false
     },
     {
@@ -50,7 +50,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_planks",
+      "id": "retrofuturegamedrops:poplar_planks",
       "required": false
     },
     {

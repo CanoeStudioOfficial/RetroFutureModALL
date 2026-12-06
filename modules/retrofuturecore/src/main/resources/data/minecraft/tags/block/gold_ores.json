@@ -2,7 +2,7 @@
   "values": [
     "minecraft:gold_ore",
     {
-      "id": "netherupdatebackport:nether_gold_ore",
+      "id": "retrofuturenetherupdate:nether_gold_ore",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_gold_ore",
+      "id": "retrofuturelushcave:deepslate_gold_ore",
       "required": false
     },
     {

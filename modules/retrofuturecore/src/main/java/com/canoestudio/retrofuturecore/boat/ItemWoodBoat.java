@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * A boat, raft or boat with chest of a {@link BoatWood}, as held. The wood's owner registers it under its own name
- * ({@code trailsandtalesbackport:cherry_boat}) and hands it to the wood.
+ * ({@code retrofuturetrailsandtales:cherry_boat}) and hands it to the wood.
  *
  * <p>Placed as vanilla's {@code ItemBoat} places: where the player looks, within 5 blocks, on a block or on water (a
  * little lower on water), facing the player's way, unless an entity is in the way or the boat would not fit. Stacks

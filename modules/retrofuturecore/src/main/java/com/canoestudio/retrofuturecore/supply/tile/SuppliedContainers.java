@@ -639,7 +639,7 @@ public final class SuppliedContainers {
         }
     }
 
-    /** Food only: {@code villagerbackport:smoker}. */
+    /** Food only: {@code retrofuturevillageandpillage:smoker}. */
     public static final class SmokerTile extends FurnaceTile {
         @Override
         boolean accepts(ItemStack input, ItemStack result) {
@@ -647,7 +647,7 @@ public final class SuppliedContainers {
         }
     }
 
-    /** Ores, raw metal and metal pieces: {@code villagerbackport:blast_furnace}. */
+    /** Ores, raw metal and metal pieces: {@code retrofuturevillageandpillage:blast_furnace}. */
     public static final class BlastFurnaceTile extends FurnaceTile {
         @Override
         boolean accepts(ItemStack input, ItemStack result) {

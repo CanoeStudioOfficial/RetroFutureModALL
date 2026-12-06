@@ -26,21 +26,22 @@
         "angle": 45,
         "rescale": false
       },
+      "shade": false,
       "faces": {
         "north": {
           "uv": [
-            5,
+            3,
             0,
-            12,
+            14,
             16
           ],
           "texture": "#stem"
         },
         "south": {
           "uv": [
-            5,
+            3,
             0,
-            12,
+            14,
             16
           ],
           "texture": "#stem"
@@ -68,21 +69,22 @@
         "angle": -45,
         "rescale": false
       },
+      "shade": false,
       "faces": {
         "north": {
           "uv": [
-            5,
+            3,
             0,
-            12,
+            14,
             16
           ],
           "texture": "#stem"
         },
         "south": {
           "uv": [
-            5,
+            3,
             0,
-            12,
+            14,
             16
           ],
           "texture": "#stem"

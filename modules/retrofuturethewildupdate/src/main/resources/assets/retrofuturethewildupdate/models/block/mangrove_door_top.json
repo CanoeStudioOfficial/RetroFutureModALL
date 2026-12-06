@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_top",
-  "textures": {
-    "top": "retrofuturethewildupdate:block/mangrove_door_top",
-    "bottom": "retrofuturethewildupdate:block/mangrove_door_bottom"
-  }
-}

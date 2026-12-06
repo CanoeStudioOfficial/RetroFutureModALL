@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:deepslate_gold_ore" }
+    "normal": {
+      "model": "retrofuturelushcave:deepslate_gold_ore"
+    }
   }
 }

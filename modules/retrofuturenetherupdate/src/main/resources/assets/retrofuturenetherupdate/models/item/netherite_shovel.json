@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "retrofuturenetherupdate:items/netherite_shovel"
+    "layer0": "retrofuturenetherupdate:item/netherite_shovel"
   }
 }

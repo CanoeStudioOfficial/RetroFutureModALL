@@ -2,7 +2,7 @@
   "values": [
     "minecraft:cobblestone_wall",
     {
-      "id": "villagerbackport:brick_wall",
+      "id": "retrofuturevillageandpillage:brick_wall",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:prismarine_wall",
+      "id": "retrofuturevillageandpillage:prismarine_wall",
       "required": false
     },
     {
@@ -18,7 +18,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:red_sandstone_wall",
+      "id": "retrofuturevillageandpillage:red_sandstone_wall",
       "required": false
     },
     {
@@ -26,7 +26,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:mossy_stone_brick_wall",
+      "id": "retrofuturevillageandpillage:mossy_stone_brick_wall",
       "required": false
     },
     {
@@ -34,7 +34,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:granite_wall",
+      "id": "retrofuturevillageandpillage:granite_wall",
       "required": false
     },
     {
@@ -42,7 +42,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:stone_brick_wall",
+      "id": "retrofuturevillageandpillage:stone_brick_wall",
       "required": false
     },
     {
@@ -50,7 +50,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:nether_brick_wall",
+      "id": "retrofuturevillageandpillage:nether_brick_wall",
       "required": false
     },
     {
@@ -58,7 +58,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:andesite_wall",
+      "id": "retrofuturevillageandpillage:andesite_wall",
       "required": false
     },
     {
@@ -66,7 +66,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:red_nether_brick_wall",
+      "id": "retrofuturevillageandpillage:red_nether_brick_wall",
       "required": false
     },
     {
@@ -74,7 +74,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:sandstone_wall",
+      "id": "retrofuturevillageandpillage:sandstone_wall",
       "required": false
     },
     {
@@ -82,7 +82,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:end_stone_brick_wall",
+      "id": "retrofuturevillageandpillage:end_stone_brick_wall",
       "required": false
     },
     {
@@ -90,7 +90,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:diorite_wall",
+      "id": "retrofuturevillageandpillage:diorite_wall",
       "required": false
     },
     {
@@ -98,7 +98,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:blackstone_wall",
+      "id": "retrofuturenetherupdate:blackstone_wall",
       "required": false
     },
     {
@@ -106,7 +106,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:polished_blackstone_brick_wall",
+      "id": "retrofuturenetherupdate:polished_blackstone_brick_wall",
       "required": false
     },
     {
@@ -114,7 +114,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:polished_blackstone_wall",
+      "id": "retrofuturenetherupdate:polished_blackstone_wall",
       "required": false
     },
     {
@@ -122,7 +122,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:cobbled_deepslate_wall",
+      "id": "retrofuturelushcave:cobbled_deepslate_wall",
       "required": false
     },
     {
@@ -130,7 +130,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:polished_deepslate_wall",
+      "id": "retrofuturelushcave:polished_deepslate_wall",
       "required": false
     },
     {
@@ -138,7 +138,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_tile_wall",
+      "id": "retrofuturelushcave:deepslate_tile_wall",
       "required": false
     },
     {
@@ -146,7 +146,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_brick_wall",
+      "id": "retrofuturelushcave:deepslate_brick_wall",
       "required": false
     },
     {
@@ -154,7 +154,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mud_brick_wall",
+      "id": "retrofuturethewildupdate:mud_brick_wall",
       "required": false
     },
     {
@@ -162,7 +162,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:tuff_wall",
+      "id": "retrofuturetrickytrials:tuff_wall",
       "required": false
     },
     {
@@ -170,7 +170,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:polished_tuff_wall",
+      "id": "retrofuturetrickytrials:polished_tuff_wall",
       "required": false
     },
     {
@@ -178,7 +178,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:tuff_brick_wall",
+      "id": "retrofuturetrickytrials:tuff_brick_wall",
       "required": false
     },
     {
@@ -186,7 +186,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:resin_brick_wall",
+      "id": "retrofuturetrickytrials:resin_brick_wall",
       "required": false
     },
     {
@@ -194,7 +194,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:cinnabar_wall",
+      "id": "retrofuturegamedrops:cinnabar_wall",
       "required": false
     },
     {
@@ -202,7 +202,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:polished_cinnabar_wall",
+      "id": "retrofuturegamedrops:polished_cinnabar_wall",
       "required": false
     },
     {
@@ -210,7 +210,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:cinnabar_brick_wall",
+      "id": "retrofuturegamedrops:cinnabar_brick_wall",
       "required": false
     },
     {
@@ -218,7 +218,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:sulfur_wall",
+      "id": "retrofuturegamedrops:sulfur_wall",
       "required": false
     },
     {
@@ -226,7 +226,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:polished_sulfur_wall",
+      "id": "retrofuturegamedrops:polished_sulfur_wall",
       "required": false
     },
     {
@@ -234,7 +234,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:sulfur_brick_wall",
+      "id": "retrofuturegamedrops:sulfur_brick_wall",
       "required": false
     },
     {

@@ -35,19 +35,19 @@ public final class BiomeWeightsImport {
 
     /** Each backport that had its own list, and its first version that reads Core's. */
     static final String[][] OWNERS = {
-            {"cavesandcliffsbackport", "1.3.0"},
-            {"wildupdatebackport", "1.3.0"},
-            {"trailsandtalesbackport", "1.1.0"},
-            {"trickytrialsbackport", "1.2.0"},
-            {"gamedropsbackport", "1.2.0"},
-            {"netherupdatebackport", "1.3.0"},
+            {"retrofuturelushcave", "1.3.0"},
+            {"retrofuturethewildupdate", "1.3.0"},
+            {"retrofuturetrailsandtales", "1.1.0"},
+            {"retrofuturetrickytrials", "1.2.0"},
+            {"retrofuturegamedrops", "1.2.0"},
+            {"retrofuturenetherupdate", "1.3.0"},
     };
 
     /**
-     * Owners whose old list skipped a line with a namespace ({@code netherupdatebackport:crimson_forest=2} did nothing
+     * Owners whose old list skipped a line with a namespace ({@code retrofuturenetherupdate:crimson_forest=2} did nothing
      * in Nether Update's): such a line is not carried over, so nothing starts counting that did not before.
      */
-    static final java.util.Set<String> NAMESPACE_SKIPPED = java.util.Collections.singleton("netherupdatebackport");
+    static final java.util.Set<String> NAMESPACE_SKIPPED = java.util.Collections.singleton("retrofuturenetherupdate");
 
     /** Where {@code @Config} put the old key: every category sits under {@code general}. */
     static final String CATEGORY = "general.biomes";

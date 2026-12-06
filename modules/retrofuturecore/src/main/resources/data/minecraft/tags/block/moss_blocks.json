@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "cavesandcliffsbackport:moss_block",
+      "id": "retrofuturelushcave:moss_block",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:pale_moss_block",
+      "id": "retrofuturetrickytrials:pale_moss_block",
       "required": false
     },
     {

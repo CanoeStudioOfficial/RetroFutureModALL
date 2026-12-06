@@ -27,7 +27,7 @@ import java.util.Random;
  * The cats a phantom fears: 1.12.2's tamed ocelots, and Village &amp; Pillage's cats when that mod is installed.
  *
  * <h2>Finding them</h2>
- * Village &amp; Pillage's cat is found by its registry name ({@code villagerbackport:cat}), never by linking
+ * Village &amp; Pillage's cat is found by its registry name ({@code retrofuturevillageandpillage:cat}), never by linking
  * its class. A tamed ocelot counts with or without that mod: Village &amp; Pillage turns tamed ocelots into
  * cats at the end of the tick they join (or never, with its {@code convertTamedOcelots} off), and until then
  * the ocelot is the cat.
@@ -84,7 +84,7 @@ public final class FamilyCats {
                     }
                 }
                 try {
-                    Class<?> config = Class.forName("com.canoestudio.villagerbackport.ModConfig");
+                    Class<?> config = Class.forName("com.canoestudio.retrofuturevillageandpillage.ModConfig");
                     ownerCats = config.getField("cats");
                     ownerPhantomsFearCats = ownerCats.getType().getField("phantomsFearCats");
                 } catch (ReflectiveOperationException | RuntimeException e) {

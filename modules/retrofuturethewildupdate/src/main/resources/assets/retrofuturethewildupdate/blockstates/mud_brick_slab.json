@@ -3,9 +3,6 @@
     "half=bottom": {
       "model": "retrofuturethewildupdate:mud_brick_slab"
     },
-    "half=double": {
-      "model": "retrofuturethewildupdate:mud_bricks"
-    },
     "half=top": {
       "model": "retrofuturethewildupdate:mud_brick_slab_top"
     }

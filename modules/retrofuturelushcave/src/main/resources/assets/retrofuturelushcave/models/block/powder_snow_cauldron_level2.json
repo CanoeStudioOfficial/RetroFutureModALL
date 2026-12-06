@@ -1,6 +1,11 @@
 {
-  "parent": "minecraft:block/cauldron_level2",
+  "parent": "retrofuturelushcave:block/template_cauldron_level2",
   "textures": {
-    "water": "retrofuturelushcave:block/powder_snow"
+    "content": "retrofuturelushcave:block/powder_snow",
+    "inside": "retrofuturelushcave:block/cauldron_inner",
+    "particle": "retrofuturelushcave:block/cauldron_side",
+    "top": "retrofuturelushcave:block/cauldron_top",
+    "bottom": "retrofuturelushcave:block/cauldron_bottom",
+    "side": "retrofuturelushcave:block/cauldron_side"
   }
 }

@@ -1,44 +1,70 @@
 {
-  "conditions": [
-    {
-      "type": "retrofuturecore:feature_enabled",
-      "feature": "modern_nether"
-    }
-  ],
-  "parent": "minecraft:nether/root",
   "display": {
-    "description": {
-      "translate": "advancements.nether.explore_nether.description"
-    },
-    "frame": "challenge",
     "icon": {
-      "item": "minecraft:netherrack"
+      "item": "retrofuturenetherupdate:netherite_boots"
     },
     "title": {
       "translate": "advancements.nether.explore_nether.title"
     },
+    "description": {
+      "translate": "advancements.nether.explore_nether.description"
+    },
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
-    "nether_wastes": {
-      "trigger": "retrofuturecore:visit_nether_wastes"
+    "minecraft:nether_wastes": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "biome": "minecraft:hell"
+      }
     },
-    "soul_sand_valley": {
-      "trigger": "retrofuturecore:visit_soul_sand_valley"
+    "minecraft:soul_sand_valley": {
+      "trigger": "retrofuturenetherupdate:event",
+      "conditions": {
+        "event": "visit_soul_sand_valley"
+      }
     },
-    "crimson_forest": {
-      "trigger": "retrofuturecore:visit_crimson_forest"
+    "minecraft:warped_forest": {
+      "trigger": "retrofuturenetherupdate:event",
+      "conditions": {
+        "event": "visit_warped_forest"
+      }
     },
-    "warped_forest": {
-      "trigger": "retrofuturecore:visit_warped_forest"
+    "minecraft:crimson_forest": {
+      "trigger": "retrofuturenetherupdate:event",
+      "conditions": {
+        "event": "visit_crimson_forest"
+      }
     },
-    "basalt_deltas": {
-      "trigger": "retrofuturecore:visit_basalt_deltas"
+    "minecraft:basalt_deltas": {
+      "trigger": "retrofuturenetherupdate:event",
+      "conditions": {
+        "event": "visit_basalt_deltas"
+      }
     }
   },
+  "requirements": [
+    [
+      "minecraft:nether_wastes"
+    ],
+    [
+      "minecraft:soul_sand_valley"
+    ],
+    [
+      "minecraft:warped_forest"
+    ],
+    [
+      "minecraft:crimson_forest"
+    ],
+    [
+      "minecraft:basalt_deltas"
+    ]
+  ],
   "rewards": {
     "experience": 500
-  }
+  },
+  "parent": "retrofuturenetherupdate:nether/ride_strider"
 }

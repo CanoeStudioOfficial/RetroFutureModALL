@@ -22,7 +22,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:pale_oak_button",
+      "id": "retrofuturetrickytrials:pale_oak_button",
       "required": false
     },
     {
@@ -30,7 +30,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_button",
+      "id": "retrofuturenetherupdate:crimson_button",
       "required": false
     },
     {
@@ -38,7 +38,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_button",
+      "id": "retrofuturenetherupdate:warped_button",
       "required": false
     },
     {
@@ -46,7 +46,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_button",
+      "id": "retrofuturethewildupdate:mangrove_button",
       "required": false
     },
     {
@@ -54,7 +54,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_button",
+      "id": "retrofuturetrailsandtales:bamboo_button",
       "required": false
     },
     {
@@ -62,7 +62,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_button",
+      "id": "retrofuturetrailsandtales:cherry_button",
       "required": false
     },
     {
@@ -70,7 +70,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_button",
+      "id": "retrofuturegamedrops:poplar_button",
       "required": false
     },
     {

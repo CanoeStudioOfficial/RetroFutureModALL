@@ -1,191 +1,123 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": {
-        "min": 3,
-        "max": 8
+        "min": 3.0,
+        "max": 8.0
       },
       "entries": [
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gold_nugget"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_0"
+          "name": "minecraft:gold_nugget",
+          "entryName": "minecraft:gold_nugget#0"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:dandelion"
-            }
-          ],
-          "entryName": "pool_0_entry_1"
+          "name": "minecraft:yellow_flower",
+          "entryName": "minecraft:yellow_flower#1"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:poppy"
-            }
-          ],
-          "entryName": "pool_0_entry_2"
+          "name": "minecraft:red_flower",
+          "entryName": "minecraft:red_flower#2"
         },
         {
           "type": "item",
           "weight": 10,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:potato"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 7
+                "min": 1.0,
+                "max": 7.0
               }
             }
           ],
-          "entryName": "pool_0_entry_3"
+          "name": "minecraft:potato",
+          "entryName": "minecraft:potato#3"
         },
         {
           "type": "item",
           "weight": 10,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bread"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_4"
+          "name": "minecraft:bread",
+          "entryName": "minecraft:bread#4"
         },
         {
           "type": "item",
           "weight": 10,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:apple"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 5
+                "min": 1.0,
+                "max": 5.0
               }
             }
           ],
-          "entryName": "pool_0_entry_5"
+          "name": "minecraft:apple",
+          "entryName": "minecraft:apple#5"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:book"
-            }
-          ],
-          "entryName": "pool_0_entry_6"
+          "name": "minecraft:book",
+          "entryName": "minecraft:book#6"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:feather"
-            }
-          ],
-          "entryName": "pool_0_entry_7"
+          "name": "minecraft:feather",
+          "entryName": "minecraft:feather#7"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:emerald"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_8"
+          "name": "minecraft:emerald",
+          "entryName": "minecraft:emerald#8"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:oak_sapling"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 2
+                "min": 1.0,
+                "max": 2.0
               }
             }
           ],
-          "entryName": "pool_0_entry_9"
+          "name": "minecraft:sapling",
+          "entryName": "minecraft:sapling#9"
         }
-      ]
-    },
-    {
-      "name": "pool_1",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "empty",
-          "weight": 1,
-          "entryName": "pool_1_entry_0"
-        },
-        {
-          "type": "empty",
-          "weight": 2,
-          "entryName": "pool_1_entry_1"
-        }
-      ]
+      ],
+      "name": "pool0"
     }
   ]
 }

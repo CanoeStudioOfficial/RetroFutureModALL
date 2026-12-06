@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "netherupdatebackport:warped_stem",
+      "id": "retrofuturenetherupdate:warped_stem",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_warped_stem",
+      "id": "retrofuturenetherupdate:stripped_warped_stem",
       "required": false
     },
     {
@@ -17,7 +17,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_hyphae",
+      "id": "retrofuturenetherupdate:warped_hyphae",
       "required": false
     },
     {
@@ -25,7 +25,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_warped_hyphae",
+      "id": "retrofuturenetherupdate:stripped_warped_hyphae",
       "required": false
     },
     {

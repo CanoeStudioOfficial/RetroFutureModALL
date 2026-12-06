@@ -1,9 +1,9 @@
 {
   "variants": {
-    "half=bottom,variant=default": {
+    "half=bottom": {
       "model": "retrofuturenetherupdate:warped_slab"
     },
-    "half=top,variant=default": {
+    "half=top": {
       "model": "retrofuturenetherupdate:warped_slab_top"
     }
   }

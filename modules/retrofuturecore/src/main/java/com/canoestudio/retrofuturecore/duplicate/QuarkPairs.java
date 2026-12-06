@@ -22,8 +22,8 @@ public final class QuarkPairs {
     static final String QUARK = "quark";
 
     /** The backports that can register these blocks. */
-    private static final List<String> FAMILY = Arrays.asList("villagerbackport", "retrofutureupdateaquatic",
-            "cavesandcliffsbackport");
+    private static final List<String> FAMILY = Arrays.asList("retrofuturevillageandpillage", "retrofutureupdateaquatic",
+            "retrofuturelushcave");
 
     private QuarkPairs() {
     }
@@ -40,7 +40,7 @@ public final class QuarkPairs {
                 ? DuplicateBlocks.Keep.OURS : DuplicateBlocks.Keep.BOTH, "vazkii.quark.world.world.BasaltGenerator");
     }
 
-    private static final String NETHER_UPDATE = "netherupdatebackport";
+    private static final String NETHER_UPDATE = "retrofuturenetherupdate";
 
     private static boolean has(String modId, String path) {
         net.minecraft.util.ResourceLocation name = new net.minecraft.util.ResourceLocation(modId, path);

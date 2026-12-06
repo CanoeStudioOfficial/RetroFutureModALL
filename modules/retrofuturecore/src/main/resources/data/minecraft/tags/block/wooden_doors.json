@@ -7,7 +7,7 @@
     "minecraft:spruce_door",
     "minecraft:wooden_door",
     {
-      "id": "trickytrialsbackport:pale_oak_door",
+      "id": "retrofuturetrickytrials:pale_oak_door",
       "required": false
     },
     {
@@ -15,7 +15,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_door",
+      "id": "retrofuturenetherupdate:crimson_door",
       "required": false
     },
     {
@@ -23,7 +23,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_door",
+      "id": "retrofuturenetherupdate:warped_door",
       "required": false
     },
     {
@@ -31,7 +31,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_door",
+      "id": "retrofuturethewildupdate:mangrove_door",
       "required": false
     },
     {
@@ -39,7 +39,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_door",
+      "id": "retrofuturetrailsandtales:bamboo_door",
       "required": false
     },
     {
@@ -47,7 +47,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_door",
+      "id": "retrofuturetrailsandtales:cherry_door",
       "required": false
     },
     {
@@ -55,7 +55,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_door",
+      "id": "retrofuturegamedrops:poplar_door",
       "required": false
     },
     {

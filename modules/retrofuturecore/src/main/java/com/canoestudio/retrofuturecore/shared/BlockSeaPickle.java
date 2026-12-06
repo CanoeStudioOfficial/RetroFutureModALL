@@ -40,7 +40,7 @@ import java.util.Random;
  * <p>RetroFutureCore's since 1.5.1 ({@code retrofuturecore:sea_pickle}, {@link SharedBlocks}): Village &amp; Pillage
  * Backport shipped sea pickles first, from 2.3.0, RetroFuture Update Aquatic owned them from 1.0.0 to 1.3.0, and both
  * still need them (villages, the wandering trader, warm oceans). This is Update Aquatic's block, moved here
- * unchanged; the states and metadata are the same as both older ones', so {@code villagerbackport:sea_pickle} and
+ * unchanged; the states and metadata are the same as both older ones', so {@code retrofuturevillageandpillage:sea_pickle} and
  * {@code retrofutureupdateaquatic:sea_pickle} become this block by a rename.
  *
  * <h2>What carries over</h2>

@@ -14,9 +14,21 @@
       },
       "when": {
         "down": "false",
+        "east": "false",
         "north": "false",
         "south": "false",
-        "up": "false"
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "retrofuturethewildupdate:sculk_vein",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true"
       }
     },
     {
@@ -27,9 +39,11 @@
       },
       "when": {
         "down": "false",
+        "east": "false",
         "north": "false",
         "south": "false",
-        "up": "false"
+        "up": "false",
+        "west": "false"
       }
     },
     {
@@ -50,9 +64,21 @@
       },
       "when": {
         "down": "false",
+        "east": "false",
         "north": "false",
         "south": "false",
-        "up": "false"
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "retrofuturethewildupdate:sculk_vein",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "west": "true"
       }
     },
     {
@@ -63,9 +89,11 @@
       },
       "when": {
         "down": "false",
+        "east": "false",
         "north": "false",
         "south": "false",
-        "up": "false"
+        "up": "false",
+        "west": "false"
       }
     },
     {
@@ -86,9 +114,11 @@
       },
       "when": {
         "down": "false",
+        "east": "false",
         "north": "false",
         "south": "false",
-        "up": "false"
+        "up": "false",
+        "west": "false"
       }
     },
     {
@@ -109,9 +139,11 @@
       },
       "when": {
         "down": "false",
+        "east": "false",
         "north": "false",
         "south": "false",
-        "up": "false"
+        "up": "false",
+        "west": "false"
       }
     }
   ]

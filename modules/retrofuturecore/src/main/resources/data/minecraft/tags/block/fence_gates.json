@@ -7,7 +7,7 @@
     "minecraft:jungle_fence_gate",
     "minecraft:spruce_fence_gate",
     {
-      "id": "trickytrialsbackport:pale_oak_fence_gate",
+      "id": "retrofuturetrickytrials:pale_oak_fence_gate",
       "required": false
     },
     {
@@ -15,7 +15,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_fence_gate",
+      "id": "retrofuturenetherupdate:crimson_fence_gate",
       "required": false
     },
     {
@@ -23,7 +23,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_fence_gate",
+      "id": "retrofuturenetherupdate:warped_fence_gate",
       "required": false
     },
     {
@@ -31,7 +31,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_fence_gate",
+      "id": "retrofuturethewildupdate:mangrove_fence_gate",
       "required": false
     },
     {
@@ -39,7 +39,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_fence_gate",
+      "id": "retrofuturetrailsandtales:bamboo_fence_gate",
       "required": false
     },
     {
@@ -47,7 +47,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_fence_gate",
+      "id": "retrofuturetrailsandtales:cherry_fence_gate",
       "required": false
     },
     {
@@ -55,7 +55,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_fence_gate",
+      "id": "retrofuturegamedrops:poplar_fence_gate",
       "required": false
     },
     {

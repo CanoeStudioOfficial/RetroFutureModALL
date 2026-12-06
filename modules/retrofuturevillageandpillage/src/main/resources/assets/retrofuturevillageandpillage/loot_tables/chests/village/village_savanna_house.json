@@ -1,191 +1,139 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": {
-        "min": 3,
-        "max": 8
+        "min": 3.0,
+        "max": 8.0
       },
       "entries": [
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gold_nugget"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_0"
+          "name": "minecraft:gold_nugget",
+          "entryName": "minecraft:gold_nugget#0"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
+          "name": "minecraft:tallgrass",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:short_grass"
+              "function": "set_data",
+              "data": 1
             }
           ],
-          "entryName": "pool_0_entry_1"
+          "entryName": "minecraft:tallgrass#1"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
+          "name": "minecraft:double_plant",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:tall_grass"
+              "function": "set_data",
+              "data": 2
             }
           ],
-          "entryName": "pool_0_entry_2"
+          "entryName": "minecraft:double_plant#2"
         },
         {
           "type": "item",
           "weight": 10,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bread"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_3"
+          "name": "minecraft:bread",
+          "entryName": "minecraft:bread#3"
         },
         {
           "type": "item",
           "weight": 10,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:wheat_seeds"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 5
+                "min": 1.0,
+                "max": 5.0
               }
             }
           ],
-          "entryName": "pool_0_entry_4"
+          "name": "minecraft:wheat_seeds",
+          "entryName": "minecraft:wheat_seeds#4"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:emerald"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_5"
+          "name": "minecraft:emerald",
+          "entryName": "minecraft:emerald#5"
         },
         {
           "type": "item",
           "weight": 10,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:acacia_sapling"
+              "function": "set_count",
+              "count": {
+                "min": 1.0,
+                "max": 2.0
+              }
             },
             {
-              "function": "minecraft:set_count",
+              "function": "set_data",
+              "data": 4
+            }
+          ],
+          "name": "minecraft:sapling",
+          "entryName": "minecraft:sapling#6"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:saddle",
+          "entryName": "minecraft:saddle#7"
+        },
+        {
+          "type": "item",
+          "functions": [
+            {
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 2
+                "min": 1.0,
+                "max": 2.0
               }
             }
           ],
-          "entryName": "pool_0_entry_6"
+          "name": "minecraft:torch",
+          "entryName": "minecraft:torch#8"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:saddle"
-            }
-          ],
-          "entryName": "pool_0_entry_7"
-        },
-        {
-          "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:torch"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ],
-          "entryName": "pool_0_entry_8"
-        },
-        {
-          "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bucket"
-            }
-          ],
-          "entryName": "pool_0_entry_9"
+          "name": "minecraft:bucket",
+          "entryName": "minecraft:bucket#9"
         }
-      ]
-    },
-    {
-      "name": "pool_1",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "empty",
-          "weight": 1,
-          "entryName": "pool_1_entry_0"
-        },
-        {
-          "type": "empty",
-          "weight": 2,
-          "entryName": "pool_1_entry_1"
-        }
-      ]
+      ],
+      "name": "pool0"
     }
   ]
 }

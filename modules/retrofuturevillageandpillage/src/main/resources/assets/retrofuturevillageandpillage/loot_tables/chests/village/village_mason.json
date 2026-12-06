@@ -1,123 +1,80 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": {
-        "min": 1,
-        "max": 5
+        "min": 1.0,
+        "max": 5.0
       },
       "entries": [
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:clay_ball"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_0"
+          "name": "minecraft:clay_ball",
+          "entryName": "minecraft:clay_ball#0"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:flower_pot"
-            }
-          ],
-          "entryName": "pool_0_entry_1"
+          "name": "minecraft:flower_pot",
+          "entryName": "minecraft:flower_pot#1"
         },
         {
           "type": "item",
           "weight": 2,
           "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:stone"
-            }
-          ],
-          "entryName": "pool_0_entry_2"
+          "entryName": "minecraft:stone#2"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:stone_bricks"
-            }
-          ],
-          "entryName": "pool_0_entry_3"
+          "name": "minecraft:stonebrick",
+          "entryName": "minecraft:stonebrick#3"
         },
         {
           "type": "item",
           "weight": 4,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bread"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_4"
+          "name": "minecraft:bread",
+          "entryName": "minecraft:bread#4"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
+          "name": "minecraft:dye",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:yellow_dye"
+              "function": "set_data",
+              "data": 11
             }
           ],
-          "entryName": "pool_0_entry_5"
+          "entryName": "minecraft:dye#5"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:smooth_stone"
-            }
-          ],
-          "entryName": "pool_0_entry_6"
+          "name": "minecraft:stone_slab",
+          "entryName": "minecraft:stone_slab#6"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:emerald"
-            }
-          ],
-          "entryName": "pool_0_entry_7"
+          "name": "minecraft:emerald",
+          "entryName": "minecraft:emerald#7"
         }
-      ]
+      ],
+      "name": "pool0"
     }
   ]
 }

@@ -1,4 +1,6 @@
 {
   "parent": "block/cube_all",
-  "textures": { "all": "retrofuturelushcave:block/budding_amethyst" }
+  "textures": {
+    "all": "retrofuturelushcave:block/budding_amethyst"
+  }
 }

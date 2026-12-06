@@ -1,11 +1,4 @@
 {
-  "conditions": [
-    {
-      "type": "retrofuturecore:feature_enabled",
-      "feature": "lodestone"
-    }
-  ],
-  "parent": "minecraft:nether/root",
   "display": {
     "icon": {
       "item": "retrofuturenetherupdate:lodestone"
@@ -23,7 +16,11 @@
   },
   "criteria": {
     "use_lodestone": {
-      "trigger": "retrofuturecore:use_lodestone"
+      "trigger": "retrofuturenetherupdate:event",
+      "conditions": {
+        "event": "use_lodestone"
+      }
     }
-  }
+  },
+  "parent": "retrofuturenetherupdate:nether/obtain_ancient_debris"
 }

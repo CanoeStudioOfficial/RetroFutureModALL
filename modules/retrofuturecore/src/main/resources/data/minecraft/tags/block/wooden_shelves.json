@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "trickytrialsbackport:acacia_shelf",
+      "id": "retrofuturetrickytrials:acacia_shelf",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:bamboo_shelf",
+      "id": "retrofuturetrickytrials:bamboo_shelf",
       "required": false
     },
     {
@@ -17,7 +17,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:birch_shelf",
+      "id": "retrofuturetrickytrials:birch_shelf",
       "required": false
     },
     {
@@ -25,7 +25,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:cherry_shelf",
+      "id": "retrofuturetrickytrials:cherry_shelf",
       "required": false
     },
     {
@@ -33,7 +33,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:crimson_shelf",
+      "id": "retrofuturetrickytrials:crimson_shelf",
       "required": false
     },
     {
@@ -41,7 +41,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:dark_oak_shelf",
+      "id": "retrofuturetrickytrials:dark_oak_shelf",
       "required": false
     },
     {
@@ -49,7 +49,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:jungle_shelf",
+      "id": "retrofuturetrickytrials:jungle_shelf",
       "required": false
     },
     {
@@ -57,7 +57,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:mangrove_shelf",
+      "id": "retrofuturetrickytrials:mangrove_shelf",
       "required": false
     },
     {
@@ -65,7 +65,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:oak_shelf",
+      "id": "retrofuturetrickytrials:oak_shelf",
       "required": false
     },
     {
@@ -73,7 +73,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:pale_oak_shelf",
+      "id": "retrofuturetrickytrials:pale_oak_shelf",
       "required": false
     },
     {
@@ -81,7 +81,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:spruce_shelf",
+      "id": "retrofuturetrickytrials:spruce_shelf",
       "required": false
     },
     {
@@ -89,7 +89,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:warped_shelf",
+      "id": "retrofuturetrickytrials:warped_shelf",
       "required": false
     },
     {
@@ -97,7 +97,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:poplar_shelf",
+      "id": "retrofuturetrickytrials:poplar_shelf",
       "required": false
     },
     {

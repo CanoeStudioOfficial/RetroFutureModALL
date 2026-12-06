@@ -6,316 +6,193 @@
       "entries": [
         {
           "type": "item",
-          "entryName": "bastion_other_0_0",
+          "name": "minecraft:diamond_pickaxe",
           "weight": 6,
-          "name": "minecraft:stone",
+          "entryName": "diamond_pickaxe",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:diamond_pickaxe"
-            },
+              "function": "enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:diamond_shovel",
+          "weight": 6,
+          "entryName": "diamond_shovel"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stick",
+          "weight": 6,
+          "entryName": "crossbow",
+          "conditions": [
             {
-              "function": "minecraft:set_count",
-              "count": 1
-            },
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "enchantments": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:loyalty",
-                "minecraft:impaling",
-                "minecraft:riptide",
-                "minecraft:channeling",
-                "minecraft:multishot",
-                "minecraft:quick_charge",
-                "minecraft:piercing",
-                "minecraft:density",
-                "minecraft:breach",
-                "minecraft:lunge",
-                "minecraft:binding_curse",
-                "minecraft:vanishing_curse",
-                "minecraft:frost_walker",
-                "minecraft:mending"
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturevillageandpillage:crossbow",
+                "retrofuturenetherupdate:crossbow",
+                "futuremc:crossbow",
+                "crossbows:crossbow"
               ]
             }
-          ]
-        },
-        {
-          "type": "item",
-          "entryName": "bastion_other_0_1",
-          "weight": 6,
-          "name": "minecraft:stone",
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:diamond_shovel"
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturevillageandpillage:crossbow",
+                "retrofuturenetherupdate:crossbow",
+                "futuremc:crossbow",
+                "crossbows:crossbow"
+              ]
             },
             {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "entryName": "bastion_other_0_2",
-          "weight": 6,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:crossbow"
-            },
-            {
-              "function": "minecraft:set_damage",
+              "function": "set_damage",
               "damage": {
                 "min": 0.1,
                 "max": 0.9
               }
             },
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "enchantments": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:loyalty",
-                "minecraft:impaling",
-                "minecraft:riptide",
-                "minecraft:channeling",
-                "minecraft:multishot",
-                "minecraft:quick_charge",
-                "minecraft:piercing",
-                "minecraft:density",
-                "minecraft:breach",
-                "minecraft:lunge",
-                "minecraft:binding_curse",
-                "minecraft:vanishing_curse",
-                "minecraft:frost_walker",
-                "minecraft:mending"
+              "function": "enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stick",
+          "weight": 12,
+          "entryName": "ancient_debris",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturenetherupdate:ancient_debris"
+              ]
+            }
+          ],
+          "functions": [
+            {
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturenetherupdate:ancient_debris"
               ]
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_0_3",
-          "weight": 12,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:ancient_debris"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "entryName": "bastion_other_0_4",
+          "name": "minecraft:stick",
           "weight": 4,
-          "name": "minecraft:stone",
+          "entryName": "netherite_scrap",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturenetherupdate:netherite_scrap"
+              ]
+            }
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:netherite_scrap"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturenetherupdate:netherite_scrap"
+              ]
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_0_5",
+          "name": "minecraft:spectral_arrow",
           "weight": 10,
-          "name": "minecraft:stone",
+          "entryName": "spectral_arrow",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:spectral_arrow"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 10,
-                "max": 22
+                "min": 10.0,
+                "max": 22.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_0_6",
+          "name": "minecraft:stick",
           "weight": 9,
-          "name": "minecraft:stone",
+          "entryName": "piglin_banner_pattern",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturenetherupdate:piglin_banner_pattern"
+              ]
+            }
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:piglin_banner_pattern"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturenetherupdate:piglin_banner_pattern"
+              ]
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_0_7",
+          "name": "minecraft:stick",
           "weight": 5,
-          "name": "minecraft:stone",
+          "entryName": "music_disc_pigstep",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturenetherupdate:music_disc_pigstep"
+              ]
+            }
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:music_disc_pigstep"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturenetherupdate:music_disc_pigstep"
+              ]
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_0_8",
+          "name": "minecraft:golden_carrot",
           "weight": 12,
-          "name": "minecraft:stone",
+          "entryName": "golden_carrot",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_carrot"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 6,
-                "max": 17
+                "min": 6.0,
+                "max": 17.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_0_9",
+          "name": "minecraft:golden_apple",
           "weight": 9,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_apple"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "entryName": "golden_apple"
         },
         {
           "type": "item",
-          "entryName": "bastion_other_0_10",
+          "name": "minecraft:book",
           "weight": 10,
-          "name": "minecraft:stone",
+          "entryName": "book",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:book"
-            },
-            {
-              "function": "retrofuturecore:modern_structure_item",
+              "function": "retrofuturenetherupdate:enchant_randomly",
               "enchantments": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:loyalty",
-                "minecraft:impaling",
-                "minecraft:riptide",
-                "minecraft:channeling",
-                "minecraft:multishot",
-                "minecraft:quick_charge",
-                "minecraft:piercing",
-                "minecraft:density",
-                "minecraft:breach",
-                "minecraft:lunge",
-                "minecraft:binding_curse",
-                "minecraft:vanishing_curse",
-                "minecraft:frost_walker",
-                "minecraft:mending"
+                "minecraft:soul_speed"
               ]
             }
           ]
@@ -328,375 +205,172 @@
       "entries": [
         {
           "type": "item",
-          "entryName": "bastion_other_1_0",
+          "name": "minecraft:iron_sword",
           "weight": 2,
-          "name": "minecraft:stone",
+          "entryName": "iron_sword",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_sword"
-            },
-            {
-              "function": "minecraft:set_damage",
+              "function": "set_damage",
               "damage": {
                 "min": 0.1,
                 "max": 0.9
               }
             },
             {
-              "function": "minecraft:set_count",
-              "count": 1
-            },
+              "function": "enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:iron_block",
+          "weight": 2,
+          "entryName": "iron_block"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:golden_boots",
+          "weight": 1,
+          "entryName": "golden_boots",
+          "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
+              "function": "retrofuturenetherupdate:enchant_randomly",
               "enchantments": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:loyalty",
-                "minecraft:impaling",
-                "minecraft:riptide",
-                "minecraft:channeling",
-                "minecraft:multishot",
-                "minecraft:quick_charge",
-                "minecraft:piercing",
-                "minecraft:density",
-                "minecraft:breach",
-                "minecraft:lunge",
-                "minecraft:binding_curse",
-                "minecraft:vanishing_curse",
-                "minecraft:frost_walker",
-                "minecraft:mending"
+                "minecraft:soul_speed"
               ]
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_1",
-          "weight": 2,
-          "name": "minecraft:stone",
+          "name": "minecraft:golden_axe",
+          "weight": 1,
+          "entryName": "golden_axe",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_block"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
+              "function": "enchant_randomly"
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_2",
+          "name": "minecraft:gold_block",
+          "weight": 2,
+          "entryName": "gold_block"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stick",
           "weight": 1,
-          "name": "minecraft:stone",
+          "entryName": "crossbow",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturevillageandpillage:crossbow",
+                "retrofuturenetherupdate:crossbow",
+                "futuremc:crossbow",
+                "crossbows:crossbow"
+              ]
+            }
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_boots"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            },
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "enchantments": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:loyalty",
-                "minecraft:impaling",
-                "minecraft:riptide",
-                "minecraft:channeling",
-                "minecraft:multishot",
-                "minecraft:quick_charge",
-                "minecraft:piercing",
-                "minecraft:density",
-                "minecraft:breach",
-                "minecraft:lunge",
-                "minecraft:binding_curse",
-                "minecraft:vanishing_curse",
-                "minecraft:frost_walker",
-                "minecraft:mending"
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturevillageandpillage:crossbow",
+                "retrofuturenetherupdate:crossbow",
+                "futuremc:crossbow",
+                "crossbows:crossbow"
               ]
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_3",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_axe"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            },
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "enchantments": [
-                "minecraft:protection",
-                "minecraft:fire_protection",
-                "minecraft:feather_falling",
-                "minecraft:blast_protection",
-                "minecraft:projectile_protection",
-                "minecraft:respiration",
-                "minecraft:aqua_affinity",
-                "minecraft:thorns",
-                "minecraft:depth_strider",
-                "minecraft:sharpness",
-                "minecraft:smite",
-                "minecraft:bane_of_arthropods",
-                "minecraft:knockback",
-                "minecraft:fire_aspect",
-                "minecraft:looting",
-                "minecraft:sweeping_edge",
-                "minecraft:efficiency",
-                "minecraft:silk_touch",
-                "minecraft:unbreaking",
-                "minecraft:fortune",
-                "minecraft:power",
-                "minecraft:punch",
-                "minecraft:flame",
-                "minecraft:infinity",
-                "minecraft:luck_of_the_sea",
-                "minecraft:lure",
-                "minecraft:loyalty",
-                "minecraft:impaling",
-                "minecraft:riptide",
-                "minecraft:channeling",
-                "minecraft:multishot",
-                "minecraft:quick_charge",
-                "minecraft:piercing",
-                "minecraft:density",
-                "minecraft:breach",
-                "minecraft:lunge",
-                "minecraft:binding_curse",
-                "minecraft:vanishing_curse",
-                "minecraft:frost_walker",
-                "minecraft:mending"
-              ]
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "entryName": "bastion_other_1_4",
+          "name": "minecraft:gold_ingot",
           "weight": 2,
-          "name": "minecraft:stone",
+          "entryName": "gold_ingot",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gold_block"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "entryName": "bastion_other_1_5",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:crossbow"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "item",
-          "entryName": "bastion_other_1_6",
-          "weight": 2,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gold_ingot"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 6
+                "min": 1.0,
+                "max": 6.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_7",
+          "name": "minecraft:iron_ingot",
           "weight": 2,
-          "name": "minecraft:stone",
+          "entryName": "iron_ingot",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_ingot"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 6
+                "min": 1.0,
+                "max": 6.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_8",
+          "name": "minecraft:golden_sword",
           "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_sword"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "entryName": "golden_sword"
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_9",
+          "name": "minecraft:golden_chestplate",
           "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_chestplate"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "entryName": "golden_chestplate"
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_10",
+          "name": "minecraft:golden_helmet",
           "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_helmet"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "entryName": "golden_helmet"
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_11",
+          "name": "minecraft:golden_leggings",
           "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_leggings"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "entryName": "golden_leggings"
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_12",
+          "name": "minecraft:golden_boots",
           "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_boots"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "entryName": "golden_boots_2"
         },
         {
           "type": "item",
-          "entryName": "bastion_other_1_13",
+          "name": "minecraft:stick",
           "weight": 2,
-          "name": "minecraft:stone",
+          "entryName": "crying_obsidian",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturenetherupdate:crying_obsidian"
+              ]
+            }
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "retrofuturenetherupdate:crying_obsidian"
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturenetherupdate:crying_obsidian"
+              ]
             },
             {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 5
+                "min": 1.0,
+                "max": 5.0
               }
             }
           ]
@@ -706,235 +380,195 @@
     {
       "name": "pool2",
       "rolls": {
-        "min": 3,
-        "max": 4
+        "min": 3.0,
+        "max": 4.0
       },
       "entries": [
         {
           "type": "item",
-          "entryName": "bastion_other_2_0",
+          "name": "minecraft:stick",
           "weight": 2,
-          "name": "minecraft:stone",
+          "entryName": "gilded_blackstone",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturenetherupdate:gilded_blackstone"
+              ]
+            }
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gilded_blackstone"
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturenetherupdate:gilded_blackstone"
+              ]
             },
             {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 5
+                "min": 1.0,
+                "max": 5.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_1",
+          "name": "minecraft:stick",
           "weight": 1,
-          "name": "minecraft:stone",
+          "entryName": "chain",
+          "conditions": [
+            {
+              "condition": "retrofuturenetherupdate:item_exists",
+              "items": [
+                "retrofuturenetherupdate:chain"
+              ]
+            }
+          ],
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_chain"
+              "function": "retrofuturenetherupdate:set_item",
+              "items": [
+                "retrofuturenetherupdate:chain"
+              ]
             },
             {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 2,
-                "max": 10
+                "min": 2.0,
+                "max": 10.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_2",
+          "name": "minecraft:magma_cream",
           "weight": 2,
-          "name": "minecraft:stone",
+          "entryName": "magma_cream",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:magma_cream"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 2,
-                "max": 6
+                "min": 2.0,
+                "max": 6.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_3",
+          "name": "minecraft:bone_block",
           "weight": 1,
-          "name": "minecraft:stone",
+          "entryName": "bone_block",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bone_block"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 3,
-                "max": 6
+                "min": 3.0,
+                "max": 6.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_4",
+          "name": "minecraft:iron_nugget",
           "weight": 1,
-          "name": "minecraft:stone",
+          "entryName": "iron_nugget",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_nugget"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 2,
-                "max": 8
+                "min": 2.0,
+                "max": 8.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_5",
+          "name": "minecraft:obsidian",
           "weight": 1,
-          "name": "minecraft:stone",
+          "entryName": "obsidian",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:obsidian"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 4,
-                "max": 6
+                "min": 4.0,
+                "max": 6.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_6",
+          "name": "minecraft:gold_nugget",
           "weight": 1,
-          "name": "minecraft:stone",
+          "entryName": "gold_nugget",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gold_nugget"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 2,
-                "max": 8
+                "min": 2.0,
+                "max": 8.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_7",
+          "name": "minecraft:string",
           "weight": 1,
-          "name": "minecraft:stone",
+          "entryName": "string",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:string"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 4,
-                "max": 6
+                "min": 4.0,
+                "max": 6.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_8",
+          "name": "minecraft:arrow",
           "weight": 2,
-          "name": "minecraft:stone",
+          "entryName": "arrow",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:arrow"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 5,
-                "max": 17
+                "min": 5.0,
+                "max": 17.0
               }
             }
           ]
         },
         {
           "type": "item",
-          "entryName": "bastion_other_2_9",
+          "name": "minecraft:cooked_porkchop",
           "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:cooked_porkchop"
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
+          "entryName": "cooked_porkchop"
         }
       ]
     },
     {
-      "name": "pool3",
+      "name": "advancement",
       "rolls": 1,
       "entries": [
         {
           "type": "empty",
-          "entryName": "bastion_other_3_0",
-          "weight": 11
-        },
-        {
-          "type": "empty",
-          "entryName": "bastion_other_3_1",
-          "weight": 1
-        }
-      ]
-    },
-    {
-      "name": "pool4",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "empty",
-          "entryName": "bastion_other_4_0",
-          "weight": 9
-        },
-        {
-          "type": "item",
-          "entryName": "bastion_other_4_1",
           "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:netherite_upgrade_smithing_template"
-            }
-          ]
+          "entryName": "none"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "retrofuturenetherupdate:advancement_event",
+          "event": "loot_bastion_other"
         }
       ]
     }

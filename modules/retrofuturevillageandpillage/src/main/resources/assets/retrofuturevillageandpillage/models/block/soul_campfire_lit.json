@@ -1,7 +1,0 @@
-{
-  "parent": "retrofuturevillageandpillage:block/campfire_template",
-  "textures": {
-    "fire": "retrofuturevillageandpillage:blocks/soul_campfire_fire",
-    "lit_log": "retrofuturevillageandpillage:blocks/soul_campfire_log_lit"
-  }
-}

@@ -1,4 +1,8 @@
 {
-  "parent": "retrofuturevillageandpillage:block/blast_furnace",
-  "textures": { "front": "retrofuturevillageandpillage:blocks/blast_furnace_front_on" }
+  "parent": "block/orientable",
+  "textures": {
+    "top": "retrofuturevillageandpillage:blocks/blast_furnace_top",
+    "front": "retrofuturevillageandpillage:blocks/blast_furnace_front_on",
+    "side": "retrofuturevillageandpillage:blocks/blast_furnace_side"
+  }
 }

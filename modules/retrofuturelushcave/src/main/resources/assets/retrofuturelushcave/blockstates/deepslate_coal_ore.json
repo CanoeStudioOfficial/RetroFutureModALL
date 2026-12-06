@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:deepslate_coal_ore" }
+    "normal": {
+      "model": "retrofuturelushcave:deepslate_coal_ore"
+    }
   }
 }

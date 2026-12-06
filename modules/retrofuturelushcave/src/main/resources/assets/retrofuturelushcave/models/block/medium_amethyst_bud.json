@@ -1,4 +1,6 @@
 {
   "parent": "block/cross",
-  "textures": { "cross": "retrofuturelushcave:block/medium_amethyst_bud" }
+  "textures": {
+    "cross": "retrofuturelushcave:block/medium_amethyst_bud"
+  }
 }

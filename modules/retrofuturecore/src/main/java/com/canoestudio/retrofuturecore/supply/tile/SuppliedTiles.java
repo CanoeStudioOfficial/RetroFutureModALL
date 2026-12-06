@@ -31,7 +31,7 @@ import java.util.function.Function;
  *
  * <h2>Tile ids</h2>
  * Each owner's tile has its own id, so Core has one tile class per owner tile, saved as
- * {@code retrofuturecore:supplied/<owner>/<the owner's id>} ({@code retrofuturecore:supplied/villagerbackport/barrel}). Every
+ * {@code retrofuturecore:supplied/<owner>/<the owner's id>} ({@code retrofuturecore:supplied/retrofuturevillageandpillage/barrel}). Every
  * one is registered in every game, so a world that holds one always loads it. Each reads and writes its owner's keys.
  * <ul>
  * <li>The owner's tile is not registered (the owner is absent or its blocks are off): the owner's saved tiles load as
@@ -63,27 +63,27 @@ public final class SuppliedTiles {
     private static final Map<String, Kind> KINDS = new LinkedHashMap<String, Kind>();
 
     static {
-        kind("villagerbackport", "wood_sign", SuppliedSigns.TileVillage.class);
-        kind("netherupdatebackport", "nether_sign", SuppliedSigns.TileNether.class);
-        kind("wildupdatebackport", "mangrove_sign", SuppliedSigns.TileMangrove.class);
-        kind("trailsandtalesbackport", "sign", SuppliedSigns.TileTrails.class);
-        kind("trickytrialsbackport", "sign", SuppliedSigns.TileTricky.class);
-        kind("gamedropsbackport", "sign", SuppliedSigns.TileDrops.class);
-        kind("trailsandtalesbackport", "hanging_sign", SuppliedSigns.TileHanging.class);
+        kind("retrofuturevillageandpillage", "wood_sign", SuppliedSigns.TileVillage.class);
+        kind("retrofuturenetherupdate", "nether_sign", SuppliedSigns.TileNether.class);
+        kind("retrofuturethewildupdate", "mangrove_sign", SuppliedSigns.TileMangrove.class);
+        kind("retrofuturetrailsandtales", "sign", SuppliedSigns.TileTrails.class);
+        kind("retrofuturetrickytrials", "sign", SuppliedSigns.TileTricky.class);
+        kind("retrofuturegamedrops", "sign", SuppliedSigns.TileDrops.class);
+        kind("retrofuturetrailsandtales", "hanging_sign", SuppliedSigns.TileHanging.class);
         // Hanging signs no backport has (pale oak): Core's alone, never renamed.
         kind(RetroFutureCore.MOD_ID, "hanging_sign", SuppliedSigns.TileHangingCore.class);
-        kind("villagerbackport", "barrel", SuppliedContainers.BarrelTile.class);
-        kind("villagerbackport", "smoker", SuppliedContainers.SmokerTile.class);
-        kind("villagerbackport", "blast_furnace", SuppliedContainers.BlastFurnaceTile.class);
-        kind("villagerbackport", "lectern", SuppliedFurniture.LecternTile.class);
-        kind("villagerbackport", "bell", SuppliedFurniture.BellTile.class);
-        kind("buzzybeesbackport", "beehive", SuppliedFurniture.HiveTile.class);
-        kind("trailsandtalesbackport", "chiseled_bookshelf", SuppliedFurniture.BookshelfTile.class);
-        kind("trickytrialsbackport", "shelf", SuppliedFurniture.ShelfTile.class);
-        kind("trailsandtalesbackport", "decorated_pot", SuppliedArchaeology.PotTile.class);
-        kind("trailsandtalesbackport", "brushable_block", SuppliedArchaeology.BrushableTile.class);
-        kind("trickytrialsbackport", "copper_chest", SuppliedContainers.CopperChestTile.class);
-        kind("netherupdatebackport", "soul_campfire", SuppliedLights.SoulCampfireTile.class);
+        kind("retrofuturevillageandpillage", "barrel", SuppliedContainers.BarrelTile.class);
+        kind("retrofuturevillageandpillage", "smoker", SuppliedContainers.SmokerTile.class);
+        kind("retrofuturevillageandpillage", "blast_furnace", SuppliedContainers.BlastFurnaceTile.class);
+        kind("retrofuturevillageandpillage", "lectern", SuppliedFurniture.LecternTile.class);
+        kind("retrofuturevillageandpillage", "bell", SuppliedFurniture.BellTile.class);
+        kind("retrofuturebuzzybees", "beehive", SuppliedFurniture.HiveTile.class);
+        kind("retrofuturetrailsandtales", "chiseled_bookshelf", SuppliedFurniture.BookshelfTile.class);
+        kind("retrofuturetrickytrials", "shelf", SuppliedFurniture.ShelfTile.class);
+        kind("retrofuturetrailsandtales", "decorated_pot", SuppliedArchaeology.PotTile.class);
+        kind("retrofuturetrailsandtales", "brushable_block", SuppliedArchaeology.BrushableTile.class);
+        kind("retrofuturetrickytrials", "copper_chest", SuppliedContainers.CopperChestTile.class);
+        kind("retrofuturenetherupdate", "soul_campfire", SuppliedLights.SoulCampfireTile.class);
     }
 
     private static boolean registered;
@@ -134,29 +134,29 @@ public final class SuppliedTiles {
         switch (row.shape) {
             case "sign":
             case "wall_sign":
-                owner = row.owner == null ? "trailsandtalesbackport" : row.owner;
-                id = "villagerbackport".equals(owner) ? "wood_sign" : "netherupdatebackport".equals(owner) ? "nether_sign"
-                        : "wildupdatebackport".equals(owner) ? "mangrove_sign" : "sign";
+                owner = row.owner == null ? "retrofuturetrailsandtales" : row.owner;
+                id = "retrofuturevillageandpillage".equals(owner) ? "wood_sign" : "retrofuturenetherupdate".equals(owner) ? "nether_sign"
+                        : "retrofuturethewildupdate".equals(owner) ? "mangrove_sign" : "sign";
                 break;
             case "hanging_sign":
             case "wall_hanging_sign":
-                owner = row.owner == null ? RetroFutureCore.MOD_ID : "trailsandtalesbackport";
+                owner = row.owner == null ? RetroFutureCore.MOD_ID : "retrofuturetrailsandtales";
                 id = "hanging_sign";
                 break;
             case "furnace":
-                owner = "villagerbackport";
+                owner = "retrofuturevillageandpillage";
                 id = row.name;
                 break;
             case "beehive":
-                owner = "buzzybeesbackport";
+                owner = "retrofuturebuzzybees";
                 id = "beehive";
                 break;
             case "brushable":
-                owner = "trailsandtalesbackport";
+                owner = "retrofuturetrailsandtales";
                 id = "brushable_block";
                 break;
             case "campfire":
-                owner = "netherupdatebackport";
+                owner = "retrofuturenetherupdate";
                 id = "soul_campfire";
                 break;
             case "torch":
@@ -177,11 +177,11 @@ public final class SuppliedTiles {
         Block b;
         switch (row.shape) {
             case "sign":
-                b = "trickytrialsbackport".equals(row.owner) ? new SuppliedSigns.Standing(supplier(kind))
+                b = "retrofuturetrickytrials".equals(row.owner) ? new SuppliedSigns.Standing(supplier(kind))
                         : new SuppliedSigns.WetStanding(supplier(kind));
                 break;
             case "wall_sign":
-                b = "trickytrialsbackport".equals(row.owner) ? new SuppliedSigns.Wall(supplier(kind)) : new SuppliedSigns.WetWall(supplier(kind));
+                b = "retrofuturetrickytrials".equals(row.owner) ? new SuppliedSigns.Wall(supplier(kind)) : new SuppliedSigns.WetWall(supplier(kind));
                 break;
             case "hanging_sign":
                 b = new SuppliedSigns.Ceiling(sound, row.owner != null);

@@ -2,7 +2,7 @@
   "values": [
     "minecraft:log@2",
     {
-      "id": "trailsandtalesbackport:stripped_birch_log",
+      "id": "retrofuturetrailsandtales:stripped_birch_log",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:stripped_birch_wood",
+      "id": "retrofuturetrailsandtales:stripped_birch_wood",
       "required": false
     },
     {

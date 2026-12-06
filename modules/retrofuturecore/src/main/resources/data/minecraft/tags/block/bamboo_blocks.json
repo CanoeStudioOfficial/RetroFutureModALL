@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "trailsandtalesbackport:bamboo_block",
+      "id": "retrofuturetrailsandtales:bamboo_block",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:stripped_bamboo_block",
+      "id": "retrofuturetrailsandtales:stripped_bamboo_block",
       "required": false
     },
     {

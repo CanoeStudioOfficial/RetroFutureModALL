@@ -34,7 +34,7 @@
     "minecraft:trapped_chest",
     "minecraft:vine",
     {
-      "id": "villagerbackport:barrel",
+      "id": "retrofuturevillageandpillage:barrel",
       "required": false
     },
     {
@@ -42,7 +42,7 @@
       "required": false
     },
     {
-      "id": "buzzybeesbackport:bee_nest",
+      "id": "retrofuturebuzzybees:bee_nest",
       "required": false
     },
     {
@@ -50,7 +50,7 @@
       "required": false
     },
     {
-      "id": "buzzybeesbackport:beehive",
+      "id": "retrofuturebuzzybees:beehive",
       "required": false
     },
     {
@@ -58,7 +58,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:cartography_table",
+      "id": "retrofuturevillageandpillage:cartography_table",
       "required": false
     },
     {
@@ -66,7 +66,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:fletching_table",
+      "id": "retrofuturevillageandpillage:fletching_table",
       "required": false
     },
     {
@@ -74,7 +74,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:lectern",
+      "id": "retrofuturevillageandpillage:lectern",
       "required": false
     },
     {
@@ -82,7 +82,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:smithing_table",
+      "id": "retrofuturevillageandpillage:smithing_table",
       "required": false
     },
     {
@@ -90,7 +90,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:soul_campfire",
+      "id": "retrofuturenetherupdate:soul_campfire",
       "required": false
     },
     {
@@ -98,7 +98,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_mosaic",
+      "id": "retrofuturetrailsandtales:bamboo_mosaic",
       "required": false
     },
     {
@@ -106,7 +106,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_mosaic_slab",
+      "id": "retrofuturetrailsandtales:bamboo_mosaic_slab",
       "required": false
     },
     {
@@ -114,7 +114,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_mosaic_stairs",
+      "id": "retrofuturetrailsandtales:bamboo_mosaic_stairs",
       "required": false
     },
     {
@@ -122,7 +122,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:chiseled_bookshelf",
+      "id": "retrofuturetrailsandtales:chiseled_bookshelf",
       "required": false
     },
     {

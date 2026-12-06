@@ -3,7 +3,7 @@
     "minecraft:snow_layer",
     "minecraft:vine",
     {
-      "id": "wildupdatebackport:mud",
+      "id": "retrofuturethewildupdate:mud",
       "required": false
     },
     {
@@ -11,7 +11,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:muddy_mangrove_roots",
+      "id": "retrofuturethewildupdate:muddy_mangrove_roots",
       "required": false
     },
     {
@@ -19,7 +19,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:moss_carpet",
+      "id": "retrofuturelushcave:moss_carpet",
       "required": false
     },
     {

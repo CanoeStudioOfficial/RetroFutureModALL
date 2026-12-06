@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "retrofuturenetherupdate:items/soul_lantern"
+    "layer0": "retrofuturenetherupdate:item/soul_lantern"
   }
 }

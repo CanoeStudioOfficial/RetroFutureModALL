@@ -1,16 +1,14 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "minecraft:leather",
-          "entryName": "minecraft:leather",
-          "weight": 1
+          "name": "minecraft:leather"
         }
-      ]
+      ],
+      "name": "gift"
     }
   ]
 }

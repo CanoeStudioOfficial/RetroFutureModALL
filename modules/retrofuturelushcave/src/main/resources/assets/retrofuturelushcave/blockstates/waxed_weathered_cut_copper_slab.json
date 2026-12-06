@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=bottom,variant=default": {
-      "model": "retrofuturelushcave:waxed_weathered_cut_copper_slab"
+      "model": "retrofuturelushcave:weathered_cut_copper_slab"
     },
     "half=top,variant=default": {
-      "model": "retrofuturelushcave:waxed_weathered_cut_copper_slab_top"
+      "model": "retrofuturelushcave:weathered_cut_copper_slab_top"
     }
   }
 }

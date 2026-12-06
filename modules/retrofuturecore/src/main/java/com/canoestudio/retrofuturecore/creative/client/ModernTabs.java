@@ -437,11 +437,11 @@ public final class ModernTabs {
         return out;
     }
 
-    private static final String OMINOUS_BANNER = "com.canoestudio.villagerbackport.raid.OminousBanner";
+    private static final String OMINOUS_BANNER = "com.canoestudio.retrofuturevillageandpillage.raid.OminousBanner";
 
     /** @return Village &amp; Pillage Backport's ominous banner, or an empty stack without it */
     public static ItemStack ominousBanner() {
-        if (!net.minecraftforge.fml.common.Loader.isModLoaded("villagerbackport")) {
+        if (!net.minecraftforge.fml.common.Loader.isModLoaded("retrofuturevillageandpillage")) {
             return ItemStack.EMPTY;
         }
         try {
@@ -457,7 +457,7 @@ public final class ModernTabs {
 
     /** @return true for the ominous banner: a banner with Village &amp; Pillage Backport's tag */
     public static boolean isOminousBanner(ItemStack stack) {
-        return stack.getItem() == Items.BANNER && stack.hasTagCompound() && stack.getTagCompound().getBoolean("villagerbackport:ominous");
+        return stack.getItem() == Items.BANNER && stack.hasTagCompound() && stack.getTagCompound().getBoolean("retrofuturevillageandpillage:ominous");
     }
 
     /**

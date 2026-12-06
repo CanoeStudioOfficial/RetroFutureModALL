@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:hanging_roots" }
+    "normal": {
+      "model": "retrofuturelushcave:hanging_roots"
+    }
   }
 }

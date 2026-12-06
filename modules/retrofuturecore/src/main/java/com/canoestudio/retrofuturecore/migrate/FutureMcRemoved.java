@@ -66,7 +66,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID)
 public final class FutureMcRemoved {
 
-    private static final String FLAG = "villagerbackport:futuremcGeneration";
+    private static final String FLAG = "retrofuturevillageandpillage:futuremcGeneration";
 
     /** Old block number to Future MC block name, from this load's missing names. */
     private static final Map<Integer, String> fresh = new HashMap<Integer, String>();
@@ -339,7 +339,7 @@ public final class FutureMcRemoved {
 
     /** The old Future MC block numbers, kept with the world. Its name is in saved worlds: never change it. */
     public static final class Saved extends WorldSavedData {
-        static final String NAME = "villagerbackport_futuremc";
+        static final String NAME = "retrofuturevillageandpillage_futuremc";
 
         Map<Integer, String> ids = new HashMap<Integer, String>();
         int generation;

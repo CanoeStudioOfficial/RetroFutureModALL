@@ -36,7 +36,7 @@ import java.util.function.Supplier;
  * <li>a mapping a mod registered here ({@link #map});</li>
  * <li>the backport that owns the block, through {@link BlockOwnership} (Rule 1);</li>
  * <li>a family mod's block of the same path, from the mods listed with {@link #source}
- * ({@code villagerbackport} is listed already);</li>
+ * ({@code retrofuturevillageandpillage} is listed already);</li>
  * <li>1.12.2's own block: Minecraft's Flattening table read backwards, plus the blocks 1.13 split out
  * of a tile entity (bed and banner colors, skull types, flower pot contents, note block notes);</li>
  * <li>a decorative copy Core supplies itself ({@code supply/SuppliedBlocks}, since 1.5.0);</li>
@@ -102,7 +102,7 @@ public final class ModernPalette {
 
     private static final Map<String, Function<Map<String, String>, IBlockState>> MAPPINGS =
             new HashMap<String, Function<Map<String, String>, IBlockState>>();
-    private static final List<String> SOURCES = new ArrayList<String>(Collections.singletonList("villagerbackport"));
+    private static final List<String> SOURCES = new ArrayList<String>(Collections.singletonList("retrofuturevillageandpillage"));
     private static final Map<String, String> FALLBACKS = new HashMap<String, String>();
     private static final Map<String, String> LOOT_TABLES = new HashMap<String, String>();
     private static final Map<String, String> ENTITIES = new HashMap<String, String>();

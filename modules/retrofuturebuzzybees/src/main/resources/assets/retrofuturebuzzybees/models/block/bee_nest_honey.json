@@ -1,51 +1,10 @@
 {
-  "parent": "block/block",
-  "ambientocclusion": true,
+  "parent": "retrofuturebuzzybees:block/orientable_with_bottom",
   "textures": {
-    "bottom": "retrofuturebuzzybees:block/bee_nest_bottom",
     "top": "retrofuturebuzzybees:block/bee_nest_top",
-    "front": "retrofuturebuzzybees:block/bee_nest_front_honey",
+    "bottom": "retrofuturebuzzybees:block/bee_nest_bottom",
     "side": "retrofuturebuzzybees:block/bee_nest_side",
+    "front": "retrofuturebuzzybees:block/bee_nest_front_honey",
     "particle": "retrofuturebuzzybees:block/bee_nest_side"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ],
-      "faces": {
-        "down": {
-          "texture": "#bottom",
-          "cullface": "down"
-        },
-        "up": {
-          "texture": "#top",
-          "cullface": "up"
-        },
-        "north": {
-          "texture": "#front",
-          "cullface": "north"
-        },
-        "south": {
-          "texture": "#side",
-          "cullface": "south"
-        },
-        "west": {
-          "texture": "#side",
-          "cullface": "west"
-        },
-        "east": {
-          "texture": "#side",
-          "cullface": "east"
-        }
-      }
-    }
-  ]
+  }
 }

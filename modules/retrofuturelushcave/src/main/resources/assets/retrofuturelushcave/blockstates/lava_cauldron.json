@@ -1,8 +1,7 @@
 {
   "variants": {
-    "level=0": { "model": "retrofuturelushcave:lava_cauldron" },
-    "level=1": { "model": "retrofuturelushcave:lava_cauldron" },
-    "level=2": { "model": "retrofuturelushcave:lava_cauldron" },
-    "level=3": { "model": "retrofuturelushcave:lava_cauldron" }
+    "normal": {
+      "model": "retrofuturelushcave:lava_cauldron"
+    }
   }
 }

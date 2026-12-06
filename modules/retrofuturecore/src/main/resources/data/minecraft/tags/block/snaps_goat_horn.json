@@ -7,7 +7,7 @@
     "minecraft:packed_ice",
     "minecraft:stone[variant=stone]",
     {
-      "id": "cavesandcliffsbackport:copper_ore",
+      "id": "retrofuturelushcave:copper_ore",
       "required": false
     },
     {

@@ -1,6 +1,9 @@
 {
   "multipart": [
     {
+      "when": {
+        "age": "0"
+      },
       "apply": [
         {
           "model": "retrofuturevillageandpillage:bamboo1_age0"
@@ -14,12 +17,12 @@
         {
           "model": "retrofuturevillageandpillage:bamboo4_age0"
         }
-      ],
-      "when": {
-        "age": "0"
-      }
+      ]
     },
     {
+      "when": {
+        "age": "1"
+      },
       "apply": [
         {
           "model": "retrofuturevillageandpillage:bamboo1_age1"
@@ -33,25 +36,22 @@
         {
           "model": "retrofuturevillageandpillage:bamboo4_age1"
         }
-      ],
-      "when": {
-        "age": "1"
-      }
+      ]
     },
     {
-      "apply": {
-        "model": "retrofuturevillageandpillage:bamboo_small_leaves"
-      },
       "when": {
         "leaves": "small"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:bamboo_small_leaves"
       }
     },
     {
-      "apply": {
-        "model": "retrofuturevillageandpillage:bamboo_large_leaves"
-      },
       "when": {
         "leaves": "large"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:bamboo_large_leaves"
       }
     }
   ]

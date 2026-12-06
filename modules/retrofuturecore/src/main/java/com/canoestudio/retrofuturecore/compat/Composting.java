@@ -28,7 +28,7 @@ import java.util.List;
 public final class Composting {
 
     /** Village &amp; Pillage's mod id. */
-    private static final String VILLAGE_AND_PILLAGE = "villagerbackport";
+    private static final String VILLAGE_AND_PILLAGE = "retrofuturevillageandpillage";
 
     private final Logger log;
     private final List<Object[]> entries = new ArrayList<Object[]>();
@@ -49,7 +49,7 @@ public final class Composting {
     public void handOver() {
         if (Loader.isModLoaded(VILLAGE_AND_PILLAGE) && !this.entries.isEmpty()) {
             try {
-                Method register = Class.forName("com.canoestudio.villagerbackport.block.Compostables")
+                Method register = Class.forName("com.canoestudio.retrofuturevillageandpillage.block.Compostables")
                         .getMethod("register", float.class, Item.class);
                 for (Object[] entry : this.entries) {
                     register.invoke(null, entry[0], entry[1]);

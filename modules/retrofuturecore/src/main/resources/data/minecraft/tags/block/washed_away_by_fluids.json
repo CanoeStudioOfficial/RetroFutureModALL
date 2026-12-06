@@ -43,7 +43,7 @@
     "minecraft:wheat",
     "minecraft:yellow_flower",
     {
-      "id": "trickytrialsbackport:bush",
+      "id": "retrofuturetrickytrials:bush",
       "required": false
     },
     {
@@ -51,7 +51,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:short_dry_grass",
+      "id": "retrofuturetrickytrials:short_dry_grass",
       "required": false
     },
     {
@@ -59,7 +59,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:tall_dry_grass",
+      "id": "retrofuturetrickytrials:tall_dry_grass",
       "required": false
     },
     {
@@ -67,7 +67,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:golden_dandelion",
+      "id": "retrofuturegamedrops:golden_dandelion",
       "required": false
     },
     {
@@ -75,7 +75,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:torchflower",
+      "id": "retrofuturetrailsandtales:torchflower",
       "required": false
     },
     {
@@ -83,7 +83,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:cornflower",
+      "id": "retrofuturevillageandpillage:cornflower",
       "required": false
     },
     {
@@ -91,7 +91,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:wither_rose",
+      "id": "retrofuturevillageandpillage:wither_rose",
       "required": false
     },
     {
@@ -99,7 +99,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:lily_of_the_valley",
+      "id": "retrofuturevillageandpillage:lily_of_the_valley",
       "required": false
     },
     {
@@ -107,7 +107,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:cactus_flower",
+      "id": "retrofuturetrickytrials:cactus_flower",
       "required": false
     },
     {
@@ -115,7 +115,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:soul_torch",
+      "id": "retrofuturenetherupdate:soul_torch",
       "required": false
     },
     {
@@ -123,7 +123,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:copper_torch",
+      "id": "retrofuturetrickytrials:copper_torch",
       "required": false
     },
     {
@@ -131,7 +131,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_fungus",
+      "id": "retrofuturenetherupdate:warped_fungus",
       "required": false
     },
     {
@@ -139,7 +139,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_roots",
+      "id": "retrofuturenetherupdate:warped_roots",
       "required": false
     },
     {
@@ -147,7 +147,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:nether_sprouts",
+      "id": "retrofuturenetherupdate:nether_sprouts",
       "required": false
     },
     {
@@ -155,7 +155,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_fungus",
+      "id": "retrofuturenetherupdate:crimson_fungus",
       "required": false
     },
     {
@@ -163,7 +163,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_roots",
+      "id": "retrofuturenetherupdate:crimson_roots",
       "required": false
     },
     {
@@ -171,7 +171,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:hanging_roots",
+      "id": "retrofuturelushcave:hanging_roots",
       "required": false
     },
     {
@@ -179,7 +179,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:closed_eyeblossom",
+      "id": "retrofuturetrickytrials:closed_eyeblossom",
       "required": false
     },
     {
@@ -187,7 +187,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:moss_carpet",
+      "id": "retrofuturelushcave:moss_carpet",
       "required": false
     },
     {
@@ -195,7 +195,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:heavy_core",
+      "id": "retrofuturetrickytrials:heavy_core",
       "required": false
     },
     {
@@ -203,7 +203,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:red_shrub",
+      "id": "retrofuturegamedrops:red_shrub",
       "required": false
     },
     {

@@ -91,7 +91,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:resin_block",
+      "id": "retrofuturetrickytrials:resin_block",
       "required": false
     },
     {
@@ -99,7 +99,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:resin_bricks",
+      "id": "retrofuturetrickytrials:resin_bricks",
       "required": false
     },
     {
@@ -107,7 +107,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:chiseled_resin_bricks",
+      "id": "retrofuturetrickytrials:chiseled_resin_bricks",
       "required": false
     },
     {
@@ -119,7 +119,7 @@
     "minecraft:pumpkin",
     "minecraft:lit_pumpkin",
     {
-      "id": "wildupdatebackport:ochre_froglight",
+      "id": "retrofuturethewildupdate:ochre_froglight",
       "required": false
     },
     {
@@ -127,7 +127,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:pearlescent_froglight",
+      "id": "retrofuturethewildupdate:pearlescent_froglight",
       "required": false
     },
     {
@@ -135,7 +135,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:verdant_froglight",
+      "id": "retrofuturethewildupdate:verdant_froglight",
       "required": false
     },
     {

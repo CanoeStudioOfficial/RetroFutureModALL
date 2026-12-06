@@ -1,6 +1,6 @@
 {
   "parent": "block/cube_all",
   "textures": {
-    "all": "retrofuturenetherupdate:blocks/soul_soil"
+    "all": "retrofuturenetherupdate:block/soul_soil"
   }
 }

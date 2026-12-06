@@ -1,146 +1,85 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": {
-        "min": 1,
-        "max": 5
+        "min": 1.0,
+        "max": 5.0
       },
       "entries": [
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:leather"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_0"
+          "name": "minecraft:leather",
+          "entryName": "minecraft:leather#0"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:leather_chestplate"
-            }
-          ],
-          "entryName": "pool_0_entry_1"
+          "name": "minecraft:leather_chestplate",
+          "entryName": "minecraft:leather_chestplate#1"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:leather_boots"
-            }
-          ],
-          "entryName": "pool_0_entry_2"
+          "name": "minecraft:leather_boots",
+          "entryName": "minecraft:leather_boots#2"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:leather_helmet"
-            }
-          ],
-          "entryName": "pool_0_entry_3"
+          "name": "minecraft:leather_helmet",
+          "entryName": "minecraft:leather_helmet#3"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bread"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_4"
+          "name": "minecraft:bread",
+          "entryName": "minecraft:bread#4"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:leather_leggings"
-            }
-          ],
-          "entryName": "pool_0_entry_5"
+          "name": "minecraft:leather_leggings",
+          "entryName": "minecraft:leather_leggings#5"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:saddle"
-            }
-          ],
-          "entryName": "pool_0_entry_6"
+          "name": "minecraft:saddle",
+          "entryName": "minecraft:saddle#6"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:emerald"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_7"
+          "name": "minecraft:emerald",
+          "entryName": "minecraft:emerald#7"
         }
-      ]
-    },
-    {
-      "name": "pool_1",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "empty",
-          "weight": 1,
-          "entryName": "pool_1_entry_0"
-        },
-        {
-          "type": "empty",
-          "weight": 2,
-          "entryName": "pool_1_entry_1"
-        }
-      ]
+      ],
+      "name": "pool0"
     }
   ]
 }

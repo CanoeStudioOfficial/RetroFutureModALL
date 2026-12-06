@@ -2,7 +2,7 @@
   "values": [
     "minecraft:soul_sand",
     {
-      "id": "netherupdatebackport:soul_soil",
+      "id": "retrofuturenetherupdate:soul_soil",
       "required": false
     },
     {

@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturebuzzybees:honey_block" }
+    "normal": {
+      "model": "retrofuturebuzzybees:honey_block"
+    }
   }
 }

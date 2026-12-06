@@ -261,9 +261,9 @@ public final class ModernLightmap {
         }
         if (wildDarkness == null) {
             try {
-                darknessFactor = Class.forName("com.canoestudio.wildupdatebackport.warden.client.DarknessClient")
+                darknessFactor = Class.forName("com.canoestudio.retrofuturethewildupdate.warden.client.DarknessClient")
                         .getMethod("factor", float.class);
-                darknessScale = Class.forName("com.canoestudio.wildupdatebackport.lookfeel.LookAndFeel").getMethod("darknessScale");
+                darknessScale = Class.forName("com.canoestudio.retrofuturethewildupdate.lookfeel.LookAndFeel").getMethod("darknessScale");
                 wildDarkness = Boolean.TRUE;
             } catch (Throwable t) {
                 wildDarkness = Boolean.FALSE;

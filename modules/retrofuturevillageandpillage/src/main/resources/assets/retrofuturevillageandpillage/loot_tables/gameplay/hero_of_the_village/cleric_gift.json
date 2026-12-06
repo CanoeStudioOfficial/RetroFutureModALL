@@ -1,20 +1,15 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "minecraft:redstone",
-          "entryName": "minecraft:redstone",
-          "weight": 1
+          "name": "minecraft:redstone"
         },
         {
           "type": "item",
           "name": "minecraft:dye",
-          "entryName": "minecraft:lapis_lazuli",
-          "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_data",
@@ -22,7 +17,8 @@
             }
           ]
         }
-      ]
+      ],
+      "name": "gift"
     }
   ]
 }

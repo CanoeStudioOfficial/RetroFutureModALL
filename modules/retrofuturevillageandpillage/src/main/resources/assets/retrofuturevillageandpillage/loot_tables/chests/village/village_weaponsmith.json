@@ -1,297 +1,175 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": {
-        "min": 3,
-        "max": 8
+        "min": 3.0,
+        "max": 8.0
       },
       "entries": [
         {
           "type": "item",
           "weight": 3,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:diamond"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_0"
+          "name": "minecraft:diamond",
+          "entryName": "minecraft:diamond#0"
         },
         {
           "type": "item",
           "weight": 10,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_ingot"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 5
+                "min": 1.0,
+                "max": 5.0
               }
             }
           ],
-          "entryName": "pool_0_entry_1"
+          "name": "minecraft:iron_ingot",
+          "entryName": "minecraft:iron_ingot#1"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gold_ingot"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_2"
+          "name": "minecraft:gold_ingot",
+          "entryName": "minecraft:gold_ingot#2"
         },
         {
           "type": "item",
           "weight": 15,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bread"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_3"
+          "name": "minecraft:bread",
+          "entryName": "minecraft:bread#3"
         },
         {
           "type": "item",
           "weight": 15,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:apple"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ],
-          "entryName": "pool_0_entry_4"
+          "name": "minecraft:apple",
+          "entryName": "minecraft:apple#4"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_pickaxe"
-            }
-          ],
-          "entryName": "pool_0_entry_5"
+          "name": "minecraft:iron_pickaxe",
+          "entryName": "minecraft:iron_pickaxe#5"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_sword"
-            }
-          ],
-          "entryName": "pool_0_entry_6"
-        },
-        {
-          "type": "empty",
-          "weight": 5,
-          "entryName": "pool_0_entry_7"
-        },
-        {
-          "type": "empty",
-          "weight": 7,
-          "entryName": "pool_0_entry_8"
+          "name": "minecraft:iron_sword",
+          "entryName": "minecraft:iron_sword#6"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_chestplate"
-            }
-          ],
-          "entryName": "pool_0_entry_9"
+          "name": "minecraft:iron_chestplate",
+          "entryName": "minecraft:iron_chestplate#7"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_helmet"
-            }
-          ],
-          "entryName": "pool_0_entry_10"
+          "name": "minecraft:iron_helmet",
+          "entryName": "minecraft:iron_helmet#8"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_leggings"
-            }
-          ],
-          "entryName": "pool_0_entry_11"
+          "name": "minecraft:iron_leggings",
+          "entryName": "minecraft:iron_leggings#9"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_boots"
-            }
-          ],
-          "entryName": "pool_0_entry_12"
+          "name": "minecraft:iron_boots",
+          "entryName": "minecraft:iron_boots#10"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:obsidian"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 3,
-                "max": 7
+                "min": 3.0,
+                "max": 7.0
               }
             }
           ],
-          "entryName": "pool_0_entry_13"
+          "name": "minecraft:obsidian",
+          "entryName": "minecraft:obsidian#11"
         },
         {
           "type": "item",
           "weight": 5,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:oak_sapling"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 3,
-                "max": 7
+                "min": 3.0,
+                "max": 7.0
               }
             }
           ],
-          "entryName": "pool_0_entry_14"
+          "name": "minecraft:sapling",
+          "entryName": "minecraft:sapling#12"
         },
         {
           "type": "item",
           "weight": 3,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:saddle"
-            }
-          ],
-          "entryName": "pool_0_entry_15"
-        },
-        {
-          "type": "empty",
-          "weight": 1,
-          "entryName": "pool_0_entry_16"
+          "name": "minecraft:saddle",
+          "entryName": "minecraft:saddle#13"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:iron_horse_armor"
-            }
-          ],
-          "entryName": "pool_0_entry_17"
+          "name": "minecraft:iron_horse_armor",
+          "entryName": "minecraft:iron_horse_armor#14"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:golden_horse_armor"
-            }
-          ],
-          "entryName": "pool_0_entry_18"
+          "name": "minecraft:golden_horse_armor",
+          "entryName": "minecraft:golden_horse_armor#15"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:diamond_horse_armor"
-            }
-          ],
-          "entryName": "pool_0_entry_19"
+          "name": "minecraft:diamond_horse_armor",
+          "entryName": "minecraft:diamond_horse_armor#16"
         }
-      ]
-    },
-    {
-      "name": "pool_1",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "empty",
-          "weight": 1,
-          "entryName": "pool_1_entry_0"
-        },
-        {
-          "type": "empty",
-          "weight": 2,
-          "entryName": "pool_1_entry_1"
-        }
-      ]
+      ],
+      "name": "pool0"
     }
   ]
 }

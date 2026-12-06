@@ -53,7 +53,7 @@ import java.util.function.BooleanSupplier;
  * every older name is a plain rename.
  *
  * <h2>Older names</h2>
- * {@code villagerbackport:}, {@code retrofutureupdateaquatic:} and {@code trailsandtalesbackport:} names of these
+ * {@code retrofuturevillageandpillage:}, {@code retrofutureupdateaquatic:} and {@code retrofuturetrailsandtales:} names of these
  * blocks and their items become Core's as a world loads: Core is their owner in {@link BlockOwnership}, and
  * {@code ownership.CopyRemapping} renames any family mod's missing copy to its owner's. Core's own decorative copies
  * of these blocks ({@code supply/}) had the same names and the same metadata, so they simply become the real
@@ -70,9 +70,9 @@ import java.util.function.BooleanSupplier;
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID)
 public final class SharedBlocks {
 
-    public static final String VILLAGE_AND_PILLAGE = "villagerbackport";
+    public static final String VILLAGE_AND_PILLAGE = "retrofuturevillageandpillage";
     public static final String UPDATE_AQUATIC = "retrofutureupdateaquatic";
-    public static final String BUZZY_BEES = "buzzybeesbackport";
+    public static final String BUZZY_BEES = "retrofuturebuzzybees";
 
     /** 1.14's burn time for a wooden button. Trapdoors, plates and logs get 300 from their material. */
     private static final int BUTTON_BURN_TIME = 100;

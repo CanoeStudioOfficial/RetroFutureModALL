@@ -1,56 +1,62 @@
 {
+  "conditions": [
+    {
+      "type": "retrofuturevillageandpillage:cats"
+    }
+  ],
   "parent": "minecraft:husbandry/tame_an_animal",
   "display": {
     "icon": {
-      "item": "minecraft:fish"
+      "item": "minecraft:fish",
+      "data": 0
     },
     "title": {
-      "translate": "advancements.husbandry.complete_catalogue.title"
+      "translate": "advancements.retrofuturevillageandpillage.complete_catalogue.title"
     },
     "description": {
-      "translate": "advancements.husbandry.complete_catalogue.description"
+      "translate": "advancements.retrofuturevillageandpillage.complete_catalogue.description"
     },
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
-  "criteria": {
-    "all_black": {
-      "trigger": "retrofuturecore:tame_cat_all_black"
-    },
-    "black": {
-      "trigger": "retrofuturecore:tame_cat_black"
-    },
-    "british_shorthair": {
-      "trigger": "retrofuturecore:tame_cat_british_shorthair"
-    },
-    "calico": {
-      "trigger": "retrofuturecore:tame_cat_calico"
-    },
-    "jellie": {
-      "trigger": "retrofuturecore:tame_cat_jellie"
-    },
-    "persian": {
-      "trigger": "retrofuturecore:tame_cat_persian"
-    },
-    "ragdoll": {
-      "trigger": "retrofuturecore:tame_cat_ragdoll"
-    },
-    "red": {
-      "trigger": "retrofuturecore:tame_cat_red"
-    },
-    "siamese": {
-      "trigger": "retrofuturecore:tame_cat_siamese"
-    },
-    "tabby": {
-      "trigger": "retrofuturecore:tame_cat_tabby"
-    },
-    "white": {
-      "trigger": "retrofuturecore:tame_cat_white"
-    }
-  },
   "rewards": {
     "experience": 50
+  },
+  "criteria": {
+    "tabby": {
+      "trigger": "minecraft:impossible"
+    },
+    "black": {
+      "trigger": "minecraft:impossible"
+    },
+    "red": {
+      "trigger": "minecraft:impossible"
+    },
+    "siamese": {
+      "trigger": "minecraft:impossible"
+    },
+    "british_shorthair": {
+      "trigger": "minecraft:impossible"
+    },
+    "calico": {
+      "trigger": "minecraft:impossible"
+    },
+    "persian": {
+      "trigger": "minecraft:impossible"
+    },
+    "ragdoll": {
+      "trigger": "minecraft:impossible"
+    },
+    "white": {
+      "trigger": "minecraft:impossible"
+    },
+    "jellie": {
+      "trigger": "minecraft:impossible"
+    },
+    "all_black": {
+      "trigger": "minecraft:impossible"
+    }
   }
 }

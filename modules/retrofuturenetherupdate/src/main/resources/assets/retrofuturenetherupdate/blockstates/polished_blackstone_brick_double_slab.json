@@ -1,7 +1,7 @@
 {
   "variants": {
-    "variant=default": {
-      "model": "retrofuturenetherupdate:polished_blackstone_brick"
+    "normal": {
+      "model": "retrofuturenetherupdate:polished_blackstone_bricks"
     }
   }
 }

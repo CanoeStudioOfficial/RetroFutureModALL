@@ -105,7 +105,7 @@ public final class SuppliedLights {
         public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
             Block soil = SuppliedBlocks.block("soul_soil");
             if (soil == null) {
-                ResourceLocation nu = new ResourceLocation("netherupdatebackport", "soul_soil");
+                ResourceLocation nu = new ResourceLocation("retrofuturenetherupdate", "soul_soil");
                 soil = ForgeRegistries.BLOCKS.containsKey(nu) ? ForgeRegistries.BLOCKS.getValue(nu) : null;
             }
             Item item = soil == null ? null : Item.getItemFromBlock(soil);

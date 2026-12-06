@@ -3,9 +3,6 @@
     "half=bottom": {
       "model": "retrofuturethewildupdate:mangrove_slab"
     },
-    "half=double": {
-      "model": "retrofuturethewildupdate:mangrove_planks"
-    },
     "half=top": {
       "model": "retrofuturethewildupdate:mangrove_slab_top"
     }

@@ -2,7 +2,7 @@
   "values": [
     "minecraft:sign",
     {
-      "id": "villagerbackport:spruce_sign",
+      "id": "retrofuturevillageandpillage:spruce_sign",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:birch_sign",
+      "id": "retrofuturevillageandpillage:birch_sign",
       "required": false
     },
     {
@@ -18,7 +18,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:acacia_sign",
+      "id": "retrofuturevillageandpillage:acacia_sign",
       "required": false
     },
     {
@@ -26,7 +26,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:jungle_sign",
+      "id": "retrofuturevillageandpillage:jungle_sign",
       "required": false
     },
     {
@@ -34,7 +34,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:dark_oak_sign",
+      "id": "retrofuturevillageandpillage:dark_oak_sign",
       "required": false
     },
     {
@@ -42,7 +42,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:pale_oak_sign",
+      "id": "retrofuturetrickytrials:pale_oak_sign",
       "required": false
     },
     {
@@ -50,7 +50,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_sign",
+      "id": "retrofuturenetherupdate:crimson_sign",
       "required": false
     },
     {
@@ -58,7 +58,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_sign",
+      "id": "retrofuturenetherupdate:warped_sign",
       "required": false
     },
     {
@@ -66,7 +66,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_sign",
+      "id": "retrofuturethewildupdate:mangrove_sign",
       "required": false
     },
     {
@@ -74,7 +74,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_sign",
+      "id": "retrofuturegamedrops:poplar_sign",
       "required": false
     },
     {
@@ -82,7 +82,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_sign",
+      "id": "retrofuturetrailsandtales:bamboo_sign",
       "required": false
     },
     {
@@ -90,7 +90,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_sign",
+      "id": "retrofuturetrailsandtales:cherry_sign",
       "required": false
     },
     {

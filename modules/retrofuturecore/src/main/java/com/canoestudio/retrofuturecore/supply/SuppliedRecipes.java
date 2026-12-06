@@ -58,7 +58,7 @@ import java.util.TreeMap;
  * <ol>
  * <li>another supplied row: Core's copy, or its owner's block when the owner has it;</li>
  * <li>{@link ModernItems}: 1.12.2's item, renamed or not;</li>
- * <li>a family mod's item of the same name ({@code cavesandcliffsbackport:copper_ingot});</li>
+ * <li>a family mod's item of the same name ({@code retrofuturelushcave:copper_ingot});</li>
  * <li>a tag: every item of it that resolves, and the ore name 1.12.2 mods use for it ({@code planks} is
  * {@code plankWood}).</li>
  * </ol>

@@ -1,9 +1,9 @@
 {
   "variants": {
-    "half=bottom,variant=default": {
+    "half=bottom": {
       "model": "retrofuturenetherupdate:polished_blackstone_slab"
     },
-    "half=top,variant=default": {
+    "half=top": {
       "model": "retrofuturenetherupdate:polished_blackstone_slab_top"
     }
   }

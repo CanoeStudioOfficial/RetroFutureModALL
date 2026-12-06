@@ -19,7 +19,7 @@ import java.util.Map;
  *
  * <p>A biome's colors are, in order: what a backport {@link #register registered} for it; else vanilla's for the biome
  * {@link BiomeLocate#id} names it by today (1.20.6's {@code worldgen/biome} files, and 1.21.4's for the pale garden),
- * so a backport's biome registered under a vanilla name ({@code trailsandtalesbackport:cherry_grove}) gets vanilla's
+ * so a backport's biome registered under a vanilla name ({@code retrofuturetrailsandtales:cherry_grove}) gets vanilla's
  * colors with no call; else none ({@code null}: the drawer's own rule, such as a filter over another mod's tint). Every
  * biome vanilla gives the defaults ({@link #DEFAULT_WATER}, {@link #DEFAULT_FOG}) answers them.
  *

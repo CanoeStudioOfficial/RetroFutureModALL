@@ -79,7 +79,7 @@ public final class HorseLook {
     private static final String TEXTURES = "assets/minecraft/textures/entity/horse/";
     /** Layers of vanilla's horse renderer that are fine to leave out on the newer model, which draws its own armor. */
     private static final Set<String> KNOWN_LAYERS = new HashSet<String>(Collections.singletonList(
-            "com.canoestudio.villagerbackport.flora.client.LayerLeatherHorseArmor"));
+            "com.canoestudio.retrofuturevillageandpillage.flora.client.LayerLeatherHorseArmor"));
 
     private enum Kind {
         HORSE(EntityHorse.class, RenderHorse.class, "horse"),

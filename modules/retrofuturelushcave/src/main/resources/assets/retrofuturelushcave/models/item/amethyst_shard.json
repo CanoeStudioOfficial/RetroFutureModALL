@@ -1,4 +1,6 @@
 {
   "parent": "item/generated",
-  "textures": { "layer0": "retrofuturelushcave:item/amethyst_shard" }
+  "textures": {
+    "layer0": "retrofuturelushcave:item/amethyst_shard"
+  }
 }

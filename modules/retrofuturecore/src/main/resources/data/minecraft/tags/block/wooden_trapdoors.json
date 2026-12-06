@@ -14,7 +14,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:pale_oak_trapdoor",
+      "id": "retrofuturetrickytrials:pale_oak_trapdoor",
       "required": false
     },
     {
@@ -30,7 +30,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_trapdoor",
+      "id": "retrofuturenetherupdate:crimson_trapdoor",
       "required": false
     },
     {
@@ -38,7 +38,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_trapdoor",
+      "id": "retrofuturenetherupdate:warped_trapdoor",
       "required": false
     },
     {
@@ -46,7 +46,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_trapdoor",
+      "id": "retrofuturethewildupdate:mangrove_trapdoor",
       "required": false
     },
     {
@@ -54,7 +54,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_trapdoor",
+      "id": "retrofuturetrailsandtales:bamboo_trapdoor",
       "required": false
     },
     {
@@ -62,7 +62,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_trapdoor",
+      "id": "retrofuturetrailsandtales:cherry_trapdoor",
       "required": false
     },
     {
@@ -70,7 +70,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_trapdoor",
+      "id": "retrofuturegamedrops:poplar_trapdoor",
       "required": false
     },
     {

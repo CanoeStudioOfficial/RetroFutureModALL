@@ -66,7 +66,7 @@ public final class SilentSoundsTransformer implements IClassTransformer {
         ClassNode node = Asm.read(bytes);
         for (MethodNode m : node.methods) {
             for (org.objectweb.asm.tree.AbstractInsnNode n : m.instructions.toArray()) {
-                if (n instanceof MethodInsnNode && "com/canoestudio/trailsandtalesbackport/mechanics/BugFixes".equals(((MethodInsnNode) n).owner)
+                if (n instanceof MethodInsnNode && "com/canoestudio/retrofuturetrailsandtales/mechanics/BugFixes".equals(((MethodInsnNode) n).owner)
                         && "chorusStart".equals(((MethodInsnNode) n).name)) {
                     return true;
                 }

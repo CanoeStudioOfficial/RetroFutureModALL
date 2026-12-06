@@ -26,7 +26,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * ({@link ItemWoodBoat}); Core draws them ({@code client.RenderWoodBoat}).
  *
  * <h2>Boats saved before (Core 1.4.4)</h2>
- * Each backport had its own two entities ({@code wildupdatebackport:boat}, {@code trailsandtalesbackport:chest_boat},
+ * Each backport had its own two entities ({@code retrofuturethewildupdate:boat}, {@code retrofuturetrailsandtales:chest_boat},
  * ...). A backport names its old ones with {@link #renamed}, and two things move them:
  * <ul>
  *   <li>Core's data fixer (Forge's {@code ModFixs}, Core's data version 1): every entity saved before it, in a chunk,

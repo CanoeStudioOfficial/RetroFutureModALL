@@ -71,8 +71,8 @@ public final class SpawnProgress {
 
     /** The classes that resize {@code initialWorldChunkLoad}'s area (their {@code prepareBlocks()}), first found wins. */
     private static final String[][] AREA_OWNERS = {
-            {"trailsandtalesbackport", "com.canoestudio.trailsandtalesbackport.mechanics.SpawnChunks"},
-            {"trickytrialsbackport", "com.canoestudio.trickytrialsbackport.tweaks.SpawnChunks"},
+            {"retrofuturetrailsandtales", "com.canoestudio.retrofuturetrailsandtales.mechanics.SpawnChunks"},
+            {"retrofuturetrickytrials", "com.canoestudio.retrofuturetrickytrials.tweaks.SpawnChunks"},
     };
 
     /** By dimension, then chunk. */

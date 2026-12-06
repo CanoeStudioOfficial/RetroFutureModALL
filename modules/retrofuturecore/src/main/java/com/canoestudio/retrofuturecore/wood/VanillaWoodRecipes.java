@@ -32,7 +32,7 @@ public final class VanillaWoodRecipes {
     }
 
     public static synchronized void narrowToOak(IForgeRegistry<IRecipe> registry) {
-        if (done || Loader.isModLoaded("villagerbackport")) {
+        if (done || Loader.isModLoaded("retrofuturevillageandpillage")) {
             return;
         }
         done = true;

@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "netherupdatebackport:soul_torch",
+      "id": "retrofuturenetherupdate:soul_torch",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:soul_lantern",
+      "id": "retrofuturenetherupdate:soul_lantern",
       "required": false
     },
     {
@@ -17,7 +17,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:soul_campfire",
+      "id": "retrofuturenetherupdate:soul_campfire",
       "required": false
     },
     {

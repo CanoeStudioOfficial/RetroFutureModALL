@@ -1,25 +1,34 @@
 {
   "variants": {
-    "development=0": {
+    "age=0,hanging=false": {
+      "model": "retrofuturethewildupdate:mangrove_propagule"
+    },
+    "age=0,hanging=true": {
       "model": "retrofuturethewildupdate:mangrove_propagule_hanging_0"
     },
-    "development=1": {
+    "age=1,hanging=false": {
+      "model": "retrofuturethewildupdate:mangrove_propagule"
+    },
+    "age=1,hanging=true": {
       "model": "retrofuturethewildupdate:mangrove_propagule_hanging_1"
     },
-    "development=2": {
+    "age=2,hanging=false": {
+      "model": "retrofuturethewildupdate:mangrove_propagule"
+    },
+    "age=2,hanging=true": {
       "model": "retrofuturethewildupdate:mangrove_propagule_hanging_2"
     },
-    "development=3": {
+    "age=3,hanging=false": {
+      "model": "retrofuturethewildupdate:mangrove_propagule"
+    },
+    "age=3,hanging=true": {
       "model": "retrofuturethewildupdate:mangrove_propagule_hanging_3"
     },
-    "development=4": {
+    "age=4,hanging=false": {
+      "model": "retrofuturethewildupdate:mangrove_propagule"
+    },
+    "age=4,hanging=true": {
       "model": "retrofuturethewildupdate:mangrove_propagule_hanging_4"
-    },
-    "development=5": {
-      "model": "retrofuturethewildupdate:mangrove_propagule"
-    },
-    "development=6": {
-      "model": "retrofuturethewildupdate:mangrove_propagule"
     }
   }
 }

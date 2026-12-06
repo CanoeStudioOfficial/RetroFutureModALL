@@ -8,7 +8,7 @@
     "minecraft:vine",
     "minecraft:water",
     {
-      "id": "cavesandcliffsbackport:hanging_roots",
+      "id": "retrofuturelushcave:hanging_roots",
       "required": false
     },
     {
@@ -16,7 +16,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:bush",
+      "id": "retrofuturetrickytrials:bush",
       "required": false
     },
     {
@@ -24,7 +24,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_roots",
+      "id": "retrofuturenetherupdate:warped_roots",
       "required": false
     },
     {
@@ -32,7 +32,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:nether_sprouts",
+      "id": "retrofuturenetherupdate:nether_sprouts",
       "required": false
     },
     {
@@ -40,7 +40,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_roots",
+      "id": "retrofuturenetherupdate:crimson_roots",
       "required": false
     },
     {
@@ -48,7 +48,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:short_dry_grass",
+      "id": "retrofuturetrickytrials:short_dry_grass",
       "required": false
     },
     {
@@ -56,7 +56,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:tall_dry_grass",
+      "id": "retrofuturetrickytrials:tall_dry_grass",
       "required": false
     },
     {

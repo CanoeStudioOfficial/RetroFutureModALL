@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "block/cube_column",
   "textures": {
     "end": "retrofuturethewildupdate:block/muddy_mangrove_roots_top",
     "side": "retrofuturethewildupdate:block/muddy_mangrove_roots_side"

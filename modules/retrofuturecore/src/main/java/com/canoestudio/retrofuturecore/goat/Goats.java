@@ -38,7 +38,7 @@ import java.util.Map;
  * The goat and the screaming goat (1.17), supplied by Core since 1.6.0 for the backports that have it.
  *
  * <p>Caves &amp; Cliffs owns goats (family rule 1) and Wild Update needs them for goat horns. Until Core 1.6.0 each
- * carried the goat's code ({@code cavesandcliffsbackport:goat}, and {@code wildupdatebackport:goat}, a copy registered
+ * carried the goat's code ({@code retrofuturelushcave:goat}, and {@code retrofuturethewildupdate:goat}, a copy registered
  * only without Caves &amp; Cliffs), and the copy drifted. Now the one goat is here, {@code retrofuturecore:goat}, and a
  * backport that has goats only asks for it ({@link #request}) in its pre-init, with its own settings. Nothing is
  * registered unless a backport asks: Core alone has no goats.
@@ -63,8 +63,8 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = RetroFutureCore.MOD_ID)
 public final class Goats {
 
-    public static final String CAVES_AND_CLIFFS = "cavesandcliffsbackport";
-    public static final String WILD_UPDATE = "wildupdatebackport";
+    public static final String CAVES_AND_CLIFFS = "retrofuturelushcave";
+    public static final String WILD_UPDATE = "retrofuturethewildupdate";
 
     /** {@code retrofuturecore:goat}, Core's entity id 3 (the boats have 0 and 1, the falling speleothem 2). */
     public static final ResourceLocation GOAT = new ResourceLocation(RetroFutureCore.MOD_ID, "goat");
@@ -283,7 +283,7 @@ public final class Goats {
     }
 
     /**
-     * The goat's old names become Core's: {@code cavesandcliffsbackport:goat} and {@code wildupdatebackport:goat}. With an
+     * The goat's old names become Core's: {@code retrofuturelushcave:goat} and {@code retrofuturethewildupdate:goat}. With an
      * older backport's goat in the game instead, Core's name becomes that goat's.
      */
     @SubscribeEvent
@@ -385,6 +385,6 @@ public final class Goats {
 
     /** @return true for a honey block: Buzzy Bees' or Core's supplied one */
     static boolean isHoney(Block block) {
-        return block != Blocks.AIR && (block == block("buzzybeesbackport", "honey_block") || block == SuppliedBlocks.block("honey_block"));
+        return block != Blocks.AIR && (block == block("retrofuturebuzzybees", "honey_block") || block == SuppliedBlocks.block("honey_block"));
     }
 }

@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:budding_amethyst" }
+    "normal": {
+      "model": "retrofuturelushcave:budding_amethyst"
+    }
   }
 }

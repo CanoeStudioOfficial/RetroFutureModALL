@@ -4,7 +4,7 @@
     "minecraft:acacia_fence",
     "minecraft:dark_oak_fence",
     {
-      "id": "trickytrialsbackport:pale_oak_fence",
+      "id": "retrofuturetrickytrials:pale_oak_fence",
       "required": false
     },
     {
@@ -15,7 +15,7 @@
     "minecraft:birch_fence",
     "minecraft:jungle_fence",
     {
-      "id": "netherupdatebackport:crimson_fence",
+      "id": "retrofuturenetherupdate:crimson_fence",
       "required": false
     },
     {
@@ -23,7 +23,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_fence",
+      "id": "retrofuturenetherupdate:warped_fence",
       "required": false
     },
     {
@@ -31,7 +31,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_fence",
+      "id": "retrofuturethewildupdate:mangrove_fence",
       "required": false
     },
     {
@@ -39,7 +39,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_fence",
+      "id": "retrofuturetrailsandtales:bamboo_fence",
       "required": false
     },
     {
@@ -47,7 +47,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_fence",
+      "id": "retrofuturetrailsandtales:cherry_fence",
       "required": false
     },
     {
@@ -55,7 +55,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_fence",
+      "id": "retrofuturegamedrops:poplar_fence",
       "required": false
     },
     {

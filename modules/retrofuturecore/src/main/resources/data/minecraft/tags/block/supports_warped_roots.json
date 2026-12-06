@@ -3,7 +3,7 @@
     "#minecraft:supports_vegetation",
     "#minecraft:nylium",
     {
-      "id": "netherupdatebackport:soul_soil",
+      "id": "retrofuturenetherupdate:soul_soil",
       "required": false
     },
     {

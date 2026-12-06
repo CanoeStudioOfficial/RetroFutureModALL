@@ -1,5 +1,5 @@
 {
-  "parent": "block/half_slab",
+  "parent": "retrofuturenetherupdate:block/slab",
   "textures": {
     "bottom": "retrofuturenetherupdate:block/crimson_planks",
     "top": "retrofuturenetherupdate:block/crimson_planks",

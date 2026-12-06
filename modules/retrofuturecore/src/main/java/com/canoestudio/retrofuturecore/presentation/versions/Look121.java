@@ -35,7 +35,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 public final class Look121 {
 
     /** Tricky Trials' option ids, so saved values carry over. */
-    private static final String ID = "trickytrialsbackport";
+    private static final String ID = "retrofuturetrickytrials";
 
     /** 1.21.2's "Reduce FPS when": AFK (30 after a minute without input, 10 after ten) or only when minimized. */
     public static final CycleOption INACTIVITY_FPS_LIMIT = new CycleOption(ID + ":inactivity_fps_limit",

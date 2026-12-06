@@ -36,16 +36,16 @@ public final class ItemOwnership {
 
     static {
         // Caves & Cliffs (1.17): copper's items.
-        ITEMS.put("copper_ingot", "cavesandcliffsbackport");
-        ITEMS.put("raw_copper", "cavesandcliffsbackport");
-        ITEMS.put("amethyst_shard", "cavesandcliffsbackport");
+        ITEMS.put("copper_ingot", "retrofuturelushcave");
+        ITEMS.put("raw_copper", "retrofuturelushcave");
+        ITEMS.put("amethyst_shard", "retrofuturelushcave");
         // Buzzy Bees (1.15): honeycomb, which waxes copper and makes candles.
-        ITEMS.put("honeycomb", "buzzybeesbackport");
+        ITEMS.put("honeycomb", "retrofuturebuzzybees");
         // Tricky Trials (1.21): the ominous bottle (metadata 0-4 = levels I-V), which 1.21 added. Village & Pillage's
-        // until Core 1.4.5; a world's villagerbackport:ominous_bottle becomes Tricky Trials' (CopyRemapping).
-        ITEMS.put("ominous_bottle", "trickytrialsbackport");
+        // until Core 1.4.5; a world's retrofuturevillageandpillage:ominous_bottle becomes Tricky Trials' (CopyRemapping).
+        ITEMS.put("ominous_bottle", "retrofuturetrickytrials");
         // Village & Pillage (1.14): Bad Omen, which its raids use.
-        EFFECTS.put("bad_omen", "villagerbackport");
+        EFFECTS.put("bad_omen", "retrofuturevillageandpillage");
     }
 
     private ItemOwnership() {

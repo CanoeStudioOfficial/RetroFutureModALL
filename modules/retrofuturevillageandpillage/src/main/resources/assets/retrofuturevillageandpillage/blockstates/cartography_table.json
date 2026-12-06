@@ -1,9 +1,7 @@
 {
-  "forge_marker": 1,
   "variants": {
-    "facing=north": {"model": "retrofuturevillageandpillage:cartography_table"},
-    "facing=south": {"model": "retrofuturevillageandpillage:cartography_table", "y": 180},
-    "facing=west": {"model": "retrofuturevillageandpillage:cartography_table", "y": 270},
-    "facing=east": {"model": "retrofuturevillageandpillage:cartography_table", "y": 90}
+    "normal": {
+      "model": "retrofuturevillageandpillage:cartography_table"
+    }
   }
 }

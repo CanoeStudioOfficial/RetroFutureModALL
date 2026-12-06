@@ -4,7 +4,7 @@
     "minecraft:fire",
     "minecraft:magma",
     {
-      "id": "netherupdatebackport:soul_campfire",
+      "id": "retrofuturenetherupdate:soul_campfire",
       "required": false
     },
     {
@@ -12,7 +12,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:wither_rose",
+      "id": "retrofuturevillageandpillage:wither_rose",
       "required": false
     },
     {

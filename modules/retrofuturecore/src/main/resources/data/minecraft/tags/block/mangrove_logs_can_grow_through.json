@@ -2,7 +2,7 @@
   "values": [
     "minecraft:vine",
     {
-      "id": "wildupdatebackport:mud",
+      "id": "retrofuturethewildupdate:mud",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:muddy_mangrove_roots",
+      "id": "retrofuturethewildupdate:muddy_mangrove_roots",
       "required": false
     },
     {
@@ -18,7 +18,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_leaves",
+      "id": "retrofuturethewildupdate:mangrove_leaves",
       "required": false
     },
     {
@@ -26,7 +26,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_log",
+      "id": "retrofuturethewildupdate:mangrove_log",
       "required": false
     },
     {
@@ -34,7 +34,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:moss_carpet",
+      "id": "retrofuturelushcave:moss_carpet",
       "required": false
     },
     {

@@ -1,12 +1,19 @@
 {
   "variants": {
-    "facing=east,has_book=false": { "model": "retrofuturevillageandpillage:lectern", "y": 90 },
-    "facing=east,has_book=true": { "model": "retrofuturevillageandpillage:lectern", "y": 90 },
-    "facing=north,has_book=false": { "model": "retrofuturevillageandpillage:lectern" },
-    "facing=north,has_book=true": { "model": "retrofuturevillageandpillage:lectern" },
-    "facing=south,has_book=false": { "model": "retrofuturevillageandpillage:lectern", "y": 180 },
-    "facing=south,has_book=true": { "model": "retrofuturevillageandpillage:lectern", "y": 180 },
-    "facing=west,has_book=false": { "model": "retrofuturevillageandpillage:lectern", "y": 270 },
-    "facing=west,has_book=true": { "model": "retrofuturevillageandpillage:lectern", "y": 270 }
+    "facing=north": {
+      "model": "retrofuturevillageandpillage:lectern"
+    },
+    "facing=south": {
+      "model": "retrofuturevillageandpillage:lectern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "retrofuturevillageandpillage:lectern",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "retrofuturevillageandpillage:lectern",
+      "y": 90
+    }
   }
 }

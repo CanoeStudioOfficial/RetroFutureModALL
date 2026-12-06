@@ -1,7 +1,7 @@
 {
   "textures": {
     "particle": "retrofuturevillageandpillage:blocks/bell_bottom",
-    "bar": "minecraft:blocks/planks_big_oak"
+    "bar": "blocks/planks_big_oak"
   },
   "elements": [
     {

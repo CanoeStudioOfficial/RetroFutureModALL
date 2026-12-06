@@ -28,7 +28,7 @@ import net.minecraft.util.ResourceLocation;
  */
 public final class Look116 {
 
-    private static final String ID = "netherupdatebackport";
+    private static final String ID = "retrofuturenetherupdate";
 
     /** 1.16's Entity Distance, 50% to 500% in steps of 25%: scales how far away entities are drawn. */
     public static final SliderOption ENTITY_DISTANCE = new SliderOption(ID + ":entity_distance_scaling",

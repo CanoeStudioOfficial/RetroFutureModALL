@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "netherupdatebackport:crimson_stem",
+      "id": "retrofuturenetherupdate:crimson_stem",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_crimson_stem",
+      "id": "retrofuturenetherupdate:stripped_crimson_stem",
       "required": false
     },
     {
@@ -17,7 +17,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_hyphae",
+      "id": "retrofuturenetherupdate:crimson_hyphae",
       "required": false
     },
     {
@@ -25,7 +25,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_crimson_hyphae",
+      "id": "retrofuturenetherupdate:stripped_crimson_hyphae",
       "required": false
     },
     {

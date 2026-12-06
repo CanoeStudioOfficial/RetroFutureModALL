@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:copper_ore" }
+    "normal": {
+      "model": "retrofuturelushcave:copper_ore"
+    }
   }
 }

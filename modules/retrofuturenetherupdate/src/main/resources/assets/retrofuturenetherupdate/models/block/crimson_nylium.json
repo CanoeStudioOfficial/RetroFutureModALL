@@ -1,8 +1,8 @@
 {
   "parent": "block/cube_bottom_top",
   "textures": {
-    "bottom": "minecraft:blocks/netherrack",
-    "side": "retrofuturenetherupdate:block/crimson_nylium_side",
-    "top": "retrofuturenetherupdate:block/crimson_nylium"
+    "top": "retrofuturenetherupdate:block/crimson_nylium",
+    "bottom": "retrofuturenetherupdate:block/netherrack",
+    "side": "retrofuturenetherupdate:block/crimson_nylium_side"
   }
 }

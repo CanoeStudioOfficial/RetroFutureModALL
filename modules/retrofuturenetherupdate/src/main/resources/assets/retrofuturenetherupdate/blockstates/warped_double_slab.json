@@ -1,6 +1,6 @@
 {
   "variants": {
-    "variant=default": {
+    "normal": {
       "model": "retrofuturenetherupdate:warped_planks"
     }
   }

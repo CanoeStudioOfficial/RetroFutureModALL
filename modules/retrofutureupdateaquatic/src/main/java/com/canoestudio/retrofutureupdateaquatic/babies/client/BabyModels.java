@@ -19,7 +19,7 @@ import java.lang.reflect.Field;
 @SideOnly(Side.CLIENT)
 public final class BabyModels {
 
-    private static final String GAME_DROPS = "gamedropsbackport";
+    private static final String GAME_DROPS = "retrofuturegamedrops";
 
     private static Boolean gameDrops;
     private static Object babiesConfig;
@@ -47,7 +47,7 @@ public final class BabyModels {
         }
         try {
             if (babiesConfig == null) {
-                Class<?> config = Class.forName("com.canoestudio.gamedropsbackport.ModConfig");
+                Class<?> config = Class.forName("com.canoestudio.retrofuturegamedrops.ModConfig");
                 babiesConfig = config.getField("babies").get(null);
                 enabled = babiesConfig.getClass().getField("enabled");
                 babyModels = babiesConfig.getClass().getField("babyModels");

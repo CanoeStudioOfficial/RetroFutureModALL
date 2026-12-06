@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturevillageandpillage:smithing_table" }
+    "normal": {
+      "model": "retrofuturevillageandpillage:smithing_table"
+    }
   }
 }

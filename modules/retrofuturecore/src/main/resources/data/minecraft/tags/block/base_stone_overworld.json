@@ -5,7 +5,7 @@
     "minecraft:stone[variant=granite]",
     "minecraft:stone[variant=stone]",
     {
-      "id": "cavesandcliffsbackport:tuff",
+      "id": "retrofuturelushcave:tuff",
       "required": false
     },
     {
@@ -13,7 +13,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate",
+      "id": "retrofuturelushcave:deepslate",
       "required": false
     },
     {

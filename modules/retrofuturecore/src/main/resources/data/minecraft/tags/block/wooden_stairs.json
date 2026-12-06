@@ -7,7 +7,7 @@
     "minecraft:oak_stairs",
     "minecraft:spruce_stairs",
     {
-      "id": "trickytrialsbackport:pale_oak_stairs",
+      "id": "retrofuturetrickytrials:pale_oak_stairs",
       "required": false
     },
     {
@@ -15,7 +15,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_stairs",
+      "id": "retrofuturenetherupdate:crimson_stairs",
       "required": false
     },
     {
@@ -23,7 +23,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_stairs",
+      "id": "retrofuturenetherupdate:warped_stairs",
       "required": false
     },
     {
@@ -31,7 +31,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_stairs",
+      "id": "retrofuturethewildupdate:mangrove_stairs",
       "required": false
     },
     {
@@ -39,7 +39,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_stairs",
+      "id": "retrofuturetrailsandtales:bamboo_stairs",
       "required": false
     },
     {
@@ -47,7 +47,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_stairs",
+      "id": "retrofuturetrailsandtales:cherry_stairs",
       "required": false
     },
     {
@@ -55,7 +55,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_stairs",
+      "id": "retrofuturegamedrops:poplar_stairs",
       "required": false
     },
     {

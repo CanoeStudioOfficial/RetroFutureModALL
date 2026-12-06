@@ -2,12 +2,6 @@
 
 Theme: Minecraft 1.16 Nether Update.
 
-The module owns the `retrofuturenetherupdate` namespace and registration for
-Netherite, Blackstone, Basalt, Crimson and Warped forests, Piglins, Hoglins,
-Striders, Soul blocks, Respawn Anchors, Lodestones, Targets, Pigstep, bastions,
-ruined portals, Nether world generation, sounds, advancements, loot tables, and
-language files.
-
-Shared gameplay, structure engines, Nether generation runtime, and ASM/bytecode
-hooks remain in `retrofuturecore`. The theme depends on Core through the public
-Nether Update content API and also remaps legacy Core IDs from existing worlds.
+This module owns the Minecraft 1.16 Nether Update. content namespace, registration entry points,
+and resource pack. Shared runtime code remains in `retrofuturecore`, while
+bytecode transforms and other ASM hooks stay in the module's own coremod.

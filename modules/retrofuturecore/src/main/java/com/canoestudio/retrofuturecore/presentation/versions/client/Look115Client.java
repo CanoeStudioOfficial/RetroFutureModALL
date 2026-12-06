@@ -29,7 +29,7 @@ import org.lwjgl.opengl.Display;
 public final class Look115Client {
 
     /** The older Buzzy Bees jar's own window title handler. */
-    static final String LEGACY_TITLE = "com.canoestudio.buzzybeesbackport.lookfeel.client.LookAndFeelClient";
+    static final String LEGACY_TITLE = "com.canoestudio.retrofuturebuzzybees.lookfeel.client.LookAndFeelClient";
 
     /** For the client self-test. */
     public static volatile String lastTitle;

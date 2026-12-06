@@ -41,7 +41,7 @@ import java.util.function.BooleanSupplier;
  *
  * <h2>Blocks</h2>
  * A Future MC block becomes a contributor's block of the same name ({@code futuremc:stripped_oak_log}
- * becomes {@code villagerbackport:stripped_oak_log}), or the one a contributor names with
+ * becomes {@code retrofuturevillageandpillage:stripped_oak_log}), or the one a contributor names with
  * {@link Contributor#rename}. Renames are looked at first, then same-name blocks, contributors in the
  * order they registered. A Future MC block nobody has a counterpart for is left alone.
  *

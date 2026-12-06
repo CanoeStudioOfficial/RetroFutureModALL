@@ -35,8 +35,8 @@ import org.lwjgl.input.Keyboard;
 public final class Look114Client {
 
     /** The older Village &amp; Pillage jar's own scroll handler and F3 + Esc screen. */
-    static final String LEGACY_SCROLL = "com.canoestudio.villagerbackport.lookfeel.ScrollAccumulator";
-    static final String LEGACY_PAUSE = "com.canoestudio.villagerbackport.lookfeel.client.GuiPauseOnly";
+    static final String LEGACY_SCROLL = "com.canoestudio.retrofuturevillageandpillage.lookfeel.ScrollAccumulator";
+    static final String LEGACY_PAUSE = "com.canoestudio.retrofuturevillageandpillage.lookfeel.client.GuiPauseOnly";
 
     /** One wheel notch as this game's input library reports it (GLFW, which 1.14's {@code MouseHandler} reads, says 1.0). */
     static final double NOTCH = ScrollAccumulator.notch();

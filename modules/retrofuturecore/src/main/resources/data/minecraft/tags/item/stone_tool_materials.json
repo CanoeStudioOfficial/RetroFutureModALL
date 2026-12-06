@@ -2,7 +2,7 @@
   "values": [
     "minecraft:cobblestone",
     {
-      "id": "netherupdatebackport:blackstone",
+      "id": "retrofuturenetherupdate:blackstone",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:cobbled_deepslate",
+      "id": "retrofuturelushcave:cobbled_deepslate",
       "required": false
     },
     {

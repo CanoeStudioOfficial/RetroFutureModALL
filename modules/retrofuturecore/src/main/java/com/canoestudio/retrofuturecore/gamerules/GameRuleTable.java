@@ -98,14 +98,14 @@ public final class GameRuleTable {
     }
 
     private static final String UA = "retrofutureupdateaquatic";
-    private static final String BB = "buzzybeesbackport";
-    private static final String NU = "netherupdatebackport";
-    private static final String CC = "cavesandcliffsbackport";
-    private static final String WU = "wildupdatebackport";
-    private static final String TT = "trailsandtalesbackport";
-    private static final String TR = "trickytrialsbackport";
-    private static final String VP = "villagerbackport";
-    private static final String GD = "gamedropsbackport";
+    private static final String BB = "retrofuturebuzzybees";
+    private static final String NU = "retrofuturenetherupdate";
+    private static final String CC = "retrofuturelushcave";
+    private static final String WU = "retrofuturethewildupdate";
+    private static final String TT = "retrofuturetrailsandtales";
+    private static final String TR = "retrofuturetrickytrials";
+    private static final String VP = "retrofuturevillageandpillage";
+    private static final String GD = "retrofuturegamedrops";
 
     private static final Map<String, Rule> RULES = new LinkedHashMap<String, Rule>();
 

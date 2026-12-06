@@ -2,7 +2,7 @@
   "values": [
     "minecraft:netherrack",
     {
-      "id": "netherupdatebackport:basalt",
+      "id": "retrofuturenetherupdate:basalt",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:blackstone",
+      "id": "retrofuturenetherupdate:blackstone",
       "required": false
     },
     {

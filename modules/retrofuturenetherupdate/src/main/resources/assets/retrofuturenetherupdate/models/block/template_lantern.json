@@ -152,7 +152,7 @@
         "axis": "y",
         "angle": 45
       },
-      "shade_direction_override": "up",
+      "shade": false,
       "faces": {
         "north": {
           "uv": [
@@ -194,7 +194,7 @@
         "axis": "y",
         "angle": 45
       },
-      "shade_direction_override": "up",
+      "shade": false,
       "faces": {
         "west": {
           "uv": [

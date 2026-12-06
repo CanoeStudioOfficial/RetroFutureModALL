@@ -28,7 +28,7 @@ public final class ExtendedFluidStatesTransformer implements IClassTransformer {
     private static final String TARGET = "net.minecraft.world.chunk.Chunk";
     private static final String DESC = "(Lnet/minecraft/world/World;II)V";
     static final String HOOK = "com/canoestudio/retrofuturecore/waterlog/fluidlogged/SectionFluidStates";
-    private static final String CC_HEIGHTS = "com/canoestudio/cavesandcliffsbackport/height/Heights.class";
+    private static final String CC_HEIGHTS = "com/canoestudio/retrofuturelushcave/height/Heights.class";
     private static final String FLUIDLOGGED = "git/jbredwards/fluidlogged_api/api/block/IFluidloggable.class";
 
     @Override

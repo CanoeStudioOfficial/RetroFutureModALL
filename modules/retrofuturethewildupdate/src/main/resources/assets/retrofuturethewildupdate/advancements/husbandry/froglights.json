@@ -1,16 +1,19 @@
 {
   "parent": "retrofuturethewildupdate:husbandry/leash_all_frog_variants",
   "display": {
-    "description": {
-      "translate": "advancements.retrofuturethewildupdate.husbandry.froglights.description"
-    },
-    "frame": "challenge",
     "icon": {
       "item": "retrofuturethewildupdate:verdant_froglight"
     },
     "title": {
       "translate": "advancements.retrofuturethewildupdate.husbandry.froglights.title"
-    }
+    },
+    "description": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.froglights.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
   },
   "criteria": {
     "froglights": {

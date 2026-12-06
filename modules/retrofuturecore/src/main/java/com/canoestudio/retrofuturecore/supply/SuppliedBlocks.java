@@ -47,7 +47,7 @@ import java.util.Set;
  *
  * <h2>Names</h2>
  * Core's copies have their owner's metadata layout. When the owner is added to a world, Core's names go missing and
- * become the owner's ({@code retrofuturecore:deepslate} to {@code cavesandcliffsbackport:deepslate}); when the owner is
+ * become the owner's ({@code retrofuturecore:deepslate} to {@code retrofuturelushcave:deepslate}); when the owner is
  * removed, its names become Core's copies, for every block Core registers. Items follow their blocks.
  *
  * @since 1.5.0

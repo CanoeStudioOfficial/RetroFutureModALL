@@ -1,5 +1,7 @@
 {
   "variants": {
-    "variant=default": { "model": "retrofuturelushcave:polished_deepslate" }
+    "variant=default": {
+      "model": "retrofuturelushcave:polished_deepslate"
+    }
   }
 }

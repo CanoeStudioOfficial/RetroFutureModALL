@@ -1,127 +1,104 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": {
-        "min": 3,
-        "max": 8
+        "min": 3.0,
+        "max": 8.0
       },
       "entries": [
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:redstone"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_0"
+          "name": "minecraft:redstone",
+          "entryName": "minecraft:redstone#0"
         },
         {
           "type": "item",
           "weight": 7,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:bread"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_1"
+          "name": "minecraft:bread",
+          "entryName": "minecraft:bread#1"
         },
         {
           "type": "item",
           "weight": 7,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:rotten_flesh"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_2"
+          "name": "minecraft:rotten_flesh",
+          "entryName": "minecraft:rotten_flesh#2"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:lapis_lazuli"
+              "function": "set_count",
+              "count": {
+                "min": 1.0,
+                "max": 4.0
+              }
             },
             {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 4
-              }
+              "function": "set_data",
+              "data": 4
             }
           ],
-          "entryName": "pool_0_entry_3"
+          "name": "minecraft:dye",
+          "entryName": "minecraft:dye#3"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gold_ingot"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_4"
+          "name": "minecraft:gold_ingot",
+          "entryName": "minecraft:gold_ingot#4"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:emerald"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 4
+                "min": 1.0,
+                "max": 4.0
               }
             }
           ],
-          "entryName": "pool_0_entry_5"
+          "name": "minecraft:emerald",
+          "entryName": "minecraft:emerald#5"
         }
-      ]
+      ],
+      "name": "pool0"
     }
   ]
 }

@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
 public final class Look121Client {
 
     /** Tricky Trials Backport 1.0.1's package of these handlers (gone from 1.0.2). */
-    static final String LEGACY = "com.canoestudio.trickytrialsbackport.lookfeel.client.";
+    static final String LEGACY = "com.canoestudio.retrofuturetrickytrials.lookfeel.client.";
 
     /** 1.12.2's {@code RenderGlobal.getDebugInfoEntities}: "E: 3/93, B: 0, I: 0". */
     private static final Pattern ENTITY_B = Pattern.compile(", B: \\d+");

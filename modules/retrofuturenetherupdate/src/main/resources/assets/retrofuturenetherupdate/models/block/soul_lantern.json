@@ -1,6 +1,6 @@
 {
   "parent": "retrofuturenetherupdate:block/template_lantern",
   "textures": {
-    "lantern": "retrofuturenetherupdate:blocks/soul_lantern"
+    "lantern": "retrofuturenetherupdate:block/soul_lantern"
   }
 }

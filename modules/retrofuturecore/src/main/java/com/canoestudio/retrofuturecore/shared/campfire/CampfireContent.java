@@ -28,12 +28,12 @@ import java.util.function.Supplier;
 /**
  * 1.14's campfire, RetroFutureCore's since 1.5.1 ({@code retrofuturecore:campfire}; docs/SHARED_BLOCKS.md): Village &amp;
  * Pillage Backport's block, tile entity, cooking and smoke, moved here unchanged, because Buzzy Bees Backport needs it
- * too (a lit campfire under a hive calms bees) and kept its own copy, {@code buzzybeesbackport:campfire}, whenever V&amp;P
+ * too (a lit campfire under a hive calms bees) and kept its own copy, {@code retrofuturebuzzybees:campfire}, whenever V&amp;P
  * was absent. A world that had either one opened with the other stopped at Forge's missing-blocks prompt.
  *
  * <h2>Older names</h2>
  * Blocks and items: Core owns {@code campfire} in the ownership table, so {@code ownership.CopyRemapping} renames
- * {@code villagerbackport:campfire} and {@code buzzybeesbackport:campfire} to Core's (same states, same metadata: lit,
+ * {@code retrofuturevillageandpillage:campfire} and {@code retrofuturebuzzybees:campfire} to Core's (same states, same metadata: lit,
  * signal fire, facing). Tile entities have no missing-mapping event in 1.12.2, so each old tile entity id is registered
  * here with a subclass ({@link Legacy}) that loads what was cooking and saves under Core's id from then on.
  *
@@ -49,7 +49,7 @@ public final class CampfireContent {
     public static final ResourceLocation ID = new ResourceLocation(RetroFutureCore.MOD_ID, "campfire");
 
     /** Older tile entity ids, each loaded as Core's ({@link Legacy}). */
-    public static final String[] OLD_MODS = {"villagerbackport", "buzzybeesbackport"};
+    public static final String[] OLD_MODS = {"retrofuturevillageandpillage", "retrofuturebuzzybees"};
 
     @Nullable
     public static BlockCampfire campfire;
@@ -101,7 +101,7 @@ public final class CampfireContent {
 
     @Nullable
     private static synchronized Settings current() {
-        Settings vp = SETTINGS.get("villagerbackport");
+        Settings vp = SETTINGS.get("retrofuturevillageandpillage");
         if (vp != null) {
             return vp;
         }
@@ -163,7 +163,7 @@ public final class CampfireContent {
 
         GameRegistry.registerTileEntity(TileEntityCampfire.class, ID);
         for (String mod : OLD_MODS) {
-            Class<? extends TileEntityCampfire> legacy = mod.equals("villagerbackport") ? LegacyVillagerBackport.class
+            Class<? extends TileEntityCampfire> legacy = mod.equals("retrofuturevillageandpillage") ? LegacyVillagerBackport.class
                     : LegacyBuzzyBees.class;
             GameRegistry.registerTileEntity(legacy, new ResourceLocation(mod, "campfire"));
         }
@@ -202,7 +202,7 @@ public final class CampfireContent {
     }
 
     /**
-     * A campfire saved under an older id ({@code villagerbackport:campfire}, {@code buzzybeesbackport:campfire}): loads
+     * A campfire saved under an older id ({@code retrofuturevillageandpillage:campfire}, {@code retrofuturebuzzybees:campfire}): loads
      * as Core's, contents and all, and is saved under Core's id, so the next load makes Core's own class.
      */
     public static class Legacy extends TileEntityCampfire {

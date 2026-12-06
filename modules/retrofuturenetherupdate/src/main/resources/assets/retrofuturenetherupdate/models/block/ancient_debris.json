@@ -1,12 +1,7 @@
 {
-  "parent": "block/cube",
+  "parent": "block/cube_column",
   "textures": {
-    "down": "retrofuturenetherupdate:blocks/ancient_debris_side",
-    "east": "retrofuturenetherupdate:blocks/ancient_debris_side",
-    "north": "retrofuturenetherupdate:blocks/ancient_debris_side",
-    "particle": "retrofuturenetherupdate:blocks/ancient_debris_side",
-    "south": "retrofuturenetherupdate:blocks/ancient_debris_side",
-    "up": "retrofuturenetherupdate:blocks/ancient_debris_top",
-    "west": "retrofuturenetherupdate:blocks/ancient_debris_side"
+    "end": "retrofuturenetherupdate:block/ancient_debris_top",
+    "side": "retrofuturenetherupdate:block/ancient_debris_side"
   }
 }

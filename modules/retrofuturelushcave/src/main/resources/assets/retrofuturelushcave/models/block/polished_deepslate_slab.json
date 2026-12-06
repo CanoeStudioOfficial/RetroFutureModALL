@@ -1,5 +1,5 @@
 {
-  "parent": "block/half_slab",
+  "parent": "retrofuturelushcave:block/slab",
   "textures": {
     "bottom": "retrofuturelushcave:block/polished_deepslate",
     "top": "retrofuturelushcave:block/polished_deepslate",

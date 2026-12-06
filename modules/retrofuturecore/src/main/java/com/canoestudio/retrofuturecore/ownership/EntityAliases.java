@@ -10,7 +10,7 @@ import javax.annotation.Nullable;
 /**
  * Old entity names on spawn eggs (patch P101). Vanilla hatches, colors and names a spawn egg only by an id in
  * {@code EntityList.ENTITY_EGGS}, which holds each entity's current name. When a world remaps an entity to a new name
- * (Core's goat since 1.6.0, for {@code cavesandcliffsbackport:goat} and {@code wildupdatebackport:goat}), Forge keeps
+ * (Core's goat since 1.6.0, for {@code retrofuturelushcave:goat} and {@code retrofuturethewildupdate:goat}), Forge keeps
  * the old name as an alias, but an egg saved with it would stay a blank egg that hatches nothing.
  */
 public final class EntityAliases {

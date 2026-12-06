@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:moss_carpet" }
+    "normal": {
+      "model": "retrofuturelushcave:moss_carpet"
+    }
   }
 }

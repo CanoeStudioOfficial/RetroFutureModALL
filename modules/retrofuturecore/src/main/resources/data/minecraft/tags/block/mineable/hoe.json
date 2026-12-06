@@ -5,7 +5,7 @@
     "minecraft:nether_wart_block",
     "minecraft:sponge",
     {
-      "id": "netherupdatebackport:warped_wart_block",
+      "id": "retrofuturenetherupdate:warped_wart_block",
       "required": false
     },
     {
@@ -21,7 +21,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:target",
+      "id": "retrofuturenetherupdate:target",
       "required": false
     },
     {
@@ -29,7 +29,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:shroomlight",
+      "id": "retrofuturenetherupdate:shroomlight",
       "required": false
     },
     {
@@ -37,7 +37,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:moss_block",
+      "id": "retrofuturelushcave:moss_block",
       "required": false
     },
     {
@@ -45,7 +45,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:moss_carpet",
+      "id": "retrofuturelushcave:moss_carpet",
       "required": false
     },
     {
@@ -53,7 +53,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:pale_moss_block",
+      "id": "retrofuturetrickytrials:pale_moss_block",
       "required": false
     },
     {
@@ -61,7 +61,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:sculk",
+      "id": "retrofuturethewildupdate:sculk",
       "required": false
     },
     {

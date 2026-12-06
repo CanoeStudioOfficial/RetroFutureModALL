@@ -1,12 +1,7 @@
 {
-  "parent": "block/cube_mirrored",
+  "parent": "retrofuturelushcave:block/cube_column_mirrored",
   "textures": {
-    "particle": "retrofuturelushcave:block/deepslate",
-    "down": "retrofuturelushcave:block/deepslate_top",
-    "up": "retrofuturelushcave:block/deepslate_top",
-    "north": "retrofuturelushcave:block/deepslate",
-    "east": "retrofuturelushcave:block/deepslate",
-    "south": "retrofuturelushcave:block/deepslate",
-    "west": "retrofuturelushcave:block/deepslate"
+    "end": "retrofuturelushcave:block/deepslate_top",
+    "side": "retrofuturelushcave:block/deepslate"
   }
 }

@@ -20,7 +20,7 @@ import java.lang.reflect.Method;
  * chunk in every world gets the wider array, filled from the bottom up, so slot 0 is y -64 to -49
  * even in the Nether. Only its own overworld types actually build outside 0 to 255.
  *
- * <p>Caves &amp; Cliffs Backport's extended height ({@code cavesandcliffsbackport.height.Heights}) keeps slots 0 to
+ * <p>Caves &amp; Cliffs Backport's extended height ({@code retrofuturelushcave.height.Heights}) keeps slots 0 to
  * 15 as vanilla's, puts y 256 to 319 in 16 to 19 and y -64 to -1 in 20 to 23, and only in its own extended
  * overworlds; every other world keeps sixteen slots.
  *
@@ -31,7 +31,7 @@ public final class WorldHeights {
 
     private static final String FFD_HOOKS = "xy177.farmersfuturedelight.core.FFDHeightHooks";
     private static final String CAVE_BIOMES_API = "net.celestiald.cavebiomes.api.WorldHeightAPI";
-    private static final String CC_HEIGHTS = "com.canoestudio.cavesandcliffsbackport.height.Heights";
+    private static final String CC_HEIGHTS = "com.canoestudio.retrofuturelushcave.height.Heights";
 
     private static boolean looked;
     private static Method minY;

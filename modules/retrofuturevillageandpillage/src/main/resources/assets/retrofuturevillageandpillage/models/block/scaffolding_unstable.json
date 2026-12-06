@@ -347,7 +347,7 @@
         },
         "down": {
           "texture": "#bottom",
-          "cullface": "down"
+          "cullface": "bottom"
         }
       }
     },
@@ -384,7 +384,7 @@
         },
         "down": {
           "texture": "#bottom",
-          "cullface": "down"
+          "cullface": "bottom"
         }
       }
     },
@@ -421,7 +421,7 @@
         },
         "down": {
           "texture": "#bottom",
-          "cullface": "down"
+          "cullface": "bottom"
         }
       }
     },
@@ -458,7 +458,7 @@
         },
         "down": {
           "texture": "#bottom",
-          "cullface": "down"
+          "cullface": "bottom"
         }
       }
     }

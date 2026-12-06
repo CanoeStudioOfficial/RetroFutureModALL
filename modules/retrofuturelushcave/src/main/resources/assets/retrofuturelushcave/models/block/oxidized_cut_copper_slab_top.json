@@ -1,5 +1,5 @@
 {
-  "parent": "block/upper_slab",
+  "parent": "retrofuturelushcave:block/slab_top",
   "textures": {
     "bottom": "retrofuturelushcave:block/oxidized_cut_copper",
     "top": "retrofuturelushcave:block/oxidized_cut_copper",

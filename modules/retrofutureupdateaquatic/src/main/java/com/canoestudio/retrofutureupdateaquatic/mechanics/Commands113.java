@@ -42,7 +42,7 @@ public final class Commands113 {
     }
 
     public static void register(FMLServerStartingEvent event) {
-        if (!Loader.isModLoaded("gamedropsbackport")) {
+        if (!Loader.isModLoaded("retrofuturegamedrops")) {
             event.registerServerCommand(new Time());
         }
         event.registerServerCommand(new Give());

@@ -1,6 +1,6 @@
 {
-  "parent": "retrofuturenetherupdate:block/soul_template_torch",
+  "parent": "retrofuturenetherupdate:block/template_torch",
   "textures": {
-    "torch": "retrofuturenetherupdate:blocks/soul_torch"
+    "torch": "retrofuturenetherupdate:block/soul_torch"
   }
 }

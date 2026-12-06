@@ -29,7 +29,7 @@
     },
     "minecraft:purpur_slab",
     {
-      "id": "villagerbackport:end_stone_brick_slab",
+      "id": "retrofuturevillageandpillage:end_stone_brick_slab",
       "required": false
     },
     {
@@ -37,7 +37,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:cut_sandstone_slab",
+      "id": "retrofuturevillageandpillage:cut_sandstone_slab",
       "required": false
     },
     {
@@ -45,7 +45,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:smooth_sandstone_slab",
+      "id": "retrofuturevillageandpillage:smooth_sandstone_slab",
       "required": false
     },
     {
@@ -53,7 +53,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:cut_red_sandstone_slab",
+      "id": "retrofuturevillageandpillage:cut_red_sandstone_slab",
       "required": false
     },
     {
@@ -61,7 +61,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:smooth_red_sandstone_slab",
+      "id": "retrofuturevillageandpillage:smooth_red_sandstone_slab",
       "required": false
     },
     {
@@ -69,7 +69,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:smooth_quartz_slab",
+      "id": "retrofuturevillageandpillage:smooth_quartz_slab",
       "required": false
     },
     {
@@ -77,7 +77,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:mossy_cobblestone_slab",
+      "id": "retrofuturevillageandpillage:mossy_cobblestone_slab",
       "required": false
     },
     {
@@ -85,7 +85,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:mossy_stone_brick_slab",
+      "id": "retrofuturevillageandpillage:mossy_stone_brick_slab",
       "required": false
     },
     {
@@ -93,7 +93,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:granite_slab",
+      "id": "retrofuturevillageandpillage:granite_slab",
       "required": false
     },
     {
@@ -101,7 +101,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:polished_granite_slab",
+      "id": "retrofuturevillageandpillage:polished_granite_slab",
       "required": false
     },
     {
@@ -109,7 +109,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:diorite_slab",
+      "id": "retrofuturevillageandpillage:diorite_slab",
       "required": false
     },
     {
@@ -117,7 +117,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:polished_diorite_slab",
+      "id": "retrofuturevillageandpillage:polished_diorite_slab",
       "required": false
     },
     {
@@ -125,7 +125,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:andesite_slab",
+      "id": "retrofuturevillageandpillage:andesite_slab",
       "required": false
     },
     {
@@ -133,7 +133,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:polished_andesite_slab",
+      "id": "retrofuturevillageandpillage:polished_andesite_slab",
       "required": false
     },
     {
@@ -141,7 +141,7 @@
       "required": false
     },
     {
-      "id": "villagerbackport:red_nether_brick_slab",
+      "id": "retrofuturevillageandpillage:red_nether_brick_slab",
       "required": false
     },
     {
@@ -149,7 +149,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:blackstone_slab",
+      "id": "retrofuturenetherupdate:blackstone_slab",
       "required": false
     },
     {
@@ -157,7 +157,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:polished_blackstone_slab",
+      "id": "retrofuturenetherupdate:polished_blackstone_slab",
       "required": false
     },
     {
@@ -165,7 +165,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:polished_blackstone_brick_slab",
+      "id": "retrofuturenetherupdate:polished_blackstone_brick_slab",
       "required": false
     },
     {
@@ -173,7 +173,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:cut_copper_slab",
+      "id": "retrofuturelushcave:cut_copper_slab",
       "required": false
     },
     {
@@ -181,7 +181,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:exposed_cut_copper_slab",
+      "id": "retrofuturelushcave:exposed_cut_copper_slab",
       "required": false
     },
     {
@@ -189,7 +189,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:weathered_cut_copper_slab",
+      "id": "retrofuturelushcave:weathered_cut_copper_slab",
       "required": false
     },
     {
@@ -197,7 +197,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:oxidized_cut_copper_slab",
+      "id": "retrofuturelushcave:oxidized_cut_copper_slab",
       "required": false
     },
     {
@@ -205,7 +205,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:waxed_cut_copper_slab",
+      "id": "retrofuturelushcave:waxed_cut_copper_slab",
       "required": false
     },
     {
@@ -213,7 +213,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:waxed_exposed_cut_copper_slab",
+      "id": "retrofuturelushcave:waxed_exposed_cut_copper_slab",
       "required": false
     },
     {
@@ -221,7 +221,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:waxed_weathered_cut_copper_slab",
+      "id": "retrofuturelushcave:waxed_weathered_cut_copper_slab",
       "required": false
     },
     {
@@ -229,7 +229,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:waxed_oxidized_cut_copper_slab",
+      "id": "retrofuturelushcave:waxed_oxidized_cut_copper_slab",
       "required": false
     },
     {
@@ -237,7 +237,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:cobbled_deepslate_slab",
+      "id": "retrofuturelushcave:cobbled_deepslate_slab",
       "required": false
     },
     {
@@ -245,7 +245,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:polished_deepslate_slab",
+      "id": "retrofuturelushcave:polished_deepslate_slab",
       "required": false
     },
     {
@@ -253,7 +253,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_brick_slab",
+      "id": "retrofuturelushcave:deepslate_brick_slab",
       "required": false
     },
     {
@@ -261,7 +261,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_tile_slab",
+      "id": "retrofuturelushcave:deepslate_tile_slab",
       "required": false
     },
     {
@@ -269,7 +269,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mud_brick_slab",
+      "id": "retrofuturethewildupdate:mud_brick_slab",
       "required": false
     },
     {
@@ -277,7 +277,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:bamboo_mosaic_slab",
+      "id": "retrofuturetrailsandtales:bamboo_mosaic_slab",
       "required": false
     },
     {
@@ -285,7 +285,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:tuff_slab",
+      "id": "retrofuturetrickytrials:tuff_slab",
       "required": false
     },
     {
@@ -293,7 +293,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:polished_tuff_slab",
+      "id": "retrofuturetrickytrials:polished_tuff_slab",
       "required": false
     },
     {
@@ -301,7 +301,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:tuff_brick_slab",
+      "id": "retrofuturetrickytrials:tuff_brick_slab",
       "required": false
     },
     {
@@ -309,7 +309,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:resin_brick_slab",
+      "id": "retrofuturetrickytrials:resin_brick_slab",
       "required": false
     },
     {
@@ -317,7 +317,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:cinnabar_slab",
+      "id": "retrofuturegamedrops:cinnabar_slab",
       "required": false
     },
     {
@@ -325,7 +325,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:polished_cinnabar_slab",
+      "id": "retrofuturegamedrops:polished_cinnabar_slab",
       "required": false
     },
     {
@@ -333,7 +333,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:cinnabar_brick_slab",
+      "id": "retrofuturegamedrops:cinnabar_brick_slab",
       "required": false
     },
     {
@@ -341,7 +341,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:sulfur_slab",
+      "id": "retrofuturegamedrops:sulfur_slab",
       "required": false
     },
     {
@@ -349,7 +349,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:polished_sulfur_slab",
+      "id": "retrofuturegamedrops:polished_sulfur_slab",
       "required": false
     },
     {
@@ -357,7 +357,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:sulfur_brick_slab",
+      "id": "retrofuturegamedrops:sulfur_brick_slab",
       "required": false
     },
     {

@@ -86,7 +86,7 @@ public final class FreezeTicks {
     /** Effects that hold the counter up and set the damage while active, in registration order. */
     private static final Map<Potion, Float> EFFECTS = new LinkedHashMap<Potion, Float>();
     private static final Ids IMMUNE = new Ids(), EXTRA = new Ids(), WEARABLES = new Ids();
-    private static final ResourceLocation STRIDER = new ResourceLocation("netherupdatebackport", "strider");
+    private static final ResourceLocation STRIDER = new ResourceLocation("retrofuturenetherupdate", "strider");
 
     private FreezeTicks() {
     }

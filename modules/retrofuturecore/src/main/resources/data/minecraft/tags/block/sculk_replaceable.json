@@ -13,7 +13,7 @@
     "minecraft:sandstone[type=sandstone]",
     "minecraft:soul_sand",
     {
-      "id": "netherupdatebackport:soul_soil",
+      "id": "retrofuturenetherupdate:soul_soil",
       "required": false
     },
     {
@@ -21,7 +21,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:calcite",
+      "id": "retrofuturelushcave:calcite",
       "required": false
     },
     {
@@ -29,7 +29,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:smooth_basalt",
+      "id": "retrofuturelushcave:smooth_basalt",
       "required": false
     },
     {
@@ -37,7 +37,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:dripstone_block",
+      "id": "retrofuturelushcave:dripstone_block",
       "required": false
     },
     {
@@ -45,7 +45,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:sulfur",
+      "id": "retrofuturegamedrops:sulfur",
       "required": false
     },
     {
@@ -53,7 +53,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:cinnabar",
+      "id": "retrofuturegamedrops:cinnabar",
       "required": false
     },
     {

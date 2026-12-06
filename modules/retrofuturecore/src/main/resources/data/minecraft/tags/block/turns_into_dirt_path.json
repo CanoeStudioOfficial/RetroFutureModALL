@@ -4,7 +4,7 @@
     "minecraft:grass",
     "minecraft:mycelium",
     {
-      "id": "cavesandcliffsbackport:rooted_dirt",
+      "id": "retrofuturelushcave:rooted_dirt",
       "required": false
     },
     {

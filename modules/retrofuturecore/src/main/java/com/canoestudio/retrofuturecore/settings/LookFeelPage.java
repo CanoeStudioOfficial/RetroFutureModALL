@@ -77,21 +77,21 @@ public final class LookFeelPage {
         KNOWN.put("retrofuturecore/lookandfeel/hudModsStepAside", "features");
 
         // The backports' switches as they are today.
-        KNOWN.put("trailsandtalesbackport/lookandfeel/enabled", "backports");
-        KNOWN.put("trailsandtalesbackport/lookandfeel/gameMusic", "music");
-        KNOWN.put("trailsandtalesbackport/lookandfeel/biomeMusic", "music");
-        KNOWN.put("trailsandtalesbackport/presentation1205/chunkToasts", "toasts");
-        KNOWN.put("trailsandtalesbackport/presentation1205/lowDiskSpace", "toasts");
-        KNOWN.put("trailsandtalesbackport/presentation1205/recoverWorld", "menus");
-        KNOWN.put("trailsandtalesbackport/presentation1205/viossa", "world");
-        KNOWN.put("trailsandtalesbackport/misc/effectParticles", "world");
-        KNOWN.put("cavesandcliffsbackport/music/menuMusic", "music");
-        KNOWN.put("cavesandcliffsbackport/music/gameMusic", "music");
-        KNOWN.put("cavesandcliffsbackport/music/biomeMusic", "music");
-        KNOWN.put("netherupdatebackport/music/biomeMusic", "music");
-        KNOWN.put("netherupdatebackport/changes/lavaFog", "world");
+        KNOWN.put("retrofuturetrailsandtales/lookandfeel/enabled", "backports");
+        KNOWN.put("retrofuturetrailsandtales/lookandfeel/gameMusic", "music");
+        KNOWN.put("retrofuturetrailsandtales/lookandfeel/biomeMusic", "music");
+        KNOWN.put("retrofuturetrailsandtales/presentation1205/chunkToasts", "toasts");
+        KNOWN.put("retrofuturetrailsandtales/presentation1205/lowDiskSpace", "toasts");
+        KNOWN.put("retrofuturetrailsandtales/presentation1205/recoverWorld", "menus");
+        KNOWN.put("retrofuturetrailsandtales/presentation1205/viossa", "world");
+        KNOWN.put("retrofuturetrailsandtales/misc/effectParticles", "world");
+        KNOWN.put("retrofuturelushcave/music/menuMusic", "music");
+        KNOWN.put("retrofuturelushcave/music/gameMusic", "music");
+        KNOWN.put("retrofuturelushcave/music/biomeMusic", "music");
+        KNOWN.put("retrofuturenetherupdate/music/biomeMusic", "music");
+        KNOWN.put("retrofuturenetherupdate/changes/lavaFog", "world");
         KNOWN.put("retrofutureupdateaquatic/water/underwaterFog", "world");
-        KNOWN.put("buzzybeesbackport/tweaks/splashTexts", "title");
+        KNOWN.put("retrofuturebuzzybees/tweaks/splashTexts", "title");
     }
 
     private static void core(String field, String section, LookArea area) {

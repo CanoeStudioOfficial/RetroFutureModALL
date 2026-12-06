@@ -2,6 +2,6 @@
 
 Theme: Minecraft 1.21 Tricky Trials.
 
-Status: module scaffold. Feature code and resources have not yet been migrated.
-Keep this module dependent on `retrofuturecore` only when migrated code uses its
-public API.
+This module owns the Minecraft 1.21 Tricky Trials. content namespace, registration entry points,
+and resource pack. Shared runtime code remains in `retrofuturecore`, while
+bytecode transforms and other ASM hooks stay in the module's own coremod.

@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "retrofuturethewildupdate:block/cube_north_west_mirrored_all",
   "textures": {
     "all": "retrofuturethewildupdate:block/mud_bricks"
   }

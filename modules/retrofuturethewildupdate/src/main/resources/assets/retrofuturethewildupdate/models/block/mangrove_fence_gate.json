@@ -1,5 +1,5 @@
 {
-  "parent": "block/fence_gate_closed",
+  "parent": "retrofuturethewildupdate:block/template_fence_gate",
   "textures": {
     "texture": "retrofuturethewildupdate:block/mangrove_planks"
   }

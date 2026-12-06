@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturevillageandpillage:fletching_table" }
+    "normal": {
+      "model": "retrofuturevillageandpillage:fletching_table"
+    }
   }
 }

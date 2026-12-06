@@ -1,6 +1,7 @@
 {
-  "parent": "retrofuturelushcave:block/template_lightning_rod",
+  "parent": "retrofuturelushcave:block/lightning_rod",
   "textures": {
-    "texture": "retrofuturelushcave:block/weathered_lightning_rod"
+    "texture": "retrofuturelushcave:block/weathered_lightning_rod",
+    "particle": "retrofuturelushcave:block/weathered_lightning_rod"
   }
 }

@@ -2,7 +2,7 @@
   "values": [
     "minecraft:grass",
     {
-      "id": "wildupdatebackport:mud",
+      "id": "retrofuturethewildupdate:mud",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:muddy_mangrove_roots",
+      "id": "retrofuturethewildupdate:muddy_mangrove_roots",
       "required": false
     },
     {

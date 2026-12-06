@@ -2,7 +2,7 @@
   "values": [
     "#minecraft:concrete_powders",
     {
-      "id": "wildupdatebackport:mud",
+      "id": "retrofuturethewildupdate:mud",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:muddy_mangrove_roots",
+      "id": "retrofuturethewildupdate:muddy_mangrove_roots",
       "required": false
     },
     {
@@ -18,7 +18,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:packed_mud",
+      "id": "retrofuturethewildupdate:packed_mud",
       "required": false
     },
     {
@@ -28,7 +28,7 @@
     "minecraft:coal_block",
     "minecraft:dirt",
     {
-      "id": "cavesandcliffsbackport:rooted_dirt",
+      "id": "retrofuturelushcave:rooted_dirt",
       "required": false
     },
     {

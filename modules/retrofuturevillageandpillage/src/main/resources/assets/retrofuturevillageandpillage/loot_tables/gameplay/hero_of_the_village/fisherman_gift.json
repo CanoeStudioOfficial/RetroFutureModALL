@@ -1,14 +1,11 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
           "name": "minecraft:fish",
-          "entryName": "minecraft:cod",
-          "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_data",
@@ -19,16 +16,16 @@
         {
           "type": "item",
           "name": "minecraft:fish",
-          "entryName": "minecraft:salmon",
-          "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_data",
               "data": 1
             }
-          ]
+          ],
+          "entryName": "fish_2"
         }
-      ]
+      ],
+      "name": "gift"
     }
   ]
 }

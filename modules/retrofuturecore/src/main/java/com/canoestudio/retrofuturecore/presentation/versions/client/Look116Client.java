@@ -54,7 +54,7 @@ import java.util.Set;
 public final class Look116Client {
 
     /** Nether Update Backport's own copy of these handlers, in its releases before 1.1.2. */
-    static final String LEGACY = "com.canoestudio.netherupdatebackport.lookfeel.client.LookAndFeelClient";
+    static final String LEGACY = "com.canoestudio.retrofuturenetherupdate.lookfeel.client.LookAndFeelClient";
 
     static final ResourceLocation NAUSEA = new ResourceLocation("retrofuturecore", "look/1.16/textures/misc/nausea.png");
 

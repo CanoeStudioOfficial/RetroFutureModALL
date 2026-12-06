@@ -222,10 +222,10 @@ public final class CoreConfig {
         @Setting.NewChunks
         @Config.LangKey("config.retrofuturecore.biomes.weights")
         public String[] weights = {
-                "cavesandcliffsbackport:lush_caves=1",
-                "cavesandcliffsbackport:dripstone_caves=1",
-                "wildupdatebackport:mangrove_swamp=1",
-                "wildupdatebackport:deep_dark=1",
+                "retrofuturelushcave:lush_caves=1",
+                "retrofuturelushcave:dripstone_caves=1",
+                "retrofuturethewildupdate:mangrove_swamp=1",
+                "retrofuturethewildupdate:deep_dark=1",
                 "retrofutureupdateaquatic:warm_ocean=1",
                 "retrofutureupdateaquatic:lukewarm_ocean=1",
                 "retrofutureupdateaquatic:deep_lukewarm_ocean=1",
@@ -233,17 +233,17 @@ public final class CoreConfig {
                 "retrofutureupdateaquatic:deep_cold_ocean=1",
                 "retrofutureupdateaquatic:frozen_ocean=1",
                 "retrofutureupdateaquatic:deep_frozen_ocean=1",
-                "villagerbackport:bamboo_jungle=1",
-                "trailsandtalesbackport:cherry_grove=1",
-                "trickytrialsbackport:pale_garden=1",
-                "gamedropsbackport:dappled_forest=1",
-                "gamedropsbackport:sulfur_caves=1",
-                "gamedropsbackport:ice_caves=1",
-                "netherupdatebackport:nether_wastes=1",
-                "netherupdatebackport:crimson_forest=1",
-                "netherupdatebackport:warped_forest=1",
-                "netherupdatebackport:soul_sand_valley=1",
-                "netherupdatebackport:basalt_deltas=1"};
+                "retrofuturevillageandpillage:bamboo_jungle=1",
+                "retrofuturetrailsandtales:cherry_grove=1",
+                "retrofuturetrickytrials:pale_garden=1",
+                "retrofuturegamedrops:dappled_forest=1",
+                "retrofuturegamedrops:sulfur_caves=1",
+                "retrofuturegamedrops:ice_caves=1",
+                "retrofuturenetherupdate:nether_wastes=1",
+                "retrofuturenetherupdate:crimson_forest=1",
+                "retrofuturenetherupdate:warped_forest=1",
+                "retrofuturenetherupdate:soul_sand_valley=1",
+                "retrofuturenetherupdate:basalt_deltas=1"};
     }
 
     public static final class Freezing {

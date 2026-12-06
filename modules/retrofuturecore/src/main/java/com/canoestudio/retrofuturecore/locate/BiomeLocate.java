@@ -37,7 +37,7 @@ import java.util.TreeSet;
  *   <li>vanilla's 1.12.2 biomes to the biome a world upgraded to today becomes (1.13's renames, then 1.18's merges:
  *       {@code extreme_hills} is {@code minecraft:windswept_hills}, {@code desert_hills} is {@code minecraft:desert});</li>
  *   <li>a biome one of the family's backports (a mod that needs RetroFutureCore) registers under one of today's vanilla
- *       names, to that name in {@code minecraft:} ({@code trailsandtalesbackport:cherry_grove} is
+ *       names, to that name in {@code minecraft:} ({@code retrofuturetrailsandtales:cherry_grove} is
  *       {@code minecraft:cherry_grove}); another mod's biome of the same name keeps its own id (Biomes O' Plenty's
  *       {@code biomesoplenty:meadow} is a spruce meadow, not today's meadow, and its grove is a temperate forest);</li>
  *   <li>a biome a backport names with {@link #biome}, to that id;</li>

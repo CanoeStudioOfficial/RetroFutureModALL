@@ -2,7 +2,7 @@
   "values": [
     "minecraft:portal",
     {
-      "id": "netherupdatebackport:warped_fungus",
+      "id": "retrofuturenetherupdate:warped_fungus",
       "required": false
     },
     {

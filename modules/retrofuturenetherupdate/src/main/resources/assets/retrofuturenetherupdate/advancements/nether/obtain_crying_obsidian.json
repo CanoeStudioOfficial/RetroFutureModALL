@@ -1,28 +1,30 @@
 {
-  "conditions": [
-    {
-      "type": "retrofuturecore:feature_enabled",
-      "feature": "crying_obsidian"
-    }
-  ],
-  "parent": "minecraft:nether/root",
   "display": {
-    "description": {
-      "translate": "advancements.nether.obtain_crying_obsidian.description"
-    },
     "icon": {
       "item": "retrofuturenetherupdate:crying_obsidian"
     },
     "title": {
       "translate": "advancements.nether.obtain_crying_obsidian.title"
     },
+    "description": {
+      "translate": "advancements.nether.obtain_crying_obsidian.description"
+    },
+    "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
-    "obtain_crying_obsidian": {
-      "trigger": "retrofuturecore:obtain_crying_obsidian"
+    "crying_obsidian": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "retrofuturenetherupdate:crying_obsidian"
+          }
+        ]
+      }
     }
-  }
+  },
+  "parent": "minecraft:nether/root"
 }

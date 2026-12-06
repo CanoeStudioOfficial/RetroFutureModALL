@@ -7,7 +7,7 @@
     "minecraft:log2[axis=y]",
     "minecraft:log2[axis=z]",
     {
-      "id": "trickytrialsbackport:pale_oak_log",
+      "id": "retrofuturetrickytrials:pale_oak_log",
       "required": false
     },
     {
@@ -15,7 +15,7 @@
       "required": false
     },
     {
-      "id": "wildupdatebackport:mangrove_log",
+      "id": "retrofuturethewildupdate:mangrove_log",
       "required": false
     },
     {
@@ -23,7 +23,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:cherry_log",
+      "id": "retrofuturetrailsandtales:cherry_log",
       "required": false
     },
     {
@@ -31,7 +31,7 @@
       "required": false
     },
     {
-      "id": "gamedropsbackport:poplar_log",
+      "id": "retrofuturegamedrops:poplar_log",
       "required": false
     },
     {

@@ -50,7 +50,7 @@ import java.util.Set;
  *
  * <p>Each alternative is vanilla's {@code minecraft:inventory_changed} criterion with the item, named by the item's
  * registry name, and joins the requirement holding {@code get_stone}: any one of them does. Nether Update adds its own
- * blackstone the same way ({@code changes.VanillaAdvancements}), under the same name ({@code netherupdatebackport:blackstone});
+ * blackstone the same way ({@code changes.VanillaAdvancements}), under the same name ({@code retrofuturenetherupdate:blackstone});
  * whichever comes first adds it and the other finds it there, so it is never there twice.
  */
 public final class StoneAge {
@@ -61,8 +61,8 @@ public final class StoneAge {
 
     /** {version, block path, the mods that may register it}: today's {@code #stone_tool_materials} after 1.12.2. */
     static final String[][] ADDED = {
-            {"1.16", "blackstone", "netherupdatebackport", RetroFutureCore.MOD_ID},
-            {"1.17", "cobbled_deepslate", "cavesandcliffsbackport", "wildupdatebackport", RetroFutureCore.MOD_ID},
+            {"1.16", "blackstone", "retrofuturenetherupdate", RetroFutureCore.MOD_ID},
+            {"1.17", "cobbled_deepslate", "retrofuturelushcave", "retrofuturethewildupdate", RetroFutureCore.MOD_ID},
     };
 
     /** For the self-tests: the criteria the last change added, and how many times the advancement was changed. */

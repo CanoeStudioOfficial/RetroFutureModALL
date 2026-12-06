@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "netherupdatebackport:warped_stem",
+      "id": "retrofuturenetherupdate:warped_stem",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_warped_stem",
+      "id": "retrofuturenetherupdate:stripped_warped_stem",
       "required": false
     },
     {
@@ -17,7 +17,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_hyphae",
+      "id": "retrofuturenetherupdate:warped_hyphae",
       "required": false
     },
     {
@@ -25,7 +25,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_warped_hyphae",
+      "id": "retrofuturenetherupdate:stripped_warped_hyphae",
       "required": false
     },
     {
@@ -33,7 +33,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_stem",
+      "id": "retrofuturenetherupdate:crimson_stem",
       "required": false
     },
     {
@@ -41,7 +41,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_crimson_stem",
+      "id": "retrofuturenetherupdate:stripped_crimson_stem",
       "required": false
     },
     {
@@ -49,7 +49,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_hyphae",
+      "id": "retrofuturenetherupdate:crimson_hyphae",
       "required": false
     },
     {
@@ -57,7 +57,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:stripped_crimson_hyphae",
+      "id": "retrofuturenetherupdate:stripped_crimson_hyphae",
       "required": false
     },
     {
@@ -65,7 +65,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_planks",
+      "id": "retrofuturenetherupdate:crimson_planks",
       "required": false
     },
     {
@@ -73,7 +73,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_planks",
+      "id": "retrofuturenetherupdate:warped_planks",
       "required": false
     },
     {
@@ -81,7 +81,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_slab",
+      "id": "retrofuturenetherupdate:crimson_slab",
       "required": false
     },
     {
@@ -89,7 +89,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_slab",
+      "id": "retrofuturenetherupdate:warped_slab",
       "required": false
     },
     {
@@ -97,7 +97,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_pressure_plate",
+      "id": "retrofuturenetherupdate:crimson_pressure_plate",
       "required": false
     },
     {
@@ -105,7 +105,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_pressure_plate",
+      "id": "retrofuturenetherupdate:warped_pressure_plate",
       "required": false
     },
     {
@@ -113,7 +113,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_fence",
+      "id": "retrofuturenetherupdate:crimson_fence",
       "required": false
     },
     {
@@ -121,7 +121,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_fence",
+      "id": "retrofuturenetherupdate:warped_fence",
       "required": false
     },
     {
@@ -129,7 +129,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_trapdoor",
+      "id": "retrofuturenetherupdate:crimson_trapdoor",
       "required": false
     },
     {
@@ -137,7 +137,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_trapdoor",
+      "id": "retrofuturenetherupdate:warped_trapdoor",
       "required": false
     },
     {
@@ -145,7 +145,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_fence_gate",
+      "id": "retrofuturenetherupdate:crimson_fence_gate",
       "required": false
     },
     {
@@ -153,7 +153,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_fence_gate",
+      "id": "retrofuturenetherupdate:warped_fence_gate",
       "required": false
     },
     {
@@ -161,7 +161,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_stairs",
+      "id": "retrofuturenetherupdate:crimson_stairs",
       "required": false
     },
     {
@@ -169,7 +169,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_stairs",
+      "id": "retrofuturenetherupdate:warped_stairs",
       "required": false
     },
     {
@@ -177,7 +177,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_button",
+      "id": "retrofuturenetherupdate:crimson_button",
       "required": false
     },
     {
@@ -185,7 +185,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_button",
+      "id": "retrofuturenetherupdate:warped_button",
       "required": false
     },
     {
@@ -193,7 +193,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_door",
+      "id": "retrofuturenetherupdate:crimson_door",
       "required": false
     },
     {
@@ -201,7 +201,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_door",
+      "id": "retrofuturenetherupdate:warped_door",
       "required": false
     },
     {
@@ -209,7 +209,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_sign",
+      "id": "retrofuturenetherupdate:crimson_sign",
       "required": false
     },
     {
@@ -217,7 +217,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_sign",
+      "id": "retrofuturenetherupdate:warped_sign",
       "required": false
     },
     {
@@ -225,7 +225,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:warped_hanging_sign",
+      "id": "retrofuturetrailsandtales:warped_hanging_sign",
       "required": false
     },
     {
@@ -233,7 +233,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:crimson_hanging_sign",
+      "id": "retrofuturetrailsandtales:crimson_hanging_sign",
       "required": false
     },
     {
@@ -241,7 +241,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:warped_shelf",
+      "id": "retrofuturetrickytrials:warped_shelf",
       "required": false
     },
     {
@@ -249,7 +249,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:crimson_shelf",
+      "id": "retrofuturetrickytrials:crimson_shelf",
       "required": false
     },
     {

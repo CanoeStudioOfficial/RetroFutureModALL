@@ -1,5 +1,7 @@
 {
   "variants": {
-    "normal": { "model": "retrofuturelushcave:deepslate_tiles" }
+    "normal": {
+      "model": "retrofuturelushcave:deepslate_tiles"
+    }
   }
 }

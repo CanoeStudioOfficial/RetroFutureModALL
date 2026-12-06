@@ -8,7 +8,7 @@ import com.canoestudio.retrofuturecore.presentation.option.ToggleOption;
 import net.minecraft.util.ResourceLocation;
 
 /**
- * 1.14's look and feel that RetroFutureCore owns since 1.4.7 (moved out of Village & Pillage Backport (villagerbackport)): the pieces that apply whichever
+ * 1.14's look and feel that RetroFutureCore owns since 1.4.7 (moved out of Village & Pillage Backport (retrofuturevillageandpillage)): the pieces that apply whichever
  * backport is the newest installed one, as long as it is 1.14 or later ({@code Presentation.core}).
  * Both sides, plain data; the client code is {@code client.Look114Client}.
  *
@@ -21,12 +21,12 @@ import net.minecraft.util.ResourceLocation;
  *       (19w06a), and vanilla's own text as 1.14.4 words it ({@code look/1.14/vanilla_text});</li>
  *   <li>client side: 1.14.1's F3 + N and F3 + Esc, 1.14.2's F3 server chunk line.</li>
  * </ul>
- * The ids stay Village &amp; Pillage's ({@code villagerbackport:mouse_wheel_sensitivity}), so saved values carry over.
+ * The ids stay Village &amp; Pillage's ({@code retrofuturevillageandpillage:mouse_wheel_sensitivity}), so saved values carry over.
  * The village panorama and the declarations of 1.14, 1.14.1 and 1.14.2 stay in Village &amp; Pillage.
  */
 public final class Look114 {
 
-    private static final String VP = "villagerbackport";
+    private static final String VP = "retrofuturevillageandpillage";
 
     /** 1.14's Scroll Sensitivity (Mouse Settings), 0.01 to 10: how far one wheel notch scrolls the hotbar. */
     public static final SliderOption SCROLL_SENSITIVITY = new SliderOption(VP + ":mouse_wheel_sensitivity",

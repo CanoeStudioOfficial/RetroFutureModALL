@@ -63,12 +63,12 @@ public final class CoreMoves {
 
     /** @return true if no backport that brings crawling is installed, so Core's {@code movement.crawling} decides */
     static boolean crawlByCore() {
-        return !Loader.isModLoaded("villagerbackport") && !Loader.isModLoaded("retrofutureupdateaquatic");
+        return !Loader.isModLoaded("retrofuturevillageandpillage") && !Loader.isModLoaded("retrofutureupdateaquatic");
     }
 
     /** @return true if no backport that brings the short crouch is installed, so Core's switch decides */
     static boolean crouchByCore() {
-        return !Loader.isModLoaded("villagerbackport");
+        return !Loader.isModLoaded("retrofuturevillageandpillage");
     }
 
     /** @return Core's crawling: deciding and on (the server's, on a client) */

@@ -1,7 +1,0 @@
-{
-  "parent": "retrofuturenetherupdate:block/campfire_template",
-  "textures": {
-    "fire": "retrofuturenetherupdate:blocks/soul_campfire_fire",
-    "lit_log": "retrofuturenetherupdate:blocks/soul_campfire_log_lit"
-  }
-}

@@ -15,7 +15,7 @@
     "minecraft:sand",
     "minecraft:tnt",
     {
-      "id": "netherupdatebackport:crimson_fungus",
+      "id": "retrofuturenetherupdate:crimson_fungus",
       "required": false
     },
     {
@@ -23,7 +23,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_nylium",
+      "id": "retrofuturenetherupdate:crimson_nylium",
       "required": false
     },
     {
@@ -31,7 +31,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:crimson_roots",
+      "id": "retrofuturenetherupdate:crimson_roots",
       "required": false
     },
     {
@@ -39,7 +39,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_fungus",
+      "id": "retrofuturenetherupdate:warped_fungus",
       "required": false
     },
     {
@@ -47,7 +47,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_nylium",
+      "id": "retrofuturenetherupdate:warped_nylium",
       "required": false
     },
     {
@@ -55,7 +55,7 @@
       "required": false
     },
     {
-      "id": "netherupdatebackport:warped_roots",
+      "id": "retrofuturenetherupdate:warped_roots",
       "required": false
     },
     {
@@ -63,7 +63,7 @@
       "required": false
     },
     {
-      "id": "trickytrialsbackport:cactus_flower",
+      "id": "retrofuturetrickytrials:cactus_flower",
       "required": false
     },
     {

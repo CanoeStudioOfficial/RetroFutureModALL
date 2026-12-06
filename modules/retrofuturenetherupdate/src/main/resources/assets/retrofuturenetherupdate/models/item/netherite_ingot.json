@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "retrofuturenetherupdate:items/netherite_ingot"
+    "layer0": "retrofuturenetherupdate:item/netherite_ingot"
   }
 }

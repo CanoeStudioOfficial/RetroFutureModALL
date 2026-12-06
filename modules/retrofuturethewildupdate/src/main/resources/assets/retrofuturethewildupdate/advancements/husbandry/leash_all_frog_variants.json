@@ -1,45 +1,49 @@
 {
   "parent": "retrofuturethewildupdate:husbandry/tadpole_in_a_bucket",
   "display": {
-    "description": {
-      "translate": "advancements.retrofuturethewildupdate.husbandry.leash_all_frog_variants.description"
-    },
     "icon": {
       "item": "minecraft:lead"
     },
     "title": {
       "translate": "advancements.retrofuturethewildupdate.husbandry.leash_all_frog_variants.title"
-    }
+    },
+    "description": {
+      "translate": "advancements.retrofuturethewildupdate.husbandry.leash_all_frog_variants.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
   },
   "criteria": {
-    "minecraft:cold": {
-      "trigger": "retrofuturethewildupdate:leash_frog_variant",
+    "temperate": {
+      "trigger": "retrofuturethewildupdate:leashed_frog",
       "conditions": {
-        "value": "cold"
+        "variant": "minecraft:temperate"
       }
     },
-    "minecraft:temperate": {
-      "trigger": "retrofuturethewildupdate:leash_frog_variant",
+    "warm": {
+      "trigger": "retrofuturethewildupdate:leashed_frog",
       "conditions": {
-        "value": "temperate"
+        "variant": "minecraft:warm"
       }
     },
-    "minecraft:warm": {
-      "trigger": "retrofuturethewildupdate:leash_frog_variant",
+    "cold": {
+      "trigger": "retrofuturethewildupdate:leashed_frog",
       "conditions": {
-        "value": "warm"
+        "variant": "minecraft:cold"
       }
     }
   },
   "requirements": [
     [
-      "minecraft:cold"
+      "temperate"
     ],
     [
-      "minecraft:temperate"
+      "warm"
     ],
     [
-      "minecraft:warm"
+      "cold"
     ]
   ]
 }

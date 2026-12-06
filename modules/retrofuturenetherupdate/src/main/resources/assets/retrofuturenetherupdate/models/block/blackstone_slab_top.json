@@ -1,5 +1,5 @@
 {
-  "parent": "block/upper_slab",
+  "parent": "retrofuturenetherupdate:block/slab_top",
   "textures": {
     "bottom": "retrofuturenetherupdate:block/blackstone_top",
     "top": "retrofuturenetherupdate:block/blackstone_top",

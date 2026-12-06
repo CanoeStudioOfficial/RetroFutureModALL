@@ -1,4 +1,6 @@
 {
   "parent": "item/generated",
-  "textures": { "layer0": "retrofuturevillageandpillage:item/sweet_berries" }
+  "textures": {
+    "layer0": "retrofuturevillageandpillage:items/sweet_berries"
+  }
 }

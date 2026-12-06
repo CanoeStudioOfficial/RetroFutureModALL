@@ -1,151 +1,129 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": {
-        "min": 1,
-        "max": 5
+        "min": 1.0,
+        "max": 5.0
       },
       "entries": [
         {
           "type": "item",
           "weight": 6,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:white_wool"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 8
+                "min": 1.0,
+                "max": 8.0
               }
             }
           ],
-          "entryName": "pool_0_entry_0"
+          "name": "minecraft:wool",
+          "entryName": "minecraft:wool#0"
         },
         {
           "type": "item",
           "weight": 3,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:black_wool"
+              "function": "set_count",
+              "count": {
+                "min": 1.0,
+                "max": 3.0
+              }
             },
             {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
+              "function": "set_data",
+              "data": 15
             }
           ],
-          "entryName": "pool_0_entry_1"
+          "name": "minecraft:wool",
+          "entryName": "minecraft:wool#1"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:gray_wool"
+              "function": "set_count",
+              "count": {
+                "min": 1.0,
+                "max": 3.0
+              }
             },
             {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
+              "function": "set_data",
+              "data": 7
             }
           ],
-          "entryName": "pool_0_entry_2"
+          "name": "minecraft:wool",
+          "entryName": "minecraft:wool#2"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:brown_wool"
+              "function": "set_count",
+              "count": {
+                "min": 1.0,
+                "max": 3.0
+              }
             },
             {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
+              "function": "set_data",
+              "data": 12
             }
           ],
-          "entryName": "pool_0_entry_3"
+          "name": "minecraft:wool",
+          "entryName": "minecraft:wool#3"
         },
         {
           "type": "item",
           "weight": 2,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:light_gray_wool"
+              "function": "set_count",
+              "count": {
+                "min": 1.0,
+                "max": 3.0
+              }
             },
             {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
+              "function": "set_data",
+              "data": 8
             }
           ],
-          "entryName": "pool_0_entry_4"
+          "name": "minecraft:wool",
+          "entryName": "minecraft:wool#4"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:emerald"
-            }
-          ],
-          "entryName": "pool_0_entry_5"
+          "name": "minecraft:emerald",
+          "entryName": "minecraft:emerald#5"
         },
         {
           "type": "item",
-          "weight": 1,
-          "name": "minecraft:stone",
-          "functions": [
-            {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:shears"
-            }
-          ],
-          "entryName": "pool_0_entry_6"
+          "name": "minecraft:shears",
+          "entryName": "minecraft:shears#6"
         },
         {
           "type": "item",
           "weight": 6,
-          "name": "minecraft:stone",
           "functions": [
             {
-              "function": "retrofuturecore:modern_structure_item",
-              "item": "minecraft:wheat"
-            },
-            {
-              "function": "minecraft:set_count",
+              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 6
+                "min": 1.0,
+                "max": 6.0
               }
             }
           ],
-          "entryName": "pool_0_entry_7"
+          "name": "minecraft:wheat",
+          "entryName": "minecraft:wheat#7"
         }
-      ]
+      ],
+      "name": "pool0"
     }
   ]
 }

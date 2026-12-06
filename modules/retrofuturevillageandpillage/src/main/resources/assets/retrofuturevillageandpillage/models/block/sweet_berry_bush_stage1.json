@@ -1,4 +1,6 @@
 {
   "parent": "block/cross",
-  "textures": { "cross": "retrofuturevillageandpillage:block/sweet_berry_bush_stage1" }
+  "textures": {
+    "cross": "retrofuturevillageandpillage:blocks/sweet_berry_bush_stage1"
+  }
 }

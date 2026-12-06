@@ -1,8 +1,13 @@
 {
   "variants": {
-    "level=0": { "model": "retrofuturelushcave:powder_snow_cauldron_level1" },
-    "level=1": { "model": "retrofuturelushcave:powder_snow_cauldron_level1" },
-    "level=2": { "model": "retrofuturelushcave:powder_snow_cauldron_level2" },
-    "level=3": { "model": "retrofuturelushcave:powder_snow_cauldron_full" }
+    "level=1": {
+      "model": "retrofuturelushcave:powder_snow_cauldron_level1"
+    },
+    "level=2": {
+      "model": "retrofuturelushcave:powder_snow_cauldron_level2"
+    },
+    "level=3": {
+      "model": "retrofuturelushcave:powder_snow_cauldron_full"
+    }
   }
 }

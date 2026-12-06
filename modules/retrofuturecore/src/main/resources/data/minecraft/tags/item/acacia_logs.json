@@ -2,7 +2,7 @@
   "values": [
     "minecraft:log2@0",
     {
-      "id": "trailsandtalesbackport:stripped_acacia_log",
+      "id": "retrofuturetrailsandtales:stripped_acacia_log",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "trailsandtalesbackport:stripped_acacia_wood",
+      "id": "retrofuturetrailsandtales:stripped_acacia_wood",
       "required": false
     },
     {

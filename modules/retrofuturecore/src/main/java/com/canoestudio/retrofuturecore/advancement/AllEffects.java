@@ -110,7 +110,7 @@ public final class AllEffects {
         changed = null;
     }
 
-    /** {@link #register(String, Supplier)} by the effect's own name ({@code wildupdatebackport:darkness} is Darkness). */
+    /** {@link #register(String, Supplier)} by the effect's own name ({@code retrofuturethewildupdate:darkness} is Darkness). */
     public static void register(final Potion effect) {
         ResourceLocation name = effect.getRegistryName();
         if (name != null) {

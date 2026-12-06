@@ -67,7 +67,7 @@ import java.util.TreeMap;
  * tile entity (bed and banner colors, skull types, flower pot contents, note block notes) named from the tile's data;
  * every property checked against today's block, missing ones given today's defaults;</li>
  * <li>blocks of the backports and other mods as the vanilla block they stand for, where Core's reader would make that
- * block back from it ({@code cavesandcliffsbackport:deepslate} is {@code minecraft:deepslate}); others keep their id,
+ * block back from it ({@code retrofuturelushcave:deepslate} is {@code minecraft:deepslate}); others keep their id,
  * logged;</li>
  * <li>block entities and entities in today's form ({@link ModernNbt}): ids, item stacks with components, sign text,
  * banner patterns, spawner data, jigsaw fields. Entities today's game does not have are left out, logged.</li>

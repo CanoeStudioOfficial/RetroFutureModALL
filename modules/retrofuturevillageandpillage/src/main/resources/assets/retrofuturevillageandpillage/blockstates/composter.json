@@ -1,31 +1,73 @@
 {
-  "variants": {
-    "level=0": {
-      "model": "retrofuturevillageandpillage:composter"
+  "multipart": [
+    {
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter"
+      }
     },
-    "level=1": {
-      "model": "retrofuturevillageandpillage:composter_level1"
+    {
+      "when": {
+        "level": "1"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents1"
+      }
     },
-    "level=2": {
-      "model": "retrofuturevillageandpillage:composter_level2"
+    {
+      "when": {
+        "level": "2"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents2"
+      }
     },
-    "level=3": {
-      "model": "retrofuturevillageandpillage:composter_level3"
+    {
+      "when": {
+        "level": "3"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents3"
+      }
     },
-    "level=4": {
-      "model": "retrofuturevillageandpillage:composter_level4"
+    {
+      "when": {
+        "level": "4"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents4"
+      }
     },
-    "level=5": {
-      "model": "retrofuturevillageandpillage:composter_level5"
+    {
+      "when": {
+        "level": "5"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents5"
+      }
     },
-    "level=6": {
-      "model": "retrofuturevillageandpillage:composter_level6"
+    {
+      "when": {
+        "level": "6"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents6"
+      }
     },
-    "level=7": {
-      "model": "retrofuturevillageandpillage:composter_level7"
+    {
+      "when": {
+        "level": "7"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents7"
+      }
     },
-    "level=8": {
-      "model": "retrofuturevillageandpillage:composter_level8"
+    {
+      "when": {
+        "level": "8"
+      },
+      "apply": {
+        "model": "retrofuturevillageandpillage:composter_contents_ready"
+      }
     }
-  }
+  ]
 }

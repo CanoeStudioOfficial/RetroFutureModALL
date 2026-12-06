@@ -2,7 +2,7 @@
   "values": [
     "minecraft:wool[color=gray]",
     {
-      "id": "cavesandcliffsbackport:deepslate",
+      "id": "retrofuturelushcave:deepslate",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_bricks",
+      "id": "retrofuturelushcave:deepslate_bricks",
       "required": false
     },
     {
@@ -18,7 +18,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_tiles",
+      "id": "retrofuturelushcave:deepslate_tiles",
       "required": false
     },
     {
@@ -26,7 +26,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_brick_slab",
+      "id": "retrofuturelushcave:deepslate_brick_slab",
       "required": false
     },
     {
@@ -34,7 +34,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_tile_slab",
+      "id": "retrofuturelushcave:deepslate_tile_slab",
       "required": false
     },
     {
@@ -42,7 +42,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_brick_stairs",
+      "id": "retrofuturelushcave:deepslate_brick_stairs",
       "required": false
     },
     {
@@ -50,7 +50,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_tile_wall",
+      "id": "retrofuturelushcave:deepslate_tile_wall",
       "required": false
     },
     {
@@ -58,7 +58,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:deepslate_brick_wall",
+      "id": "retrofuturelushcave:deepslate_brick_wall",
       "required": false
     },
     {
@@ -66,7 +66,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:cobbled_deepslate",
+      "id": "retrofuturelushcave:cobbled_deepslate",
       "required": false
     },
     {
@@ -74,7 +74,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:cracked_deepslate_bricks",
+      "id": "retrofuturelushcave:cracked_deepslate_bricks",
       "required": false
     },
     {
@@ -82,7 +82,7 @@
       "required": false
     },
     {
-      "id": "cavesandcliffsbackport:cracked_deepslate_tiles",
+      "id": "retrofuturelushcave:cracked_deepslate_tiles",
       "required": false
     },
     {

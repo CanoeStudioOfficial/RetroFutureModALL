@@ -1,16 +1,14 @@
 {
   "pools": [
     {
-      "name": "pool_0",
       "rolls": 1,
       "entries": [
         {
           "type": "item",
-          "name": "minecraft:book",
-          "entryName": "minecraft:book",
-          "weight": 1
+          "name": "minecraft:book"
         }
-      ]
+      ],
+      "name": "gift"
     }
   ]
 }
