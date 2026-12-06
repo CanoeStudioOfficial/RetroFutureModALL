@@ -25,21 +25,21 @@ import java.util.Map;
 @SideOnly(Side.CLIENT)
 final class SettingsStyle {
 
-    static final int PANEL = 0xC8110E17;
-    static final int ROW = 0x40231E2F;
-    static final int ROW_HOVER = 0x902D2740;
-    static final int SELECTED = 0xB02D2740;
-    static final int LINE = 0xFF3A3350;
-    static final int TEXT = 0xECE8F6;
-    static final int MUTED = 0x9A92B0;
-    static final int DIM = 0x5E5870;
-    static final int CORE = 0xB9A8FF;
-    static final int RESTART = 0xF2B84B;
-    static final int CLIENT = 0x7CBCFF;
-    static final int SERVER = 0x86DC96;
-    static final int CHUNKS = 0x62D6C6;
-    static final int CHANGED = 0xFFD34D;
-    static final int ERROR = 0xFF7070;
+    static final int PANEL = 0x80000000;
+    static final int ROW = 0x30000000;
+    static final int ROW_HOVER = 0x30FFFFFF;
+    static final int SELECTED = 0x40FFFFFF;
+    static final int LINE = 0xFF404040;
+    static final int TEXT = 0xFFFFFF;
+    static final int MUTED = 0xA0A0A0;
+    static final int DIM = 0x707070;
+    static final int CORE = 0xFFFFFF;
+    static final int RESTART = 0xFFFF55;
+    static final int CLIENT = 0xA0A0A0;
+    static final int SERVER = 0xA0A0A0;
+    static final int CHUNKS = 0xA0A0A0;
+    static final int CHANGED = 0xFFFF55;
+    static final int ERROR = 0xFF5555;
 
     private static final Map<String, ItemStack> ICONS = new HashMap<String, ItemStack>();
 

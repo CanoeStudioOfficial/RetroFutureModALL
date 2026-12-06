@@ -181,11 +181,6 @@ public class SettingsScreen extends GuiScreen {
                 && !newerLookOn();
     }
 
-    private int pageColor(String modid) {
-        Family.Member m = Family.get(modid);
-        return m != null ? m.color : SettingsStyle.CORE;
-    }
-
     // --- layout -----------------------------------------------------------------------------------------------
 
     @Override
@@ -484,7 +479,6 @@ public class SettingsScreen extends GuiScreen {
             boolean hover = mouseX >= this.sideX && mouseX < this.sideX + this.sideW && mouseY >= y && mouseY < y + ih;
             if (sel) {
                 Gui.drawRect(this.sideX + 2, y, this.sideX + this.sideW - 2, y + ih, SettingsStyle.SELECTED);
-                Gui.drawRect(this.sideX + 2, y, this.sideX + 4, y + ih, 0xFF000000 | pageColor(id));
             } else if (hover) {
                 Gui.drawRect(this.sideX + 2, y, this.sideX + this.sideW - 2, y + ih, SettingsStyle.ROW_HOVER);
             }
@@ -542,7 +536,7 @@ public class SettingsScreen extends GuiScreen {
                 : BiomeWeightsPage.ID.equals(this.selected) ? I18n.format("retrofuturecore.settings.biomes.sub")
                 : (m != null && !m.version.isEmpty() ? m.version + "  " : "") + modVersion(this.selected);
         this.fontRenderer.drawString(SettingsStyle.trim(this.fontRenderer, sub, nameW), tx, this.top + 14, SettingsStyle.MUTED);
-        Gui.drawRect(this.mainX, this.listTop - 1, this.mainX + this.mainW, this.listTop, 0xFF000000 | pageColor(this.selected));
+        Gui.drawRect(this.mainX, this.listTop - 1, this.mainX + this.mainW, this.listTop, SettingsStyle.LINE);
     }
 
     private void drawList(int mouseX, int mouseY, float partialTicks) {
@@ -573,11 +567,12 @@ public class SettingsScreen extends GuiScreen {
 
         int view = this.listBottom - this.listTop;
         if (this.contentHeight > view) {
-            int bx = this.mainX + this.mainW - 6;
-            Gui.drawRect(bx, this.listTop, bx + 4, this.listBottom, 0x60000000);
+            int bx = this.mainX + this.mainW - 7;
+            Gui.drawRect(bx, this.listTop, bx + 6, this.listBottom, 0xFF000000);
             int th = Math.max(16, view * view / this.contentHeight);
             int ty = this.listTop + (view - th) * this.scroll / (this.contentHeight - view);
-            Gui.drawRect(bx, ty, bx + 4, ty + th, 0xFF000000 | SettingsStyle.MUTED);
+            Gui.drawRect(bx, ty, bx + 6, ty + th, 0xFF808080);
+            Gui.drawRect(bx, ty, bx + 5, ty + th - 1, 0xFFC0C0C0);
         }
     }
 
@@ -1038,7 +1033,7 @@ public class SettingsScreen extends GuiScreen {
             if (icon != null) {
                 SettingsStyle.item(SettingsScreen.this.mc, icon, x + 12, y + 4);
             } else {
-                SettingsStyle.swatch(x + 12, y + 4, pageColor(this.g.page.modid));
+                SettingsStyle.swatch(x + 12, y + 4, 0xFF808080);
             }
             int tx = x + 32;
             String name = SettingsStyle.name(this.g);
