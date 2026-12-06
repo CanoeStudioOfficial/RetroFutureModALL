@@ -15,7 +15,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * 1.13's look and feel that RetroFutureCore owns since 1.4.7 (moved out of Update Aquatic Backport): the pieces that apply whichever
+ * 1.13's look and feel that RetroFutureCore owns since 1.4.7 (moved out of RetroFuture Update Aquatic): the pieces that apply whichever
  * backport is the newest installed one, as long as it is 1.13 or later ({@code Presentation.core}).
  * Both sides, plain data; the client code is {@code client.Look113Client}.
  *
@@ -29,13 +29,13 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  *   <li>vanilla's own text as 1.13.2 words it ({@code look/1.13/vanilla_text});</li>
  *   <li>client side: F3 + C, F3 + I, 1.13's F3 text and its packet counter.</li>
  * </ul>
- * The ids stay Update Aquatic's ({@code updateaquaticbackport:biome_blend_radius}), so saved values carry over. The
+ * The ids stay Update Aquatic's ({@code retrofutureupdateaquatic:biome_blend_radius}), so saved values carry over. The
  * ocean panorama, the underwater fog and the underwater music stay in Update Aquatic.
  */
 public final class Look113 {
 
     /** The ids' namespace: the backport the options came from, so options.txt keeps the player's values. */
-    private static final String UA = "updateaquaticbackport";
+    private static final String UA = "retrofutureupdateaquatic";
 
     /**
      * 1.13's Biome Blend (Video Settings): the radius of the square the biome colors are averaged over, 0 to 7,

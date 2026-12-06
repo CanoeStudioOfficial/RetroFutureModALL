@@ -20,7 +20,7 @@
     "minecraft:stone_slab",
     "minecraft:stone_slab2",
     {
-      "id": "updateaquaticbackport:prismarine_slab",
+      "id": "retrofutureupdateaquatic:prismarine_slab",
       "required": false
     },
     {
@@ -28,7 +28,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:prismarine_brick_slab",
+      "id": "retrofutureupdateaquatic:prismarine_brick_slab",
       "required": false
     },
     {
@@ -36,7 +36,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dark_prismarine_slab",
+      "id": "retrofutureupdateaquatic:dark_prismarine_slab",
       "required": false
     },
     {

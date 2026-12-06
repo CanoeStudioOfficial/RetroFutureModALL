@@ -25,9 +25,9 @@ import java.util.Map;
  *   <li>water pulls down by 0.005 a tick instead of 0.02 (1.14's gravity / 16), and not at all while sprinting;
  *       Slow Falling makes it 0.01 / 16 while sinking.</li>
  * </ul>
- * Dolphin's Grace and Slow Falling are Update Aquatic Backport's effects, read when it is installed. Movement runs where
+ * Dolphin's Grace and Slow Falling are RetroFuture Update Aquatic's effects, read when it is installed. Movement runs where
  * the player is simulated, on their own client (and harmlessly on the server, whose copy is put back where the client
- * says each tick). Moved here from Update Aquatic Backport in 1.6.0.
+ * says each tick). Moved here from RetroFuture Update Aquatic in 1.6.0.
  */
 public final class SwimMovement implements PlayerMovement {
 

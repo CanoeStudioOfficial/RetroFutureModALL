@@ -56,8 +56,8 @@ import java.nio.ByteBuffer;
 public final class Look120Client {
 
     /** Trails &amp; Tales' own copies, in its releases before Core 1.4.7. */
-    static final String TRAILS_CLIENT = "com.exiledradio.trailsandtalesbackport.lookfeel.client.LookAndFeelClient";
-    static final String TRAILS_POSES = "com.exiledradio.trailsandtalesbackport.lookfeel.client.ArmPoses";
+    static final String TRAILS_CLIENT = "com.canoestudio.trailsandtalesbackport.lookfeel.client.LookAndFeelClient";
+    static final String TRAILS_POSES = "com.canoestudio.trailsandtalesbackport.lookfeel.client.ArmPoses";
 
     private static final float PI = (float) Math.PI;
 

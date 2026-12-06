@@ -30,7 +30,7 @@ import java.lang.reflect.Field;
 public final class SneakSprintToggles {
 
     /** The older Buzzy Bees jar's own toggle. */
-    static final String LEGACY = "com.exiledradio.buzzybeesbackport.tweaks.client.ToggleKeys";
+    static final String LEGACY = "com.canoestudio.buzzybeesbackport.tweaks.client.ToggleKeys";
 
     private static final Field PRESSED = ReflectionHelper.findField(KeyBinding.class, "pressed", "field_74513_e");
 

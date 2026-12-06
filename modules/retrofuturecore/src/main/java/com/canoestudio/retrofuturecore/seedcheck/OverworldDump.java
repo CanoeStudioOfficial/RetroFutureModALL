@@ -298,7 +298,7 @@ public final class OverworldDump {
     /** Village & Pillage keeps its outposts outside the chunk generator (no Core registry in its Core version). */
     private static MapGenStructure villageAndPillageOutposts(World world) {
         try {
-            Class<?> c = Class.forName("com.exiledradio.villagerbackport.village.modern.MapGenOutpost");
+            Class<?> c = Class.forName("com.canoestudio.villagerbackport.village.modern.MapGenOutpost");
             Object o = c.getMethod("of", World.class).invoke(null, world);
             if (o instanceof MapGenStructure) {
                 prepare((MapGenStructure) o, world);

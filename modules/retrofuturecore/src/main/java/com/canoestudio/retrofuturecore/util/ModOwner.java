@@ -59,7 +59,7 @@ public final class ModOwner {
         return false;
     }
 
-    /** @return true for RetroFutureCore and the backports (any mod in com.exiledradio) */
+    /** @return true for RetroFutureCore and the backports (any mod in com.canoestudio) */
     public static boolean isFamily(@Nullable ModContainer mod) {
         if (mod == null) {
             return false;
@@ -70,7 +70,7 @@ public final class ModOwner {
         } catch (RuntimeException e) {
             instance = null;
         }
-        return instance != null && instance.getClass().getName().startsWith("com.exiledradio.")
+        return instance != null && instance.getClass().getName().startsWith("com.canoestudio.")
                 || "retrofuturecore".equals(mod.getModId()) || com.canoestudio.retrofuturecore.settings.Family.get(mod.getModId()) != null
                 || "dtbackport".equals(mod.getModId());
     }

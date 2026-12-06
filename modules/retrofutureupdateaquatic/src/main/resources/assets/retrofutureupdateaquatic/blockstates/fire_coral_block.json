@@ -1,5 +1,7 @@
 {
-    "variants": {
-        "normal": { "model": "retrofutureupdateaquatic:fire_coral_block" }
+  "variants": {
+    "normal": {
+      "model": "retrofutureupdateaquatic:fire_coral_block"
     }
+  }
 }

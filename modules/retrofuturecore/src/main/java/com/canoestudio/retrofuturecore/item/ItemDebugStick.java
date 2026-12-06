@@ -29,7 +29,7 @@ import java.util.List;
  * with it, and no one breaks blocks while holding it. As in vanilla it is in no 1.12.2 creative tab: it comes
  * from commands, or from 1.19.3's Operator Utilities tab where the newer tabs show it.
  *
- * <p>Moved from Update Aquatic Backport ({@code updateaquaticbackport:debug_stick}) in Core 1.5.1; see
+ * <p>Moved from RetroFuture Update Aquatic ({@code retrofutureupdateaquatic:debug_stick}) in Core 1.5.1; see
  * {@link DebugStick} for the rename.
  *
  * <h2>Stored properties only</h2>

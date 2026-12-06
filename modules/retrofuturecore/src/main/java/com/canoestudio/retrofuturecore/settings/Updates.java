@@ -10,11 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Which installed family mods have a newer release. Forge's own update check answers first: each family mod names
- * its JSON in {@code @Mod(updateJSON)} ({@link Family#UPDATES}), and Forge reads them once, in the background, at
- * startup (unless its {@code version_checking} config turns that off). Where Forge has no answer (the check is off,
- * failed, is still running, or the mod names no JSON), the newest version this Core knew when it was built
- * ({@link Family.Member#latest}) answers instead.
+ * Which installed family mods have a newer release. The mods name no update JSON, so the newest version this Core
+ * knew when it was built ({@link Family.Member#latest}) answers; a Forge result, if one ever exists, still wins.
  */
 public final class Updates {
 

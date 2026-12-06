@@ -1,20 +1,30 @@
 {
-  "conditions": [
-    {"type": "retrofuturecore:feature_enabled", "feature": "trident"}
-  ],
   "parent": "minecraft:adventure/kill_a_mob",
   "display": {
-    "icon": {"item": "retrofutureupdateaquatic:trident"},
-    "title": {"translate": "advancements.retrofutureupdateaquatic.adventure.throw_trident.title"},
-    "description": {"translate": "advancements.retrofutureupdateaquatic.adventure.throw_trident.description"},
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
+    "icon": {
+      "item": "retrofutureupdateaquatic:trident"
+    },
+    "title": {
+      "translate": "advancements.retrofutureupdateaquatic.throw_trident.title"
+    },
+    "description": {
+      "translate": "advancements.retrofutureupdateaquatic.throw_trident.description"
+    },
+    "frame": "task"
   },
   "criteria": {
-    "throw_trident": {
-      "trigger": "retrofuturecore:throw_trident"
+    "shot_trident": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "type": {
+            "is_projectile": true,
+            "direct_entity": {
+              "type": "retrofutureupdateaquatic:trident"
+            }
+          }
+        }
+      }
     }
   }
 }

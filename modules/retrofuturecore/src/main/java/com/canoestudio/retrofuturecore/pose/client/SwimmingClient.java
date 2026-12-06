@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 import java.lang.reflect.Field;
 
 /**
- * {@link Swimming} on the player's own client, where 1.12.2 moves the player (moved here from Update Aquatic Backport
+ * {@link Swimming} on the player's own client, where 1.12.2 moves the player (moved here from RetroFuture Update Aquatic
  * in 1.6.0).
  *
  * <ul>

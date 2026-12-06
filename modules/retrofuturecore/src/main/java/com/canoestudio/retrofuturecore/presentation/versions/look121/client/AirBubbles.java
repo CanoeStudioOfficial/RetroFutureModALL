@@ -29,7 +29,7 @@ import java.util.Random;
  * louder and higher as more are empty. Shown under water and while air is below full.
  *
  * <p>Drawn in place of Forge's air bar, at its place ({@code GuiIngameForge.right_height}); other mods still get
- * the bar's post event. Update Aquatic Backport's refill bubbles leave the bar to this while it draws
+ * the bar's post event. RetroFuture Update Aquatic's refill bubbles leave the bar to this while it draws
  * ({@link HudCompat#coreDrawsAir}). A HUD mod that draws its own air bar ({@link HudCompat}) keeps it: this runs at
  * low priority and steps aside.
  */

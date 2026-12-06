@@ -37,8 +37,8 @@ public final class DistortionTransformer implements IClassTransformer {
     private static final String RENDERER = "net.minecraft.client.renderer.EntityRenderer";
     private static final String GLOBAL = "net.minecraft.client.renderer.RenderGlobal";
     /** Nether Update Backport's own copy, before 1.1.2: its transformer and its hook class. */
-    static final String LEGACY_TRANSFORMER = "com/exiledradio/netherupdatebackport/asm/LookTransformer.class";
-    private static final String LEGACY_HOOKS = "com/exiledradio/netherupdatebackport/lookfeel/LookHooks";
+    static final String LEGACY_TRANSFORMER = "com/canoestudio/netherupdatebackport/asm/LookTransformer.class";
+    private static final String LEGACY_HOOKS = "com/canoestudio/netherupdatebackport/lookfeel/LookHooks";
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {

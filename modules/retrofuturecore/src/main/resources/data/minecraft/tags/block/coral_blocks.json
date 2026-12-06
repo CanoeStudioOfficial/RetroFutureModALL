@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "updateaquaticbackport:tube_coral_block",
+      "id": "retrofutureupdateaquatic:tube_coral_block",
       "required": false
     },
     {
@@ -9,7 +9,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:brain_coral_block",
+      "id": "retrofutureupdateaquatic:brain_coral_block",
       "required": false
     },
     {
@@ -17,7 +17,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:bubble_coral_block",
+      "id": "retrofutureupdateaquatic:bubble_coral_block",
       "required": false
     },
     {
@@ -25,7 +25,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:fire_coral_block",
+      "id": "retrofutureupdateaquatic:fire_coral_block",
       "required": false
     },
     {
@@ -33,7 +33,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:horn_coral_block",
+      "id": "retrofutureupdateaquatic:horn_coral_block",
       "required": false
     },
     {

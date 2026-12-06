@@ -22,7 +22,7 @@ public final class QuarkPairs {
     static final String QUARK = "quark";
 
     /** The backports that can register these blocks. */
-    private static final List<String> FAMILY = Arrays.asList("villagerbackport", "updateaquaticbackport",
+    private static final List<String> FAMILY = Arrays.asList("villagerbackport", "retrofutureupdateaquatic",
             "cavesandcliffsbackport");
 
     private QuarkPairs() {

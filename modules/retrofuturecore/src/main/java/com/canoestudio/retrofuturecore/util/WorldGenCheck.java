@@ -47,7 +47,7 @@ public final class WorldGenCheck {
                     if (ModOwner.isPlatform(c.getName())) {
                         line.append("vanilla ").append(c.getSimpleName());
                     } else {
-                        foreign |= !c.getName().startsWith("com.exiledradio.")
+                        foreign |= !c.getName().startsWith("com.canoestudio.")
                                 && !c.getName().startsWith("com.canoestudio.retrofuturecore.");
                         line.append(c.getName()).append(" (").append(ModOwner.ofClass(c)).append(')');
                     }

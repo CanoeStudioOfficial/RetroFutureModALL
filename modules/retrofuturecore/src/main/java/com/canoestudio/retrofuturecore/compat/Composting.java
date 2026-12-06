@@ -49,7 +49,7 @@ public final class Composting {
     public void handOver() {
         if (Loader.isModLoaded(VILLAGE_AND_PILLAGE) && !this.entries.isEmpty()) {
             try {
-                Method register = Class.forName("com.exiledradio.villagerbackport.block.Compostables")
+                Method register = Class.forName("com.canoestudio.villagerbackport.block.Compostables")
                         .getMethod("register", float.class, Item.class);
                 for (Object[] entry : this.entries) {
                     register.invoke(null, entry[0], entry[1]);

@@ -595,8 +595,8 @@ retrofuturecore.settings.server.savedRestart=Impostazioni del server salvate: %s
 retrofuturecore.settings.server.notAllowed=Solo gli operatori possono modificare le impostazioni del server.
 retrofuturecore.settings.server.rejected=%s impostazioni del server non erano valide e non sono state salvate.
 retrofuturecore.settings.family.retrofuturecore=Famiglia
-retrofuturecore.settings.family.updateaquaticbackport=Update Aquatic
-retrofuturecore.settings.family.updateaquaticbackport.about=Gli oceani della 1.13: alghe, coralli, pesci, tartarughe, delfini, tridenti, relitti e nuoto.
+retrofuturecore.settings.family.retrofutureupdateaquatic=Update Aquatic
+retrofuturecore.settings.family.retrofutureupdateaquatic.about=Gli oceani della 1.13: alghe, coralli, pesci, tartarughe, delfini, tridenti, relitti e nuoto.
 retrofuturecore.settings.family.villagerbackport=Village & Pillage
 retrofuturecore.settings.family.villagerbackport.about=I villaggi, i villici e gli scambi della 1.14, le incursioni, il mercante ambulante, volpi, gatti, bambù e nuovi blocchi.
 retrofuturecore.settings.family.buzzybeesbackport=Buzzy Bees
@@ -736,7 +736,7 @@ retrofuturecore.general.structure.exportmodern.tooltip=Quando il blocco struttur
 # --- end config tooltips ---
 chat.copy.click=Clicca per copiare negli appunti.
 item.minecraft.smithing_template.upgrade=Miglioramento: 
-# 1.4.7: 1.13 pieces moved from Update Aquatic Backport
+# 1.4.7: 1.13 pieces moved from RetroFuture Update Aquatic
 debug.copy_location.help=F3 + C = Copia la posizione come comando «/tp» o tienili premuti per 10 secondi per arrestare il gioco
 debug.copy_location.message=Posizione copiata negli appunti
 options.biomeBlendRadius=Sfumatura tra biomi
@@ -1500,20 +1500,20 @@ retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp=Palude di mang
 retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp.short=A 1, comune quanto la palude.
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark=Abisso oscuro
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark.short=A 1, sotto i rilievi come in 1.19.
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean=Oceano caldo
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean=Oceano tiepido
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean=Oceano tiepido profondo
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean=Oceano freddo
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean=Oceano freddo profondo
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean=Oceano ghiacciato
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean=Oceano ghiacciato profondo
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean=Oceano caldo
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean=Oceano tiepido
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean=Oceano tiepido profondo
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean=Oceano freddo
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean=Oceano freddo profondo
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean=Oceano ghiacciato
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean=Oceano ghiacciato profondo
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean.short=A 1, comune quanto in 1.13. L'oceano normale copre la differenza.
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle=Giungla di bambù
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle.short=A 1, comune quanto in 1.14.
 retrofuturecore.settings.biomes.trailsandtalesbackport.cherry_grove=Boschetto di ciliegi
@@ -1555,9 +1555,9 @@ subtitles.retrofuturecore.entity.goat.ram_impact=Capra carica
 subtitles.retrofuturecore.entity.goat.screaming.ambient=Capra urla
 config.retrofuturecore.biomes.weights.tooltip=Quanto spesso si genera ogni bioma dei backport, come 'modid:bioma=numero': 1 è il valore predefinito, 2 lo raddoppia, 0.5 lo dimezza, 0 lo disattiva. Cambiano solo i chunk generati da ora in poi; quelli già generati mantengono i loro biomi. Una riga per una mod non installata non fa nulla; una riga mancante vale 1. Le grotte lussureggianti e di speleotemi di Caves & Cliffs contano solo nel tipo di mondo Predefinito e negli altri tipi di 1.12: i mondi di Caves & Cliffs (terreno di 1.18) collocano ogni bioma secondo il clima della sua versione, dove solo 0 cambia le grotte di zolfo e di ghiaccio di Game Drops. Fino a RetroFutureCore 1.6.0 ogni backport aveva la sua lista; Core le ha riportate in questa una volta. I biomi del Nether di Nether Update: 1 è la mappa di 1.16 per il seme, di più fa crescere un bioma, di meno lo riduce, 0 lo rimuove.
 
-# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from Update Aquatic Backport.
+# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from RetroFuture Update Aquatic.
 config.retrofuturecore.movement=Movimento
 retrofuturecore.general.movement.swimming=Nuoto
 config.retrofuturecore.movement.tooltip=Come si muovono i giocatori, come nelle versioni successive, per le partite senza un backport con una propria impostazione.
-retrofuturecore.general.movement.swimming.tooltip=Il nuoto della 1.13: corri con la testa sott'acqua per nuotare. Ti distendi in una forma alta 0.6 blocchi, vai più veloce, segui la direzione dello sguardo e passi per aperture di un blocco. Con Update Aquatic Backport installato decide il suo swimming.enabled. Su un server vale l'impostazione del server.
+retrofuturecore.general.movement.swimming.tooltip=Il nuoto della 1.13: corri con la testa sott'acqua per nuotare. Ti distendi in una forma alta 0.6 blocchi, vai più veloce, segui la direzione dello sguardo e passi per aperture di un blocco. Con RetroFuture Update Aquatic installato decide il suo swimming.enabled. Su un server vale l'impostazione del server.
 tile.retrofuturecore.sea_pickle.name=Cetriolo di mare

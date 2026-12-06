@@ -1,5 +1,9 @@
 {
-  "variants": {
-    "normal": { "model": "retrofutureupdateaquatic:seagrass" }
-  }
+  "multipart": [
+    {
+      "apply": {
+        "model": "retrofutureupdateaquatic:seagrass"
+      }
+    }
+  ]
 }

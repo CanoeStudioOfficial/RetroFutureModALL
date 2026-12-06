@@ -22,7 +22,7 @@ public final class LegacyCopies {
 
     /**
      * @param className a class of the older backport's copy, by its binary name
-     *                  ({@code "com.exiledradio.netherupdatebackport.lookfeel.client.PreviousGameMode"})
+     *                  ({@code "com.canoestudio.netherupdatebackport.lookfeel.client.PreviousGameMode"})
      * @return true while that class is on the class path (looked up as a resource, never loaded)
      */
     public static boolean present(String className) {

@@ -1,20 +1,20 @@
 {
-  "conditions": [
-    {"type": "retrofuturecore:feature_enabled", "feature": "trident"}
-  ],
   "parent": "retrofutureupdateaquatic:adventure/throw_trident",
   "display": {
-    "icon": {"item": "retrofutureupdateaquatic:trident"},
-    "title": {"translate": "advancements.retrofutureupdateaquatic.adventure.very_very_frightening.title"},
-    "description": {"translate": "advancements.retrofutureupdateaquatic.adventure.very_very_frightening.description"},
-    "frame": "task",
-    "show_toast": true,
-    "announce_to_chat": true,
-    "hidden": false
+    "icon": {
+      "item": "retrofutureupdateaquatic:trident"
+    },
+    "title": {
+      "translate": "advancements.retrofutureupdateaquatic.very_very_frightening.title"
+    },
+    "description": {
+      "translate": "advancements.retrofutureupdateaquatic.very_very_frightening.description"
+    },
+    "frame": "task"
   },
   "criteria": {
-    "very_very_frightening": {
-      "trigger": "retrofuturecore:very_very_frightening"
+    "struck_villager": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

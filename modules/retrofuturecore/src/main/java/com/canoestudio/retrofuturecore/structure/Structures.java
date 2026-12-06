@@ -19,7 +19,7 @@ import java.util.Map;
  * while nobody does. A {@link ScatteredStructure} registers its own through
  * {@link ScatteredStructure#register}.
  *
- * <p>The API is the one Update Aquatic Backport's dolphin stream defined ({@code Structures} with a
+ * <p>The API is the one RetroFuture Update Aquatic's dolphin stream defined ({@code Structures} with a
  * {@code Locator}), so that code moves over by changing its import.
  */
 public final class Structures {

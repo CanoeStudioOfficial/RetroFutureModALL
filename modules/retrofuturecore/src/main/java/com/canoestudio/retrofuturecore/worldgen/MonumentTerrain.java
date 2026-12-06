@@ -15,7 +15,7 @@ import java.util.WeakHashMap;
  * <p>Vanilla only checks biomes: deep ocean within 16 blocks of the chunk's block (9, 9), oceans and rivers within
  * 29. On vanilla's terrain that is enough, because a deep ocean biome always has a deep sea bed. Realistic Terrain
  * Generation builds its own terrain from the same biome map, and the two can disagree. A biome it has no realistic
- * biome for becomes its patch biome (plains), so Update Aquatic Backport's deep oceans are dry land in RTG 6.1. Its
+ * biome for becomes its patch biome (plains), so RetroFuture Update Aquatic's deep oceans are dry land in RTG 6.1. Its
  * blending also turns small deep ocean patches into lakes. The biome rule then puts a monument in a field or a
  * pond.
  *

@@ -96,7 +96,7 @@ class ModernHorseArmorLayer implements LayerRenderer<AbstractHorse> {
             villageLooked = true;
             if (net.minecraftforge.fml.common.Loader.isModLoaded("villagerbackport")) {
                 try {
-                    villageArmorLayer = Class.forName("com.exiledradio.villagerbackport.mechanics.client.HorseArmorClient")
+                    villageArmorLayer = Class.forName("com.canoestudio.villagerbackport.mechanics.client.HorseArmorClient")
                             .getMethod("active");
                 } catch (ReflectiveOperationException | RuntimeException e) {
                     RetroFutureCheck.failedOnce("horse-armor-layer", "horse armor: could not ask Village & Pillage Backport"

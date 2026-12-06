@@ -43,7 +43,7 @@ import java.util.Map;
 
 /**
  * The client side of {@code versions.Look113}: 1.13's look and feel that RetroFutureCore owns since 1.4.7 (moved out of
- * Update Aquatic Backport's {@code lookfeel.client}).
+ * RetroFuture Update Aquatic's {@code lookfeel.client}).
  * <ul>
  *   <li>F3 + C copies the location as a {@code /tp} command and F3 + I the targeted block or entity as a
  *       {@code /setblock} or {@code /summon} command (1.14.4's {@code KeyboardHandler}, the same as 1.13's), written
@@ -65,7 +65,7 @@ public final class Look113Client {
     public static volatile int debugEdits;
 
     /** The older Update Aquatic jar's Biome Blend hook (its patch is {@code asm.BiomeBlendPatch}). */
-    static final String LEGACY_BLEND = "com.exiledradio.updateaquaticbackport.water.BiomeBlend";
+    static final String LEGACY_BLEND = "com.canoestudio.retrofutureupdateaquatic.water.BiomeBlend";
 
     private Look113Client() {
     }

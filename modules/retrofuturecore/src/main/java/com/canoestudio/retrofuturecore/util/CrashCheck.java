@@ -240,7 +240,7 @@ public final class CrashCheck implements ICrashCallable {
         if ("unknown jar".equals(owner) || owner.startsWith("minecraft") || owner.startsWith("forge-")) {
             return null;
         }
-        return new Frame(owner, where, ModOwner.isFamily(mod) || c.startsWith("com.exiledradio.")
+        return new Frame(owner, where, ModOwner.isFamily(mod) || c.startsWith("com.canoestudio.")
                 || c.startsWith("com.canoestudio.retrofuturecore."));
     }
 

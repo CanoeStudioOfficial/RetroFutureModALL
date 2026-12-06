@@ -226,13 +226,13 @@ public final class CoreConfig {
                 "cavesandcliffsbackport:dripstone_caves=1",
                 "wildupdatebackport:mangrove_swamp=1",
                 "wildupdatebackport:deep_dark=1",
-                "updateaquaticbackport:warm_ocean=1",
-                "updateaquaticbackport:lukewarm_ocean=1",
-                "updateaquaticbackport:deep_lukewarm_ocean=1",
-                "updateaquaticbackport:cold_ocean=1",
-                "updateaquaticbackport:deep_cold_ocean=1",
-                "updateaquaticbackport:frozen_ocean=1",
-                "updateaquaticbackport:deep_frozen_ocean=1",
+                "retrofutureupdateaquatic:warm_ocean=1",
+                "retrofutureupdateaquatic:lukewarm_ocean=1",
+                "retrofutureupdateaquatic:deep_lukewarm_ocean=1",
+                "retrofutureupdateaquatic:cold_ocean=1",
+                "retrofutureupdateaquatic:deep_cold_ocean=1",
+                "retrofutureupdateaquatic:frozen_ocean=1",
+                "retrofutureupdateaquatic:deep_frozen_ocean=1",
                 "villagerbackport:bamboo_jungle=1",
                 "trailsandtalesbackport:cherry_grove=1",
                 "trickytrialsbackport:pale_garden=1",
@@ -280,7 +280,7 @@ public final class CoreConfig {
 
         @Config.Comment({
                 "1.13's swimming: sprint with your head under water to swim, lying flat in a 0.6-block-tall shape,",
-                "moving faster and following where you look, through one-block gaps. With Update Aquatic Backport",
+                "moving faster and following where you look, through one-block gaps. With RetroFuture Update Aquatic",
                 "installed, its swimming.enabled decides instead. On a server, the server's setting counts."
         })
         @Setting.Server
@@ -288,7 +288,7 @@ public final class CoreConfig {
 
         @Config.Comment({
                 "1.14's crawling: with no room to stand or crouch, such as under a trapdoor, you lie flat and crawl.",
-                "With Village & Pillage Backport or Update Aquatic Backport installed, their Crawling setting decides",
+                "With Village & Pillage Backport or RetroFuture Update Aquatic installed, their Crawling setting decides",
                 "instead. On a server, the server's setting counts, for players with RetroFutureCore 1.6.1 or later."
         })
         @Setting.Server

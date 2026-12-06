@@ -73,7 +73,7 @@ public final class Waterlogging {
      * off (as with {@code builtIn} false), so it never crashes them.
      */
     private static final String[][] FLUIDLOGGED_ONLY = {
-            {"updateaquaticbackport", "Update Aquatic Backport", "1.5.0"},
+            {"retrofutureupdateaquatic", "RetroFuture Update Aquatic", "1.5.0"},
     };
 
     /** @return true (and logs why) when an installed family mod predates the built-in waterlogging */

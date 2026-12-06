@@ -595,8 +595,8 @@ retrofuturecore.settings.server.savedRestart=Налаштування серве
 retrofuturecore.settings.server.notAllowed=Змінювати налаштування сервера можуть лише оператори.
 retrofuturecore.settings.server.rejected=Недопустимі налаштування сервера, які не збережено: %s.
 retrofuturecore.settings.family.retrofuturecore=Родина
-retrofuturecore.settings.family.updateaquaticbackport=Update Aquatic
-retrofuturecore.settings.family.updateaquaticbackport.about=Океани з 1.13: ламінарія, корали, риби, черепахи, дельфіни, тризубці, корабельні уламки і плавання.
+retrofuturecore.settings.family.retrofutureupdateaquatic=Update Aquatic
+retrofuturecore.settings.family.retrofutureupdateaquatic.about=Океани з 1.13: ламінарія, корали, риби, черепахи, дельфіни, тризубці, корабельні уламки і плавання.
 retrofuturecore.settings.family.villagerbackport=Village & Pillage
 retrofuturecore.settings.family.villagerbackport.about=Села, селяни й торгівля з 1.14, набіги, мандрівний крамар, лисиці, коти, бамбук і нові блоки.
 retrofuturecore.settings.family.buzzybeesbackport=Buzzy Bees
@@ -736,7 +736,7 @@ retrofuturecore.general.structure.exportmodern.tooltip=Коли структур
 # --- end config tooltips ---
 chat.copy.click=Натисніть, щоб скопіювати в буфер обміну
 item.minecraft.smithing_template.upgrade=Покращення: 
-# 1.4.7: 1.13 pieces moved from Update Aquatic Backport
+# 1.4.7: 1.13 pieces moved from RetroFuture Update Aquatic
 debug.copy_location.help=F3 + C = Скопіювати розташування як команду /tp; тримайте 10 секунд, щоб спричинити збій гри
 debug.copy_location.message=Скопійовано розташування в буфер обміну
 options.biomeBlendRadius=Зміш. біомів
@@ -1500,20 +1500,20 @@ retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp=Мангров
 retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp.short=При 1 так само поширене, як болото.
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark=Темні глибини
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark.short=При 1 — під височинами, як у 1.19.
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean=Теплий океан
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean=Помірний океан
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean=Глибокий помірний океан
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean=Холодний океан
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean=Глибокий холодний океан
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean=Замерзлий океан
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean=Глибокий замерзлий океан
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean=Теплий океан
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean=Помірний океан
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean=Глибокий помірний океан
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean=Холодний океан
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean=Глибокий холодний океан
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean=Замерзлий океан
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean=Глибокий замерзлий океан
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean.short=При 1 так само поширений, як у 1.13. Різницю займає звичайний океан.
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle=Бамбукові джунглі
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle.short=При 1 так само поширений, як у 1.14.
 retrofuturecore.settings.biomes.trailsandtalesbackport.cherry_grove=Вишневий гай
@@ -1555,9 +1555,9 @@ subtitles.retrofuturecore.entity.goat.ram_impact=Коза буцає
 subtitles.retrofuturecore.entity.goat.screaming.ambient=Коза волає
 config.retrofuturecore.biomes.weights.tooltip=Як часто з'являється кожен біом бекпортів, у вигляді 'modid:biome=число': 1 — за замовчуванням, 2 — удвічі частіше, 0.5 — удвічі рідше, 0 — вимкнено. Змінюються лише чанки, створені відтепер; уже створені чанки зберігають свої біоми. Рядок для невстановленого мода нічого не робить; відсутній рядок дорівнює 1. Пишні печери та карстові печери Caves & Cliffs враховуються лише в типі світу «Звичайний» та інших типах 1.12: світи Caves & Cliffs (рельєф 1.18) розміщують кожен біом за кліматом його версії, де на сірчані й крижані печери Game Drops впливає лише 0. До RetroFutureCore 1.6.0 кожен бекпорт мав власний список; Core одноразово переніс їх у цей. Біоми Незеру з Nether Update: 1 — мапа 1.16 для зерна, більше — біом росте, менше — зменшується, 0 — прибирає його.
 
-# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from Update Aquatic Backport.
+# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from RetroFuture Update Aquatic.
 config.retrofuturecore.movement=Рух
 retrofuturecore.general.movement.swimming=Плавання
 config.retrofuturecore.movement.tooltip=Як рухаються гравці, як у пізніших версіях, в іграх без бекпорту з власним налаштуванням.
-retrofuturecore.general.movement.swimming.tooltip=Плавання з 1.13: біжіть, опустивши голову під воду, щоб плисти. Ви лягаєте горизонтально у фігуру заввишки 0.6 блока, рухаєтеся швидше, пливете туди, куди дивитеся, і пролазите в отвори заввишки один блок. Якщо встановлено Update Aquatic Backport, вирішує його swimming.enabled. На сервері діє налаштування сервера.
+retrofuturecore.general.movement.swimming.tooltip=Плавання з 1.13: біжіть, опустивши голову під воду, щоб плисти. Ви лягаєте горизонтально у фігуру заввишки 0.6 блока, рухаєтеся швидше, пливете туди, куди дивитеся, і пролазите в отвори заввишки один блок. Якщо встановлено RetroFuture Update Aquatic, вирішує його swimming.enabled. На сервері діє налаштування сервера.
 tile.retrofuturecore.sea_pickle.name=Морський огірок

@@ -130,7 +130,7 @@ public final class HudCompat {
     /**
      * @return true when Core draws the air bar (1.21.2's bubbles, {@code look121/client/AirBubbles}): the look or
      * {@code features.airBubblePop} has them on and no HUD mod draws air. A backport that draws air bubbles of its own,
-     * as Update Aquatic Backport's refill after surfacing, leaves them to Core then.
+     * as RetroFuture Update Aquatic's refill after surfacing, leaves them to Core then.
      */
     public static boolean coreDrawsAir() {
         return com.canoestudio.retrofuturecore.presentation.Features.on(com.canoestudio.retrofuturecore.presentation.Feature.AIR_BUBBLE_POP)

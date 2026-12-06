@@ -21,9 +21,9 @@ public final class ItemMyHoldHooks {
     private ItemMyHoldHooks() {
     }
 
-    /** @return true for a class of the backport family's ({@code com.exiledradio.}) or this Core's */
+    /** @return true for a class of the backport family's ({@code com.canoestudio.}) or this Core's */
     static boolean ours(Class<?> c) {
-        return c.getName().startsWith("com.exiledradio.")
+        return c.getName().startsWith("com.canoestudio.")
                 || c.getName().startsWith("com.canoestudio.retrofuturecore.");
     }
 

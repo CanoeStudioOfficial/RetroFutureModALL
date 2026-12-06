@@ -1,6 +1,0 @@
-{
-  "parent": "retrofutureupdateaquatic:block/stone_decor_wall_post",
-  "textures": {
-    "wall": "minecraft:blocks/prismarine_rough"
-  }
-}

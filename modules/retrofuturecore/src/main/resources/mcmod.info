@@ -7,6 +7,5 @@
 	"authorList": ["${mod_authors}"],
 	"credits": "${mod_credits}",
 	"url": "${mod_url}",
-	"updateJSON": "${mod_update_json}",
 	"logoFile": "pack.png"
 }]

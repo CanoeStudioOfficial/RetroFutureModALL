@@ -315,7 +315,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_tube_coral_block",
+      "id": "retrofutureupdateaquatic:dead_tube_coral_block",
       "required": false
     },
     {
@@ -323,7 +323,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_brain_coral_block",
+      "id": "retrofutureupdateaquatic:dead_brain_coral_block",
       "required": false
     },
     {
@@ -331,7 +331,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_bubble_coral_block",
+      "id": "retrofutureupdateaquatic:dead_bubble_coral_block",
       "required": false
     },
     {
@@ -339,7 +339,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_fire_coral_block",
+      "id": "retrofutureupdateaquatic:dead_fire_coral_block",
       "required": false
     },
     {
@@ -347,7 +347,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_horn_coral_block",
+      "id": "retrofutureupdateaquatic:dead_horn_coral_block",
       "required": false
     },
     {
@@ -459,7 +459,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dried_kelp_block",
+      "id": "retrofutureupdateaquatic:dried_kelp_block",
       "required": false
     },
     {

@@ -17,12 +17,12 @@ import javax.annotation.Nullable;
 
 /**
  * 1.13's debug stick for every backport install: {@code retrofuturecore:debug_stick} ({@link ItemDebugStick}). Since Core
- * 1.5.1; Update Aquatic Backport had it ({@code updateaquaticbackport:debug_stick}) until its 1.3.1.
+ * 1.5.1; RetroFuture Update Aquatic had it ({@code retrofutureupdateaquatic:debug_stick}) until its 1.3.1.
  *
  * <h2>Older Update Aquatic jars</h2>
  * Registered late, after every other mod's items: when an Update Aquatic before 1.3.1 has registered its own stick,
  * Core registers none, so the game has one debug stick either way. The two names follow whichever is registered, by
- * {@code MissingMappings}: a world's {@code updateaquaticbackport:debug_stick} stacks become Core's, and (an older
+ * {@code MissingMappings}: a world's {@code retrofutureupdateaquatic:debug_stick} stacks become Core's, and (an older
  * Update Aquatic put back) Core's become Update Aquatic's. Both items keep their selections in the same
  * {@code DebugProperty} tag, so a stick carries over as it is.
  */
@@ -30,8 +30,8 @@ import javax.annotation.Nullable;
 public final class DebugStick {
 
     public static final ResourceLocation ID = new ResourceLocation(RetroFutureCore.MOD_ID, "debug_stick");
-    /** Update Aquatic Backport's stick, before its 1.3.1. */
-    public static final ResourceLocation LEGACY_ID = new ResourceLocation("updateaquaticbackport", "debug_stick");
+    /** RetroFuture Update Aquatic's stick, before its 1.3.1. */
+    public static final ResourceLocation LEGACY_ID = new ResourceLocation("retrofutureupdateaquatic", "debug_stick");
 
     @Nullable
     private static ItemDebugStick item;
@@ -42,13 +42,13 @@ public final class DebugStick {
     private DebugStick() {
     }
 
-    /** @return Core's debug stick, or null when an older Update Aquatic Backport registered its own */
+    /** @return Core's debug stick, or null when an older RetroFuture Update Aquatic registered its own */
     @Nullable
     public static ItemDebugStick coreItem() {
         return item;
     }
 
-    /** @return the game's debug stick: Core's, or an older Update Aquatic Backport's; null if neither is registered */
+    /** @return the game's debug stick: Core's, or an older RetroFuture Update Aquatic's; null if neither is registered */
     @Nullable
     public static Item item() {
         if (item != null) {
@@ -58,12 +58,12 @@ public final class DebugStick {
         return legacy != null && LEGACY_ID.equals(legacy.getRegistryName()) ? legacy : null;
     }
 
-    /** Last, so an older Update Aquatic Backport's stick is in by now. */
+    /** Last, so an older RetroFuture Update Aquatic's stick is in by now. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void registerItems(RegistryEvent.Register<Item> event) {
         if (event.getRegistry().containsKey(LEGACY_ID)) {
             item = null;
-            RetroFutureCore.LOGGER.info("Debug stick: {} is registered (Update Aquatic Backport before 1.3.1), so Core registers none.", LEGACY_ID);
+            RetroFutureCore.LOGGER.info("Debug stick: {} is registered (RetroFuture Update Aquatic before 1.3.1), so Core registers none.", LEGACY_ID);
             return;
         }
         item = new ItemDebugStick();

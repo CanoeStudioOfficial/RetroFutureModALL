@@ -2,7 +2,7 @@
   "values": [
     "#minecraft:moss_blocks",
     {
-      "id": "updateaquaticbackport:tube_coral_block",
+      "id": "retrofutureupdateaquatic:tube_coral_block",
       "required": false
     },
     {
@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:brain_coral_block",
+      "id": "retrofutureupdateaquatic:brain_coral_block",
       "required": false
     },
     {
@@ -18,7 +18,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:bubble_coral_block",
+      "id": "retrofutureupdateaquatic:bubble_coral_block",
       "required": false
     },
     {
@@ -26,7 +26,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:fire_coral_block",
+      "id": "retrofutureupdateaquatic:fire_coral_block",
       "required": false
     },
     {
@@ -34,7 +34,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:horn_coral_block",
+      "id": "retrofutureupdateaquatic:horn_coral_block",
       "required": false
     },
     {
@@ -42,7 +42,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_tube_coral_block",
+      "id": "retrofutureupdateaquatic:dead_tube_coral_block",
       "required": false
     },
     {
@@ -50,7 +50,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_brain_coral_block",
+      "id": "retrofutureupdateaquatic:dead_brain_coral_block",
       "required": false
     },
     {
@@ -58,7 +58,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_bubble_coral_block",
+      "id": "retrofutureupdateaquatic:dead_bubble_coral_block",
       "required": false
     },
     {
@@ -66,7 +66,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_fire_coral_block",
+      "id": "retrofutureupdateaquatic:dead_fire_coral_block",
       "required": false
     },
     {
@@ -74,7 +74,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dead_horn_coral_block",
+      "id": "retrofutureupdateaquatic:dead_horn_coral_block",
       "required": false
     },
     {
@@ -83,7 +83,7 @@
     },
     "minecraft:sponge",
     {
-      "id": "updateaquaticbackport:dried_kelp_block",
+      "id": "retrofutureupdateaquatic:dried_kelp_block",
       "required": false
     },
     {

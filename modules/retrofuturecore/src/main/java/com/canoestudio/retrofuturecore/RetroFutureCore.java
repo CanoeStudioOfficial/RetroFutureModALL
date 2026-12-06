@@ -63,8 +63,6 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Waterlogging is Fluidlogged API's, on both sides, when it is installed, and Core's own otherwise (see
         // waterlog/). Optional: this only orders it first. Never bundled.
-        // Newer releases, read by Forge's update check and RetroFutureCore's settings screen.
-        updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/retrofuturecore.json",
         dependencies = "after:fluidlogged_api@[3.3.3,)",
         // Its pose channel carries poses, and Core's swimming switch only to clients with 1.6.0 or later; a player
         // whose client lacks the library never swims by Core's own switch. Such a client can join a server with it.

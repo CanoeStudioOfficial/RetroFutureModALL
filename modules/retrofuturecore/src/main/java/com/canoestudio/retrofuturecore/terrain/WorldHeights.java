@@ -31,7 +31,7 @@ public final class WorldHeights {
 
     private static final String FFD_HOOKS = "xy177.farmersfuturedelight.core.FFDHeightHooks";
     private static final String CAVE_BIOMES_API = "net.celestiald.cavebiomes.api.WorldHeightAPI";
-    private static final String CC_HEIGHTS = "com.exiledradio.cavesandcliffsbackport.height.Heights";
+    private static final String CC_HEIGHTS = "com.canoestudio.cavesandcliffsbackport.height.Heights";
 
     private static boolean looked;
     private static Method minY;

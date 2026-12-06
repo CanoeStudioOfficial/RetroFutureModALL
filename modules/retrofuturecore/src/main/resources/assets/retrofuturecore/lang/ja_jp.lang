@@ -595,8 +595,8 @@ retrofuturecore.settings.server.savedRestart=サーバー設定を保存しま�
 retrofuturecore.settings.server.notAllowed=サーバー設定を変更できるのは管理者のみです。
 retrofuturecore.settings.server.rejected=%s件のサーバー設定が無効だったため、保存されませんでした。
 retrofuturecore.settings.family.retrofuturecore=ファミリー
-retrofuturecore.settings.family.updateaquaticbackport=Update Aquatic
-retrofuturecore.settings.family.updateaquaticbackport.about=1.13の海: コンブ、サンゴ、魚、カメ、イルカ、トライデント、難破船、水泳。
+retrofuturecore.settings.family.retrofutureupdateaquatic=Update Aquatic
+retrofuturecore.settings.family.retrofutureupdateaquatic.about=1.13の海: コンブ、サンゴ、魚、カメ、イルカ、トライデント、難破船、水泳。
 retrofuturecore.settings.family.villagerbackport=Village & Pillage
 retrofuturecore.settings.family.villagerbackport.about=1.14の村、村人と取引、襲撃、行商人、キツネ、ネコ、竹、新しいブロック。
 retrofuturecore.settings.family.buzzybeesbackport=Buzzy Bees
@@ -736,7 +736,7 @@ retrofuturecore.general.structure.exportmodern.tooltip=ストラクチャーブ�
 # --- end config tooltips ---
 chat.copy.click=クリックしてクリップボードにコピー
 item.minecraft.smithing_template.upgrade=強化：
-# 1.4.7: 1.13 pieces moved from Update Aquatic Backport
+# 1.4.7: 1.13 pieces moved from RetroFuture Update Aquatic
 debug.copy_location.help=F3 + C = /tpコマンドとして座標をコピー、10秒間長押しでゲームをクラッシュ
 debug.copy_location.message=クリップボードに座標をコピーしました
 options.biomeBlendRadius=バイオームの重なり度合
@@ -1500,20 +1500,20 @@ retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp=マングロ�
 retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp.short=1 で沼地と同じくらい。
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark=ディープダーク
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark.short=1 で 1.19 と同じく高地の下に生成されます。
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean=暖かい海
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean=ぬるい海
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean=ぬるい深海
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean=冷たい海
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean=冷たい深海
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean=凍った海
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean=凍った深海
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean=暖かい海
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean=ぬるい海
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean=ぬるい深海
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean=冷たい海
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean=冷たい深海
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean=凍った海
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean=凍った深海
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean.short=1 で 1.13 と同じくらい。差は通常の海洋が埋めます。
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle=竹林
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle.short=1 で 1.14 と同じくらい。
 retrofuturecore.settings.biomes.trailsandtalesbackport.cherry_grove=サクラの林
@@ -1555,9 +1555,9 @@ subtitles.retrofuturecore.entity.goat.ram_impact=ヤギがぶつかる
 subtitles.retrofuturecore.entity.goat.screaming.ambient=ヤギが鳴く
 config.retrofuturecore.biomes.weights.tooltip=各 Backport のバイオームの生成頻度を 'modid:biome=数値' で指定します：1 が既定、2 で 2 倍、0.5 で半分、0 でオフ。これから生成されるチャンクのみ変わり、生成済みのチャンクはバイオームを保ちます。インストールされていない Mod の行は何もせず、行がなければ 1 です。Caves & Cliffs の繁茂した洞窟と鍾乳洞は、デフォルトなど 1.12 のワールドタイプでのみ有効です。Caves & Cliffs のワールド（1.18 の地形）では各バイオームがそのバージョンの気候で配置され、Game Drops の硫黄の洞窟と氷の洞窟には 0 のみが影響します。RetroFutureCore 1.6.0 までは各 Backport が独自のリストを持っていました。Core はそれらを一度だけこのリストに移しました。Nether Update のネザーのバイオーム：1 はシードに対する 1.16 のマップで、大きくすると広がり、小さくすると狭まり、0 で消えます。
 
-# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from Update Aquatic Backport.
+# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from RetroFuture Update Aquatic.
 config.retrofuturecore.movement=移動
 retrofuturecore.general.movement.swimming=水泳
 config.retrofuturecore.movement.tooltip=プレイヤーの移動を後のバージョンと同じにします。独自の設定を持つバックポートがない場合に使われます。
-retrofuturecore.general.movement.swimming.tooltip=1.13の水泳：頭が水中にある状態でダッシュすると泳ぎます。高さ0.6ブロックの姿勢で横になり、速く移動し、視線の方向へ進み、1ブロックの隙間を通れます。Update Aquatic Backportが入っている場合は、そのswimming.enabledが優先されます。サーバーではサーバーの設定が優先されます。
+retrofuturecore.general.movement.swimming.tooltip=1.13の水泳：頭が水中にある状態でダッシュすると泳ぎます。高さ0.6ブロックの姿勢で横になり、速く移動し、視線の方向へ進み、1ブロックの隙間を通れます。RetroFuture Update Aquaticが入っている場合は、そのswimming.enabledが優先されます。サーバーではサーバーの設定が優先されます。
 tile.retrofuturecore.sea_pickle.name=シーピクルス

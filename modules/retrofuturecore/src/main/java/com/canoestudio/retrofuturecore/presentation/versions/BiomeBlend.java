@@ -8,7 +8,7 @@ package com.canoestudio.retrofuturecore.presentation.versions;
  *
  * <p>Patch P68 ({@code asm/BiomeBlendTransformer}) makes 1.12.2's {@code BiomeColorHelper} ask these methods for its
  * square and its divisor. The client keeps {@link #radius} equal to the option
- * ({@code versions.client.Look113Client}). Moved from Update Aquatic Backport (its {@code water/BiomeBlend}, patch P6)
+ * ({@code versions.client.Look113Client}). Moved from RetroFuture Update Aquatic (its {@code water/BiomeBlend}, patch P6)
  * in Core 1.4.7. This class names no client type.
  */
 public final class BiomeBlend {

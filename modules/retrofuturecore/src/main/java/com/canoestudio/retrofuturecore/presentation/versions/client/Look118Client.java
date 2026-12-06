@@ -31,7 +31,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 public final class Look118Client {
 
     /** Caves &amp; Cliffs Backport's own copy, in its releases before 1.1.6. */
-    static final String LEGACY = "com.exiledradio.cavesandcliffsbackport.lookfeel.client.LookAndFeelClient";
+    static final String LEGACY = "com.canoestudio.cavesandcliffsbackport.lookfeel.client.LookAndFeelClient";
 
     /** For the client self-tests: frames that drew the indicator, sky colors undone, F3 frames edited. */
     public static volatile int indicatorFrames;

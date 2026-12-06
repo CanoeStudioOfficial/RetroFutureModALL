@@ -43,7 +43,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public final class DimensionScreen1205 {
 
     /** Trails &amp; Tales' own copy, in its releases before Core 1.4.7: while it is there, this handler stays off. */
-    static final String TRAILS_COPY = "com.exiledradio.trailsandtalesbackport.lookfeel.client.DimensionScreen";
+    static final String TRAILS_COPY = "com.canoestudio.trailsandtalesbackport.lookfeel.client.DimensionScreen";
 
     private static final ResourceLocation END_SKY = new ResourceLocation("retrofuturecore", "look/1.20.5/textures/environment/end_sky.png");
     private static final ResourceLocation END_PORTAL = new ResourceLocation("retrofuturecore", "look/1.20.5/textures/entity/end_portal.png");

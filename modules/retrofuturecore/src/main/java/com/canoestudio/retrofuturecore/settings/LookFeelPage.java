@@ -90,7 +90,7 @@ public final class LookFeelPage {
         KNOWN.put("cavesandcliffsbackport/music/biomeMusic", "music");
         KNOWN.put("netherupdatebackport/music/biomeMusic", "music");
         KNOWN.put("netherupdatebackport/changes/lavaFog", "world");
-        KNOWN.put("updateaquaticbackport/water/underwaterFog", "world");
+        KNOWN.put("retrofutureupdateaquatic/water/underwaterFog", "world");
         KNOWN.put("buzzybeesbackport/tweaks/splashTexts", "title");
     }
 

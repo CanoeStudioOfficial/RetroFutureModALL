@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Core's own crawling and 1.14 short crouch (1.6.1), for games where no backport brings them: Core's
  * {@code movement.crawling} and {@code movement.shortCrouch} (both on by default) decide while Village &amp; Pillage
- * Backport and Update Aquatic Backport are not installed. With either installed, their own settings decide, as before.
+ * Backport and RetroFuture Update Aquatic are not installed. With either installed, their own settings decide, as before.
  *
  * <p>Both change the player's box, so the server and the player's own client must agree. The server sends its two
  * switches with Core's swimming switch (pose channel message 1) at login, and only players whose client has Core
@@ -63,7 +63,7 @@ public final class CoreMoves {
 
     /** @return true if no backport that brings crawling is installed, so Core's {@code movement.crawling} decides */
     static boolean crawlByCore() {
-        return !Loader.isModLoaded("villagerbackport") && !Loader.isModLoaded("updateaquaticbackport");
+        return !Loader.isModLoaded("villagerbackport") && !Loader.isModLoaded("retrofutureupdateaquatic");
     }
 
     /** @return true if no backport that brings the short crouch is installed, so Core's switch decides */

@@ -1,5 +1,9 @@
 {
-  "variants": {
-    "normal": { "model": "retrofutureupdateaquatic:kelp_plant" }
-  }
+  "multipart": [
+    {
+      "apply": {
+        "model": "retrofutureupdateaquatic:kelp_plant"
+      }
+    }
+  ]
 }

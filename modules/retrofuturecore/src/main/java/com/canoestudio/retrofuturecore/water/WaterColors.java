@@ -13,7 +13,7 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 
 /**
- * Today's water and underwater fog colors by biome, for whichever mod draws 1.13's water (Update Aquatic Backport's
+ * Today's water and underwater fog colors by biome, for whichever mod draws 1.13's water (RetroFuture Update Aquatic's
  * water colors and underwater fog). Wild Update Backport's Core request 10, and the cherry grove's and the pale garden's
  * fog. Since Core 1.3.2.
  *

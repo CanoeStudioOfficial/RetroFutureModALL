@@ -9,7 +9,7 @@
     "minecraft:quartz_stairs",
     "minecraft:red_sandstone_stairs",
     {
-      "id": "updateaquaticbackport:prismarine_stairs",
+      "id": "retrofutureupdateaquatic:prismarine_stairs",
       "required": false
     },
     {
@@ -17,7 +17,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:prismarine_brick_stairs",
+      "id": "retrofutureupdateaquatic:prismarine_brick_stairs",
       "required": false
     },
     {
@@ -25,7 +25,7 @@
       "required": false
     },
     {
-      "id": "updateaquaticbackport:dark_prismarine_stairs",
+      "id": "retrofutureupdateaquatic:dark_prismarine_stairs",
       "required": false
     },
     {

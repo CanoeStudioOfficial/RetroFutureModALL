@@ -43,7 +43,7 @@ import java.util.function.BooleanSupplier;
  *       1.13). The server sends its value at login to each client with this library (1.6.1 or later), and only those
  *       players swim: a client without it would be pulled back by every move the server checks against the small
  *       box. A client on a server that has not said does not swim.</li>
- *   <li>An Update Aquatic Backport built before this rule (before 1.4.0) brings its own swimming rules and movement:
+ *   <li>An RetroFuture Update Aquatic built before this rule (before 1.4.0) brings its own swimming rules and movement:
  *       this one then stands aside entirely, so nothing is applied twice.</li>
  * </ul>
  */
@@ -99,10 +99,10 @@ public final class Swimming {
         MinecraftForge.EVENT_BUS.register(new Events());
     }
 
-    /** From RetroFutureCore's post-init: the effects that change swimming, when Update Aquatic Backport has them. */
+    /** From RetroFutureCore's post-init: the effects that change swimming, when RetroFuture Update Aquatic has them. */
     public static void postInit() {
-        dolphinsGrace = Potion.REGISTRY.getObject(new ResourceLocation("updateaquaticbackport", "dolphins_grace"));
-        slowFalling = Potion.REGISTRY.getObject(new ResourceLocation("updateaquaticbackport", "slow_falling"));
+        dolphinsGrace = Potion.REGISTRY.getObject(new ResourceLocation("retrofutureupdateaquatic", "dolphins_grace"));
+        slowFalling = Potion.REGISTRY.getObject(new ResourceLocation("retrofutureupdateaquatic", "slow_falling"));
     }
 
     static synchronized void enable(String owner, BooleanSupplier on) {
@@ -118,7 +118,7 @@ public final class Swimming {
 
     /**
      * @return true while swimming is on: some backport that asked for it has its switch on, or none asked and Core's
-     * own switch is on (the server's, on a client). Off while an older Update Aquatic Backport swims by its own rules.
+     * own switch is on (the server's, on a client). Off while an older RetroFuture Update Aquatic swims by its own rules.
      */
     public static boolean on() {
         if (legacy()) {
@@ -164,7 +164,7 @@ public final class Swimming {
     }
 
     /**
-     * @return true if an Update Aquatic Backport from before this rule is installed: it registers its own swimming
+     * @return true if an RetroFuture Update Aquatic from before this rule is installed: it registers its own swimming
      * rules and movement, and never asks here
      */
     static boolean legacy() {
@@ -172,11 +172,11 @@ public final class Swimming {
         if (known != null) {
             return known;
         }
-        boolean now = Loader.isModLoaded("updateaquaticbackport") && !OWNERS.containsKey("updateaquaticbackport");
+        boolean now = Loader.isModLoaded("retrofutureupdateaquatic") && !OWNERS.containsKey("retrofutureupdateaquatic");
         if (Loader.instance().hasReachedState(LoaderState.POSTINITIALIZATION)) {
             legacy = now;
             if (now) {
-                RetroFutureCore.LOGGER.info("Swimming: an older Update Aquatic Backport swims by its own rules; RetroFutureCore's stand aside.");
+                RetroFutureCore.LOGGER.info("Swimming: an older RetroFuture Update Aquatic swims by its own rules; RetroFutureCore's stand aside.");
             }
         }
         return now;

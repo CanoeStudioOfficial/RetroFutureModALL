@@ -19,7 +19,7 @@ import java.util.List;
  * {@code BiomeBlend.count()}: the same stack, so the frames stay valid. P44 (underground biome colors) changes the
  * {@code getBiome} call of the same method, which this one leaves alone.
  *
- * <p>Moved from Update Aquatic Backport's {@code asm/BiomeBlendPatch} (its P6) in Core 1.4.7. While an older Update
+ * <p>Moved from RetroFuture Update Aquatic's {@code asm/BiomeBlendPatch} (its P6) in Core 1.4.7. While an older Update
  * Aquatic jar that still has that transformer is on the class path, this one changes nothing (the method is patched
  * once, by the old jar, whose own option copy follows Core's).
  */
@@ -30,8 +30,8 @@ public final class BiomeBlendTransformer implements IClassTransformer {
     private static final String TARGET = "net.minecraft.world.biome.BiomeColorHelper";
     private static final String HOOKS = "com/canoestudio/retrofuturecore/presentation/versions/BiomeBlend";
     /** The older Update Aquatic jar's own patch and hook. */
-    static final String LEGACY_PATCH = "com/exiledradio/updateaquaticbackport/asm/BiomeBlendPatch.class";
-    private static final String LEGACY_HOOKS = "com/exiledradio/updateaquaticbackport/water/BiomeBlend";
+    static final String LEGACY_PATCH = "com/canoestudio/retrofutureupdateaquatic/asm/BiomeBlendPatch.class";
+    private static final String LEGACY_HOOKS = "com/canoestudio/retrofutureupdateaquatic/water/BiomeBlend";
     private static final String BLOCK_POS = "net/minecraft/util/math/BlockPos";
     private static final String ADD_DESC = "(III)L" + BLOCK_POS + ";";
 
@@ -42,7 +42,7 @@ public final class BiomeBlendTransformer implements IClassTransformer {
         }
         ClassLoader loader = BiomeBlendTransformer.class.getClassLoader();
         if (loader != null && loader.getResource(LEGACY_PATCH) != null) {
-            Asm.skipped(PATCH, WHAT, "an older Update Aquatic Backport jar patches it itself");
+            Asm.skipped(PATCH, WHAT, "an older RetroFuture Update Aquatic jar patches it itself");
             return bytes;
         }
         ClassNode node = Asm.read(bytes);
@@ -59,7 +59,7 @@ public final class BiomeBlendTransformer implements IClassTransformer {
         int adds = 0;
         for (AbstractInsnNode insn : method.instructions.toArray()) {
             if (insn.getOpcode() == Opcodes.INVOKESTATIC && ((MethodInsnNode) insn).owner.equals(LEGACY_HOOKS)) {
-                Asm.skipped(PATCH, WHAT, "already patched by an older Update Aquatic Backport jar");
+                Asm.skipped(PATCH, WHAT, "already patched by an older RetroFuture Update Aquatic jar");
                 return bytes;
             }
             if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL) {

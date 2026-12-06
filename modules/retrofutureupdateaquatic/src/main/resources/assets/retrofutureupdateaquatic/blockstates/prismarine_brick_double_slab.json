@@ -1,5 +1,7 @@
 {
   "variants": {
-    "variant=default": { "model": "retrofutureupdateaquatic:prismarine_brick" }
+    "variant=default": {
+      "model": "prismarine_bricks"
+    }
   }
 }

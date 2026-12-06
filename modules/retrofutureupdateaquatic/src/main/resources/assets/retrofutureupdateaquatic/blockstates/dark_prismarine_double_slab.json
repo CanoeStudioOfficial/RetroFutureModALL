@@ -1,5 +1,7 @@
 {
   "variants": {
-    "variant=default": { "model": "retrofutureupdateaquatic:dark_prismarine" }
+    "variant=default": {
+      "model": "prismarine_dark"
+    }
   }
 }

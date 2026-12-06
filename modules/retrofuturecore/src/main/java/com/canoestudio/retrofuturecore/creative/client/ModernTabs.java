@@ -437,7 +437,7 @@ public final class ModernTabs {
         return out;
     }
 
-    private static final String OMINOUS_BANNER = "com.exiledradio.villagerbackport.raid.OminousBanner";
+    private static final String OMINOUS_BANNER = "com.canoestudio.villagerbackport.raid.OminousBanner";
 
     /** @return Village &amp; Pillage Backport's ominous banner, or an empty stack without it */
     public static ItemStack ominousBanner() {
@@ -486,7 +486,7 @@ public final class ModernTabs {
                 // 1.12.2 has no jigsaw block: Core's (since 1.4.5).
                 item = com.canoestudio.retrofuturecore.block.CoreBlocks.jigsawItem;
             } else if (item == null && "minecraft:debug_stick".equals(id)) {
-                // 1.12.2 has no debug stick: Core's (since 1.5.1), or an older Update Aquatic Backport's.
+                // 1.12.2 has no debug stick: Core's (since 1.5.1), or an older RetroFuture Update Aquatic's.
                 item = com.canoestudio.retrofuturecore.item.DebugStick.item();
             }
             if (item != null && item != Items.AIR) {

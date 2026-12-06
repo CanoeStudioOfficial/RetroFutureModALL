@@ -54,7 +54,7 @@ public final class VanillaReplacements {
                 continue;
             }
             Class<?> c = classOf.apply(e.getValue());
-            if (c == null || ModOwner.isPlatform(c.getName()) || c.getName().startsWith("com.exiledradio.")
+            if (c == null || ModOwner.isPlatform(c.getName()) || c.getName().startsWith("com.canoestudio.")
                     || c.getName().startsWith("com.canoestudio.retrofuturecore.")) {
                 continue;
             }

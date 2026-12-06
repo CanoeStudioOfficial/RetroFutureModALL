@@ -38,10 +38,10 @@ import java.util.Random;
  * Current Java's sea pickle: one to four in a block, waterloggable, glowing only in water.
  *
  * <p>RetroFutureCore's since 1.5.1 ({@code retrofuturecore:sea_pickle}, {@link SharedBlocks}): Village &amp; Pillage
- * Backport shipped sea pickles first, from 2.3.0, Update Aquatic Backport owned them from 1.0.0 to 1.3.0, and both
+ * Backport shipped sea pickles first, from 2.3.0, RetroFuture Update Aquatic owned them from 1.0.0 to 1.3.0, and both
  * still need them (villages, the wandering trader, warm oceans). This is Update Aquatic's block, moved here
  * unchanged; the states and metadata are the same as both older ones', so {@code villagerbackport:sea_pickle} and
- * {@code updateaquaticbackport:sea_pickle} become this block by a rename.
+ * {@code retrofutureupdateaquatic:sea_pickle} become this block by a rename.
  *
  * <h2>What carries over</h2>
  * <ul>
@@ -93,11 +93,11 @@ public class BlockSeaPickle extends Block implements Waterloggable, IGrowable {
 
     /** Living coral blocks a waterlogged pickle grows on with bone meal: current Java's {@code #coral_blocks}. */
     static final ResourceLocation[] CORAL_BLOCKS = {
-            new ResourceLocation("updateaquaticbackport", "tube_coral_block"),
-            new ResourceLocation("updateaquaticbackport", "brain_coral_block"),
-            new ResourceLocation("updateaquaticbackport", "bubble_coral_block"),
-            new ResourceLocation("updateaquaticbackport", "fire_coral_block"),
-            new ResourceLocation("updateaquaticbackport", "horn_coral_block"),
+            new ResourceLocation("retrofutureupdateaquatic", "tube_coral_block"),
+            new ResourceLocation("retrofutureupdateaquatic", "brain_coral_block"),
+            new ResourceLocation("retrofutureupdateaquatic", "bubble_coral_block"),
+            new ResourceLocation("retrofutureupdateaquatic", "fire_coral_block"),
+            new ResourceLocation("retrofutureupdateaquatic", "horn_coral_block"),
     };
 
     /**

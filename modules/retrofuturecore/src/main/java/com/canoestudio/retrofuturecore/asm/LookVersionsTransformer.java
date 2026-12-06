@@ -45,9 +45,9 @@ public final class LookVersionsTransformer implements IClassTransformer {
     private static final String STACK = "Lnet/minecraft/item/ItemStack;";
 
     /** Wild Update Backport's own transformer of P73 to P75, in its releases before Core 1.4.7. */
-    static final String WILD_UPDATE_COPY = "com.exiledradio.wildupdatebackport.asm.LookTransformer";
+    static final String WILD_UPDATE_COPY = "com.canoestudio.wildupdatebackport.asm.LookTransformer";
     /** Trails &amp; Tales Backport's own transformer of P76, in its releases before Core 1.4.7. */
-    static final String TRAILS_COPY = "com.exiledradio.trailsandtalesbackport.asm.PickBlockTransformer";
+    static final String TRAILS_COPY = "com.canoestudio.trailsandtalesbackport.asm.PickBlockTransformer";
 
     private static final Map<String, Boolean> PRESENT = new ConcurrentHashMap<String, Boolean>();
 

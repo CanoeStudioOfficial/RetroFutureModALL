@@ -595,8 +595,8 @@ retrofuturecore.settings.server.savedRestart=Sunucu ayarları kaydedildi: %s. %s
 retrofuturecore.settings.server.notAllowed=Sunucu ayarlarını yalnızca yöneticiler değiştirebilir.
 retrofuturecore.settings.server.rejected=%s sunucu ayarı geçerli değildi ve kaydedilmedi.
 retrofuturecore.settings.family.retrofuturecore=Aile
-retrofuturecore.settings.family.updateaquaticbackport=Update Aquatic
-retrofuturecore.settings.family.updateaquaticbackport.about=1.13'ün okyanusları: su yosunu, mercan, balıklar, kaplumbağalar, yunuslar, üçlü mızraklar, batık gemiler ve yüzme.
+retrofuturecore.settings.family.retrofutureupdateaquatic=Update Aquatic
+retrofuturecore.settings.family.retrofutureupdateaquatic.about=1.13'ün okyanusları: su yosunu, mercan, balıklar, kaplumbağalar, yunuslar, üçlü mızraklar, batık gemiler ve yüzme.
 retrofuturecore.settings.family.villagerbackport=Village & Pillage
 retrofuturecore.settings.family.villagerbackport.about=1.14'ün köyleri, köylüleri ve ticareti, baskınlar, seyyar tüccar, tilkiler, kediler, bambu ve yeni bloklar.
 retrofuturecore.settings.family.buzzybeesbackport=Buzzy Bees
@@ -736,7 +736,7 @@ retrofuturecore.general.structure.exportmodern.tooltip=Yapı bloğu bir yapıyı
 # --- end config tooltips ---
 chat.copy.click=Panoya kopyalamak için tıkla
 item.minecraft.smithing_template.upgrade=Yükseltme: 
-# 1.4.7: 1.13 pieces moved from Update Aquatic Backport
+# 1.4.7: 1.13 pieces moved from RetroFuture Update Aquatic
 debug.copy_location.help=F3 + C = Konumu /tp komutu olarak kopyala, ya da 10 saniye basılı tutarak oyunu çökert
 debug.copy_location.message=Konum panoya kopyalandı
 options.biomeBlendRadius=Biyom Karışımı
@@ -1498,20 +1498,20 @@ retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp=Mangrov Batakl
 retrofuturecore.settings.biomes.wildupdatebackport.mangrove_swamp.short=1'de bataklık kadar yaygın.
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark=Karanlık Derinlikler
 retrofuturecore.settings.biomes.wildupdatebackport.deep_dark.short=1'de, 1.19'daki gibi yüksek arazinin altında.
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean=Sıcak Okyanus
-retrofuturecore.settings.biomes.updateaquaticbackport.warm_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean=Ilık Okyanus
-retrofuturecore.settings.biomes.updateaquaticbackport.lukewarm_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean=Derin Ilık Okyanus
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_lukewarm_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean=Soğuk Okyanus
-retrofuturecore.settings.biomes.updateaquaticbackport.cold_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean=Derin Soğuk Okyanus
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_cold_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean=Donmuş Okyanus
-retrofuturecore.settings.biomes.updateaquaticbackport.frozen_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean=Derin Donmuş Okyanus
-retrofuturecore.settings.biomes.updateaquaticbackport.deep_frozen_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean=Sıcak Okyanus
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.warm_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean=Ilık Okyanus
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.lukewarm_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean=Derin Ilık Okyanus
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_lukewarm_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean=Soğuk Okyanus
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.cold_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean=Derin Soğuk Okyanus
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_cold_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean=Donmuş Okyanus
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.frozen_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean=Derin Donmuş Okyanus
+retrofuturecore.settings.biomes.retrofutureupdateaquatic.deep_frozen_ocean.short=1'de 1.13'teki kadar yaygın. Aradaki farkı normal okyanus doldurur.
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle=Bambu Ormanı
 retrofuturecore.settings.biomes.villagerbackport.bamboo_jungle.short=1'de 1.14'teki kadar yaygın.
 retrofuturecore.settings.biomes.trailsandtalesbackport.cherry_grove=Kiraz Ağacı Korusu
@@ -1553,9 +1553,9 @@ subtitles.retrofuturecore.entity.goat.ram_impact=Keçi tosladı
 subtitles.retrofuturecore.entity.goat.screaming.ambient=Keçi bağırdı
 config.retrofuturecore.biomes.weights.tooltip=Backport'ların her biyomunun ne sıklıkla oluştuğu, 'modid:biome=sayı' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. Yüklü olmayan bir modun satırı hiçbir şey yapmaz; eksik bir satır 1'dir. Caves & Cliffs'in gür mağaraları ve damlataş mağaraları yalnızca Varsayılan ve diğer 1.12 dünya türlerinde geçerlidir: Caves & Cliffs dünyaları (1.18 arazisi) her biyomu kendi sürümünün iklimine göre yerleştirir; orada Game Drops'un kükürt ve buz mağaralarını yalnızca 0 değiştirir. RetroFutureCore 1.6.0'a kadar her backport'un kendi listesi vardı; Core onları bir kez bu listeye aktardı. Nether Update'in Nether biyomları: 1, tohum için 1.16'nın haritasıdır; fazlası biyomu büyütür, azı küçültür, 0 kaldırır.
 
-# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from Update Aquatic Backport.
+# 1.6.0: 1.13 swimming as a shared rule (pose.Swimming), moved from RetroFuture Update Aquatic.
 config.retrofuturecore.movement=Hareket
 retrofuturecore.general.movement.swimming=Yüzme
 config.retrofuturecore.movement.tooltip=Oyuncuların sonraki sürümlerdeki gibi hareket etmesi; kendi ayarı olan bir backport bulunmayan oyunlar için.
-retrofuturecore.general.movement.swimming.tooltip=1.13 yüzmesi: yüzmek için başınız su altındayken koşun. 0.6 blok yüksekliğinde bir şekilde yatarsınız, daha hızlı gidersiniz, baktığınız yöne ilerlersiniz ve bir blokluk boşluklardan geçebilirsiniz. Update Aquatic Backport yüklüyse onun swimming.enabled ayarı karar verir. Sunucuda sunucunun ayarı geçerlidir.
+retrofuturecore.general.movement.swimming.tooltip=1.13 yüzmesi: yüzmek için başınız su altındayken koşun. 0.6 blok yüksekliğinde bir şekilde yatarsınız, daha hızlı gidersiniz, baktığınız yöne ilerlersiniz ve bir blokluk boşluklardan geçebilirsiniz. RetroFuture Update Aquatic yüklüyse onun swimming.enabled ayarı karar verir. Sunucuda sunucunun ayarı geçerlidir.
 tile.retrofuturecore.sea_pickle.name=Pirozom

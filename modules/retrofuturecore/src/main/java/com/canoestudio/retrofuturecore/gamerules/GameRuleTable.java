@@ -97,7 +97,7 @@ public final class GameRuleTable {
         }
     }
 
-    private static final String UA = "updateaquaticbackport";
+    private static final String UA = "retrofutureupdateaquatic";
     private static final String BB = "buzzybeesbackport";
     private static final String NU = "netherupdatebackport";
     private static final String CC = "cavesandcliffsbackport";
