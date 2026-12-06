@@ -1,0 +1,29 @@
+{
+  "values": [
+    "minecraft:obsidian",
+    {
+      "id": "netherupdatebackport:crying_obsidian",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:crying_obsidian",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:netherite_block",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:netherite_block",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:ancient_debris",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:ancient_debris",
+      "required": false
+    }
+  ]
+}

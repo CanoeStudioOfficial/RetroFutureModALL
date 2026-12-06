@@ -1,10 +1,10 @@
 {
-  "variants": {
-    "half=bottom,variant=default": {
-      "model": "retrofuturecore:polished_granite_slab"
-    },
-    "half=top,variant=default": {
-      "model": "retrofuturecore:polished_granite_slab_top"
-    }
+ "variants": {
+  "half=bottom,variant=default": {
+   "model": "retrofuturecore:modern/polished_granite_slab"
+  },
+  "half=top,variant=default": {
+   "model": "retrofuturecore:modern/polished_granite_slab_top"
   }
+ }
 }

@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "retrofuturecore:items/leather_horse_armor",
-    "layer1": "retrofuturecore:items/leather_horse_armor_overlay"
-  }
-}

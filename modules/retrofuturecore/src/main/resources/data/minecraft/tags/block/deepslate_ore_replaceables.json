@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "cavesandcliffsbackport:deepslate",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:deepslate",
+      "required": false
+    }
+  ]
+}

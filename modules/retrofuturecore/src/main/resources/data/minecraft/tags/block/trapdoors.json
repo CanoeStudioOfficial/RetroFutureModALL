@@ -1,0 +1,70 @@
+{
+  "values": [
+    "#minecraft:wooden_trapdoors",
+    "minecraft:iron_trapdoor",
+    {
+      "id": "trickytrialsbackport:copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:exposed_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:exposed_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:weathered_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:weathered_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:oxidized_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:oxidized_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:waxed_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:waxed_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:waxed_exposed_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:waxed_exposed_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:waxed_weathered_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:waxed_weathered_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:waxed_oxidized_copper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:waxed_oxidized_copper_trapdoor",
+      "required": false
+    }
+  ]
+}

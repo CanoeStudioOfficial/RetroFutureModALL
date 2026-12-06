@@ -1,10 +1,10 @@
 {
-    "variants": {
-        "powered=false": {
-            "model": "retrofuturecore:jungle_pressure_plate_up"
-        },
-        "powered=true": {
-            "model": "retrofuturecore:jungle_pressure_plate_down"
-        }
+  "variants": {
+    "powered=false": {
+      "model": "retrofuturecore:shared/jungle_pressure_plate_up"
+    },
+    "powered=true": {
+      "model": "retrofuturecore:shared/jungle_pressure_plate_down"
     }
+  }
 }

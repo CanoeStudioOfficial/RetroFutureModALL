@@ -1,7 +1,0 @@
-{
-  "parent": "block/cube_column",
-  "textures": {
-    "end": "retrofuturecore:block/stripped_jungle_log",
-    "side": "retrofuturecore:block/stripped_jungle_log"
-  }
-}

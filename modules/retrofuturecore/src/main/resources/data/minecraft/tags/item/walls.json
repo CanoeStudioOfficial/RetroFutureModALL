@@ -1,0 +1,245 @@
+{
+  "values": [
+    "minecraft:cobblestone_wall",
+    {
+      "id": "villagerbackport:brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:brick_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:prismarine_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:prismarine_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:red_sandstone_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:red_sandstone_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:mossy_stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:mossy_stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:granite_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:granite_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:nether_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:nether_brick_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:andesite_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:andesite_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:red_nether_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:red_nether_brick_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:sandstone_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:sandstone_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:end_stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:end_stone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:diorite_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:diorite_wall",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:blackstone_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:blackstone_wall",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:polished_blackstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:polished_blackstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:polished_blackstone_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:polished_blackstone_wall",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffsbackport:cobbled_deepslate_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:cobbled_deepslate_wall",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffsbackport:polished_deepslate_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:polished_deepslate_wall",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffsbackport:deepslate_tile_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:deepslate_tile_wall",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffsbackport:deepslate_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:deepslate_brick_wall",
+      "required": false
+    },
+    {
+      "id": "wildupdatebackport:mud_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:mud_brick_wall",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:tuff_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:tuff_wall",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:polished_tuff_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:polished_tuff_wall",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:tuff_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:tuff_brick_wall",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:resin_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:resin_brick_wall",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:cinnabar_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:cinnabar_wall",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:polished_cinnabar_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:polished_cinnabar_wall",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:cinnabar_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:cinnabar_brick_wall",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:sulfur_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:sulfur_wall",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:polished_sulfur_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:polished_sulfur_wall",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:sulfur_brick_wall",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:sulfur_brick_wall",
+      "required": false
+    }
+  ]
+}

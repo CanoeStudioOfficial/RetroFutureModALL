@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "netherupdatebackport:soul_torch",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:soul_torch",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:soul_lantern",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:soul_lantern",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:soul_campfire",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:soul_campfire",
+      "required": false
+    }
+  ]
+}

@@ -1,6 +1,3 @@
 {
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "retrofuturecore:blocks/lily_of_the_valley"
-  }
+ "parent": "retrofuturecore:item/modern/lily_of_the_valley"
 }

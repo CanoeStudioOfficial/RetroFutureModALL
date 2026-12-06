@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "variant=default": {
-      "model": "retrofuturecore:stone_decor_andesite_full"
-    }
+ "variants": {
+  "variant=default": {
+   "model": "retrofuturecore:modern/andesite"
   }
+ }
 }

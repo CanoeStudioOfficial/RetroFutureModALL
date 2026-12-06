@@ -1,7 +1,10 @@
 {
-  "variants": {
-    "normal": {
-      "model": "retrofuturecore:lily_of_the_valley"
-    }
+ "variants": {
+  "normal": {
+   "model": "retrofuturecore:modern/lily_of_the_valley"
+  },
+  "inventory": {
+   "model": "retrofuturecore:modern/lily_of_the_valley"
   }
+ }
 }

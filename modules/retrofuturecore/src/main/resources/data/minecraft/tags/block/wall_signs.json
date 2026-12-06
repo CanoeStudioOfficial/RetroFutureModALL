@@ -1,0 +1,101 @@
+{
+  "values": [
+    "minecraft:wall_sign",
+    {
+      "id": "villagerbackport:spruce_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:spruce_wall_sign",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:birch_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:birch_wall_sign",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:acacia_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:acacia_wall_sign",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:jungle_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:jungle_wall_sign",
+      "required": false
+    },
+    {
+      "id": "villagerbackport:dark_oak_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:dark_oak_wall_sign",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:pale_oak_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:pale_oak_wall_sign",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:crimson_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:crimson_wall_sign",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:warped_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:warped_wall_sign",
+      "required": false
+    },
+    {
+      "id": "wildupdatebackport:mangrove_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:mangrove_wall_sign",
+      "required": false
+    },
+    {
+      "id": "trailsandtalesbackport:bamboo_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:bamboo_wall_sign",
+      "required": false
+    },
+    {
+      "id": "trailsandtalesbackport:cherry_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:cherry_wall_sign",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:poplar_wall_sign",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:poplar_wall_sign",
+      "required": false
+    }
+  ]
+}

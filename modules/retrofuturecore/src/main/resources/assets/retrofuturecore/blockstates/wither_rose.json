@@ -1,7 +1,10 @@
 {
-  "variants": {
-    "normal": {
-      "model": "retrofuturecore:wither_rose"
-    }
+ "variants": {
+  "normal": {
+   "model": "retrofuturecore:modern/wither_rose"
+  },
+  "inventory": {
+   "model": "retrofuturecore:modern/wither_rose"
   }
+ }
 }

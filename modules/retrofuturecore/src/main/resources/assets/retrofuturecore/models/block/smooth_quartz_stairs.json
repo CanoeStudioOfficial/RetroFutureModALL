@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "top": "minecraft:blocks/quartz_block_bottom",
-    "bottom": "minecraft:blocks/quartz_block_bottom",
-    "side": "minecraft:blocks/quartz_block_bottom"
-  }
-}

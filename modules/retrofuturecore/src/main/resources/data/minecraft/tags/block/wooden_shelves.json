@@ -1,0 +1,108 @@
+{
+  "values": [
+    {
+      "id": "trickytrialsbackport:acacia_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:acacia_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:bamboo_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:bamboo_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:birch_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:birch_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:cherry_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:cherry_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:crimson_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:crimson_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:dark_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:dark_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:jungle_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:jungle_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:mangrove_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:mangrove_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:oak_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:oak_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:pale_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:pale_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:spruce_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:spruce_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:warped_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:warped_shelf",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:poplar_shelf",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:poplar_shelf",
+      "required": false
+    }
+  ]
+}

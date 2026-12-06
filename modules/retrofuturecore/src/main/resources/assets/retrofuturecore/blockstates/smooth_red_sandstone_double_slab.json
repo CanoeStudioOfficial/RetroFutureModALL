@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "variant=default": {
-      "model": "retrofuturecore:stone_decor_smooth_red_sandstone_full"
-    }
+ "variants": {
+  "variant=default": {
+   "model": "retrofuturecore:modern/smooth_red_sandstone"
   }
+ }
 }

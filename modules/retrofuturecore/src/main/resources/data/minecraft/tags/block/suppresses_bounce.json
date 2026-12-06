@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "buzzybeesbackport:honey_block",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:honey_block",
+      "required": false
+    }
+  ]
+}

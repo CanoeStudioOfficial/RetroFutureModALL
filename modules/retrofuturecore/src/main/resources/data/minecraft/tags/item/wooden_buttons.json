@@ -1,0 +1,81 @@
+{
+  "values": [
+    "minecraft:wooden_button",
+    {
+      "id": "retrofuturecore:spruce_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:birch_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:jungle_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:acacia_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:dark_oak_button",
+      "required": false
+    },
+    {
+      "id": "trickytrialsbackport:pale_oak_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:pale_oak_button",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:crimson_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:crimson_button",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:warped_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:warped_button",
+      "required": false
+    },
+    {
+      "id": "wildupdatebackport:mangrove_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:mangrove_button",
+      "required": false
+    },
+    {
+      "id": "trailsandtalesbackport:bamboo_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:bamboo_button",
+      "required": false
+    },
+    {
+      "id": "trailsandtalesbackport:cherry_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:cherry_button",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:poplar_button",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:poplar_button",
+      "required": false
+    }
+  ]
+}

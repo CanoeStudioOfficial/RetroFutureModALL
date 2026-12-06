@@ -1,7 +1,0 @@
-{
-  "vertex": "retrofuturecore:sky_occluder",
-  "fragment": "retrofuturecore:sky_occluder",
-  "uniforms": [
-    {"name": "OcclusionAngles", "type": "float", "count": 2, "values": [-1.0, -8.0]}
-  ]
-}

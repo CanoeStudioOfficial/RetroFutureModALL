@@ -1,10 +1,10 @@
 {
-  "variants": {
-    "half=bottom,variant=default": {
-      "model": "retrofuturecore:diorite_slab"
-    },
-    "half=top,variant=default": {
-      "model": "retrofuturecore:diorite_slab_top"
-    }
+ "variants": {
+  "half=bottom,variant=default": {
+   "model": "retrofuturecore:modern/diorite_slab"
+  },
+  "half=top,variant=default": {
+   "model": "retrofuturecore:modern/diorite_slab_top"
   }
+ }
 }

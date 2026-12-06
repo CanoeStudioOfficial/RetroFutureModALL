@@ -1,5 +1,0 @@
-{
-  "conditions": {
-    "feature_enabled": "com.canoestudio.retrofuturecore.common.advancement.RFCFeatureConditionFactory"
-  }
-}

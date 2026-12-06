@@ -1,6 +1,0 @@
-{
-  "parent": "retrofuturecore:block/stone_decor_wall_side_tall",
-  "textures": {
-    "wall": "minecraft:blocks/stonebrick"
-  }
-}

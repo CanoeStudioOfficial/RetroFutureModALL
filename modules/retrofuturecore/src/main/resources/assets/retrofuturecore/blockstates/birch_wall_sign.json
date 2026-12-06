@@ -1,16 +1,19 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "retrofuturecore:birch_sign_particle"
-    },
-    "facing=south": {
-      "model": "retrofuturecore:birch_sign_particle"
-    },
-    "facing=east": {
-      "model": "retrofuturecore:birch_sign_particle"
-    },
-    "facing=west": {
-      "model": "retrofuturecore:birch_sign_particle"
-    }
+ "variants": {
+  "facing=east": {
+   "model": "retrofuturecore:modern/birch_wall_sign",
+   "y": 270
+  },
+  "facing=north": {
+   "model": "retrofuturecore:modern/birch_wall_sign",
+   "y": 180
+  },
+  "facing=south": {
+   "model": "retrofuturecore:modern/birch_wall_sign"
+  },
+  "facing=west": {
+   "model": "retrofuturecore:modern/birch_wall_sign",
+   "y": 90
   }
+ }
 }

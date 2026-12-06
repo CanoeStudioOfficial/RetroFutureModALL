@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/upper_slab",
-  "textures": {
-    "top": "retrofuturecore:blocks/smooth_stone",
-    "bottom": "retrofuturecore:blocks/smooth_stone",
-    "side": "retrofuturecore:blocks/smooth_stone_slab_side"
-  }
-}

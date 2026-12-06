@@ -1,0 +1,609 @@
+package com.canoestudio.retrofuturecore;
+
+import com.canoestudio.retrofuturecore.settings.Setting;
+
+import net.minecraftforge.common.config.Config;
+import net.minecraftforge.common.config.ConfigManager;
+import net.minecraftforge.fml.client.event.ConfigChangedEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+
+/**
+ * Settings that belong to the whole family rather than to one backport.
+ *
+ * <p>Each category is its own class extending {@code Object}: Forge 1.12's config manager only
+ * treats a field as a category when its type's superclass is exactly {@code Object}.
+ *
+ * <p>A setting that used to live in one backport's config is read across from there once, the
+ * first time this file is written - see {@link com.canoestudio.retrofuturecore.config.ConfigImport}.
+ */
+@Config(modid = RetroFutureCore.MOD_ID, name = RetroFutureCore.MOD_ID)
+public final class CoreConfig {
+
+    @Setting.Feature(icon = "minecraft:painting")
+    @Config.LangKey("config.retrofuturecore.textures")
+    @Config.Comment("Vanilla's textures as the newest installed backport's version has them.")
+    public static final Textures textures = new Textures();
+
+    @Setting.Feature(icon = "minecraft:map")
+    @Config.LangKey("config.retrofuturecore.presentation")
+    @Config.Comment("The parts of the game's look that follow the newest installed backport, as vanilla's did at that version.")
+    public static final PresentationSettings presentation = new PresentationSettings();
+
+    @Setting.Feature(icon = "minecraft:item_frame", toggle = "newerLook")
+    @Config.LangKey("config.retrofuturecore.lookAndFeel")
+    @Config.Comment("The newer look and feel the installed backports bring, part by part. Also on the Look & Feel page.")
+    public static final LookAndFeelSettings lookAndFeel = new LookAndFeelSettings();
+
+    @Setting.Feature(icon = "minecraft:compass")
+    @Config.LangKey("config.retrofuturecore.features")
+    @Config.Comment("Single newer features, on or off whatever the look version. Also on the Look & Feel page.")
+    public static final FeatureSettings features = new FeatureSettings();
+
+    @Setting.Feature(icon = "minecraft:grass")
+    @Config.LangKey("config.retrofuturecore.rendering")
+    @Config.Comment("How the world's chunks are rebuilt when blocks change, as later versions do it.")
+    public static final Rendering rendering = new Rendering();
+
+    @Setting.Feature(icon = "minecraft:knowledge_book", toggle = "unlockRecipes")
+    @Config.LangKey("config.retrofuturecore.recipes")
+    @Config.Comment("The backports' crafting recipes in the recipe book, unlocked the way vanilla unlocks its own.")
+    public static final Recipes recipes = new Recipes();
+
+    @Setting.Feature(icon = "minecraft:command_block")
+    @Config.LangKey("config.retrofuturecore.commands")
+    @Config.Comment("Commands later versions added, as today's game has them. Each takes effect when a world loads.")
+    public static final Commands commands = new Commands();
+
+    @Setting.Feature(icon = "minecraft:structure_block", toggle = "dataStructures")
+    @Config.LangKey("config.retrofuturecore.structure")
+    @Config.Comment("Structures read from today's data files (data/<namespace>/worldgen), in mod jars and in config/retrofuturecore/structures.")
+    public static final StructureSettings structure = new StructureSettings();
+
+    @Setting.Feature(icon = "minecraft:snowball")
+    @Config.LangKey("config.retrofuturecore.freezing")
+    @Config.Comment("Freeze ticks (1.17's frozen counter, with 26.4's rules), shared by the backports that freeze things.")
+    public static final Freezing freezing = new Freezing();
+
+    @Setting.Feature(icon = "minecraft:name_tag")
+    @Config.LangKey("config.retrofuturecore.tags")
+    @Config.Comment("Today's tags (data/<namespace>/tags), read from mod jars and config/retrofuturecore/structures.")
+    public static final TagSettings tags = new TagSettings();
+
+    @Setting.Feature(icon = "minecraft:fish")
+    @Config.LangKey("config.retrofuturecore.movement")
+    @Config.Comment("How players move, as later versions have it, for games without a backport that brings its own setting.")
+    public static final Movement movement = new Movement();
+
+    @Setting.Feature(icon = "minecraft:water_bucket")
+    @Config.LangKey("config.retrofuturecore.waterlogging")
+    @Config.Comment("Which blocks hold water, and whose waterlogging holds it.")
+    public static final WaterloggingSettings waterlogging = new WaterloggingSettings();
+
+    @Setting.Feature(icon = "minecraft:sapling")
+    @Config.LangKey("config.retrofuturecore.biomes")
+    @Config.Comment("How often the backports' biomes generate. Also on the Biome Weights page.")
+    public static final BiomeSettings biomes = new BiomeSettings();
+
+    private CoreConfig() {
+    }
+
+    public static final class StructureSettings {
+
+        @Config.Comment({
+                "Generate the jigsaw structures today's data files describe: every structure set in",
+                "data/<namespace>/worldgen/structure_set of a mod jar, or of a structure pack (a folder, .zip or",
+                ".jar laid out like a datapack) in config/retrofuturecore/structures. Off: none of them start.",
+                "",
+                "Only changes chunks generated after it is changed. Takes effect the next time the game starts."
+        })
+        @Setting.Server
+        @Setting.NewChunks
+        @Config.RequiresMcRestart
+        public boolean dataStructures = true;
+
+        @Config.Comment({
+                "Structure or structure set ids that are not generated, such as 'examplemod:tower' or",
+                "'examplemod:towers'; 'examplemod:*' leaves out every one of that namespace.",
+                "",
+                "Takes effect the next time the game starts."
+        })
+        @Setting.Server
+        @Setting.NewChunks
+        @Setting.ListOf(Setting.Kind.ANY)
+        @Config.RequiresMcRestart
+        public String[] blacklist = {};
+
+        @Config.Comment({
+                "When the structure block saves a structure (<world>/structures/<name>.nbt), also save a copy in",
+                "today's format to <world>/generated/minecraft/structure/<name>.nbt, which today's Java Edition",
+                "loads with a structure block. The 1.12.2 file is unchanged. /retrofuturecore export-structure",
+                "converts structures saved before."
+        })
+        @Setting.Server
+        public boolean exportModern = true;
+    }
+
+    public static final class Commands {
+
+        @Config.Comment({
+                "1.20.3's /tick (operators, permission level 3): query, rate, freeze, unfreeze, step and",
+                "sprint. Freezing stops everything but players and what they ride, and the client follows",
+                "the server's tick rate. Off: no /tick, and the server runs at 20 ticks per second."
+        })
+        @Setting.Server
+        public boolean tick = true;
+
+        @Config.Comment("1.20.2's /random: random value, random roll and random reset, with saved sequences.")
+        @Setting.Server
+        public boolean random = true;
+
+        @Config.Comment("1.16's /attribute: read and change an entity's attributes and modifiers, by today's names (permission level 2).")
+        @Setting.Server
+        public boolean attribute = true;
+
+        @Config.Comment("1.19.4's /ride: ride mount and ride dismount (permission level 2).")
+        @Setting.Server
+        public boolean ride = true;
+
+        @Config.Comment("1.21.2's /rotate: turn an entity to a rotation or to face a position or entity (permission level 2).")
+        @Setting.Server
+        public boolean rotate = true;
+
+        @Config.Comment("1.15's /spectate: watch an entity in spectator mode, or stop (permission level 2).")
+        @Setting.Server
+        public boolean spectate = true;
+
+        @Config.Comment("1.14's /teammsg and its alias /tm: a message to your own team (everyone may use it).")
+        @Setting.Server
+        public boolean teamMsg = true;
+
+        @Config.Comment("26.3's /swing: make entities swing an arm, with an animation and a duration (permission level 2).")
+        @Setting.Server
+        public boolean swing = true;
+
+        @Config.Comment({
+                "1.21.11's game rule names: /gamerule suggests, lists and answers with advance_time,",
+                "spawn_phantoms and the rest from the 1.21.11 look on. The old names (doDaylightCycle) still",
+                "work when typed, and worlds keep them. Off: the old names are shown; the new ones still work."
+        })
+        @Setting.Server
+        public boolean gameRuleNames = true;
+    }
+
+    /** How vanilla's blocks hold water with Fluidlogged API ({@code waterlog.fluidlogged.WaterRules}). */
+    public enum WaterloggingMode {
+        /** Current Java: doors, fence gates, buttons, pressure plates and the rest stay dry. */
+        VANILLA,
+        /** As VANILLA, but a player who sneaks while placing one (or emptying a bucket into one) keeps the water. */
+        SNEAK,
+        /** Fluidlogged API's own list decides, as without RetroFutureCore. */
+        ALWAYS
+    }
+
+    public static final class WaterloggingSettings {
+
+        @Config.Comment({
+                "How vanilla's blocks, and other mods' blocks built on them, hold water. VANILLA: as in current",
+                "Java. Doors, fence gates, buttons, pressure plates, levers, redstone, heads and the rest stay dry,",
+                "and a door placed in water leaves an air pocket; stairs, slabs, fences, walls, panes, trapdoors,",
+                "signs, chests, ladders, rails and leaves take only water sources. SNEAK: the same, but sneak while",
+                "placing one of the dry blocks, or while emptying a bucket into it, and it keeps the water. ALWAYS:",
+                "Fluidlogged API's own list decides. The backports' own blocks follow current Java either way.",
+                "With RetroFutureCore's own waterlogging, ALWAYS adds the doors, fence gates and the rest to the blocks",
+                "holding water. Blocks already holding water keep it."
+        })
+        @Setting.Server
+        public WaterloggingMode vanillaBlocks = WaterloggingMode.VANILLA;
+
+        @Config.Comment({
+                "Without Fluidlogged API: RetroFutureCore's own waterlogging, in every world and at every height. Saved",
+                "as Fluidlogged API saves it, so a world keeps its water when Fluidlogged API is added or removed. With",
+                "Fluidlogged API installed it always does the waterlogging and this does nothing. Off: blocks hold no",
+                "water without Fluidlogged API, as before RetroFutureCore 1.7.0. Takes effect on restart.",
+                "",
+                "On a server, the server's value decides: a client with it on draws no kept water and guesses no bucket",
+                "fills while the server has it off. A client needs it on itself (and a restart) to see the water of a",
+                "server that has it on; its log says so."
+        })
+        @Setting.Server
+        @Config.RequiresMcRestart
+        public boolean builtIn = true;
+    }
+
+    public static final class BiomeSettings {
+
+        @Config.RequiresWorldRestart
+        @Config.Comment({"How often each of the backports' biomes generates, as 'modid:biome=number': 1 is the default, 2",
+                "doubles it, 0.5 halves it, 0 turns it off. Only chunks generated from now on change; chunks already",
+                "generated keep their biomes. A line for a mod that isn't installed does nothing; a missing line is 1.",
+                "Until RetroFutureCore 1.6.0 each backport had its own list;",
+                "Core read those into this one once. Nether Update's nether biomes: 1 is 1.16's map for the seed, more",
+                "grows a biome, less shrinks it, 0 removes it."})
+        @Setting.NewChunks
+        @Config.LangKey("config.retrofuturecore.biomes.weights")
+        public String[] weights = {
+                "cavesandcliffsbackport:lush_caves=1",
+                "cavesandcliffsbackport:dripstone_caves=1",
+                "wildupdatebackport:mangrove_swamp=1",
+                "wildupdatebackport:deep_dark=1",
+                "updateaquaticbackport:warm_ocean=1",
+                "updateaquaticbackport:lukewarm_ocean=1",
+                "updateaquaticbackport:deep_lukewarm_ocean=1",
+                "updateaquaticbackport:cold_ocean=1",
+                "updateaquaticbackport:deep_cold_ocean=1",
+                "updateaquaticbackport:frozen_ocean=1",
+                "updateaquaticbackport:deep_frozen_ocean=1",
+                "villagerbackport:bamboo_jungle=1",
+                "trailsandtalesbackport:cherry_grove=1",
+                "trickytrialsbackport:pale_garden=1",
+                "gamedropsbackport:dappled_forest=1",
+                "gamedropsbackport:sulfur_caves=1",
+                "gamedropsbackport:ice_caves=1",
+                "netherupdatebackport:nether_wastes=1",
+                "netherupdatebackport:crimson_forest=1",
+                "netherupdatebackport:warped_forest=1",
+                "netherupdatebackport:soul_sand_valley=1",
+                "netherupdatebackport:basalt_deltas=1"};
+    }
+
+    public static final class Freezing {
+
+        @Config.Comment({
+                "Mobs that never freeze, by id (modid:name), besides 26.4's: polar bears, snow golems and",
+                "every undead mob. Freeze ticks are shared by the family: Caves & Cliffs' powder snow and",
+                "Game Drops' Freezing effect both add to them."
+        })
+        @Setting.Server
+        public String[] freezeImmuneMobs = new String[0];
+
+        @Config.Comment("Mobs that take five times the freeze damage, besides blazes, magma cubes and striders.")
+        @Setting.Server
+        public String[] freezeHurtsExtraMobs = new String[0];
+
+        @Config.Comment("Armor items that keep their wearer from freezing, by id, besides every piece of leather armor.")
+        @Setting.Server
+        public String[] freezeImmuneWearables = new String[0];
+    }
+
+    public static final class TagSettings {
+
+        @Config.Comment({
+                "Make tags from the Ore Dictionary: #ore:<name> for each name as it is (#ore:ingotiron), and",
+                "today's #forge: and #c: tags for the names that have one (ingotIron is #forge:ingots/iron and",
+                "#c:ingots/iron). A tag file with \"replace\": true takes their place. Off: only tag files count."
+        })
+        @Setting.Server
+        public boolean oreDictionaryTags = true;
+    }
+
+    public static final class Movement {
+
+        @Config.Comment({
+                "1.13's swimming: sprint with your head under water to swim, lying flat in a 0.6-block-tall shape,",
+                "moving faster and following where you look, through one-block gaps. With Update Aquatic Backport",
+                "installed, its swimming.enabled decides instead. On a server, the server's setting counts."
+        })
+        @Setting.Server
+        public boolean swimming = true;
+
+        @Config.Comment({
+                "1.14's crawling: with no room to stand or crouch, such as under a trapdoor, you lie flat and crawl.",
+                "With Village & Pillage Backport or Update Aquatic Backport installed, their Crawling setting decides",
+                "instead. On a server, the server's setting counts, for players with RetroFutureCore 1.6.1 or later."
+        })
+        @Setting.Server
+        public boolean crawling = true;
+
+        @Config.Comment({
+                "1.14's shorter crouch: crouching makes you 1.5 blocks tall, so you fit through 1.5-block gaps. With",
+                "Village & Pillage Backport installed, its Short Crouch setting decides instead. On a server, the",
+                "server's setting counts, for players with RetroFutureCore 1.6.1 or later."
+        })
+        @Setting.Server
+        public boolean shortCrouch = true;
+    }
+
+    public static final class Recipes {
+
+        @Config.Comment({
+                "Unlock the backports' crafting recipes the way vanilla unlocks its own: holding an iron",
+                "ingot gives the smithing table's recipe, a stick or coal the campfire's. The recipe toast",
+                "shows and the recipe appears in the recipe book. Off: the recipes still craft but never",
+                "show in the recipe book.",
+                "",
+                "Recipes already unlocked stay unlocked."
+        })
+        @Setting.Server
+        public boolean unlockRecipes = true;
+    }
+
+    /** Current vanilla's "Chunk Builder" video setting ({@code prioritizeChunkUpdates}, from 1.18.2), by its own value names. */
+    public enum BlockUpdates {
+        /** "Threaded": every rebuild goes to the chunk builder threads (current vanilla's default). */
+        NONE,
+        /** "Semi Blocking": only chunks the player changed are rebuilt at once. */
+        PLAYER_AFFECTED,
+        /** "Fully Blocking": also every changed chunk near the camera, the only rule before 1.18.2. */
+        NEARBY
+    }
+
+    public static final class Rendering {
+
+        @Config.Comment({
+                "Which changed chunks the game rebuilds at once, holding up the frame, instead of on the",
+                "chunk builder threads. Current vanilla's \"Chunk Builder\" video setting (1.18.2 on):",
+                "  NONE - none; every rebuild is threaded (\"Threaded\", current vanilla's default; a block",
+                "    you break can leave a hole for a frame),",
+                "  PLAYER_AFFECTED - only chunks you changed yourself, by placing or breaking a block",
+                "    (\"Semi Blocking\"),",
+                "  NEARBY - also every changed chunk within about 28 blocks of the camera (\"Fully Blocking\",",
+                "    the only rule before 1.18.2). Blocks the server changes nearby, such as a kelp or sugar",
+                "    cane column breaking, then cost a rebuild on the render thread every tick.",
+                "",
+                "Client only; a server ignores it. Takes effect at once. OptiFine, Celeritas, Vintagium and",
+                "Nothirium replace this part of the game with their own threaded rebuilds; with them it does nothing."
+        })
+        @Setting.Client
+        public BlockUpdates blockUpdates = BlockUpdates.PLAYER_AFFECTED;
+    }
+
+    public static final class PresentationSettings {
+
+        @Config.Comment({
+                "Which panorama the title screen shows behind its buttons:",
+                "  LATEST - the custom panorama if there is one, otherwise the newest installed backport's (vanilla's choice),",
+                "  CUSTOM - the custom panorama: six faces in config/retrofuturecore/panorama, a mod's, or a resource pack's",
+                "           (docs/CUSTOM_PANORAMA.md),",
+                "  a version, such as 1.14 - that version's, if a backport of it is installed (1.12.2 for 1.12.2's own),",
+                "  ROTATE - a different one each time the game starts, the custom one included.",
+                "",
+                "Client only; a server ignores it. Takes effect the next time the game starts."
+        })
+        @Setting.Client
+        @Config.RequiresMcRestart
+        public String panorama = "LATEST";
+
+        @Config.Comment({
+                "Where the pause menu's Report Bugs button goes. By default, the backports' Discord.",
+                "A modpack can point it at its own page. Leave it empty to hide the button.",
+                "",
+                "Client only; a server ignores it."
+        })
+        @Setting.Client
+        public String reportBugsLink = "https://discord.gg/kxQvMDJBTN";
+
+        @Config.Comment({
+                "Where the pause menu's Give Feedback button goes. By default, the backports' Discord.",
+                "A modpack can point it at its own page. Leave it empty for Mojang's feedback site.",
+                "",
+                "Client only; a server ignores it."
+        })
+        @Setting.Client
+        public String giveFeedbackLink = "https://discord.gg/kxQvMDJBTN";
+
+        @Config.Comment({
+                "For modpacks: a version the game looks like even without a backport of it installed, such as 1.16",
+                "or 26.4: RetroFutureCore's own pieces of each version up to it (panorama, menus, options screens,",
+                "splashes, chat, F3). Content still comes only from installed backports. A newer installed backport",
+                "still sets the look, and Newest Look and the Look & Feel switches still apply. Empty: none.",
+                "",
+                "Client only; a server ignores it. Takes effect the next time the game starts."
+        })
+        @Setting.Client
+        @Config.RequiresMcRestart
+        public String lookVersion = "";
+    }
+
+    /**
+     * The Look &amp; Feel page's switches ({@link com.canoestudio.retrofuturecore.presentation.LookArea}). Client only: each
+     * player picks their own look, and a server ignores these. Off puts that part back to 1.12.2's; the backports stay
+     * installed and their content is unchanged.
+     */
+    public static final class LookAndFeelSettings {
+
+        @Config.Comment({
+                "Use the newer look and feel the installed backports bring. Off: everything below looks and",
+                "feels as 1.12.2, and each switch keeps its own choice for when this is on again.",
+                "",
+                "Client only; a server ignores it."
+        })
+        @Setting.Client
+        public boolean newerLook = true;
+
+        @Config.Comment({
+                "The newest version whose look is used: Latest (the newest installed backport), or a version",
+                "such as 1.16 to stop there even with later backports installed.",
+                "",
+                "Client only; a server ignores it."
+        })
+        @Setting.Client
+        public String newestLook = "LATEST";
+
+        @Config.Comment("The newer world-loading screens: the spawn-area percentage, the chunk grid, the panorama behind it. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean loadingScreens = true;
+
+        @Config.Comment("The Mojang Studios screen when resources load. Off: none, as 1.12.2.")
+        @Setting.Client
+        public boolean startupScreen = true;
+
+        @Config.Comment("The newer title screen: panorama, logo, fade-in and Accessibility button. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean titleScreen = true;
+
+        @Config.Comment("The newer versions' splash texts. Off: 1.12.2's list.")
+        @Setting.Client
+        public boolean splashes = true;
+
+        @Config.Comment("Newer menus and buttons: backgrounds, button text, the pause and death screens, world backups. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean menus = true;
+
+        @Config.Comment("The newer options screens (Accessibility, Mouse, Controls, Key Binds) and the options on them. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean optionsScreens = true;
+
+        @Config.Comment("The newer Video Settings: layout, sections, preset and its options. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean videoSettings = true;
+
+        @Config.Comment("Command suggestions and the newer chat options. Off: 1.12.2's Tab completion and chat.")
+        @Setting.Client
+        public boolean chat = true;
+
+        @Config.Comment("The newer F3 screen, F3 keys, Debug Options and charts. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean debug = true;
+
+        @Config.Comment("The music toast and the newer toast textures. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean toasts = true;
+
+        @Config.Comment("The creative order, slot highlights and newer container textures. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean inventory = true;
+
+        @Config.Comment("The newer menu music, in-game music and music options. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean music = true;
+
+        @Config.Comment("Each version's fog, sky, clouds and sunrise. Off: 1.12.2's.")
+        @Setting.Client
+        public boolean sky = true;
+
+        @Config.Comment("Vanilla's text as the newer versions word it. Off: 1.12.2's wording.")
+        @Setting.Client
+        public boolean wording = true;
+
+        @Config.Comment({
+                "Air bubbles stay on screen after you surface, while your air refills (1.13 on). Off: they show",
+                "only under water, as 1.12.2. Client only; a server ignores it."
+        })
+        @Setting.Client
+        public boolean airAfterSurfacing = true;
+
+        @Config.Comment({
+                "When a HUD mod draws a bar itself (Classic Bars, Better UX, RPG-Hud; Mantle for hearts), the",
+                "backports' version of that bar steps aside instead of drawing a second one: air bubbles,",
+                "frozen hearts, the locator bar. Off: the backports do not look for them.",
+                "Client only; a server ignores it."
+        })
+        @Setting.Client
+        public boolean hudModsStepAside = true;
+    }
+
+    /** A single feature's setting ({@link com.canoestudio.retrofuturecore.presentation.Features}). */
+    public enum FeatureSetting {
+        /** Follows the look: on from the version that added it, as today. */
+        DEFAULT,
+        /** On at any look version. */
+        ON,
+        /** Off at any look version. */
+        OFF
+    }
+
+    /**
+     * Single newer features ({@link com.canoestudio.retrofuturecore.presentation.Feature}): DEFAULT follows the look version,
+     * ON turns one on below its version, OFF turns it off. Client only; a server ignores these.
+     */
+    public static final class FeatureSettings {
+
+        @Config.Comment({"1.15's Sneak and Sprint: Hold or Toggle (Accessibility Settings).", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting sneakSprintToggles = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.16's game mode switcher on F3 + F4.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting gameModeSwitcher = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.18's autosave indicator: \"Saving world\" at the bottom right while a save runs.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting autosaveIndicator = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.19.4's Notification Time: how long toasts, subtitles and the held item's name stay.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting notificationTime = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.20.2's F3 + 1 and F3 + 2 charts in place of the lagometer.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting frameCharts = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.2's Reduce FPS When: a lower frame rate while away or minimized (Video Settings).", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting reduceFpsWhenInactive = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.2's High Contrast Block Outlines (Accessibility Settings).", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting highContrastOutline = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.2's air bubbles that pop, with a sound, as air runs out.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting airBubblePop = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.2's item names colored by rarity in tooltips.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting itemRarityTooltips = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.6's locator bar: other players as dots on the experience bar. Hidden when the",
+                "locatorBar game rule is false. DEFAULT: on with a 1.21.6 or later backport installed; ON and OFF", "ignore it. Client only; the server sends positions to the players who show the bar."})
+        @Setting.Look("features")
+        public FeatureSetting locatorBar = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.9's Invert Mouse X (Mouse Settings).", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting invertMouseX = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.9's Sprint Window: double-tap forward to sprint, in ticks (Controls).", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting sprintWindow = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.21.9's Save Unsent Chats: a message closed with Escape stays as a draft.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting chatDrafts = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"26.4's Repeat Recipe: R places the recipe book's last recipe again.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting repeatRecipe = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"26.4's Other Players screen on P: mute players' chat.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting otherPlayers = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"26.4's Improved Fog: the fog takes the sky's color (Video Settings).", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting improvedFog = FeatureSetting.DEFAULT;
+    }
+
+    public static final class Textures {
+
+        @Config.Comment({
+                "Give vanilla's blocks, items and mobs the textures of the newest installed backport's",
+                "version: 1.14's Texture Update to begin with, then every later version's retextures up",
+                "to that one, such as 1.17's ores with Caves & Cliffs Backport. Off keeps 1.12.2's, and",
+                "also puts back 1.12.2's look for the backports' own copies of things 1.12.2 already had",
+                "(the tuxedo, red and Siamese cats). Blocks drawn on the other netherrack follow it: other",
+                "mods' nether ores and Biomes O' Plenty's overgrown netherrack take the modern one when on,",
+                "the backports' nylium and nether gold ore take 1.12.2's when off.",
+                "",
+                "Client only; a server ignores it. Resource packs you pick, and other mods that change a",
+                "vanilla texture on purpose, still win over it. Villagers, horses and water keep 1.12.2's",
+                "textures either way, and a texture a later version redrew for a new model keeps its older",
+                "look: those don't fit 1.12.2's models or colors.",
+                "",
+                "Changing it in game reloads resources, as F3+T does."
+        })
+        @Setting.Client
+        public boolean modernTextures = true;
+    }
+
+    /** Writes edits made through the in-game config screen back onto the fields. */
+    public static final class EventHandler {
+
+        @SubscribeEvent
+        public void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
+            if (RetroFutureCore.MOD_ID.equals(event.getModID())) {
+                ConfigManager.sync(RetroFutureCore.MOD_ID, Config.Type.INSTANCE);
+            }
+        }
+    }
+}

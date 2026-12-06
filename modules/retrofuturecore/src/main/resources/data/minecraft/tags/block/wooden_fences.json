@@ -1,0 +1,66 @@
+{
+  "values": [
+    "minecraft:acacia_fence",
+    "minecraft:birch_fence",
+    "minecraft:dark_oak_fence",
+    "minecraft:fence",
+    "minecraft:jungle_fence",
+    "minecraft:spruce_fence",
+    {
+      "id": "trickytrialsbackport:pale_oak_fence",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:pale_oak_fence",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:crimson_fence",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:crimson_fence",
+      "required": false
+    },
+    {
+      "id": "netherupdatebackport:warped_fence",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:warped_fence",
+      "required": false
+    },
+    {
+      "id": "wildupdatebackport:mangrove_fence",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:mangrove_fence",
+      "required": false
+    },
+    {
+      "id": "trailsandtalesbackport:bamboo_fence",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:bamboo_fence",
+      "required": false
+    },
+    {
+      "id": "trailsandtalesbackport:cherry_fence",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:cherry_fence",
+      "required": false
+    },
+    {
+      "id": "gamedropsbackport:poplar_fence",
+      "required": false
+    },
+    {
+      "id": "retrofuturecore:poplar_fence",
+      "required": false
+    }
+  ]
+}

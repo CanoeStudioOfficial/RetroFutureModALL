@@ -1,6 +1,0 @@
-{
-  "parent": "retrofuturecore:block/stone_decor_wall_side",
-  "textures": {
-    "wall": "minecraft:blocks/nether_brick"
-  }
-}
