@@ -77,6 +77,50 @@ dependencies {
     // }
 }
 
+// CurseForge file ids for the whole family, kept in one place.
+def curseDependencies = [
+        fluidlogged  : 'curse.maven:fluidlogged-api-485654:8445863',
+        rtgu         : 'curse.maven:rtgu-648514:4696300',
+        cubicChunks  : 'curse.maven:cubicchunks-292243:9027901',
+        netherApi    : 'curse.maven:nether-api-1306115:9271331',
+        dynamicTrees : 'curse.maven:dynamic-trees-252818:3812473',
+        // Testing-only: a deobf copy with non-required mixins lives in run/mods/actinium-dev.jar.
+        actinium     : 'curse.maven:actinium-1-12-2-optimization-1650442:9871109'
+]
+def currentModId = propertyString('mod_id')
+
+dependencies {
+    // Every theme module builds against Core.
+    if (currentModId != 'retrofuturecore') {
+        implementation project(':retrofuturecore')
+    }
+
+    // Fluidlogged API is a dev runtime dependency for themes and compile-only for Core.
+    // Pass -PdisableFluidlogged=true to test RetroFutureCore's built-in waterlogging instead.
+    def useFluidlogged = !project.hasProperty('disableFluidlogged')
+            || project.property('disableFluidlogged').toString() != 'true'
+    if (currentModId == 'retrofuturecore') {
+        compileOnly rfg.deobf(curseDependencies.fluidlogged)
+        compileOnly rfg.deobf(curseDependencies.rtgu)
+        compileOnly rfg.deobf(curseDependencies.dynamicTrees)
+        // Actinium 0.1.1 calls MixinBooter's ModDiscoverer, which is newer than the project's 11.13 default.
+        runtimeOnly 'zone.rong:mixinbooter:12.6'
+    } else if (useFluidlogged) {
+        implementation rfg.deobf(curseDependencies.fluidlogged)
+    }
+
+    if (currentModId == 'retrofutureupdateaquatic') {
+        compileOnly rfg.deobf(curseDependencies.rtgu)
+    }
+    if (currentModId == 'retrofuturelushcave') {
+        compileOnly rfg.deobf(curseDependencies.cubicChunks)
+    }
+    if (currentModId == 'retrofuturenetherupdate') {
+        // Nether API ships deobfuscated artifacts.
+        compileOnly curseDependencies.netherApi
+    }
+}
+
 // Need reobfJar to use uber jars, so dependencies that are shaded in are present
 // Only redirect reobfJar through shadowJar when there's actually something to shade
 if (!configurations.shade.dependencies.empty) {

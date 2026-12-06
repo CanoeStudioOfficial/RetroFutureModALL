@@ -43,6 +43,7 @@ public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
             ChunkRebuildsTransformer.class.getName(),
             WaterloggableTransformer.class.getName(),
             BuiltinWaterTransformer.class.getName(),
+            ActiniumWaterTransformer.class.getName(),
             ExtendedFluidStatesTransformer.class.getName(),
             FluidDisplaceTransformer.class.getName(),
             QuarkCandlesTransformer.class.getName(),
