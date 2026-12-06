@@ -1,7 +1,0 @@
-{
-  "parent": "block/cube_column",
-  "textures": {
-    "side": "retrofuturetrailsandtales:block/stripped_cherry_log",
-    "end": "retrofuturetrailsandtales:block/stripped_cherry_log_top"
-  }
-}
