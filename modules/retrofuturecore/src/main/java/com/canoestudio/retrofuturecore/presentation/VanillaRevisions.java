@@ -137,7 +137,7 @@ public final class VanillaRevisions {
         if (vanillaRenderer == null) {
             net.minecraftforge.fml.common.Loader loader = net.minecraftforge.fml.common.Loader.instance();
             vanillaRenderer = !net.minecraftforge.fml.client.FMLClientHandler.instance().hasOptifine() && !loader.isModLoaded("celeritas")
-                    && !loader.isModLoaded("vintagium") && !loader.isModLoaded("nothirium");
+                    && !loader.isModLoaded("vintagium") && !loader.isModLoaded("nothirium") && !loader.isModLoaded("actinium");
         }
         return vanillaRenderer;
     }
