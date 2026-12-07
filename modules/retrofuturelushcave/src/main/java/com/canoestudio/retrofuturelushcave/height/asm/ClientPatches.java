@@ -412,6 +412,38 @@ final class ClientPatches {
         }
     }
 
+    static final class ActiniumDepthPatch extends ClassPatch {
+        ActiniumDepthPatch() {
+            super("com.dhj.actinium.compat.depthsupdate.DepthsUpdateCompat");
+        }
+
+        @Override
+        protected void apply(ClassNode node) {
+            // Actinium only asks Depth Update for a world's height range. Its own terrain renderer already
+            // maps those values to storage slots; answering from our height layout is all it needs.
+            constant(node, "getMinSection", "(Lnet/minecraft/world/World;)I", "minSection");
+            constant(node, "getMaxSection", "(Lnet/minecraft/world/World;)I", "maxSection");
+            constant(node, "getSectionCount", "(Lnet/minecraft/world/World;)I", "sections");
+            constant(node, "getMinBuildHeight", "(Lnet/minecraft/world/World;)I", "minY");
+            MethodNode m = Asm.method(node, "toStorageIndex", "toStorageIndex", "(Lnet/minecraft/world/World;I)I");
+            if (site("toStorageIndex", m != null)) {
+                InsnList head = list(new VarInsnNode(Opcodes.ALOAD, 0), new VarInsnNode(Opcodes.ILOAD, 1),
+                        heights("storageIndex", "(Lnet/minecraft/world/World;I)I"), insn(Opcodes.IRETURN));
+                head.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+                m.instructions.insert(head);
+            }
+        }
+
+        private void constant(ClassNode node, String name, String desc, String hook) {
+            MethodNode m = Asm.method(node, name, name, desc);
+            if (site(name, m != null)) {
+                InsnList head = list(new VarInsnNode(Opcodes.ALOAD, 0), heights(hook, desc), insn(Opcodes.IRETURN));
+                head.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+                m.instructions.insert(head);
+            }
+        }
+    }
+
     static final class EntityCullingAccessPatch extends ClassPatch {
         EntityCullingAccessPatch() {
             super("meldexun.entityculling.util.CachedBlockAccess");

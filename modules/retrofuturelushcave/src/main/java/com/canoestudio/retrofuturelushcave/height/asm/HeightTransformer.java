@@ -86,6 +86,7 @@ public final class HeightTransformer implements IClassTransformer {
                 new ClientPatches.CeleritasManagerPatch(),
                 new ClientPatches.CeleritasSectionPatch(),
                 new ClientPatches.CeleritasSlicePatch(),
+                new ClientPatches.ActiniumDepthPatch(),
                 new ClientPatches.EntityCullingAccessPatch(),
                 new ClientPatches.NothiriumWorldUtilPatch(),
                 new ClientPatches.NothiriumRenderChunkPatch(),
@@ -118,6 +119,7 @@ public final class HeightTransformer implements IClassTransformer {
             // Celeritas, Nothirium, VintageFix, OptiFine, Alfheim and Phosphor classes (and EagleMixins', skipped above)
             // exist only with those mods installed.
             out.put(p.target, !p.target.startsWith("org.taumc.") && !p.target.startsWith("meldexun.")
+                    && !p.target.startsWith("com.dhj.actinium.")
                     && !p.target.startsWith("org.embeddedt.vintagefix.") && !p.target.startsWith("net.optifine.")
                     && !p.target.startsWith("dev.redstudio.alfheim.") && !p.target.startsWith("me.jellysquid.mods.phosphor."));
         }

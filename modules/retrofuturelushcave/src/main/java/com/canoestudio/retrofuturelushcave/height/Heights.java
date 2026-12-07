@@ -58,6 +58,11 @@ public final class Heights {
         return slot < sections(world) ? slot : -1;
     }
 
+    public static int storageIndex(World world, int sectionY) {
+        int slot = HeightLayout.sectionSlot(sectionY);
+        return slot < sections(world) ? slot : -1;
+    }
+
     public static boolean inside(World world, int y) {
         return y >= minY(world) && y < maxY(world);
     }
