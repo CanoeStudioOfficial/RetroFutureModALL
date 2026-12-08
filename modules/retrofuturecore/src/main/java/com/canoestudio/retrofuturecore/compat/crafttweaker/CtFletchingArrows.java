@@ -13,7 +13,7 @@ import stanhebben.zenscript.annotations.ZenMethod;
 import java.util.function.Predicate;
 
 @ZenRegister
-@ZenClass("mods.backport.FletchingArrows")
+@ZenClass("mods.retrofuture.FletchingArrows")
 public final class CtFletchingArrows {
 
     private static final String SYSTEM = RecipeTweaks.FLETCHING_ARROWS;

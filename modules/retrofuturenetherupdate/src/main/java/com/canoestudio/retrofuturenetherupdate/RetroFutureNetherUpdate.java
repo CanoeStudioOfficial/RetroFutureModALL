@@ -52,7 +52,7 @@ public final class RetroFutureNetherUpdate {
         // This mod's spawn eggs in Miscellaneous where vanilla lists each mob's (Backport Core's creative
         // placement).
         com.canoestudio.retrofuturecore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
-        // The soul campfire applies mods.backport.Campfire (Backport Core's docs/CRAFTTWEAKER.md).
+        // The soul campfire applies mods.retrofuture.Campfire (Backport Core's docs/CRAFTTWEAKER.md).
         com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.CAMPFIRE,
                 MOD_ID, args -> com.canoestudio.retrofuturenetherupdate.soul.campfire.SoulCampfireRecipes.probe(args));
         // 1.16's overworld structure placement numbers, for Backport Core's table (seed parity with 1.16.5).

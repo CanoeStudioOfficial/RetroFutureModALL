@@ -78,7 +78,7 @@ public final class BannerPatterns {
 
     /**
      * The loom's own list (1.14's, with any other mod's patterns among the free ones), run through the scripts'
-     * changes ({@code mods.backport.Loom}). A pattern listed twice keeps its last entry.
+     * changes ({@code mods.retrofuture.Loom}). A pattern listed twice keeps its last entry.
      */
     private static synchronized void build() {
         TweakList<TweakLoomPattern> tweaks = RecipeTweaks.LOOM_PATTERNS;
@@ -109,7 +109,7 @@ public final class BannerPatterns {
         for (TweakLoomPattern entry : tweaks.apply(own)) {
             BannerPattern pattern = byName(entry.pattern);
             if (pattern == null || pattern == BannerPattern.BASE) {
-                RetroFutureVillageAndPillage.LOGGER.warn("mods.backport.Loom: no banner pattern named {}.", entry.pattern);
+                RetroFutureVillageAndPillage.LOGGER.warn("mods.retrofuture.Loom: no banner pattern named {}.", entry.pattern);
                 continue;
             }
             chosen.remove(pattern);

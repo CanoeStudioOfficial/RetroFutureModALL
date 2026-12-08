@@ -10,7 +10,7 @@ import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
-@ZenClass("mods.backport.Smoker")
+@ZenClass("mods.retrofuture.Smoker")
 public final class CtSmoker {
 
     private CtSmoker() {

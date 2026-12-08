@@ -10,7 +10,7 @@ import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
-@ZenClass("mods.backport.Fletching")
+@ZenClass("mods.retrofuture.Fletching")
 public final class CtFletching {
 
     private CtFletching() {

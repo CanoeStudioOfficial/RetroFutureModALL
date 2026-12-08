@@ -10,7 +10,7 @@ import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
-@ZenClass("mods.backport.Campfire")
+@ZenClass("mods.retrofuture.Campfire")
 public final class CtCampfire {
 
     private CtCampfire() {

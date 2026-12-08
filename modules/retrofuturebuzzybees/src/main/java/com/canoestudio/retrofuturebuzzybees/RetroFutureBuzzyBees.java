@@ -34,7 +34,7 @@ public final class RetroFutureBuzzyBees {
     public void preInit(FMLPreInitializationEvent event) {
         // 1.15's structure placement numbers, for Backport Core's table (seed parity with 1.15).
         com.canoestudio.retrofuturebuzzybees.worldgen.Placement115.register();
-        // Its campfire applies mods.backport.Campfire (Backport Core's docs/CRAFTTWEAKER.md).
+        // Its campfire applies mods.retrofuture.Campfire (Backport Core's docs/CRAFTTWEAKER.md).
         com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.CAMPFIRE,
                 MOD_ID, args -> com.canoestudio.retrofuturecore.shared.campfire.CampfireRecipes.probe(args));
         // The campfire is Backport Core's since 1.2.1; its cooking settings stay here (V&P's win when both are installed).

@@ -40,7 +40,7 @@ public final class TweaksCommand extends CommandBase {
                 return;
             }
             for (String system : systems) {
-                sender.sendMessage(new TextComponentString("mods.backport." + system + ": "
+                sender.sendMessage(new TextComponentString("mods.retrofuture." + system + ": "
                         + String.join(", ", RecipeTweaks.handlers(system))));
             }
             return;

@@ -145,7 +145,7 @@ public final class RawOreMachines {
 
     /**
      * The first time each machine/metal pair is seen: true. False, every time, for a pair a script took out
-     * ({@code mods.backport.RawOreMachines}, applied as scripts load, so before this runs in post-init).
+     * ({@code mods.retrofuture.RawOreMachines}, applied as scripts load, so before this runs in post-init).
      */
     private static boolean first(String machine, ModdedRawOres.Metal m) {
         if (!com.canoestudio.retrofuturecore.tweak.RecipeTweaks.RAW_ORE_MACHINE_RECIPES.isEmpty()

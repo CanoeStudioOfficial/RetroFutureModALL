@@ -59,7 +59,7 @@ public final class SoulCampfireRecipes {
         if (input.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        // Scripts' changes (mods.backport.Campfire, kept by Backport Core) go over the rule and the config.
+        // Scripts' changes (mods.retrofuture.Campfire, kept by Backport Core) go over the rule and the config.
         ItemStack out = com.canoestudio.retrofuturecore.tweak.RecipeTweaks.result(
                 com.canoestudio.retrofuturecore.tweak.RecipeTweaks.CAMPFIRE_RECIPES, input, ownResult(input));
         return out.isEmpty() ? ItemStack.EMPTY : out.copy();

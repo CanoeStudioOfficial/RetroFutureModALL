@@ -20,7 +20,7 @@ import java.util.Random;
 import java.util.function.Predicate;
 
 @ZenRegister
-@ZenClass("mods.backport.WanderingTrader")
+@ZenClass("mods.retrofuture.WanderingTrader")
 public final class CtWanderingTrader {
 
     private static final String SYSTEM = RecipeTweaks.WANDERING_TRADER;

@@ -107,7 +107,7 @@ public final class Weathering {
 
     /**
      * @return whether this stack waxes copper: an item in {@code copper.waxItems}, or one with the ore name honeycomb,
-     *         unless a script took it out; or one a script added ({@code mods.backport.CopperWax})
+     *         unless a script took it out; or one a script added ({@code mods.retrofuture.CopperWax})
      */
     public static boolean isWax(ItemStack stack) {
         if (stack.isEmpty()) {

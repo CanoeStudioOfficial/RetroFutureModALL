@@ -10,7 +10,7 @@ import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
-@ZenClass("mods.backport.BlastFurnace")
+@ZenClass("mods.retrofuture.BlastFurnace")
 public final class CtBlastFurnace {
 
     private CtBlastFurnace() {

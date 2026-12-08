@@ -139,7 +139,7 @@ public final class SmithingUpgrades {
         SmithingUpgrades.enabled = upgrades;
         SmithingUpgrades.nameMatching = guessByName;
         SmithingUpgrades.removeCraftingUpgrades = removeCraftingUpgrades;
-        // The table's owner applies mods.backport.Smithing (the upgrades are kept here).
+        // The table's owner applies mods.retrofuture.Smithing (the upgrades are kept here).
         net.minecraftforge.fml.common.ModContainer owner = Loader.instance().activeModContainer();
         RecipeTweaks.register(RecipeTweaks.SMITHING, owner != null ? owner.getModId() : RetroFutureCore.MOD_ID,
                 SmithingUpgrades::probe);

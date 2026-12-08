@@ -48,7 +48,7 @@ public final class RetroFutureLushCave {
         // placement).
         com.canoestudio.retrofuturecore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         NetworkHandler.init();
-        // CraftTweaker's mods.backport.CopperWax and RawOreMachines (Core's docs/CRAFTTWEAKER.md).
+        // CraftTweaker's mods.retrofuture.CopperWax and RawOreMachines (Core's docs/CRAFTTWEAKER.md).
         com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.COPPER_WAX,
                 MOD_ID, null);
         com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.RAW_ORE_MACHINES,

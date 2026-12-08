@@ -100,7 +100,7 @@ final class LoomPatterns {
     }
 
     /**
-     * Village &amp; Pillage 2.9.1 and newer build the loom through Core's {@code mods.backport.Loom} list: each of
+     * Village &amp; Pillage 2.9.1 and newer build the loom through Core's {@code mods.retrofuture.Loom} list: each of
      * {@link #needItems} goes in with its item, which moves it to the part that needs one. A pattern a script already
      * added is left to the script.
      */

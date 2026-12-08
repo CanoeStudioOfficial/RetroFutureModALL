@@ -12,7 +12,7 @@ import stanhebben.zenscript.annotations.ZenMethod;
 import java.util.function.Predicate;
 
 @ZenRegister
-@ZenClass("mods.backport.CopperWax")
+@ZenClass("mods.retrofuture.CopperWax")
 public final class CtCopperWax {
 
     private static final String SYSTEM = RecipeTweaks.COPPER_WAX;

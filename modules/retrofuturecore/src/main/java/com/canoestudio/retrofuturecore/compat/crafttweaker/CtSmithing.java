@@ -11,7 +11,7 @@ import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
-@ZenClass("mods.backport.Smithing")
+@ZenClass("mods.retrofuture.Smithing")
 public final class CtSmithing {
 
     private static final String SYSTEM = RecipeTweaks.SMITHING;

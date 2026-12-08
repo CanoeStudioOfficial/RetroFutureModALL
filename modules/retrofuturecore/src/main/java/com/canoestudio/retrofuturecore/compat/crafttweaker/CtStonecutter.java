@@ -10,7 +10,7 @@ import stanhebben.zenscript.annotations.ZenClass;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
-@ZenClass("mods.backport.Stonecutter")
+@ZenClass("mods.retrofuture.Stonecutter")
 public final class CtStonecutter {
 
     private CtStonecutter() {

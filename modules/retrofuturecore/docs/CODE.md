@@ -2205,7 +2205,7 @@
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/Ct.java`
 
-> What every {@code mods.backport.*} handler shares.
+> What every {@code mods.retrofuture.*} handler shares.
 >
 > <p>Only CraftTweaker loads this package: it finds the {@code @ZenRegister} classes itself, and nothing else in
 > Core refers to them, so without CraftTweaker none of it is ever loaded. Nothing here is client-only.
@@ -2218,32 +2218,32 @@
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtBlastFurnace.java`
 
-> {@code mods.backport.BlastFurnace}: The blast furnace. An added recipe need not be a furnace recipe; a removed one still smelts in a furnace.
+> {@code mods.retrofuture.BlastFurnace}: The blast furnace. An added recipe need not be a furnace recipe; a removed one still smelts in a furnace.
 
 ### `CtCampfire`
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtCampfire.java`
 
-> {@code mods.backport.Campfire}: Every campfire, soul campfire too (Village &amp; Pillage, Buzzy Bees and Nether Update Backport).
+> {@code mods.retrofuture.Campfire}: Every campfire, soul campfire too (Village &amp; Pillage, Buzzy Bees and Nether Update Backport).
 
 ### `CtComposter`
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtComposter.java`
 
-> {@code mods.backport.Composter}: what Village &amp; Pillage Backport's composter takes, and the chance (0 to 1) one
+> {@code mods.retrofuture.Composter}: what Village &amp; Pillage Backport's composter takes, and the chance (0 to 1) one
 > item raises its level. An added item overrides its old chance.
 
 ### `CtFletching`
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtFletching.java`
 
-> {@code mods.backport.Fletching}: Village &amp; Pillage Backport's fletching table, Saw tab: as the stonecutter, for wood.
+> {@code mods.retrofuture.Fletching}: Village &amp; Pillage Backport's fletching table, Saw tab: as the stonecutter, for wood.
 
 ### `CtFletchingArrows`
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtFletchingArrows.java`
 
-> {@code mods.backport.FletchingArrows}: Village &amp; Pillage Backport's fletching table, Arrows tab. A recipe is a
+> {@code mods.retrofuture.FletchingArrows}: Village &amp; Pillage Backport's fletching table, Arrows tab. A recipe is a
 > tip, a shaft and an optional feather; an ingredient's amount ({@code <minecraft:arrow> * 4}) is how many it takes.
 > Tipped arrows are one rule for every potion: {@code remove(<minecraft:tipped_arrow>)} turns it off.
 
@@ -2251,7 +2251,7 @@
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtSmithing.java`
 
-> {@code mods.backport.Smithing}: the smithing table's upgrades (Village &amp; Pillage, Nether Update and Trails &amp;
+> {@code mods.retrofuture.Smithing}: the smithing table's upgrades (Village &amp; Pillage, Nether Update and Trails &amp;
 > Tales Backport's tables). The result keeps the base item's NBT (enchantments, name), as a netherite upgrade does.
 > With 1.20's table, an upgrade also takes the netherite upgrade template.
 
@@ -2259,19 +2259,19 @@
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtSmoker.java`
 
-> {@code mods.backport.Smoker}: The smoker. An added recipe need not be a furnace recipe; a removed one still smelts in a furnace.
+> {@code mods.retrofuture.Smoker}: The smoker. An added recipe need not be a furnace recipe; a removed one still smelts in a furnace.
 
 ### `CtStonecutter`
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtStonecutter.java`
 
-> {@code mods.backport.Stonecutter}: Village &amp; Pillage Backport's stonecutter: one input can cut into many outputs; output counts are kept.
+> {@code mods.retrofuture.Stonecutter}: Village &amp; Pillage Backport's stonecutter: one input can cut into many outputs; output counts are kept.
 
 ### `CtVillagerTrades`
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtVillagerTrades.java`
 
-> {@code mods.backport.VillagerTrades}: the trade pools of careers with 1.14 trade tables (Village &amp; Pillage
+> {@code mods.retrofuture.VillagerTrades}: the trade pools of careers with 1.14 trade tables (Village &amp; Pillage
 > Backport). A career is {@code "profession/career"}, such as {@code "minecraft:farmer/fisherman"}; a level is 1
 > (novice) to 5 (master). Each level offers two trades drawn from its pool. Prices and stock then follow the mod's
 > pricing, as for its own trades.
@@ -2280,7 +2280,7 @@
 
 `src/main/java/com/canoestudio/retrofuturecore/compat/crafttweaker/CtWanderingTrader.java`
 
-> {@code mods.backport.WanderingTrader}: the wandering trader's three pools (Village &amp; Pillage Backport):
+> {@code mods.retrofuture.WanderingTrader}: the wandering trader's three pools (Village &amp; Pillage Backport):
 > {@code "buying"} (two picked, 1.21 and later), {@code "special"} (one picked, two from 1.21) and
 > {@code "ordinary"} (five picked).
 
@@ -8904,7 +8904,7 @@
 
 > Script changes to the family's own recipe and value lists, and the mods that apply them.
 >
-> <p>CraftTweaker's {@code mods.backport.*} handlers ({@code compat.crafttweaker}, loaded only with CraftTweaker)
+> <p>CraftTweaker's {@code mods.retrofuture.*} handlers ({@code compat.crafttweaker}, loaded only with CraftTweaker)
 > fill the lists below; the mod that owns each system reads them. A system's owner calls {@link #register} from
 > pre-init, so a script that changes a system nothing installed has gets a warning in {@code crafttweaker.log},
 > and so {@code /backporttweaks} can show what the system does now.
@@ -21222,7 +21222,7 @@
 - **L298-L298** [Javadoc] → `public static List<Upgrade> list()`
   > Every two-slot upgrade; empty while {@link SmithingTemplates#upgradesNeedTemplate()} is true.
 - **L363-L366** [Javadoc] → `private static void applyTweaks(Map<Item, List<Upgrade>> map)`
-  > Scripts' changes ({@code mods.backport.Smithing}): removes first, then the added upgrades ahead of the found
+  > Scripts' changes ({@code mods.retrofuture.Smithing}): removes first, then the added upgrades ahead of the found
   > ones for the same base, so a script's upgrade wins.
 - **L405-L405** [Javadoc] → `public static List<String> probe(String[] args)`
   > {@code /backporttweaks smithing [base item]}: every upgrade, or the ones for one base item.

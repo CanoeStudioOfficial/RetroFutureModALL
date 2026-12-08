@@ -1028,14 +1028,14 @@
 
 `src/main/java/com/canoestudio/retrofutureupdateaquatic/compat/crafttweaker/CtWaterColors.java`
 
-> {@code mods.backport.WaterColors}: a biome's water and underwater fog colors, ahead of the
+> {@code mods.retrofuture.WaterColors}: a biome's water and underwater fog colors, ahead of the
 > {@code water.colorOverrides} config list and the built-in ones. RetroFutureCore's {@code docs/CRAFTTWEAKER.md}
 > has the guide.
 >
 > <pre>
-> mods.backport.WaterColors.set("biomesoplenty:bayou", 0x4C6559, 0x232317);
-> mods.backport.WaterColors.set("biomesoplenty:*", 0x3F76E4);   // water only, every Biomes O' Plenty biome
-> mods.backport.WaterColors.setFog("minecraft:river", 0x0A0A40);
+> mods.retrofuture.WaterColors.set("biomesoplenty:bayou", 0x4C6559, 0x232317);
+> mods.retrofuture.WaterColors.set("biomesoplenty:*", 0x3F76E4);   // water only, every Biomes O' Plenty biome
+> mods.retrofuture.WaterColors.setFog("minecraft:river", 0x0A0A40);
 > </pre>
 >
 > <p>Only CraftTweaker loads this class: it finds {@code @ZenRegister} classes itself, and nothing else in the mod
@@ -3326,7 +3326,7 @@
 > <h2>Overrides</h2>
 > Pack makers can set any biome's colors, and those come first: the {@code water.colorOverrides} config list
 > ({@code biome=water[,fog]}, e.g. {@code biomesoplenty:bayou=0x4C6559,0x232317}), and {@link #override} for code
-> and CraftTweaker ({@code mods.backport.WaterColors}). {@code modid:*} covers every biome of a mod, and a biome's
+> and CraftTweaker ({@code mods.retrofuture.WaterColors}). {@code modid:*} covers every biome of a mod, and a biome's
 > own entry wins over its mod's. Code and scripts win over the config. An entry without a fog keeps the fog the
 > biome would have had. A bad config entry is logged once and skipped. After the overrides come the 1.14 table and
 > Biomes O' Plenty's table, then the derived color.

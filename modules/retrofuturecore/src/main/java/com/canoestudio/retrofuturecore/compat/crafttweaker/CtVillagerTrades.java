@@ -19,7 +19,7 @@ import java.util.Random;
 import java.util.function.Predicate;
 
 @ZenRegister
-@ZenClass("mods.backport.VillagerTrades")
+@ZenClass("mods.retrofuture.VillagerTrades")
 public final class CtVillagerTrades {
 
     private static final String SYSTEM = RecipeTweaks.VILLAGER_TRADES;

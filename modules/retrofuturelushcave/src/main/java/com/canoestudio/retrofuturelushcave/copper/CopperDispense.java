@@ -45,7 +45,7 @@ public final class CopperDispense implements IBehaviorDispenseItem {
                 wax.add(item);
             }
         }
-        // Script-added wax (mods.backport.CopperWax); a removed one keeps its behavior, which then hands on.
+        // Script-added wax (mods.retrofuture.CopperWax); a removed one keeps its behavior, which then hands on.
         for (com.canoestudio.retrofuturecore.tweak.TweakRecipe added
                 : com.canoestudio.retrofuturecore.tweak.RecipeTweaks.COPPER_WAX_ITEMS.added()) {
             for (ItemStack s : added.input.getMatchingStacks()) {

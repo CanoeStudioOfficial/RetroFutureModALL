@@ -12,7 +12,7 @@ import stanhebben.zenscript.annotations.ZenMethod;
 import java.util.function.Predicate;
 
 @ZenRegister
-@ZenClass("mods.backport.Loom")
+@ZenClass("mods.retrofuture.Loom")
 public final class CtLoom {
 
     private static final String SYSTEM = RecipeTweaks.LOOM;

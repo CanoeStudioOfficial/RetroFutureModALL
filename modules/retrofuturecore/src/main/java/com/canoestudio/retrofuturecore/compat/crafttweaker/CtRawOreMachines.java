@@ -12,7 +12,7 @@ import stanhebben.zenscript.annotations.ZenMethod;
 import java.util.function.Predicate;
 
 @ZenRegister
-@ZenClass("mods.backport.RawOreMachines")
+@ZenClass("mods.retrofuture.RawOreMachines")
 public final class CtRawOreMachines {
 
     private static final String SYSTEM = RecipeTweaks.RAW_ORE_MACHINES;

@@ -1026,7 +1026,7 @@
 >
 > <p>Other mods' arrows are read from their crafting recipes and follow the same two rules.
 >
-> <p>Scripts' changes ({@code mods.backport.FletchingArrows}) are kept by Backport Core. An added recipe is checked
+> <p>Scripts' changes ({@code mods.retrofuture.FletchingArrows}) are kept by Backport Core. An added recipe is checked
 > before the table's own. Tipped arrows are one rule, which a script removes as {@code <minecraft:tipped_arrow>}.
 
 ### `FurnaceKind`
@@ -1055,7 +1055,7 @@
 > <p>Both are answered from the furnace recipe list and the ore dictionary, so a modded ore is
 > accepted the moment its mod registers it properly - with no list here to maintain.
 >
-> <p>Scripts change both ({@code mods.backport.Smoker}, {@code mods.backport.BlastFurnace}, kept by Backport
+> <p>Scripts change both ({@code mods.retrofuture.Smoker}, {@code mods.retrofuture.BlastFurnace}, kept by Backport
 > Core): an added recipe needs no furnace recipe, and a removed one still smelts in a furnace.
 
 ### `ItemBlockWorkstation`
@@ -6500,7 +6500,7 @@
 - **L44-L44** [Javadoc] → `public static RetroFutureVillageAndPillage instance`
   > Required by Forge's GUI system, which keys screens on the owning mod instance.
 - **L48-L52** [Javadoc] → `private static void registerTweaks()`
-  > The systems this mod applies CraftTweaker's {@code mods.backport.*} changes to (Backport Core keeps them; see
+  > The systems this mod applies CraftTweaker's {@code mods.retrofuture.*} changes to (Backport Core keeps them; see
   > Core's docs/CRAFTTWEAKER.md), each with what {@code /backporttweaks} prints. Lambdas, not method references,
   > so no system class loads before its content is registered.
 - **L167-L170** [Javadoc] → `public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent event)`
@@ -7756,7 +7756,7 @@
   > them. They ship as configuration defaults rather than as code, since a pack that changes those
   > recipes should be able to change these to match.
 - **L548-L551** [Javadoc] → `private void applyTweaks(Map<Long, Set<StackKey>> out)`
-  > Scripts' changes ({@code mods.backport.Stonecutter} and {@code mods.backport.Fletching}, kept by Backport
+  > Scripts' changes ({@code mods.retrofuture.Stonecutter} and {@code mods.retrofuture.Fletching}, kept by Backport
   > Core): removes take cuts out of the derived and configured ones, then the added cuts go in.
 - **L582-L582** [Javadoc] → `public static List<String> probe(CutterKind kind, String[] args)`
   > {@code /backporttweaks stonecutter <item>} (or {@code fletching}): what the item cuts into.
@@ -12957,7 +12957,7 @@
   > @return how many trades were added
 - **L156-L160** [Javadoc] → `private static List<Trade> pool(String careerKey, int tier, Trade[] own)`
   > @return a level's pool: this mod's table, then whatever other mods added to it through Backport
-  > Core's {@code TradeRegistry}, then the scripts' changes ({@code mods.backport.VillagerTrades}, Core's
+  > Core's {@code TradeRegistry}, then the scripts' changes ({@code mods.retrofuture.VillagerTrades}, Core's
   > {@code TradeTweaks})
 - **L197-L200** [Javadoc] → `public static List<String> probe(String[] args)`
   > {@code /backporttweaks villagertrades [career] [level]}: the careers with tables, or one example of each
@@ -13726,7 +13726,7 @@
   > @return every trade the three pools can produce in this game, one example each - for listings
 - **L93-L96** [Javadoc] → `private static List<Trade> pool(List<Trade> own, TradeRegistry.TraderPool which)`
   > @return this mod's pool, then whatever other mods added to it through Backport Core's TradeRegistry, then
-  > the scripts' changes ({@code mods.backport.WanderingTrader}, Core's {@code TradeTweaks})
+  > the scripts' changes ({@code mods.retrofuture.WanderingTrader}, Core's {@code TradeTweaks})
 - **L133-L133** [Javadoc] → `public static List<String> probe(String[] args)`
   > {@code /backporttweaks wanderingtrader [pool]}: one example of each trade the pools can offer now.
 - **L287-L287** [Javadoc] → `private static Trade from(TradeVersion since, Trade trade)`

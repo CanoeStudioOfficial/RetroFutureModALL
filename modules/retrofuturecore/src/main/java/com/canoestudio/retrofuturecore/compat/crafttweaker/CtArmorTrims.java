@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 @ZenRegister
-@ZenClass("mods.backport.ArmorTrims")
+@ZenClass("mods.retrofuture.ArmorTrims")
 public final class CtArmorTrims {
 
     private static final String SYSTEM = RecipeTweaks.ARMOR_TRIMS;

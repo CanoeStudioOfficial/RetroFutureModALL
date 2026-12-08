@@ -12,7 +12,7 @@ import stanhebben.zenscript.annotations.ZenMethod;
 import java.util.function.Predicate;
 
 @ZenRegister
-@ZenClass("mods.backport.Composter")
+@ZenClass("mods.retrofuture.Composter")
 public final class CtComposter {
 
     private static final String SYSTEM = RecipeTweaks.COMPOSTER;
