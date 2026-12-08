@@ -104,8 +104,6 @@ dependencies {
         compileOnly rfg.deobf(curseDependencies.fluidlogged)
         compileOnly rfg.deobf(curseDependencies.rtgu)
         compileOnly rfg.deobf(curseDependencies.dynamicTrees)
-        // Actinium 0.1.1 calls MixinBooter's ModDiscoverer, which is newer than the project's 11.13 default.
-        runtimeOnly 'zone.rong:mixinbooter:12.6'
     } else if (useFluidlogged) {
         implementation rfg.deobf(curseDependencies.fluidlogged)
     }
