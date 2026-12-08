@@ -18,7 +18,7 @@ import org.apache.logging.log4j.Logger;
         version = RetroFutureTrickyTrials.VERSION,
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
-        dependencies = "required-after:retrofuturecore@[1.7.0,);before:quark"
+        dependencies = "required-after:retrofuturecore@[1.8.0,);before:quark"
 )
 public final class RetroFutureTrickyTrials {
 

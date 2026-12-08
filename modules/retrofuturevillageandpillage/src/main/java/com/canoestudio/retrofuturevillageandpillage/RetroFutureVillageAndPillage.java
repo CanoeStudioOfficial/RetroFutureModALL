@@ -20,7 +20,7 @@ import org.apache.logging.log4j.Logger;
         // Backport Core holds the code the backports share: textures, Future MC migration, duplicate
         // hiding, smithing upgrades and the terrain the villages are planned on.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
-        dependencies = "required-after:retrofuturecore@[1.7.0,)",
+        dependencies = "required-after:retrofuturecore@[1.8.0,)",
         // A client without the mod can still join a server that has it: the trading changes are all
         // server-side, and the server sends the resulting trade list the way it always does. Such a
         // client will not see this mod's blocks, so a server using them should expect it installed.
@@ -68,6 +68,8 @@ public final class RetroFutureVillageAndPillage {
                 MOD_ID, args -> com.canoestudio.retrofuturevillageandpillage.trade.ModernTrades.probe(args));
         com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.WANDERING_TRADER,
                 MOD_ID, args -> com.canoestudio.retrofuturevillageandpillage.trader.TraderTrades.probe(args));
+        com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.LOOM,
+                MOD_ID, args -> com.canoestudio.retrofuturevillageandpillage.block.BannerPatterns.probe());
     }
 
     @Mod.EventHandler

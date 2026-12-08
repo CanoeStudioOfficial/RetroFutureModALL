@@ -19,7 +19,7 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Loads before the later updates of the family, so this mod's ownership declarations come first.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
-        dependencies = "required-after:retrofuturecore@[1.7.0,);before:retrofuturethewildupdate;before:retrofuturetrailsandtales;before:retrofuturetrickytrials"
+        dependencies = "required-after:retrofuturecore@[1.8.0,);before:retrofuturethewildupdate;before:retrofuturetrailsandtales;before:retrofuturetrickytrials"
 )
 public final class RetroFutureLushCave {
 
@@ -48,6 +48,11 @@ public final class RetroFutureLushCave {
         // placement).
         com.canoestudio.retrofuturecore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         NetworkHandler.init();
+        // CraftTweaker's mods.backport.CopperWax and RawOreMachines (Core's docs/CRAFTTWEAKER.md).
+        com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.COPPER_WAX,
+                MOD_ID, null);
+        com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.RAW_ORE_MACHINES,
+                MOD_ID, args -> com.canoestudio.retrofuturelushcave.deepslate.RawOreMachines.probe());
         // Goats are Backport Core's since 1.6.0: ask for them with our settings.
         com.canoestudio.retrofuturelushcave.goat.GoatContent.preInit();
         com.canoestudio.retrofuturelushcave.deepslate.DeepslateContent.preInit();

@@ -27,12 +27,32 @@ import org.lwjgl.input.Mouse;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * The loom screen: a banner and a dye on the left, every design in the middle, the result on the
+ * right.
+ *
+ * <h2>Where the little banners come from</h2>
+ * Each design is shown as a miniature banner rather than an icon, and there is no icon to show -
+ * banner patterns exist only as textures composited at runtime. So each one is built the way a real
+ * banner is: a grey base with the design in white, handed to vanilla's banner texture cache, and
+ * drawn scaled down to five by ten pixels. That is 1.14's approach and its two colours.
+ *
+ * <p>Thirty-four of those would be a visible stall if they were all built at once, so one is built
+ * per tick and drawn once it exists - which is why the grid fills in over the first second or so.
+ * 1.14 does the same, for the same reason.
+ *
+ * <h2>The three states of the middle panel</h2>
+ * The list of designs appears only when there is a banner and a dye and no pattern item; a pattern
+ * item replaces the whole list with the single design it carries; and a banner already holding six
+ * patterns shows neither, only a marker over the output slot. All three are 1.14's rules.
+ */
 @SideOnly(Side.CLIENT)
 public class GuiLoom extends GuiContainer {
 
     private static final ResourceLocation TEXTURE =
             new ResourceLocation("retrofuturevillageandpillage", "textures/gui/loom.png");
 
+    /** The two colours a preview is drawn in: a grey banner with the design picked out in white. */
     private static final EnumDyeColor PREVIEW_BASE = EnumDyeColor.GRAY;
     private static final EnumDyeColor PREVIEW_PATTERN = EnumDyeColor.WHITE;
 
@@ -48,20 +68,25 @@ public class GuiLoom extends GuiContainer {
     private static final int SCROLL_WIDTH = 12;
     private static final int SCROLL_HEIGHT = 15;
 
+    /** The full height of the scrollbar's track, and how far the handle travels inside it. */
     private static final int SCROLL_TRACK = 56;
     private static final int SCROLL_TRAVEL = SCROLL_TRACK - SCROLL_HEIGHT;
 
+    /** Where the handle's two states sit in the texture, live and greyed out. */
     private static final int SCROLL_TEXTURE_X = 232;
 
+    /** A banner texture is a 64 by 64 sheet with the cloth itself at (1,1), twenty by forty. */
     private static final int BANNER_U = 1;
     private static final int BANNER_V = 1;
     private static final int BANNER_WIDTH = 20;
     private static final int BANNER_HEIGHT = 40;
     private static final float BANNER_SHEET = 64.0F;
 
-    private static final int TOTAL_ROWS = (BannerPatterns.FREE_COUNT + COLUMNS - 1) / COLUMNS;
+    /** How many rows the whole list of designs comes to. */
+    private final int totalRows = (BannerPatterns.freeCount() + COLUMNS - 1) / COLUMNS;
 
-    private static final int HIDDEN_ROWS = Math.max(TOTAL_ROWS - ROWS, 1);
+    /** Rows that do not fit, which is how far the scrollbar has to move. */
+    private final int hiddenRows = Math.max(this.totalRows - ROWS, 1);
 
     private final ContainerLoom loom;
     private final InventoryPlayer playerInventory;
@@ -69,6 +94,7 @@ public class GuiLoom extends GuiContainer {
     private final ResourceLocation[] previews = new ResourceLocation[BannerPatterns.count()];
     private ResourceLocation resultTexture;
 
+    /** The next preview to build, one per tick. Starts past {@code BASE}, which is never shown. */
     private int nextPreview = 1;
 
     private ItemStack lastBanner = ItemStack.EMPTY;
@@ -99,6 +125,7 @@ public class GuiLoom extends GuiContainer {
         onContentsChanged();
     }
 
+    /** Builds one design preview per tick, so opening the screen does not stall building all of them. */
     @Override
     public void updateScreen() {
         super.updateScreen();
@@ -118,6 +145,12 @@ public class GuiLoom extends GuiContainer {
         this.nextPreview++;
     }
 
+    /**
+     * Rebuilds the result banner and works out which of the three middle-panel states applies.
+     *
+     * <p>Called whenever any of the four slots changes, which on this side means whenever the server
+     * sends their contents - the container's inventories report every write.
+     */
     private void onContentsChanged() {
         ItemStack result = this.loom.getResultSlot().getStack();
 
@@ -202,6 +235,7 @@ public class GuiLoom extends GuiContainer {
         this.mc.getTextureManager().bindTexture(TEXTURE);
     }
 
+    /** The faint outline in an empty ingredient slot showing what belongs there. */
     private void drawSlotHint(Slot slot, int offset) {
         if (!slot.getHasStack()) {
             drawTexturedModalRect(this.guiLeft + slot.xPos, this.guiTop + slot.yPos,
@@ -209,6 +243,7 @@ public class GuiLoom extends GuiContainer {
         }
     }
 
+    /** The finished banner, full size beside the output slot - or a marker if it can take no more. */
     private void drawResult(int left, int top) {
         if (this.bannerFull) {
             Slot result = this.loom.getResultSlot();
@@ -231,7 +266,7 @@ public class GuiLoom extends GuiContainer {
         if (this.showList) {
             int last = this.firstVisible + VISIBLE;
 
-            for (int i = this.firstVisible; i < last && i <= BannerPatterns.FREE_COUNT; i++) {
+            for (int i = this.firstVisible; i < last && i <= BannerPatterns.freeCount(); i++) {
                 int cell = i - this.firstVisible;
                 int x = left + GRID_X + cell % COLUMNS * CELL;
                 int y = top + GRID_Y + cell / COLUMNS * CELL;
@@ -259,6 +294,7 @@ public class GuiLoom extends GuiContainer {
         }
     }
 
+    /** One design, drawn as a banner shrunk to a quarter size. Nothing yet if it is still being built. */
     private void drawPreview(int index, int x, int y) {
         ResourceLocation preview = index >= 0 && index < this.previews.length
                 ? this.previews[index] : null;
@@ -328,12 +364,13 @@ public class GuiLoom extends GuiContainer {
 
         int wheel = Mouse.getEventDWheel();
         if (wheel != 0 && this.showList) {
-            setScroll(this.scroll - Integer.signum(wheel) / (float) HIDDEN_ROWS);
+            setScroll(this.scroll - Integer.signum(wheel) / (float) this.hiddenRows);
         }
     }
 
+    /** Moves the list, which always lands on a whole row - the designs never sit half-shown. */
     private void setScroll(float value) {
         this.scroll = MathHelper.clamp(value, 0.0F, 1.0F);
-        this.firstVisible = 1 + (int) (this.scroll * HIDDEN_ROWS + 0.5D) * COLUMNS;
+        this.firstVisible = 1 + (int) (this.scroll * this.hiddenRows + 0.5D) * COLUMNS;
     }
 }

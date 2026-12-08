@@ -19,7 +19,7 @@ import org.apache.logging.log4j.Logger;
         name = RetroFutureUpdateAquatic.MOD_NAME,
         version = RetroFutureUpdateAquatic.VERSION,
         acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "required-after:retrofuturecore@[1.7.0,)"
+        dependencies = "required-after:retrofuturecore@[1.8.0,)"
 )
 public final class RetroFutureUpdateAquatic {
 

@@ -239,7 +239,9 @@ public final class RenderOptions {
     private static void filteringChanged() {
         net.minecraft.client.gui.GuiScreen screen = Minecraft.getMinecraft().currentScreen;
         if (screen instanceof net.minecraft.client.gui.GuiVideoSettings
-                || screen != null && com.canoestudio.retrofuturecore.compat.client.CeleritasVideoPage.SCREEN.equals(screen.getClass().getName())) {
+                // Celeritas's video screen, by name: its page (compat/client/CeleritasVideoPage) is only compiled
+                // when the Celeritas jar is given to the build.
+                || screen != null && "org.taumc.celeritas.impl.gui.CeleritasVideoOptionsScreen".equals(screen.getClass().getName())) {
             filteringPending = true;
             return;
         }

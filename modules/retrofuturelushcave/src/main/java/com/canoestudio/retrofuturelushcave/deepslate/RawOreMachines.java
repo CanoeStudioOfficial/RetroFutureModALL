@@ -31,9 +31,26 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Other mods' ore-processing machines get raw ore recipes of their own ({@code deepslate.rawOreMachineYield}).
+ *
+ * <p>Each recipe is the machine's own recipe for the metal's ore, with the raw ore in and the output scaled: three
+ * thirds (REDUCED, current Mekanism's raw ore numbers) or the same (FULL). Where a machine has chance outputs, the
+ * fraction is a chance (1 raw ore: 1 dust and 33% another); where it has none, the input is a stack (3 raw ores: 4
+ * dust), with a 1-raw-ore recipe after it for the odd one. Each recipe goes where the machine finds it before the ore
+ * recipe, which with the ore dictionary names ({@link RawOreNames}) would match the raw ore too.
+ *
+ * <p>Covered: Thermal Expansion's Pulverizer, Mekanism's Enrichment, Purification, Chemical Injection and Chemical
+ * Dissolution chambers, Immersive Engineering's Crusher and Arc Furnace, NuclearCraft's Manufactory and Melter, Tech
+ * Reborn's Grinder and Industrial Grinder, and Ender IO's SAG Mill. Any other machine sees the raw ore through its ore
+ * dictionary names and gives the full amount (or nothing, with the names off). Everything is by reflection: none of
+ * these mods is needed to build or run.
+ */
 public final class RawOreMachines {
 
+    /** Machine -> what it got, for the report. */
     private static final Map<String, String> REPORT = new LinkedHashMap<String, String>();
+    /** machine/metal pairs done, so a second pass (load-complete) adds nothing twice. */
     private static final Set<String> DONE = new LinkedHashSet<String>();
     private static boolean registered;
 
@@ -44,10 +61,15 @@ public final class RawOreMachines {
         return ModConfig.deepslate.rawOreMachineYield == ModConfig.RawOreYield.REDUCED;
     }
 
+    /** REDUCED: two thirds, current Mekanism's raw ore numbers at every tier (3 raw ores -> 4 dust, 1 -> 2 clumps, 3 -> 8 shards, 3 -> 2000 mB). */
     public static double factor() {
         return reduced() ? 2.0 / 3.0 : 1.0;
     }
 
+    /**
+     * The smallest input stack (1, 2 or 4) whose output, scaled, is a whole number: 1 for FULL; 2 for an ore that
+     * gives 2 (3 raw ores, 4 dust), as Mekanism's.
+     */
     public static int batch(int count) {
         if (!reduced()) {
             return 1;
@@ -64,6 +86,7 @@ public final class RawOreMachines {
         return reduced() ? n * count * 2 / 3 : n * count;
     }
 
+    /** From post-init and load-complete. */
     static void run() {
         if (!ModdedRawOres.enabled()) {
             return;
@@ -120,13 +143,51 @@ public final class RawOreMachines {
         return out;
     }
 
+    /**
+     * The first time each machine/metal pair is seen: true. False, every time, for a pair a script took out
+     * ({@code mods.backport.RawOreMachines}, applied as scripts load, so before this runs in post-init).
+     */
     private static boolean first(String machine, ModdedRawOres.Metal m) {
+        if (!com.canoestudio.retrofuturecore.tweak.RecipeTweaks.RAW_ORE_MACHINE_RECIPES.isEmpty()
+                && !com.canoestudio.retrofuturecore.tweak.RecipeTweaks.RAW_ORE_MACHINE_RECIPES.keeps(
+                        new com.canoestudio.retrofuturecore.tweak.TweakRawOreRecipe(modOf(machine), raw(m, 1)))) {
+            if (DONE.add(machine + "/" + m.name + "/removed")) {
+                String before = REPORT.get("Removed by scripts");
+                REPORT.put("Removed by scripts", (before == null ? "" : before + ", ") + machine + " " + m.name);
+            }
+            return false;
+        }
         return DONE.add(machine + "/" + m.name);
+    }
+
+    /** The mod a machine key belongs to: {@code mek.enrichment} is mekanism's. */
+    static String modOf(String machine) {
+        String prefix = machine.substring(0, machine.indexOf('.') < 0 ? machine.length() : machine.indexOf('.'));
+        switch (prefix) {
+            case "te": return "thermalexpansion";
+            case "tf": return "thermalfoundation";
+            case "mek": return "mekanism";
+            case "ie": return "immersiveengineering";
+            case "nc": return "nuclearcraft";
+            case "tr": return "techreborn";
+            case "eio": return "enderio";
+            default: return prefix;
+        }
+    }
+
+    /** For {@code /backporttweaks raworemachines}: what each machine got, and what scripts took out. */
+    public static List<String> probe() {
+        List<String> out = new ArrayList<String>();
+        for (Map.Entry<String, String> e : REPORT.entrySet()) {
+            out.add(e.getKey() + ": " + e.getValue());
+        }
+        return out;
     }
 
     // ---------------------------------------------------------------------------------------------
     // The metal's ores, as stacks
 
+    /** One ore stack of the metal, to find the machines' ore recipes by: vanilla's own for iron and gold. */
     public static ItemStack oreStack(ModdedRawOres.Metal m) {
         if (m.own()) {
             Block b = "Iron".equals(m.name) ? Blocks.IRON_ORE : "Gold".equals(m.name) ? Blocks.GOLD_ORE : copperOre();
@@ -210,6 +271,7 @@ public final class RawOreMachines {
 
     static final class Thermal {
 
+        /** Raw ore -> its Pulverizer recipe, for the map wrapper (ore names on) or for the record. */
         static final Map<Item, Object> RAW = new HashMap<Item, Object>();
         static Field itemField;
 
@@ -259,6 +321,7 @@ public final class RawOreMachines {
             return added == 0 ? "" : added + " raw ores (" + (reduced() ? "3 raw ores -> 4 dust" : "as the ore") + ")";
         }
 
+        /** Puts the raw ores' recipes in front of the Pulverizer's map: again after each refresh (world load). */
         static void wrap() {
             if (RAW.isEmpty()) {
                 return;
@@ -298,6 +361,7 @@ public final class RawOreMachines {
         }
     }
 
+    /** The Pulverizer's recipe map, asked for a raw ore's own recipe first. */
     static final class RawFirst extends ForwardingMap<Object, Object> {
         private final Map<Object, Object> delegate;
 
@@ -856,6 +920,10 @@ public final class RawOreMachines {
     // ---------------------------------------------------------------------------------------------
     // Ore dictionary order
 
+    /**
+     * Moves the raw ores to the end of every ore name they share with ores, so whatever takes "the" ore of a name (the
+     * first: Mekanism's Combiner, Tech Reborn's recipes, Immersive Engineering's Excavator) gets an ore block.
+     */
     static final class OreLists {
 
         static void rawLast() {

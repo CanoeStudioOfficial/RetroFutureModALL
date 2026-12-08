@@ -1,11 +1,15 @@
 package com.canoestudio.retrofuturetrickytrials.decor;
 
+import com.canoestudio.retrofuturecore.tweak.RecipeTweaks;
+import com.canoestudio.retrofuturecore.tweak.TweakList;
+import com.canoestudio.retrofuturecore.tweak.TweakLoomPattern;
 import com.canoestudio.retrofuturetrickytrials.RetroFutureTrickyTrials;
 import com.canoestudio.retrofuturetrickytrials.common.Owners;
 
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.tileentity.BannerPattern;
 
 import javax.annotation.Nullable;
@@ -15,6 +19,23 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * The four banner pattern items, and Village &amp; Pillage's loom.
+ *
+ * <h2>With Village &amp; Pillage</h2>
+ * Its loom's pattern slot takes only its own {@code ItemBannerPattern}, so our four items are made from that class,
+ * by name ({@link #item}); its loom then reads the pattern from the item as it does for the creeper charge. Its loom
+ * lists every enum pattern as freely chosen except the ones it knows need an item, which would put Flow and Guster
+ * on the free list, and 1.21.2 moved bricks and curly border behind their items too. {@link #arrangeLoom} moves those
+ * four from the free part of its list to the part that needs an item ({@code docs/CORE_REQUESTS.md} Decor-3 asks for a
+ * call to do this instead). Every step is checked; when the loom's code is not what this expects, nothing is changed
+ * and the patterns stay free there.
+ *
+ * <h2>Without it</h2>
+ * Our own {@link ItemPattern}: the four go into 1.12.2's crafting-grid banner recipe as a pattern's item, and stay in
+ * the grid, as 1.14 made patterns reusable ({@link #gridItems}). Bricks and curly border then need their 1.21.2 items
+ * there instead of a brick block and vines.
+ */
 final class LoomPatterns {
 
     static final String VP_ITEM = "com.canoestudio.retrofuturevillageandpillage.item.ItemBannerPattern";
@@ -27,6 +48,10 @@ final class LoomPatterns {
         return Owners.present(Owners.VILLAGE_AND_PILLAGE);
     }
 
+    /**
+     * @param description the design's name in Village &amp; Pillage's English fallback, or null for an item with no
+     *                    description line (1.21.2's two)
+     */
     static Item item(@Nullable BannerPattern pattern, @Nullable String description, EnumRarity rarity) {
         if (pattern != null && villageAndPillage()) {
             try {
@@ -40,6 +65,7 @@ final class LoomPatterns {
         return new ItemPattern(pattern, description != null, rarity);
     }
 
+    /** Without Village &amp; Pillage's items, ours become the grid recipe's pattern items. */
     static void gridItems() {
         grid(DecorContent.flow, DecorContent.flowBannerPattern);
         grid(DecorContent.guster, DecorContent.gusterBannerPattern);
@@ -53,6 +79,7 @@ final class LoomPatterns {
         }
     }
 
+    /** @return the patterns that need an item in 1.21's loom and are ours to move */
     static List<BannerPattern> needItems() {
         List<BannerPattern> out = new ArrayList<BannerPattern>();
         for (BannerPattern p : new BannerPattern[] {BannerPattern.BRICKS, BannerPattern.CURLY_BORDER, DecorContent.flow, DecorContent.guster}) {
@@ -63,6 +90,41 @@ final class LoomPatterns {
         return out;
     }
 
+    private static boolean hasField(Class<?> owner, String name) {
+        for (Field f : owner.getDeclaredFields()) {
+            if (f.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Village &amp; Pillage 2.9.1 and newer build the loom through Core's {@code mods.backport.Loom} list: each of
+     * {@link #needItems} goes in with its item, which moves it to the part that needs one. A pattern a script already
+     * added is left to the script.
+     */
+    private static void needItemsByTweak() {
+        Item[] items = {DecorContent.fieldMasonedBannerPattern, DecorContent.bordureIndentedBannerPattern,
+                DecorContent.flowBannerPattern, DecorContent.gusterBannerPattern};
+        BannerPattern[] patterns = {BannerPattern.BRICKS, BannerPattern.CURLY_BORDER, DecorContent.flow, DecorContent.guster};
+        TweakList<TweakLoomPattern> loom = RecipeTweaks.LOOM_PATTERNS;
+        for (int i = 0; i < patterns.length; i++) {
+            BannerPattern p = patterns[i];
+            if (p == null || items[i] == null) {
+                continue;
+            }
+            boolean scripted = false;
+            for (TweakLoomPattern e : loom.added()) {
+                scripted |= e.named(p.name()) || e.named(p.getHashname());
+            }
+            if (!scripted) {
+                loom.add(new TweakLoomPattern(p.name(), p.getHashname(), Ingredient.fromItem(items[i])));
+            }
+        }
+    }
+
+    /** Moves {@link #needItems} out of Village &amp; Pillage's free patterns. Post-init, before any loom is used. */
     static void arrangeLoom() {
         if (!villageAndPillage() || !(DecorContent.flowBannerPattern != null
                 && DecorContent.flowBannerPattern.getClass().getName().equals(VP_ITEM))) {
@@ -70,6 +132,10 @@ final class LoomPatterns {
         }
         try {
             Class<?> order = Class.forName(VP_ORDER, true, LoomPatterns.class.getClassLoader());
+            if (!hasField(order, "ORDER")) {
+                needItemsByTweak();
+                return;
+            }
             Field listField = order.getDeclaredField("ORDER");
             Field freeField = order.getDeclaredField("FREE_COUNT");
             listField.setAccessible(true);
@@ -113,6 +179,7 @@ final class LoomPatterns {
         }
     }
 
+    /** Writes a static final int (its class has just been initialized, so no code has read it yet). */
     private static boolean setStaticInt(Field field, int value) {
         try {
             Field theUnsafe = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe");

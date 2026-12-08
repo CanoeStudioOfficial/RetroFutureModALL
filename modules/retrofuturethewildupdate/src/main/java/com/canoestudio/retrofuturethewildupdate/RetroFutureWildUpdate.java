@@ -21,7 +21,7 @@ import org.apache.logging.log4j.Logger;
         // Loaded before quark, so recipes are listed first: its trapdoor recipe takes any planks, and listed
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
-        dependencies = "required-after:retrofuturecore@[1.7.0,);before:quark"
+        dependencies = "required-after:retrofuturecore@[1.8.0,);before:quark"
 )
 public final class RetroFutureWildUpdate {
 

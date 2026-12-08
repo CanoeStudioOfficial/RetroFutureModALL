@@ -17,7 +17,7 @@ import org.apache.logging.log4j.Logger;
         version = RetroFutureBuzzyBees.VERSION,
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
-        dependencies = "required-after:retrofuturecore@[1.7.0,)"
+        dependencies = "required-after:retrofuturecore@[1.8.0,)"
 )
 public final class RetroFutureBuzzyBees {
 
