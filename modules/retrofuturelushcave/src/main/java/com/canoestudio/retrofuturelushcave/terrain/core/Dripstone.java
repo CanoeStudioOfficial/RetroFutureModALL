@@ -6,17 +6,24 @@ import java.util.List;
 import static com.canoestudio.retrofuturelushcave.terrain.core.BlockCodes.*;
 import static com.canoestudio.retrofuturelushcave.terrain.core.Decorator.*;
 
+/**
+ * Dripstone caves' features as 1.18.2 places them: large dripstone (LargeDripstoneFeature), dripstone clusters
+ * (DripstoneClusterFeature) and pointed dripstone (a SimpleRandomSelector over two inline placed
+ * PointedDripstoneFeatures), with DripstoneUtils and Column.scan.
+ */
 final class Dripstone {
     private Dripstone() {
     }
 
     static final int DRIPSTONE_BLOCK = register("dripstone_block");
+    /** DripstoneThickness order: tip_merge, tip, frustum, middle, base. */
     static final int TIP_MERGE = 0;
     static final int TIP = 1;
     static final int FRUSTUM = 2;
     static final int MIDDLE = 3;
     static final int BASE = 4;
     private static final String[] THICKNESS = {"tip_merge", "tip", "frustum", "middle", "base"};
+    /** pointed_dripstone by [thickness][up ? 1 : 0][waterlogged ? 1 : 0]. */
     static final int[][][] POINTED = new int[5][2][2];
 
     static {
@@ -45,6 +52,7 @@ final class Dripstone {
                 .mods(Dripstone::randomOffset));
     }
 
+    /** RandomOffsetPlacement(ClampedNormalInt(0, 3, -10, 10), ClampedNormalInt(0, 0.6, -2, 2)): x, y, then z. */
     private static void randomOffset(Region level, XoroRandom random, Next next, int x, int y, int z) {
         int i = x + clampedNormalInt(random, 0.0F, 3.0F, -10, 10);
         int j = y + clampedNormalInt(random, 0.0F, 0.6F, -2, 2);
@@ -52,6 +60,7 @@ final class Dripstone {
         next.at(i, j, k);
     }
 
+    /** ClampedNormalInt.sample. */
     static int clampedNormalInt(XoroRandom random, float mean, float deviation, int min, int max) {
         return (int) McMath.clamp(random.normal(mean, deviation), (float) min, (float) max);
     }
@@ -70,6 +79,7 @@ final class Dripstone {
         return !isAir(code) && code != WATER;
     }
 
+    /** BlockTags.BASE_STONE_OVERWORLD (and DRIPSTONE_REPLACEABLE, which is that tag). */
     static boolean baseStoneOverworld(int code) {
         return code == STONE || code == GRANITE || code == DIORITE || code == ANDESITE || code == TUFF || code == DEEPSLATE;
     }
@@ -110,6 +120,7 @@ final class Dripstone {
         return true;
     }
 
+    /** buildBaseToTipColumn through growPointedDripstone's consumer: base first, at y, then on in the direction. */
     static void growPointedDripstone(Region level, int x, int y, int z, boolean up, int height, boolean merge) {
         int dy = up ? 1 : -1;
         if (!isDripstoneBase(level.get(x, y - dy, z))) {
@@ -155,6 +166,7 @@ final class Dripstone {
         boolean test(int code);
     }
 
+    /** Column.scan's two directions from y (allowed there): {ceiling, floor}, EMPTY where absent; null if not allowed at y. */
     static boolean scan(Region level, int x, int y, int z, int range, Test allowed, Test target, int[] out) {
         if (!allowed.test(level.get(x, y, z))) {
             return false;
@@ -194,7 +206,9 @@ final class Dripstone {
                 return false;
             }
             int i = (int) ((float) height * 0.33F);
-            int j = McMath.clamp(i, 3, 19);
+            // 26.x: column_radius is ClampedInt(uniform 3-19, 3-16), its max 16; the wind's offset is kept to 16 - radius.
+            boolean v263 = level.rules >= Rules.V263;
+            int j = McMath.clamp(i, 3, v263 ? 16 : 19);
             int k = random.between(3, j);
             Stone stalactite = new Stone(x, ceiling - 1, z, false, k, (double) random.between(0.3F, 0.9F),
                 (double) random.between(0.4F, 2.0F));
@@ -202,7 +216,7 @@ final class Dripstone {
                 (double) random.between(0.4F, 2.0F));
             Wind wind;
             if (stalactite.suitableForWind() && stalagmite.suitableForWind()) {
-                wind = new Wind(y, random, level.rules);
+                wind = new Wind(y, random, level.rules, v263 ? 16 - k : Integer.MAX_VALUE);
             } else {
                 wind = Wind.NONE;
             }
@@ -302,22 +316,27 @@ final class Dripstone {
         }
     }
 
+    /** LargeDripstoneFeature.WindOffsetter. */
     static final class Wind {
         static final Wind NONE = new Wind();
         final int originY;
         final boolean none;
         final double wx;
         final double wz;
+        /** 26.x: the offset's bound on each axis (else unbounded). */
+        final int maxOffset;
 
         private Wind() {
             originY = 0;
             none = true;
             wx = 0.0D;
             wz = 0.0D;
+            maxOffset = 0;
         }
 
-        Wind(int originY, XoroRandom random, int rules) {
+        Wind(int originY, XoroRandom random, int rules, int maxOffset) {
             this.originY = originY;
+            this.maxOffset = maxOffset;
             none = false;
             float f = random.between(0.0F, 0.3F);
             float f1 = random.between(0.0F, (float) Math.PI);
@@ -325,9 +344,13 @@ final class Dripstone {
             wz = (double) (McMath.sin(rules, f1) * f);
         }
 
+        /** BlockPos.offset(vec.x, 0, vec.z) with vec = wind * (originY - y): new BlockPos floors each double. */
         int x(int x, int y) {
             if (none) {
                 return x;
+            }
+            if (maxOffset != Integer.MAX_VALUE) {
+                return x + McMath.clamp(McMath.floor(wx * (double) (originY - y)), -maxOffset, maxOffset);
             }
             return McMath.floor((double) x + wx * (double) (originY - y));
         }
@@ -335,6 +358,9 @@ final class Dripstone {
         int z(int z, int y) {
             if (none) {
                 return z;
+            }
+            if (maxOffset != Integer.MAX_VALUE) {
+                return z + McMath.clamp(McMath.floor(wz * (double) (originY - y)), -maxOffset, maxOffset);
             }
             return McMath.floor((double) z + wz * (double) (originY - y));
         }
@@ -495,12 +521,12 @@ final class Dripstone {
             return level.canWrite(x, z) && placePointed(level, random, x, py, z);
         }
 
-        private static boolean airOrWater(int code) {
-            return code == AIR || code == WATER;
+        private static boolean airOrWater(Region level, int code) {
+            return Vegetation.onlyAir(level, code) || code == WATER;
         }
 
         private static int scanSolid(Region level, int x, int y, int z, int dy) {
-            if (!airOrWater(level.get(x, y, z))) {
+            if (!airOrWater(level, level.get(x, y, z))) {
                 return EMPTY;
             }
             for (int i = 0; i < 12; ) {
@@ -511,7 +537,7 @@ final class Dripstone {
                 if (Region.outsideBuildHeight(y)) {
                     return EMPTY;
                 }
-                if (airOrWater(level.get(x, y, z))) {
+                if (airOrWater(level, level.get(x, y, z))) {
                     ++i;
                     continue;
                 }
@@ -520,6 +546,7 @@ final class Dripstone {
             return solid(level.get(x, y, z)) ? y : EMPTY;
         }
 
+        /** PointedDripstoneFeature(0.2, 0.7, 0.5, 0.5). */
         private static boolean placePointed(Region level, XoroRandom random, int x, int y, int z) {
             boolean above = isDripstoneBase(level.get(x, y + 1, z));
             boolean below = isDripstoneBase(level.get(x, y - 1, z));

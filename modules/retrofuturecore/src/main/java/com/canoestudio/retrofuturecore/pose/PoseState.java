@@ -4,6 +4,7 @@ final class PoseState {
 
     Pose pose = Pose.STANDING;
     boolean resized;
+    boolean crawlKey;
 
     float swim;
     float prevSwim;

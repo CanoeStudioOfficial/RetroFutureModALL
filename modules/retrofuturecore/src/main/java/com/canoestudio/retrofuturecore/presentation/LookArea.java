@@ -18,7 +18,7 @@ public enum LookArea {
     MUSIC("music", "1.14", "1.21.6"),
     SKY("sky", "1.21.2", "26.1", "26.4"),
     WORDING("wording", "1.20.2"),
-    TEXTURES("modernTextures", "1.14");
+    TEXTURES("modernTextures", "1.14", "1.19.3");
 
     private final String field;
     private final GameVersion[] coreVersions;

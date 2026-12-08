@@ -19,6 +19,22 @@ public final class ModernCommands {
         if (on.tick) {
             TickEvents.serverStarting(event);
         }
+        if (on.modernSyntax) {
+            event.registerServerCommand(new EffectCommand());
+            event.registerServerCommand(new ExperienceCommand("experience"));
+            event.registerServerCommand(new ExperienceCommand("xp"));
+            event.registerServerCommand(new TeleportFacing.Tp());
+            event.registerServerCommand(new TeleportFacing.Teleport());
+            event.registerServerCommand(new EnchantCommand());
+            event.registerServerCommand(new ClearCommand());
+            event.registerServerCommand(new WeatherCommand());
+            event.registerServerCommand(new SpawnCommands.WorldSpawn());
+            event.registerServerCommand(new SpawnCommands.PlayerSpawn());
+            event.registerServerCommand(new WorldSettingCommands.DefaultGameMode());
+            event.registerServerCommand(new WorldSettingCommands.Difficulty());
+            event.registerServerCommand(new TagCommand());
+            event.registerServerCommand(new TeamCommand());
+        }
         if (on.random) {
             event.registerServerCommand(new RandomCommand());
         }
@@ -40,9 +56,15 @@ public final class ModernCommands {
         if (on.swing) {
             event.registerServerCommand(new com.canoestudio.retrofuturecore.command.swing.SwingCommand());
         }
+        // 1.21.5's test instances: read now, as today's game reads its registries when the server starts.
+        com.canoestudio.retrofuturecore.gametest.GameTestRegistry.reload();
+        if (on.test) {
+            event.registerServerCommand(new com.canoestudio.retrofuturecore.gametest.TestCommand());
+        }
     }
 
     public static void serverStopped() {
         TickEvents.serverStopped();
+        com.canoestudio.retrofuturecore.gametest.GameTestTicker.SINGLETON.reset();
     }
 }

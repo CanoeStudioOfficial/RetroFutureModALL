@@ -13,7 +13,24 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * The 1.12 biome provider of a Caves &amp; Cliffs world: 1.18.2's biome source, read at each column's surface (the
+ * noise's preliminary surface level, as 1.18 structures read it), mapped to 1.12 biomes ({@link BiomeMap}). It answers
+ * for places no chunk exists yet: 1.12 structures' biome checks, the spawn search, other mods. Generated chunks keep
+ * their own column biomes (the zoomed biome at each column's top block), which {@code World.getBiome} reads first.
+ *
+ * <p>Thread safe: every thread gets its own biome source over the shared noise and climate.
+ */
 public final class ModernBiomeProvider extends BiomeProvider {
+
+    private static final org.apache.logging.log4j.Logger LOGGER = org.apache.logging.log4j.LogManager.getLogger("Caves & Cliffs Backport");
+    private static final int SPOT_BITS = 14;
+    /** -Dcavesandcliffs.noBiomeCache=true (or the config file key): every single-spot answer worked out afresh. */
+    private static final boolean NO_CACHE = com.canoestudio.retrofuturelushcave.ExperimentalSwitches.on("retrofuturelushcave.noBiomeCache");
+    /** -Dcavesandcliffs.verifyBiomeCache=true: every cache hit is worked out again and compared. */
+    private static final boolean VERIFY_CACHE = com.canoestudio.retrofuturelushcave.ExperimentalSwitches.on("retrofuturelushcave.verifyBiomeCache");
+    private static final java.util.concurrent.atomic.AtomicLong SPOT_CHECKS = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong SPOT_MISMATCHES = new java.util.concurrent.atomic.AtomicLong();
 
     private final OverworldNoise noise;
     private final Climate climate;
@@ -28,7 +45,13 @@ public final class ModernBiomeProvider extends BiomeProvider {
     private final class Kit {
         final ColumnCache columns = new ColumnCache(noise);
         final BiomeSource biomes = new BiomeSource(noise, columns, climate);
+        /** Single-spot answers ({@link #getBiome}): other mods ask the same places again and again (a structure's
+         *  start check runs for every chunk within its range of each chunk generated). Pure in x, z for a world. */
+        final long[] spotKeys = new long[1 << SPOT_BITS];
+        final Biome[] spotBiomes = new Biome[1 << SPOT_BITS];
+        Object spotModded;
 
+        /** The 1.18 biome at the quart holding block x, z, at the column's surface. */
         int modern(int x, int z) {
             int y = columns.preliminarySurfaceLevel(x, z);
             return biomes.biome(x >> 2, y >> 2, z >> 2);
@@ -41,12 +64,43 @@ public final class ModernBiomeProvider extends BiomeProvider {
         this.map = map;
     }
 
+    /** The 1.18 biome id at block x, z (the quart at its surface). */
     public int modernBiome(int x, int z) {
         return kits.get().modern(x, z);
     }
 
     private Biome at(int x, int z) {
-        return map.biome(kits.get().modern(x, z), x, z);
+        Kit k = kits.get();
+        if (NO_CACHE) {
+            return map.biome(k.modern(x, z), x, z);
+        }
+        long key = (long) x << 32 | (z & 0xFFFFFFFFL);
+        int slot = (int) ((key * 0x9E3779B97F4A7C15L) >>> (64 - SPOT_BITS));
+        Object modded = map.modded();
+        if (k.spotModded != modded) {
+            java.util.Arrays.fill(k.spotBiomes, null);
+            k.spotModded = modded;
+        }
+        Biome cached = k.spotBiomes[slot];
+        if (cached != null && k.spotKeys[slot] == key) {
+            if (VERIFY_CACHE) {
+                Biome fresh = map.biome(k.modern(x, z), x, z);
+                long n = SPOT_CHECKS.incrementAndGet();
+                if (fresh != cached) {
+                    long bad = SPOT_MISMATCHES.incrementAndGet();
+                    LOGGER.warn("Biome spot cache mismatch at {}, {}: {} cached, {} fresh ({} of {})", x, z,
+                            cached.getRegistryName(), fresh.getRegistryName(), bad, n);
+                    cached = fresh;
+                } else if (Long.bitCount(n) == 1 && n >= 1024) {
+                    LOGGER.info("Biome spot cache check: {} hits compared, {} mismatches", n, SPOT_MISMATCHES.get());
+                }
+            }
+            return cached;
+        }
+        Biome b = map.biome(k.modern(x, z), x, z);
+        k.spotKeys[slot] = key;
+        k.spotBiomes[slot] = b;
+        return b;
     }
 
     @Override

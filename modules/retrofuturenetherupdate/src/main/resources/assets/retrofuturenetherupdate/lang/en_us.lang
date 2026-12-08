@@ -432,3 +432,7 @@ config.retrofuturenetherupdate.compat.duplicates=Duplicate Blocks
 config.retrofuturenetherupdate.compat.duplicates.tooltip=When another installed mod adds the same 1.16 blocks and items: OURS hides the other mod's, THEIRS hides ours, BOTH hides nothing. Only the visible ancient debris generates.
 config.retrofuturenetherupdate.compat.convertRemoved=Convert when removed
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=Convert blocks and items left behind by another mod that added them, when that mod is removed from a world.
+entity.retrofuturenetherupdate.netherite_golem.name=Netherite Golem
+entitytip.retrofuturenetherupdate.fireproof=Fireproof
+entity.retrofuturenetherupdate.netherite_golem.name=Netherite Golem
+entitytip.retrofuturenetherupdate.fireproof=Fireproof

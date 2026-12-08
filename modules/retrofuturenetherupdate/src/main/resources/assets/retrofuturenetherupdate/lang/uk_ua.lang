@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=Дублікати блоків
 config.retrofuturenetherupdate.compat.duplicates.tooltip=Коли інший установлений мод додає ті самі блоки й предмети з 1.16: OURS приховує блоки й предмети іншого мода, THEIRS приховує наші, BOTH нічого не приховує. Генеруються лише видимі стародавні залишки.
 config.retrofuturenetherupdate.compat.convertRemoved=Перетворювати після видалення
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=Перетворює блоки та предмети, що залишилися від іншого мода, який їх додавав, коли цей мод видалено зі світу.
+entity.retrofuturenetherupdate.netherite_golem.name=���֧٧֧�ڧ��ӧڧ� �ԧ�ݧ֧�
+entitytip.retrofuturenetherupdate.fireproof=����ԧߧ֧��?�ۧܧڧ�
+entity.retrofuturenetherupdate.netherite_golem.name=Незеритовий голем
+entitytip.retrofuturenetherupdate.fireproof=Вогнестійкий

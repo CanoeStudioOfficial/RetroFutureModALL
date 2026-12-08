@@ -11,6 +11,11 @@ import java.util.Map;
 @IFMLLoadingPlugin.SortingIndex(1500)
 public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
 
+    public RetroFutureCorePlugin() {
+        // P127: before any coremod queues its mixin configs.
+        LightTakeover.early();
+    }
+
     static final String[] TRANSFORMERS = {
             WaterTravelTransformer.class.getName(),
             PlayerSprintTransformer.class.getName(),
@@ -31,6 +36,8 @@ public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
             ExtendedFluidStatesTransformer.class.getName(),
             FluidDisplaceTransformer.class.getName(),
             QuarkCandlesTransformer.class.getName(),
+            OtgWorldTypeTransformer.class.getName(),
+            SeaSerpentWaterTransformer.class.getName(),
             MenuFramerateTransformer.class.getName(),
             SlotHighlightTransformer.class.getName(),
             InventoryPreviewTransformer.class.getName(),
@@ -47,15 +54,20 @@ public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
             PaneTorchTransformer.class.getName(),
             SpawnListSwitchTransformer.class.getName(),
             GroundSpawnTransformer.class.getName(),
+            WorldGenSpawnRoomTransformer.class.getName(),
             SpawnPrecheckTransformer.class.getName(),
             TickTransformer.class.getName(),
             JukeboxSignalTransformer.class.getName(),
             FullscreenTransformer.class.getName(),
             BiomeColorTransformer.class.getName(),
             BiomeBlendTransformer.class.getName(),
+            SmoothWaterTransformer.class.getName(),
+            OptiFineBiomeBlendTransformer.class.getName(),
+            OptiFinePacksTransformer.class.getName(),
             MapFacingTransformer.class.getName(),
             ModListLogoTransformer.class.getName(),
             SimulationTransformer.class.getName(),
+            TickListGuardTransformer.class.getName(),
             CreativeTabsTransformer.class.getName(),
             NotificationTimeTransformer.class.getName(),
             QuitShortcutsTransformer.class.getName(),
@@ -63,6 +75,8 @@ public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
             LightmapTransformer.class.getName(),
             RecipeToastTransformer.class.getName(),
             RenderChunkMoveTransformer.class.getName(),
+            ChunkSearchTransformer.class.getName(),
+            OptiFineQueueTransformer.class.getName(),
             DistortionTransformer.class.getName(),
             LookVersionsTransformer.class.getName(),
             SilentSoundsTransformer.class.getName(),
@@ -84,6 +98,13 @@ public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
             AtlasPaddingTransformer.class.getName(),
             SubscriberOrderTransformer.class.getName(),
             ItemBlockTransformer.class.getName(),
+            LightEngineTransformer.class.getName(),
+            LightShapesTransformer.class.getName(),
+            FeatureGateTransformer.class.getName(),
+            TabCompleteTransformer.class.getName(),
+            DefaultSkinTransformer.class.getName(),
+            FbpPlaceLightTransformer.class.getName(),
+            InfiniteEffectsTransformer.class.getName(),
     };
 
     @Override
@@ -108,6 +129,8 @@ public final class RetroFutureCorePlugin implements IFMLLoadingPlugin {
         // Nothing here touches FMLCommonHandler: its class makes Forge's EventBus, and loading EventBus before mixins
         // are prepared breaks mods with a mixin on it (Aqua Acrobatics: "MixinTargetAlreadyLoadedException", the
         // game never starts). The crash report section is registered in the mod's constructor.
+        // P65B on Cleanroom: after every transformer, Bloodmoon's included (EntityRenderer loads before mods are built).
+        BloodmoonLightmapTransformer.registerEarly();
     }
 
     @Nullable

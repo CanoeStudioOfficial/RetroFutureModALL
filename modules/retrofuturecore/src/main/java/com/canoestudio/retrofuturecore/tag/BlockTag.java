@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturecore.tag;
 
 import com.canoestudio.retrofuturecore.RetroFutureCore;
+import com.canoestudio.retrofuturecore.structure.ModernPalette;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
@@ -9,6 +10,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public final class BlockTag extends Tag<Block> {
@@ -29,7 +31,8 @@ public final class BlockTag extends Tag<Block> {
     protected boolean add(TagEntry entry, Contents<Block> out) {
         ResourceLocation rl = Tags.location(entry.id);
         if (!ForgeRegistries.BLOCKS.containsKey(rl)) {
-            return false;
+            return entry.properties == null && entry.meta == TagEntry.ANY && "minecraft".equals(rl.getNamespace())
+                    && addModern(entry.id, out);
         }
         Block block = ForgeRegistries.BLOCKS.getValue(rl);
         if (entry.properties == null) {
@@ -69,6 +72,20 @@ public final class BlockTag extends Tag<Block> {
             RetroFutureCore.LOGGER.warn("Tag entry {} ({}) matches no metadata of {}.", entry, entry.source, rl);
         }
         return any;
+    }
+
+    static boolean addModern(String id, Contents<Block> out) {
+        List<IBlockState> states = ModernPalette.legacyStates(id);
+        for (IBlockState state : states) {
+            Block block = state.getBlock();
+            ResourceLocation name = block.getRegistryName();
+            if (name != null && "minecraft".equals(name.getNamespace())) {
+                out.addMeta(block, block.getMetaFromState(state));
+            } else {
+                out.addWhole(block);
+            }
+        }
+        return !states.isEmpty();
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

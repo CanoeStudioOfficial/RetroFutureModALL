@@ -32,6 +32,11 @@ public final class LateLight {
         if (world.isRemote) {
             return;
         }
+        if (LightEngine.active()) {
+            // The engine keeps a check until its chunks are loaded, and its fill has no range limit.
+            world.checkLight(pos);
+            return;
+        }
         synchronized (WAITING) {
             LinkedHashSet<BlockPos> set = WAITING.computeIfAbsent(world, w -> new LinkedHashSet<BlockPos>());
             if (set.size() < MAX) {
@@ -41,7 +46,7 @@ public final class LateLight {
     }
 
     public static void laterIfSkipped(World world, BlockPos pos) {
-        if (!world.isRemote && !world.isAreaLoaded(pos, 17, false)) {
+        if (!world.isRemote && !LightEngine.active() && !world.isAreaLoaded(pos, 17, false)) {
             later(world, pos);
         }
     }

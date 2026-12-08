@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturetrailsandtales.sniffer;
 
 import com.canoestudio.retrofuturetrailsandtales.RetroFutureTrailsAndTales;
+import com.canoestudio.retrofuturetrailsandtales.common.AdvancementListeners;
 import com.canoestudio.retrofuturetrailsandtales.common.Content;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonObject;
@@ -70,6 +71,8 @@ public final class SnifferAdvancements {
         if (two == twoByTwo && seedy == seedyPlace) {
             return;
         }
+        Map<String, Criterion> twoBefore = two == null ? null : AdvancementListeners.criteria(two);
+        Map<String, Criterion> seedyBefore = seedy == null ? null : AdvancementListeners.criteria(seedy);
         boolean changed = false;
         try {
             if (two != null && two != twoByTwo) {
@@ -91,8 +94,11 @@ public final class SnifferAdvancements {
         }
         twoByTwo = two;
         seedyPlace = seedy;
-        if (changed) {
-            server.getPlayerList().reloadResources();
+        if (changed && two != null) {
+            AdvancementListeners.changed(server, two, twoBefore);
+        }
+        if (changed && seedy != null) {
+            AdvancementListeners.changed(server, seedy, seedyBefore);
         }
     }
 

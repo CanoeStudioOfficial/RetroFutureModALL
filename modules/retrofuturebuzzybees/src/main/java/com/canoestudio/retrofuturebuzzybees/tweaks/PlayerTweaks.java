@@ -101,7 +101,9 @@ public final class PlayerTweaks {
             return;
         }
         player.setSpawnPoint(bed, false);
-        player.sendMessage(new TextComponentTranslation("block.retrofuturebuzzybees.set_spawn"));
+        if (bed.equals(player.getBedLocation(player.dimension))) {
+            player.sendMessage(new TextComponentTranslation("block.retrofuturebuzzybees.set_spawn"));
+        }
     }
 
     // ---- items thrown out of the Creative inventory ----

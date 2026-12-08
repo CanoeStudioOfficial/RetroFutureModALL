@@ -32,6 +32,7 @@ public final class ArmorTrims {
         public final ResourceLocation assetId;
         private final Supplier<Item> template;
         public final boolean decal;
+        volatile boolean removed;
 
         Pattern(ResourceLocation id, Supplier<Item> template, ResourceLocation assetId, boolean decal) {
             this.id = id;
@@ -133,6 +134,7 @@ public final class ArmorTrims {
                                                        ResourceLocation assetId, boolean decal) {
         Pattern pattern = new Pattern(id, template, assetId, decal);
         PATTERNS.put(id.toString(), pattern);
+        tweaksFrom(id.getNamespace());
         SmithingTemplates.addTrim(new TemplateIngredient(pattern), ArmorTrims::isTrimmable,
                 (Predicate<ItemStack>) s -> material(s) != null, ArmorTrims::applyFromTable, id.getNamespace());
         return pattern;
@@ -144,7 +146,43 @@ public final class ArmorTrims {
         Material material = new Material(id, ingredient, examples, palette, color);
         MATERIALS.put(id.toString(), material);
         PALETTES.put(palette.toString(), palette);
+        tweaksFrom(id.getNamespace());
         return material;
+    }
+
+    public static synchronized boolean removePattern(ResourceLocation id) {
+        Pattern pattern = PATTERNS.remove(id.toString());
+        if (pattern == null) {
+            return false;
+        }
+        pattern.removed = true;
+        return true;
+    }
+
+    public static synchronized boolean removeMaterial(ResourceLocation id) {
+        return MATERIALS.remove(id.toString()) != null;
+    }
+
+    private static void tweaksFrom(String modid) {
+        if (!net.minecraftforge.fml.common.Loader.isModLoaded(modid)) {
+            return; // a script's own id
+        }
+        com.canoestudio.retrofuturecore.tweak.RecipeTweaks.register(com.canoestudio.retrofuturecore.tweak.RecipeTweaks.ARMOR_TRIMS,
+                modid, args -> probe());
+    }
+
+    private static List<String> probe() {
+        List<String> out = new ArrayList<String>();
+        for (Pattern p : patterns()) {
+            Item template = p.template();
+            out.add("pattern " + p.id + " <- " + (template == null ? "?" : template.getRegistryName()));
+        }
+        for (Material m : materials()) {
+            List<ItemStack> examples = m.examples();
+            out.add("material " + m.id + " <- " + (examples.isEmpty() ? "?" : examples.get(0).getItem().getRegistryName())
+                    + ", palette " + m.palette);
+        }
+        return out;
     }
 
     public static synchronized void excludeArmor(Predicate<ItemStack> armor) {
@@ -347,12 +385,12 @@ public final class ArmorTrims {
 
         @Override
         public boolean apply(@Nullable ItemStack stack) {
-            return stack != null && !stack.isEmpty() && this.pattern.template() == stack.getItem();
+            return stack != null && !stack.isEmpty() && !this.pattern.removed && this.pattern.template() == stack.getItem();
         }
 
         @Override
         public ItemStack[] getMatchingStacks() {
-            Item item = this.pattern.template();
+            Item item = this.pattern.removed ? null : this.pattern.template();
             return item == null ? new ItemStack[0] : new ItemStack[] {new ItemStack(item)};
         }
 

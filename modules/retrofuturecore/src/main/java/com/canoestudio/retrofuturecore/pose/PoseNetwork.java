@@ -34,6 +34,7 @@ public final class PoseNetwork {
         channel = NetworkRegistry.INSTANCE.newSimpleChannel(CHANNEL);
         channel.registerMessage(PosePacket.Handler.class, PosePacket.class, 0, Side.CLIENT);
         channel.registerMessage(SwimSwitchPacket.Handler.class, SwimSwitchPacket.class, 1, Side.CLIENT);
+        channel.registerMessage(CrawlKeyPacket.Handler.class, CrawlKeyPacket.class, 2, Side.SERVER);
     }
 
     static final String SWIM_SWITCH_SINCE = "1.6.1";
@@ -94,6 +95,12 @@ public final class PoseNetwork {
         return new DefaultArtifactVersion(version).compareTo(new DefaultArtifactVersion(SWIM_SWITCH_SINCE)) >= 0;
     }
 
+    public static void sendCrawlKey(boolean down) {
+        if (channel != null && CoreMoves.serverTakesCrawlKey()) {
+            channel.sendToServer(new CrawlKeyPacket(down));
+        }
+    }
+
     static void sendToTrackers(EntityPlayer player, Pose pose) {
         if (channel != null) {
             channel.sendToAllTracking(new PosePacket(player.getEntityId(), pose), player);
@@ -111,6 +118,7 @@ public final class PoseNetwork {
         boolean on;
         boolean crawl;
         boolean crouch;
+        boolean crawlKey = true;
 
         public SwimSwitchPacket() {
         }
@@ -130,6 +138,7 @@ public final class PoseNetwork {
             this.on = buf.readBoolean();
             this.crawl = buf.isReadable() && buf.readBoolean();
             this.crouch = buf.isReadable() && buf.readBoolean();
+            this.crawlKey = buf.isReadable() && buf.readBoolean();
         }
 
         @Override
@@ -137,6 +146,7 @@ public final class PoseNetwork {
             buf.writeBoolean(this.on);
             buf.writeBoolean(this.crawl);
             buf.writeBoolean(this.crouch);
+            buf.writeBoolean(this.crawlKey);
         }
 
         public boolean on() {
@@ -156,6 +166,39 @@ public final class PoseNetwork {
             public IMessage onMessage(SwimSwitchPacket message, MessageContext ctx) {
                 Swimming.receivedServerSwitch(message.on);
                 CoreMoves.receivedServerSwitches(message.crawl, message.crouch);
+                CoreMoves.receivedCrawlKey(message.crawlKey);
+                return null;
+            }
+        }
+    }
+
+    public static final class CrawlKeyPacket implements IMessage {
+
+        boolean down;
+
+        public CrawlKeyPacket() {
+        }
+
+        public CrawlKeyPacket(boolean down) {
+            this.down = down;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            this.down = buf.readBoolean();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeBoolean(this.down);
+        }
+
+        public static final class Handler implements IMessageHandler<CrawlKeyPacket, IMessage> {
+            @Override
+            public IMessage onMessage(CrawlKeyPacket message, MessageContext ctx) {
+                EntityPlayerMP player = ctx.getServerHandler().player;
+                boolean down = message.down;
+                player.getServerWorld().addScheduledTask(() -> Poses.setCrawlKey(player, down));
                 return null;
             }
         }

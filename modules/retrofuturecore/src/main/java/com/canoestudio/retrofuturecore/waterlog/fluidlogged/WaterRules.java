@@ -157,7 +157,14 @@ public final class WaterRules {
         if (decide(event.state, event.fluidState, event.access, event.pos) == Boolean.FALSE) {
             event.setCanceled(true);
             event.setResult(Event.Result.DENY);
+        } else if (isGroundRock(event.state.getBlock()) && !event.fluidState.isEmpty() && event.fluidState.isSource()
+                && FluidloggedUtils.isCompatibleFluid(event.fluidState.getFluid(), FluidRegistry.WATER)) {
+            event.setResult(Event.Result.ALLOW);
         }
+    }
+
+    static boolean isGroundRock(Block block) {
+        return com.canoestudio.retrofuturecore.waterlog.builtin.Holders.isGroundRock(block);
     }
 
     @Nullable

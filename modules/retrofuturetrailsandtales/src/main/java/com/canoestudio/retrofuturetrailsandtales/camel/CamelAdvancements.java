@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturetrailsandtales.camel;
 
 import com.canoestudio.retrofuturetrailsandtales.RetroFutureTrailsAndTales;
+import com.canoestudio.retrofuturetrailsandtales.common.AdvancementListeners;
 import com.canoestudio.retrofuturetrailsandtales.common.Content;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonObject;
@@ -49,9 +50,10 @@ public final class CamelAdvancements {
         if (two == null || two == this.changedTwoByTwo) {
             return;
         }
+        Map<String, Criterion> before = AdvancementListeners.criteria(two);
         try {
             if (addCamel(two)) {
-                server.getPlayerList().reloadResources();
+                AdvancementListeners.changed(server, two, before);
             }
         } catch (RuntimeException | IllegalAccessException e) {
             this.failed = true;

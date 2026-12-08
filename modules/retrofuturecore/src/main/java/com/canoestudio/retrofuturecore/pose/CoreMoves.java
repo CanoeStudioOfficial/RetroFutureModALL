@@ -20,6 +20,7 @@ public final class CoreMoves {
 
     private static volatile Boolean serverCrawl;
     private static volatile Boolean serverCrouch;
+    private static volatile boolean serverCrawlKey;
 
     private static final PoseRules CROUCH = new PoseRules() {
         @Override
@@ -84,5 +85,14 @@ public final class CoreMoves {
     public static void receivedServerSwitches(Boolean crawl, Boolean crouch) {
         serverCrawl = crawl;
         serverCrouch = crouch;
+        serverCrawlKey = false;
+    }
+
+    public static void receivedCrawlKey(boolean takes) {
+        serverCrawlKey = takes;
+    }
+
+    public static boolean serverTakesCrawlKey() {
+        return serverCrawlKey;
     }
 }

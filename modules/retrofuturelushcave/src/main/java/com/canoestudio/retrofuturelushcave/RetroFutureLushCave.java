@@ -73,6 +73,7 @@ public final class RetroFutureLushCave {
     public void init(FMLInitializationEvent event) {
         com.canoestudio.retrofuturelushcave.height.DefaultWorldType.serverInit();
         com.canoestudio.retrofuturelushcave.common.Compat.init();
+        com.canoestudio.retrofuturelushcave.common.YungsLawCompat.init();
         com.canoestudio.retrofuturelushcave.changes.Mineshafts.init();
         com.canoestudio.retrofuturelushcave.caves.CaveWeights.init();
         com.canoestudio.retrofuturelushcave.changes.SmallChanges.init();
@@ -106,6 +107,7 @@ public final class RetroFutureLushCave {
 
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
+        com.canoestudio.retrofuturelushcave.common.YungsLawCompat.serverStarting();
         event.registerServerCommand(new com.canoestudio.retrofuturelushcave.upgrade.UpgradeCommand());
     }
 

@@ -166,6 +166,29 @@ public final class ModernPalette {
         return resolve(modern, new LinkedHashMap<String, String>(props), false, 0);
     }
 
+    public static List<IBlockState> legacyStates(String modern) {
+        String name = full(modern);
+        List<IBlockState> out = new ArrayList<IBlockState>();
+        List<Flattening.Entry> entries = Flattening.entries(name);
+        if (entries.isEmpty()) {
+            addReal(out, resolveUpToDate(name, Flattening.defaults(name)));
+            return out;
+        }
+        for (Flattening.Entry e : entries) {
+            if (TALL_PLANTS.contains(name) && "upper".equals(e.modern.get("half"))) {
+                continue; // 1.12.2's upper halves share one metadata across every double plant
+            }
+            addReal(out, resolveUpToDate(name, e.modern));
+        }
+        return out;
+    }
+
+    private static void addReal(List<IBlockState> out, Resolved r) {
+        if (r.state != null && r.via != null && !r.via.startsWith("stand-in") && !out.contains(r.state)) {
+            out.add(r.state);
+        }
+    }
+
     private static Resolved resolve(String modern, Map<String, String> props, boolean water, int depth) {
         Function<Map<String, String>, IBlockState> mapping;
         String fallback;

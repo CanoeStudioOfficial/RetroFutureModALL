@@ -30,6 +30,7 @@ public abstract class Tag<T> {
         final Set<T> values = new LinkedHashSet<T>();
         boolean defined;
         boolean failed;
+        boolean players;
         final List<String> missing = new ArrayList<String>();
         int generation = -1;
 
@@ -53,6 +54,7 @@ public abstract class Tag<T> {
         }
 
         void addAll(Contents<T> other) {
+            this.players |= other.players;
             for (T v : other.whole) {
                 addWhole(v);
             }
@@ -67,6 +69,7 @@ public abstract class Tag<T> {
             this.whole.clear();
             this.metas.clear();
             this.values.clear();
+            this.players = false;
         }
     }
 
@@ -171,7 +174,7 @@ public abstract class Tag<T> {
             if (e.tag) {
                 Tag<T> other = Tags.get(this.registry, e.id);
                 Contents<T> oc = other.contents(visiting);
-                found = oc.defined && !oc.failed;
+                found = oc.defined;
                 if (found) {
                     out.addAll(oc);
                 }
@@ -189,10 +192,10 @@ public abstract class Tag<T> {
             }
         }
         if (!out.missing.isEmpty()) {
-            RetroFutureCore.LOGGER.error("Tag #{} ({}) is left empty: it needs {}, which this game lacks. Mark such an entry "
-                    + "{{\"id\": ..., \"required\": false}} to skip it instead.", this.id, this.registry, out.missing);
+            // Load complete names every such tag in one line; this is for debug.log.
+            RetroFutureCore.LOGGER.debug("Tag #{} ({}) lacks {}, which this game does not have; it keeps the rest.", this.id,
+                    this.registry, out.missing);
             out.failed = true;
-            out.clear();
         }
         return out;
     }

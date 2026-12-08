@@ -37,7 +37,7 @@ public final class RetroFutureCore {
 
     public static final String MOD_ID = "retrofuturecore";
     public static final String MOD_NAME = "RetroFutureCore";
-    public static final String VERSION = "1.7.0";
+    public static final String VERSION = "1.8.0";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
@@ -55,7 +55,10 @@ public final class RetroFutureCore {
         // Core's own version-feel pieces (1.4.7), before any backport registers its own and before the startup reload.
         com.canoestudio.retrofuturecore.presentation.versions.CoreLooks.register();
         if (event.getSide().isClient()) {
+            // P65B: Bloodmoon's lightmap tint fixed up after Bloodmoon's own transformer (Cleanroom's slots).
+            com.canoestudio.retrofuturecore.asm.BloodmoonLightmapTransformer.register();
             com.canoestudio.retrofuturecore.client.ModernTextures.install();
+            com.canoestudio.retrofuturecore.client.modernpacks.ModernPacks.install();
             com.canoestudio.retrofuturecore.presentation.client.VanillaAssetPack.install();
             com.canoestudio.retrofuturecore.presentation.client.HighContrastPack.install();
         }
@@ -65,6 +68,8 @@ public final class RetroFutureCore {
     public void preInit(FMLPreInitializationEvent event) {
         // The supplied blocks decide after every mod's lowest-priority block registration (supply/SuppliedBlocks.Late).
         com.canoestudio.retrofuturecore.supply.SuppliedBlocks.subscribeLate();
+        // RLCraft Dregora's endgame biomes and sites for other world types (compat/dregora/).
+        com.canoestudio.retrofuturecore.compat.dregora.DregoraWorlds.preInit();
         MinecraftForge.EVENT_BUS.register(new CoreConfig.EventHandler());
         // Blocks more than one backport needs, owned here since 1.5.1 (shared/, docs/SHARED_BLOCKS.md).
         com.canoestudio.retrofuturecore.shared.SharedBlocks.preInit();
@@ -112,6 +117,7 @@ public final class RetroFutureCore {
             com.canoestudio.retrofuturecore.attribute.client.AttributeClient.preInit();
         }
         MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.mechanics.CreativeEating());
+        MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.mechanics.HorseFeeding());
         com.canoestudio.retrofuturecore.advancement.AdventuringTime.register();
         com.canoestudio.retrofuturecore.presentation.PingNetwork.init();
         // 1.21.6's locator bar: other players' waypoints, for the clients that ask (locator/).
@@ -122,10 +128,16 @@ public final class RetroFutureCore {
         com.canoestudio.retrofuturecore.command.tick.TickNetwork.init();
         // Today's jigsaw block: its screen's two packets (block/).
         com.canoestudio.retrofuturecore.block.JigsawNetwork.init();
+        // 1.21.5's test blocks: their screens' packets, and the test runner's tick (block/, gametest/).
+        com.canoestudio.retrofuturecore.block.TestBlocksNetwork.init();
+        com.canoestudio.retrofuturecore.gametest.GameTestTicker.init();
         // 1.14's light update packet: light the server changes in a chunk its players have reaches them (light/).
         com.canoestudio.retrofuturecore.light.LightUpdates.init();
         MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.light.LightUpdates.Events());
         MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.light.LateLight.Events());
+        // Core's light engine (lighting.engine, on by default; P123, light/LightEngine).
+        com.canoestudio.retrofuturecore.light.LightEngine.init();
+        MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.light.LightEngine.Events());
         // 26.3's /swing: the animation and its duration reach the client (command/swing/).
         com.canoestudio.retrofuturecore.command.swing.Swings.init();
         MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.command.tick.TickEvents());
@@ -187,6 +199,7 @@ public final class RetroFutureCore {
             com.canoestudio.retrofuturecore.recipe.book.client.ClientBooks.init();
             com.canoestudio.retrofuturecore.gameevent.client.VibrationClient.init();
             com.canoestudio.retrofuturecore.light.client.LightUpdatesClient.init();
+            com.canoestudio.retrofuturecore.light.client.LightEngineClient.init();
             // 1.20's armor trims, worn and on item icons (smithing/).
             com.canoestudio.retrofuturecore.smithing.client.ArmorTrimsClient.init();
             // 1.21.5's spawn eggs, each its own texture (client.SpawnEggModels).
@@ -203,6 +216,8 @@ public final class RetroFutureCore {
         DuplicateBlocks.hideFromCreative();
         // The goat's natural spawning, with the settings of the backport that asked (goat/Goats).
         com.canoestudio.retrofuturecore.goat.Goats.init();
+        // RLCraft Dregora made as another world type: its preset's missing content (compat/dregora/).
+        com.canoestudio.retrofuturecore.compat.dregora.DregoraWorlds.init();
         if (event.getSide().isClient()) {
             com.canoestudio.retrofuturecore.presentation.client.PresentationClient.initLate();
             // The backports' items in vanilla's tabs, each by its vanilla neighbor (creative/).
@@ -222,6 +237,7 @@ public final class RetroFutureCore {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         com.canoestudio.retrofuturecore.pose.Swimming.postInit();
+        com.canoestudio.retrofuturecore.compat.dregora.DregoraWorlds.postInit();
         DuplicateBlocks.removeLateRecipes();
         // World generators of another mod whose duplicate blocks are hidden.
         DuplicateBlocks.removeGenerators();
@@ -242,6 +258,8 @@ public final class RetroFutureCore {
         com.canoestudio.retrofuturecore.util.PatchCheck.check();
         // Structures from today's data files, after every backport registered the structures it generates itself.
         com.canoestudio.retrofuturecore.structure.DataStructures.load();
+        // Other mods' structures on today's grids (spacing/), after every mod registered its world generators.
+        com.canoestudio.retrofuturecore.spacing.StructureSpacing.load();
         // Today's tags (tag/Tags): each worked out once, so a missing entry is in the log now.
         com.canoestudio.retrofuturecore.tag.Tags.loadComplete();
         // What this game makes of each of those names (config/retrofuturecore/modern_blocks_report.txt).
@@ -257,6 +275,7 @@ public final class RetroFutureCore {
             com.canoestudio.retrofuturecore.smithing.client.ArmorTrimsClient.loadComplete();
             com.canoestudio.retrofuturecore.horse.client.HorseLook.loadComplete();
             com.canoestudio.retrofuturecore.vex.client.VexLook.loadComplete();
+            com.canoestudio.retrofuturecore.client.modernpacks.ModernModels.install();
             // Which HUD mods draw bars the backports then leave alone.
             com.canoestudio.retrofuturecore.hud.HudCompat.log();
         }
@@ -268,6 +287,8 @@ public final class RetroFutureCore {
         // Again, for a mod that registers tile entities late.
         com.canoestudio.retrofuturecore.util.VanillaTileEntityIds.check("as the server starts");
         com.canoestudio.retrofuturecore.util.PatchCheck.check();
+        // Generators a mod registered late get their gates too.
+        com.canoestudio.retrofuturecore.spacing.WorldGenerators.apply();
         // No entity gets id 0, which 1.12.2's firework rocket cannot boost (mechanics/FirstEntityId).
         com.canoestudio.retrofuturecore.mechanics.FirstEntityId.skipZero();
         // 1.18's Simulation Distance: the client's option, or server.properties on a dedicated server (simulation/).
@@ -306,6 +327,8 @@ public final class RetroFutureCore {
     public void serverStarted(FMLServerStartedEvent event) {
         // With nothing prepared (1.21.9), a singleplayer world goes on to the chunks around the joining player.
         SpawnProgress.finish(!event.getSide().isServer());
+        // RLCraft Dregora's biome quests, in a world of another world type (compat/dregora/).
+        com.canoestudio.retrofuturecore.compat.dregora.DregoraWorlds.serverStarted();
         // Who generates the overworld, the nether and the end ("Backport check:", util/WorldGenCheck).
         com.canoestudio.retrofuturecore.util.WorldGenCheck.check();
         com.canoestudio.retrofuturecore.util.CrashCheck.selfTest();

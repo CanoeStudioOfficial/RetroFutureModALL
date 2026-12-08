@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=Zduplikowane bloki
 config.retrofuturenetherupdate.compat.duplicates.tooltip=Gdy inny zainstalowany mod dodaje te same bloki i przedmioty z wersji 1.16: OURS ukrywa te z innego moda, THEIRS ukrywa nasze, BOTH niczego nie ukrywa. Generują się tylko widoczne pradawne zgliszcza.
 config.retrofuturenetherupdate.compat.convertRemoved=Konwertuj po usunięciu
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=Konwertuje bloki i przedmioty pozostawione przez inny mod, który je dodawał, gdy ten mod zostanie usunięty ze świata.
+entity.retrofuturenetherupdate.netherite_golem.name=Netherytowy golem
+entitytip.retrofuturenetherupdate.fireproof=Ognioodporny
+entity.retrofuturenetherupdate.netherite_golem.name=Netherytowy golem
+entitytip.retrofuturenetherupdate.fireproof=Ognioodporny

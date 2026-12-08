@@ -41,6 +41,7 @@ public final class RetroFutureGameDrops {
         // Core's settings screen lists the family members it knows by itself; this mod is newer than Core 1.4.0's
         // list, so it registers its page.
         RetroFutureSettings.register(MOD_ID, ModConfig.class);
+        com.canoestudio.retrofuturegamedrops.frostbite.VanillaIds.registerFixes();
         com.canoestudio.retrofuturegamedrops.network.NetworkHandler.init();
         com.canoestudio.retrofuturegamedrops.sulfur.SulfurContent.preInit();
         com.canoestudio.retrofuturegamedrops.poplar.PoplarContent.preInit(event.getSide().isClient());

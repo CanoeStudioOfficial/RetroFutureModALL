@@ -12,8 +12,17 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Stream H's start-up: decides once, in pre-init, whether extended height is on for this session, and registers the
+ * Caves & Cliffs world type when it is.
+ *
+ * <p>It is on only when the config switch is on, the coremod ran, no mod that changes the same parts of the game is
+ * installed, and every patch site was found. To know the last before any world exists, every patched class is
+ * loaded here (which is when the transformer patches it) and the drift report is read.
+ */
 public final class HeightContent {
 
+    /** Mod ids of the mods extended height refuses to run with (see {@code RetroFutureLushCavePlugin.CONFLICTS}). */
     private static final String[][] CONFLICT_MODS = {
             {"cubicchunks", "Cubic Chunks"},
             {"cavesnotcliffs", "Caves Not Cliffs"},
@@ -21,6 +30,7 @@ public final class HeightContent {
             {"farmers_future_delight", "Farmer's Future Delight"},
     };
 
+    /** Phosphor's and its fork Hesperus' mod id. */
     private static final String PHOSPHOR = "phosphor-lighting";
 
     private static volatile boolean allowed;
@@ -32,15 +42,18 @@ public final class HeightContent {
     private HeightContent() {
     }
 
+    /** Whether extended height is on this session. */
     public static boolean allowed() {
         return allowed;
     }
 
+    /** Why extended height is off, or null when it is on. */
     @Nullable
     public static String refusal() {
         return refusal;
     }
 
+    /** The Caves & Cliffs world type, or null when extended height is off. */
     @Nullable
     public static WorldType worldType() {
         return worldType;
@@ -75,7 +88,7 @@ public final class HeightContent {
             return;
         }
         allowed = true;
-        if (Loader.isModLoaded("alfheim") && !AlfheimHooks.wide()) {
+        if (lightsWorld("alfheim") && !AlfheimHooks.wide()) {
             // Alfheim's engine fixed its key layout before this decision (it reads allowed() once); a narrow key
             // cannot hold y below 0.
             allowed = false;
@@ -83,24 +96,42 @@ public final class HeightContent {
             RetroFutureLushCave.LOGGER.warn("Extended height (y -64 to 319) is OFF: {}.", refusal);
             return;
         }
-        if (Loader.isModLoaded(PHOSPHOR) && !PhosphorHooks.wide()) {
+        if (lightsWorld(PHOSPHOR) && !PhosphorHooks.wide()) {
             // The same for Phosphor's engine.
             allowed = false;
             refusal = "Phosphor's lighting engine started before pre-init, with its own position key";
             RetroFutureLushCave.LOGGER.warn("Extended height (y -64 to 319) is OFF: {}.", refusal);
             return;
         }
-        if (Loader.isModLoaded(PHOSPHOR)) {
+        if (lightsWorld(PHOSPHOR)) {
             RetroFutureLushCave.LOGGER.info("Extended height with Phosphor {}: its lighting covers x and z within "
                     + "16,777,216 of 0 (Phosphor alone: 33,554,432).", RetroFutureLushCavePlugin.phosphorVersion());
         }
-        if (Loader.isModLoaded("alfheim")) {
+        if (lightsWorld("alfheim")) {
             RetroFutureLushCave.LOGGER.info("Extended height with Alfheim {}: its lighting covers x and z within "
                     + "16,777,216 of 0 (Alfheim alone: 33,554,432).", RetroFutureLushCavePlugin.ALFHEIM_VERSION);
         }
         worldType = new WorldTypeCavesAndCliffs();
         RetroFutureLushCave.LOGGER.info("Extended height is on: {} patch sites found; world type '{}' registered.",
                 PatchReport.size(), worldType.getName());
+    }
+
+    /**
+     * Whether that lighting mod's engine runs. Backport Core 1.8.0's light engine switches Alfheim's and Phosphor's
+     * mixins off (its {@code LightTakeover}); their code then never touches the world, so nothing of theirs needs
+     * patching or limits the height.
+     */
+    private static boolean lightsWorld(String modId) {
+        if (!Loader.isModLoaded(modId)) {
+            return false;
+        }
+        String config = "alfheim".equals(modId) ? "mixins.alfheim.json" : "mixins.phosphor.json";
+        try {
+            Object off = Class.forName("com.canoestudio.retrofuturecore.asm.LightTakeover").getField("OFF").get(null);
+            return !(off instanceof java.util.Collection && ((java.util.Collection<?>) off).contains(config));
+        } catch (ReflectiveOperationException | LinkageError e) {
+            return true;
+        }
     }
 
     @Nullable
@@ -117,7 +148,7 @@ public final class HeightContent {
                 return mod[1] + " is installed (it changes the same height and lighting code)";
             }
         }
-        boolean alfheim = Loader.isModLoaded("alfheim");
+        boolean alfheim = lightsWorld("alfheim");
         if (alfheim) {
             String version = Loader.instance().getIndexedModList().get("alfheim").getVersion();
             if (!RetroFutureLushCavePlugin.ALFHEIM_VERSION.equals(version)) {
@@ -125,7 +156,7 @@ public final class HeightContent {
                         + RetroFutureLushCavePlugin.ALFHEIM_VERSION + " exactly)";
             }
         }
-        boolean phosphor = Loader.isModLoaded(PHOSPHOR);
+        boolean phosphor = lightsWorld(PHOSPHOR);
         if (phosphor) {
             String version = RetroFutureLushCavePlugin.phosphorVersion();
             if (!RetroFutureLushCavePlugin.PHOSPHOR_VERSIONS.contains(version)) {

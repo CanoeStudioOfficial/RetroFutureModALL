@@ -161,6 +161,13 @@ public final class ModernTabs {
                 .getResource(new ResourceLocation(TABS_TEXTURE))) {
             String pack = r.getResourcePackName();
             boolean ours = (RetroFutureCore.MOD_ID + ":vanilla_by_version").equals(pack);
+            // A pack made for 1.19.3 (pack format 12) or later draws 1.19.3's 26-pixel tabs: its own tabs.png, or one
+            // rebuilt from its 1.20.2 sprites in that layout.
+            com.canoestudio.retrofuturecore.client.modernpacks.ModernPack view = ours ? null
+                    : com.canoestudio.retrofuturecore.client.modernpacks.ModernPacks.viewNamed(pack);
+            if (view != null && view.newestFormat() >= 12) {
+                ours = true;
+            }
             if (!ours) {
                 RetroFutureCore.LOGGER.info("Creative tabs: {} comes from {}; drawing its 1.12.2 sprites at 1.19.3's width", TABS_TEXTURE, pack);
             }
@@ -421,6 +428,13 @@ public final class ModernTabs {
             }
             if (item != null && item != Items.AIR) {
                 out.add(new ItemStack(item));
+            }
+            if ("minecraft:debug_stick".equals(id)) {
+                // 1.21.5's test blocks, where 26.3 lists them (Core's, since 1.8.0; the table predates them).
+                out.add(new ItemStack(com.canoestudio.retrofuturecore.block.CoreBlocks.testInstanceItem));
+                for (com.canoestudio.retrofuturecore.block.TestBlockMode mode : com.canoestudio.retrofuturecore.block.TestBlockMode.values()) {
+                    out.add(com.canoestudio.retrofuturecore.block.ItemTestBlock.stack(mode));
+                }
             }
         }
         return out;

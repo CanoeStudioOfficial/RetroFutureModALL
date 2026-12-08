@@ -36,10 +36,14 @@ public final class EffectParticles {
     public static final String VERSION = "1.20.5";
 
     public static final List<ResourceLocation> OWN_PARTICLE = Arrays.asList(
-            new ResourceLocation("trickytrialsbackport", "wind_charged"),
-            new ResourceLocation("trickytrialsbackport", "weaving"),
-            new ResourceLocation("trickytrialsbackport", "oozing"),
-            new ResourceLocation("trickytrialsbackport", "infested"));
+            new ResourceLocation("minecraft", "wind_charged"),
+            new ResourceLocation("minecraft", "weaving"),
+            new ResourceLocation("minecraft", "oozing"),
+            new ResourceLocation("minecraft", "infested"),
+            new ResourceLocation("retrofuturetrickytrials", "wind_charged"),
+            new ResourceLocation("retrofuturetrickytrials", "weaving"),
+            new ResourceLocation("retrofuturetrickytrials", "oozing"),
+            new ResourceLocation("retrofuturetrickytrials", "infested"));
 
     private static final Map<EntityLivingBase, Synced> LAST = new WeakHashMap<EntityLivingBase, Synced>();
     private static final Map<EntityLivingBase, Boolean> PENDING = new WeakHashMap<EntityLivingBase, Boolean>();

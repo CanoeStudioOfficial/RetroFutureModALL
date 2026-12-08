@@ -25,6 +25,14 @@ public final class BlocksHooks {
         return carved != null ? carved : Blocks.PUMPKIN;
     }
 
+    /**
+     * {@code BlockPumpkin.trySpawnGolem} returns at its head when this says so (the patch's fallback when another mod
+     * rewrote the method): the plain pumpkin builds no golem, as {@link #golemMatch} answers.
+     */
+    public static boolean noGolem(BlockPumpkin block) {
+        return block == Blocks.PUMPKIN && BlocksContent.carvedPumpkin() != null;
+    }
+
     @Nullable
     public static BlockPattern.PatternHelper golemMatch(BlockPattern pattern, World world, BlockPos pos, BlockPumpkin block) {
         if (block == Blocks.PUMPKIN && BlocksContent.carvedPumpkin() != null) {

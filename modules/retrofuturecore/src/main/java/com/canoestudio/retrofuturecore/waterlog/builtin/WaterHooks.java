@@ -158,6 +158,12 @@ public final class WaterHooks {
             return state;
         }
         boolean holder = Holders.holds(state.getBlock());
+        if (holder && !world.isRemote && !Holders.wetInWorldGen(state.getBlock()) && Population.active()) {
+            // World generation places blocks as 26.3's features do, with their own state: a block that is not ours
+            // (stairs, slabs, fences, leaves of a structure or tree built in the sea) replaces the water, as one placed
+            // without waterlogged=true does. Only a player's placement works out the water from where it goes.
+            holder = false;
+        }
         // A loaded chunk's store, from the world's index (no chunk or capability lookup): a block that cannot hold
         // water, set where no water is kept, is all most calls are.
         ChunkWater store = WaterStore.of(world, pos);
@@ -195,7 +201,9 @@ public final class WaterHooks {
                     snapshotCount = SNAPSHOT_DRY.size();
                 }
             }
-            if (!world.isRemote && (flags & BuiltinWater.DRY) == 0 && state.getMaterial() == Material.AIR) {
+            if (!world.isRemote && (flags & BuiltinWater.DRY) == 0 && state.getMaterial() == Material.AIR
+                    && !Population.active()) {
+                // Air set by world generation is air, as a feature's setBlock of air is (no destroyBlock leaving water).
                 return ((flags & 1) != 0 ? Blocks.FLOWING_WATER : Blocks.WATER).getDefaultState();
             }
             return state;

@@ -112,7 +112,7 @@ public final class AllEffects {
         if (p != null && p.getRegistryName() != null && ForgeRegistries.POTIONS.containsValue(p)) {
             return p;
         }
-        // Vanilla's own: 1.12.2's 20 and Blindness. No later effect is registered under minecraft: in 1.12.2.
+        // Vanilla's own (1.12.2's 20 and Blindness), or a backport's under minecraft: as current Java names it.
         return ForgeRegistries.POTIONS.getValue(new ResourceLocation(full));
     }
 

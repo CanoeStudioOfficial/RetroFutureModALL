@@ -55,6 +55,10 @@ public final class Crawling {
         return false;
     }
 
+    static boolean appliesTo(EntityPlayer player) {
+        return RULES.appliesTo(player);
+    }
+
     public static boolean on(String owner) {
         BooleanSupplier on = OWNERS.get(owner);
         return on != null && on.getAsBoolean();

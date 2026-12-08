@@ -31,9 +31,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Small dripleaf: two blocks tall, on clay or moss. Dropped only for shears. Bone meal turns it into a big
+ * dripleaf 2 to 5 blocks tall, facing the same way.
+ */
 public class BlockSmallDripleaf extends BlockLushPlant implements IGrowable, IShearable, Waterloggable {
 
     public static final PropertyDirection FACING = BlockHorizontal.FACING;
+    /** True for the top block (half=upper in current Java). */
     public static final PropertyBool UPPER = PropertyBool.create("upper");
 
     private static final AxisAlignedBB BOX = new AxisAlignedBB(0.125, 0, 0.125, 0.875, 0.8125, 0.875);
@@ -68,6 +73,7 @@ public class BlockSmallDripleaf extends BlockLushPlant implements IGrowable, ISh
         return state.withProperty(FACING, mirror.mirror(state.getValue(FACING)));
     }
 
+    /** 1.17: a random offset, sideways and down, the same for both halves (it is drawn from x and z only). */
     @Override
     public EnumOffsetType getOffsetType() {
         return EnumOffsetType.XYZ;
@@ -99,6 +105,7 @@ public class BlockSmallDripleaf extends BlockLushPlant implements IGrowable, ISh
         return s.getBlock().isReplaceable(world, pos) && s.getMaterial() != Material.LAVA;
     }
 
+    /** On dirt it stands only in a water source: drained, the lower half (and so the upper) breaks. */
     @Override
     public void onWaterChanged(World world, BlockPos pos, IBlockState state, boolean hasWater) {
         if (!hasWater && !world.isRemote && !state.getValue(UPPER) && !canStay(world, pos, state)) {
@@ -117,12 +124,14 @@ public class BlockSmallDripleaf extends BlockLushPlant implements IGrowable, ISh
         world.setBlockState(pos.up(), state.withProperty(UPPER, true), 3);
     }
 
+    /** Places both halves, for world generation and tests. */
     public void place(World world, BlockPos pos, EnumFacing facing, int flags) {
         IBlockState lower = getDefaultState().withProperty(FACING, facing);
         world.setBlockState(pos, lower, flags);
         world.setBlockState(pos.up(), lower.withProperty(UPPER, true), flags);
     }
 
+    /** Breaking one half takes the other with it, without a second drop. */
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos from) {
         if (!canStay(world, pos, state)) {
@@ -159,7 +168,17 @@ public class BlockSmallDripleaf extends BlockLushPlant implements IGrowable, ISh
 
     @Override
     public boolean canGrow(World world, BlockPos pos, IBlockState state, boolean isClient) {
-        return true;
+        return hasOtherHalf(world, pos, state);
+    }
+
+    /**
+     * 26.4 Release Candidate 1's {@code hasOtherHalf} (MC-313609): bone meal works only on a whole small dripleaf. A lone
+     * upper half would otherwise turn the block under it into a big dripleaf.
+     */
+    private boolean hasOtherHalf(IBlockAccess world, BlockPos pos, IBlockState state) {
+        boolean upper = state.getValue(UPPER);
+        IBlockState other = world.getBlockState(upper ? pos.down() : pos.up());
+        return other.getBlock() == this && other.getValue(UPPER) != upper;
     }
 
     @Override
@@ -169,6 +188,9 @@ public class BlockSmallDripleaf extends BlockLushPlant implements IGrowable, ISh
 
     @Override
     public void grow(World world, Random rand, BlockPos pos, IBlockState state) {
+        if (!hasOtherHalf(world, pos, state)) {
+            return;
+        }
         // 1.18.2: a big dripleaf grows in its place (it may replace small dripleaf), keeping any water there.
         BlockPos lower = state.getValue(UPPER) ? pos.down() : pos;
         EnumFacing facing = state.getValue(FACING);

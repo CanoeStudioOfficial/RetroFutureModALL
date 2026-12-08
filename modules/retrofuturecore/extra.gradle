@@ -11,3 +11,14 @@ dependencies {
     compileOnly 'CraftTweaker2:ZenScript:4.1.20.718'
     compileOnly 'mezz.jei:jei_1.12.2:4.16.1.302:api'
 }
+
+// Celeritas 2.5.0-dev (not on any maven; a local jar, -PceleritasJar=<path>): compile only, for
+// compat/client/CeleritasVideoPage, the one class that links against it. Without the jar the class is left out.
+def celeritasJar = file(project.findProperty('celeritasJar') ?: 'E:/MincraftModding/ThirdParty/Celeritas/01-celeritas-forge-mc12.2-2.5.0-dev.jar')
+if (celeritasJar.isFile()) {
+    dependencies {
+        compileOnly files(celeritasJar)
+    }
+} else {
+    sourceSets.main.java.exclude 'com/canoestudio/retrofuturecore/compat/client/CeleritasVideoPage.java'
+}

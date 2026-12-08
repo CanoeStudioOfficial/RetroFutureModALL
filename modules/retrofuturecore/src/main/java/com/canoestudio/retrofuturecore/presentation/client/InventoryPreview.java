@@ -1,11 +1,15 @@
 package com.canoestudio.retrofuturecore.presentation.client;
 
+import com.canoestudio.retrofuturecore.RetroFutureCore;
+import com.canoestudio.retrofuturecore.CoreConfig;
 import com.canoestudio.retrofuturecore.presentation.VanillaRevisions;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -34,6 +38,99 @@ public final class InventoryPreview {
     }
 
     public static void survival(int posX, int posY, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
+        if (!shown()) {
+            return;
+        }
+        Saved saved = new Saved(entity);
+        try {
+            survivalUnguarded(posX, posY, scale, mouseX, mouseY, entity);
+        } catch (RuntimeException | LinkageError e) {
+            failed(saved, e);
+        }
+    }
+
+    public static void creative(int posX, int posY, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
+        if (!shown()) {
+            return;
+        }
+        Saved saved = new Saved(entity);
+        try {
+            creativeUnguarded(posX, posY, scale, mouseX, mouseY, entity);
+        } catch (RuntimeException | LinkageError e) {
+            failed(saved, e);
+        }
+    }
+
+    public static boolean shown() {
+        return CoreConfig.lookAndFeel.inventoryPlayer && failure == null;
+    }
+
+    public static volatile Throwable failure;
+
+    public static void clearFailure() {
+        failure = null;
+    }
+
+    private static final class Saved {
+        final EntityLivingBase entity;
+        final float yawOffset;
+        final float yaw;
+        final float pitch;
+        final float prevHeadYaw;
+        final float headYaw;
+        final double motionX;
+        final double motionZ;
+        final int depth;
+
+        Saved(EntityLivingBase entity) {
+            this.entity = entity;
+            yawOffset = entity.renderYawOffset;
+            yaw = entity.rotationYaw;
+            pitch = entity.rotationPitch;
+            prevHeadYaw = entity.prevRotationYawHead;
+            headYaw = entity.rotationYawHead;
+            motionX = entity.motionX;
+            motionZ = entity.motionZ;
+            depth = GL11.glGetInteger(GL11.GL_MODELVIEW_STACK_DEPTH);
+        }
+    }
+
+    private static void failed(Saved saved, Throwable e) {
+        EntityLivingBase entity = saved.entity;
+        entity.renderYawOffset = saved.yawOffset;
+        entity.rotationYaw = saved.yaw;
+        entity.rotationPitch = saved.pitch;
+        entity.prevRotationYawHead = saved.prevHeadYaw;
+        entity.rotationYawHead = saved.headYaw;
+        entity.motionX = saved.motionX;
+        entity.motionZ = saved.motionZ;
+        for (int i = GL11.glGetInteger(GL11.GL_MODELVIEW_STACK_DEPTH); i > saved.depth; i--) {
+            GlStateManager.popMatrix();
+        }
+        Minecraft.getMinecraft().getRenderManager().setRenderShadow(true);
+        RenderHelper.disableStandardItemLighting();
+        GlStateManager.disableRescaleNormal();
+        GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
+        GlStateManager.disableTexture2D();
+        GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+        GlStateManager.enableTexture2D();
+        GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+        failure = e;
+        RetroFutureCore.LOGGER.error("Drawing the player in the inventory threw at {}. The inventory player preview is off until the game"
+                + " restarts. This is usually another mod's player render handler; report it to that mod. To keep it off, turn off"
+                + " Look and Feel > Player in Inventory (lookAndFeel.inventoryPlayer).", origin(e), e);
+    }
+
+    static String origin(Throwable e) {
+        Throwable root = e;
+        while (root.getCause() != null && root.getCause() != root) {
+            root = root.getCause();
+        }
+        StackTraceElement[] trace = root.getStackTrace();
+        return root.getClass().getName() + (trace.length > 0 ? " in " + trace[0] : "");
+    }
+
+    private static void survivalUnguarded(int posX, int posY, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
         if (!VanillaRevisions.inventoryPreviewClipped()) {
             GuiInventory.drawEntityOnScreen(posX, posY, scale, mouseX, mouseY, entity);
             return;
@@ -43,7 +140,7 @@ public final class InventoryPreview {
         draw(left, top, SURVIVAL_BOX, scale, posX - mouseX, posY - 50 - mouseY, entity);
     }
 
-    public static void creative(int posX, int posY, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
+    private static void creativeUnguarded(int posX, int posY, int scale, float mouseX, float mouseY, EntityLivingBase entity) {
         if (!VanillaRevisions.inventoryPreviewClipped()) {
             GuiInventory.drawEntityOnScreen(posX, posY, scale, mouseX, mouseY, entity);
             return;

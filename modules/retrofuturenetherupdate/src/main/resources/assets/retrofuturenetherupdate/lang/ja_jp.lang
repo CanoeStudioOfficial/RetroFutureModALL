@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=重複ブロック
 config.retrofuturenetherupdate.compat.duplicates.tooltip=インストールされている別のModが同じ1.16のブロックやアイテムを追加する場合の扱いです。OURSは相手側を、THEIRSはこちら側を非表示にし、BOTHは何も非表示にしません。生成されるのは表示されている方の古代の残骸だけです。
 config.retrofuturenetherupdate.compat.convertRemoved=削除時に変換
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=同じものを追加していた別のModがワールドから削除されたとき、そのModが残したブロックとアイテムを変換します。
+entity.retrofuturenetherupdate.netherite_golem.name=�ͥ��饤�ȥ��`���
+entitytip.retrofuturenetherupdate.fireproof=�ͻ���
+entity.retrofuturenetherupdate.netherite_golem.name=ネザライトゴーレム
+entitytip.retrofuturenetherupdate.fireproof=耐火性

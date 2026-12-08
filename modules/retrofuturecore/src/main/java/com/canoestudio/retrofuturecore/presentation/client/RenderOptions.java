@@ -83,8 +83,10 @@ public final class RenderOptions {
         boolean blind = viewer instanceof net.minecraft.entity.EntityLivingBase
                 && ((net.minecraft.entity.EntityLivingBase) viewer).isPotionActive(MobEffects.BLINDNESS);
         if (!blind && GL11.glGetInteger(GL11.GL_FOG_MODE) == GL11.GL_LINEAR) {
+            // 26.3's DarknessFogEnvironment: the clouds' fog end, like the world's, goes to 15 blocks with Darkness.
+            float darkness = ModernLightmap.darkness(mc.getRenderPartialTicks());
             GlStateManager.setFogStart(0.0F);
-            GlStateManager.setFogEnd(blocks);
+            GlStateManager.setFogEnd(blocks + (15.0F - blocks) * darkness);
         }
         cloudFrames++;
     }
@@ -235,11 +237,19 @@ public final class RenderOptions {
     }
 
     private static void filteringChanged() {
-        if (Minecraft.getMinecraft().currentScreen instanceof net.minecraft.client.gui.GuiVideoSettings) {
+        net.minecraft.client.gui.GuiScreen screen = Minecraft.getMinecraft().currentScreen;
+        if (screen instanceof net.minecraft.client.gui.GuiVideoSettings
+                || screen != null && com.canoestudio.retrofuturecore.compat.client.CeleritasVideoPage.SCREEN.equals(screen.getClass().getName())) {
             filteringPending = true;
             return;
         }
         applyFiltering();
+    }
+
+    public static void applyPendingFiltering() {
+        if (filteringPending) {
+            applyFiltering();
+        }
     }
 
     private static void applyFiltering() {

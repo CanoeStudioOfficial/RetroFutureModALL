@@ -8,34 +8,31 @@ public final class DarknessFactor {
     private float factorTarget = 1.0F;
     private float factorCurrent;
     private float factorPrevious;
-    private int effectChangedTimestamp;
+    private int ticksSinceChange;
     private boolean hadEffectLastTick;
-    private int lastDuration = -1;
 
     public void reset() {
         this.factorStart = 0.0F;
         this.factorTarget = 1.0F;
         this.factorCurrent = 0.0F;
         this.factorPrevious = 0.0F;
-        this.effectChangedTimestamp = 0;
+        this.ticksSinceChange = 0;
         this.hadEffectLastTick = false;
-        this.lastDuration = -1;
     }
 
     public void tick(int duration) {
-        if (this.lastDuration >= 0 && duration > this.lastDuration) {
-            this.effectChangedTimestamp += duration - this.lastDuration;
-        }
-        this.lastDuration = duration;
         this.factorPrevious = this.factorCurrent;
         boolean on = duration > PADDING;
         if (this.hadEffectLastTick != on) {
             this.hadEffectLastTick = on;
-            this.effectChangedTimestamp = duration;
+            this.ticksSinceChange = 0;
             this.factorStart = this.factorCurrent;
             this.factorTarget = on ? 1.0F : 0.0F;
         }
-        float t = (this.effectChangedTimestamp - (float) duration) / PADDING;
+        if (this.ticksSinceChange <= PADDING) {
+            this.ticksSinceChange++;
+        }
+        float t = (this.ticksSinceChange - 1) / (float) PADDING;
         t = t < 0.0F ? 0.0F : t > 1.0F ? 1.0F : t;
         this.factorCurrent = this.factorStart + t * (this.factorTarget - this.factorStart);
     }

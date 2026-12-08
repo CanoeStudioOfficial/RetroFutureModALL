@@ -1,5 +1,10 @@
 package com.canoestudio.retrofuturelushcave.terrain.core;
 
+/**
+ * 1.18.2's biomes as int ids: the index in Biomes.java's declaration order (net.minecraft.world.level.biome.Biomes),
+ * which is also the order the oracle writes. Only the overworld's 54 (ids 1-53 and the void) come out of the
+ * overworld biome source; the nether and end ids are listed so the table is the whole vanilla list.
+ */
 public final class Biomes {
     private Biomes() {
     }
@@ -65,15 +70,23 @@ public final class Biomes {
     public static final int END_MIDLANDS = 58;
     public static final int SMALL_END_ISLANDS = 59;
     public static final int END_BARRENS = 60;
+    /** 1.19's (with Wild Update Backport installed, {@link Editions#WILD}). */
     public static final int MANGROVE_SWAMP = 61;
+    /** 1.19's (with Wild Update Backport installed, {@link Editions#WILD}). */
     public static final int DEEP_DARK = 62;
+    /** 1.20's (with Trails &amp; Tales Backport installed, {@link Editions#CHERRY}). */
     public static final int CHERRY_GROVE = 63;
+    /** 1.21.4's (with Tricky Trials Backport's pale garden registered, {@link Editions#PALE}). */
     public static final int PALE_GARDEN = 64;
+    /** 26.2's (with Game Drops Backport's sulfur caves registered, {@link Editions#GAME_DROPS}). */
     public static final int SULFUR_CAVES = 65;
+    /** 26.3's (with Game Drops Backport's dappled forest registered, {@link Editions#GAME_DROPS}). */
     public static final int DAPPLED_FOREST = 66;
+    /** 26.4's (with Game Drops Backport's ice caves registered, {@link Editions#DEEP_FREEZE}). */
     public static final int ICE_CAVES = 67;
     public static final int COUNT = 68;
 
+    /** True for the overworld's biomes: 1.18.2's and the newer ones (not the nether's, the end's or the void). */
     public static boolean overworld(int id) {
         return id >= PLAINS && id <= LUSH_CAVES || id >= MANGROVE_SWAMP && id < COUNT;
     }
@@ -89,6 +102,11 @@ public final class Biomes {
         "lush_caves", "nether_wastes", "warped_forest", "crimson_forest", "soul_sand_valley", "basalt_deltas",
         "the_end", "end_highlands", "end_midlands", "small_end_islands", "end_barrens", "mangrove_swamp", "deep_dark",
         "cherry_grove", "pale_garden", "sulfur_caves", "dappled_forest", "ice_caves"};
+
+    /** The biome's path, as in "minecraft:" + name(id). */
+    public static int count() {
+        return NAMES.length;
+    }
 
     public static String name(int id) {
         return NAMES[id];
@@ -109,6 +127,13 @@ public final class Biomes {
     private static final PerlinSimplexNoise FROZEN_TEMPERATURE_NOISE = new PerlinSimplexNoise(3456L, -2, 0);
     static final PerlinSimplexNoise BIOME_INFO_NOISE = new PerlinSimplexNoise(2345L, 0, 0);
 
+    /**
+     * Every biome's Biome.ClimateSettings from 1.18.2's registry, by biome id (oracle: VanillaBiomeInfoDump,
+     * biome_info.txt, float bits as vanilla stores them): base temperature, FROZEN temperature modifier, downfall,
+     * precipitation (0 none, 1 rain, 2 snow). Ids: the_void plains sunflower_plains snowy_plains ice_spikes desert swamp forest flower_forest birch_forest dark_forest old_growth_birch_forest old_growth_pine_taiga old_growth_spruce_taiga taiga snowy_taiga savanna savanna_plateau windswept_hills windswept_gravelly_hills windswept_forest windswept_savanna jungle sparse_jungle bamboo_jungle badlands eroded_badlands wooded_badlands meadow grove snowy_slopes frozen_peaks jagged_peaks stony_peaks river frozen_river beach snowy_beach stony_shore warm_ocean lukewarm_ocean deep_lukewarm_ocean ocean deep_ocean cold_ocean deep_cold_ocean frozen_ocean deep_frozen_ocean mushroom_fields dripstone_caves lush_caves nether_wastes warped_forest crimson_forest soul_sand_valley basalt_deltas the_end end_highlands end_midlands small_end_islands end_barrens.
+     * The newer biomes follow in id order (the ice caves last: 26.4's worldgen/biome/ice_caves.json, temperature 0,
+     * downfall 0, snow).
+     */
     private static final float[] BASE_TEMPERATURE = {Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1060320051), Float.intBitsToFloat(1060320051), Float.intBitsToFloat(1058642330), Float.intBitsToFloat(1060320051), Float.intBitsToFloat(1058642330), Float.intBitsToFloat(1050253722), Float.intBitsToFloat(1048576000), Float.intBitsToFloat(1048576000), Float.intBitsToFloat(-1090519040), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1045220557), Float.intBitsToFloat(1045220557), Float.intBitsToFloat(1045220557), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1064514355), Float.intBitsToFloat(1064514355), Float.intBitsToFloat(1064514355), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(-1102263091), Float.intBitsToFloat(-1097229926), Float.intBitsToFloat(-1087163597), Float.intBitsToFloat(-1087163597), Float.intBitsToFloat(1065353216), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(0), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1028443341), Float.intBitsToFloat(1045220557), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(0), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1073741824), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1060320051), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1058642330), Float.intBitsToFloat(0)};
     private static final boolean[] FROZEN_MODIFIER = {false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false};
     private static final float[] DOWNFALL = {Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1053609165), Float.intBitsToFloat(1053609165), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(0), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1058642330), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1058642330), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1053609165), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(1050253722), Float.intBitsToFloat(1050253722), Float.intBitsToFloat(1050253722), Float.intBitsToFloat(0), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(1050253722), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1053609165), Float.intBitsToFloat(1050253722), Float.intBitsToFloat(1050253722), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1065353216), Float.intBitsToFloat(1053609165), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(0), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1056964608), Float.intBitsToFloat(1063675494), Float.intBitsToFloat(1053609165), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1061997773), Float.intBitsToFloat(1053609165), Float.intBitsToFloat(1058642330), Float.intBitsToFloat(0)};
@@ -129,6 +154,7 @@ public final class Biomes {
         return PRECIPITATION[biome];
     }
 
+    /** Biome.getTemperature (getHeightAdjustedTemperature) at a block, for every biome. */
     public static float temperature(int biome, int x, int y, int z) {
         float base = BASE_TEMPERATURE[biome];
         float f = FROZEN_MODIFIER[biome] ? frozenModifier(x, z, base) : base;
@@ -152,10 +178,12 @@ public final class Biomes {
         return base;
     }
 
+    /** Biome.coldEnoughToSnow: !warmEnoughToRain, temperature below 0.15. */
     public static boolean coldEnoughToSnow(int biome, int x, int y, int z) {
         return !(temperature(biome, x, y, z) >= 0.15F);
     }
 
+    /** Biome.shouldMeltFrozenOceanIcebergSlightly. */
     public static boolean shouldMeltFrozenOceanIcebergSlightly(int biome, int x, int y, int z) {
         return temperature(biome, x, y, z) > 0.1F;
     }

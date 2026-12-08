@@ -18,6 +18,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
@@ -117,7 +118,8 @@ public class BlockStrawBed extends BlockHorizontal {
     }
 
     void breakBed(World world, BlockPos head) {
-        world.destroyBlock(head, false);
+        world.playSound(null, head, SoftBlocks.strawBedBreakLeave, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        world.setBlockToAir(head);
     }
 
     private void setOccupied(World world, BlockPos pos, IBlockState state, boolean occupied) {

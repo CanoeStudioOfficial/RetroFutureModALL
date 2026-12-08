@@ -67,7 +67,7 @@ public final class EffectsContent {
 
     private static EffectPotion effect(RegistryEvent.Register<Potion> event, String name, int color) {
         EffectPotion potion = new EffectPotion(name, color);
-        potion.setRegistryName(Content.id(name));
+        potion.setRegistryName(com.canoestudio.retrofuturetrickytrials.common.VanillaIds.id(name));
         event.getRegistry().register(potion);
         return potion;
     }
@@ -87,7 +87,7 @@ public final class EffectsContent {
         // The base name gives potion.effect.<mod>.<name>, splash_potion.effect..., lingering_potion.effect...
         // and tipped_arrow.effect... for the four item names.
         PotionType type = new PotionType(RetroFutureTrickyTrials.MOD_ID + "." + name, new PotionEffect(effect, DURATION));
-        type.setRegistryName(Content.id(name));
+        type.setRegistryName(com.canoestudio.retrofuturetrickytrials.common.VanillaIds.id(name));
         event.getRegistry().register(type);
         return type;
     }

@@ -21,6 +21,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class TickTransformer implements IClassTransformer {
 
     static final String LOOP = "P38";
+    static final String OVERLOAD = "P38b";
+    private static final String LLIBRARY_HOOKS = "net/ilexiconn/llibrary/server/core/patcher/LLibraryHooks";
     static final String FREEZE = "P39";
     static final String CLIENT = "P40";
     private static final String HOOKS = "com/canoestudio/retrofuturecore/command/tick/TickHooks";
@@ -75,16 +77,24 @@ public final class TickTransformer implements IClassTransformer {
             return bytes;
         }
         List<LdcInsnNode> fifties = Asm.constants(run, 50L);
+        // LLibrary (Ice and Fire's library) puts its tick rate call in place of each 50L: the call stays and its
+        // answer goes through Core's hook, so both tick rates apply.
+        List<MethodInsnNode> llibrary = Asm.calls(run, Opcodes.INVOKESTATIC, LLIBRARY_HOOKS, "getTickRate", "getTickRate", "()J");
         List<MethodInsnNode> ticks = Asm.calls(run, Opcodes.INVOKEVIRTUAL, "net/minecraft/server/MinecraftServer", "tick", "func_71217_p", "()V");
         List<MethodInsnNode> functions = Asm.calls(update, Opcodes.INVOKEVIRTUAL, "net/minecraft/advancements/FunctionManager",
                 "update", "func_73660_a", "()V");
-        if (fifties.size() != 4 || ticks.size() != 2 || functions.size() != 1) {
-            Asm.skipped(LOOP, what, "unexpected shape (" + fifties.size() + " x 50L, " + ticks.size() + " ticks, "
-                    + functions.size() + " function updates)");
-            return bytes;
+        if (fifties.size() + llibrary.size() != 4 || ticks.size() != 2 || functions.size() != 1) {
+            Asm.skipped(LOOP, what, "unexpected shape (" + fifties.size() + " x 50L, " + llibrary.size() + " LLibrary tick rates, "
+                    + ticks.size() + " ticks, " + functions.size() + " function updates)");
+            // P38b stands on its own: the loop's 2000L are not LLibrary's or the tick rate's.
+            overload(run);
+            return Asm.write(node);
         }
         for (LdcInsnNode ldc : fifties) {
             run.instructions.set(ldc, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "msPerTick", "()J", false));
+        }
+        for (MethodInsnNode call : llibrary) {
+            run.instructions.insert(call, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "msPerTick", "(J)J", false));
         }
         for (MethodInsnNode call : ticks) {
             run.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "runTick", "(Lnet/minecraft/server/MinecraftServer;)V", false));
@@ -92,7 +102,24 @@ public final class TickTransformer implements IClassTransformer {
         update.instructions.set(functions.get(0), new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "functions",
                 "(Lnet/minecraft/advancements/FunctionManager;)V", false));
         Asm.applied(LOOP, what);
+        overload(run);
         return Asm.write(node);
+    }
+
+    private static void overload(MethodNode run) {
+        String what = "overloaded server skips its missed ticks (MinecraftServer.run)";
+        List<LdcInsnNode> limits = Asm.constants(run, 2000L);
+        AbstractInsnNode store = limits.size() == 2 ? limits.get(1).getNext() : null;
+        if (store == null || store.getOpcode() != Opcodes.LSTORE) {
+            Asm.skipped(OVERLOAD, what, "unexpected shape (" + limits.size() + " x 2000L)");
+            return;
+        }
+        int lag = ((VarInsnNode) store).var;
+        run.instructions.set(limits.get(0), new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "overloadMs", "()J", false));
+        LdcInsnNode kept = limits.get(1);
+        run.instructions.insertBefore(kept, new VarInsnNode(Opcodes.LLOAD, lag));
+        run.instructions.set(kept, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "overloaded", "(J)J", false));
+        Asm.applied(OVERLOAD, what);
     }
 
     // ---- P39 -------------------------------------------------------------------------------------------------------

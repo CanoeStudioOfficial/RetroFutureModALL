@@ -20,6 +20,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
@@ -211,7 +212,7 @@ public final class DarknessClient {
                 && viewer == Minecraft.getMinecraft().player;
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void fog(EntityViewRenderEvent.RenderFogEvent event) {
         if (!applies(event.getEntity())) {
             return;
@@ -225,7 +226,7 @@ public final class DarknessClient {
         GlStateManager.setFogEnd(end);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void fogDensity(EntityViewRenderEvent.FogDensity event) {
         if (!applies(event.getEntity()) || event.getState().getMaterial() != Material.WATER) {
             return;
@@ -243,7 +244,7 @@ public final class DarknessClient {
         event.setCanceled(true);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void fogColor(EntityViewRenderEvent.FogColors event) {
         if (!applies(event.getEntity()) || event.getState().getMaterial() == Material.LAVA) {
             return;

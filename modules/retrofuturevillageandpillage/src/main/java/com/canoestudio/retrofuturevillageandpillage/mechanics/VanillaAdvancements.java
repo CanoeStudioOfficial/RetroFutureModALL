@@ -67,6 +67,8 @@ public final class VanillaAdvancements {
         if (two == twoByTwo && diet == balancedDiet) {
             return;
         }
+        Map<String, Criterion> twoBefore = two == null ? null : AdvancementListeners.criteria(two);
+        Map<String, Criterion> dietBefore = diet == null ? null : AdvancementListeners.criteria(diet);
         boolean changed = false;
         try {
             if (two != null && two != twoByTwo) {
@@ -87,8 +89,12 @@ public final class VanillaAdvancements {
         twoByTwo = two;
         balancedDiet = diet;
         if (changed) {
-            // Listeners and progress were built from the old criteria: read them again (from the files).
-            server.getPlayerList().reloadResources();
+            if (two != null) {
+                AdvancementListeners.changed(server, two, twoBefore);
+            }
+            if (diet != null) {
+                AdvancementListeners.changed(server, diet, dietBefore);
+            }
         }
     }
 

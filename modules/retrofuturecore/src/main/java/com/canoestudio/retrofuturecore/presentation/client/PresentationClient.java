@@ -55,6 +55,8 @@ public final class PresentationClient {
         MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.gamerules.client.GameRulesClient());
         MinecraftForge.EVENT_BUS.register(new CreateWorldTabs());
         MinecraftForge.EVENT_BUS.register(new com.canoestudio.retrofuturecore.settings.client.CreateWorldBiomeWeights());
+        com.canoestudio.retrofuturecore.compat.client.OtgReplacedBiomeColors.init();
+        com.canoestudio.retrofuturecore.compat.client.OtgWorldTypeChoice.init();
         MinecraftForge.EVENT_BUS.register(new RenderOptions.Events());
         MinecraftForge.EVENT_BUS.register(new DebugScreen.Events());
         MinecraftForge.EVENT_BUS.register(new SoundChannels.Events());
@@ -76,6 +78,14 @@ public final class PresentationClient {
         MinecraftForge.EVENT_BUS.register(new RecipeBookLook.Events());
         DebugScreen.init();
         RenderOptions.init();
+        // Celeritas's own Video Settings gets a RetroFutureCore page; by name, as a build without its jar leaves the class out.
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("celeritas")) {
+            try {
+                Class.forName("com.canoestudio.retrofuturecore.compat.client.CeleritasVideoPage").getMethod("register").invoke(null);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                com.canoestudio.retrofuturecore.RetroFutureCore.LOGGER.warn("Celeritas: no RetroFutureCore video page: {}", e.toString());
+            }
+        }
         com.canoestudio.retrofuturecore.presentation.Presentation.EXCLUSIVE_FULLSCREEN.onChange(on -> BorderlessFullscreen.optionChanged(Minecraft.getMinecraft()));
         MinecraftForge.EVENT_BUS.register(new DebugScale.Events());
         MinecraftForge.EVENT_BUS.register(new PanoramaCapture.Events());

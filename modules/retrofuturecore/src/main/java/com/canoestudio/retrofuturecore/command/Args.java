@@ -35,6 +35,43 @@ public final class Args {
         }
     }
 
+    public static List<Entity> entities(MinecraftServer server, ICommandSender sender, String word) throws CommandException {
+        if (EntitySelector.isSelector(word)) {
+            List<Entity> found = EntitySelector.matchEntities(sender, word, Entity.class);
+            if (found.isEmpty()) {
+                throw new CommandException("argument.entity.notfound.entity");
+            }
+            return found;
+        }
+        try {
+            return java.util.Collections.singletonList(CommandBase.getEntity(server, sender, word));
+        } catch (EntityNotFoundException e) {
+            throw new CommandException("argument.entity.notfound.entity");
+        }
+    }
+
+    public static List<EntityPlayerMP> players(MinecraftServer server, ICommandSender sender, String word) throws CommandException {
+        if (EntitySelector.isSelector(word)) {
+            List<EntityPlayerMP> found = EntitySelector.matchEntities(sender, word, EntityPlayerMP.class);
+            if (found.isEmpty()) {
+                throw new CommandException("argument.entity.notfound.player");
+            }
+            return found;
+        }
+        return java.util.Collections.singletonList(player(server, sender, word));
+    }
+
+    public static int intArg(String word, int min, int max) throws CommandException {
+        int value = intArg(word);
+        if (value < min) {
+            throw new CommandException("argument.integer.low", min, value);
+        }
+        if (value > max) {
+            throw new CommandException("argument.integer.big", max, value);
+        }
+        return value;
+    }
+
     public static EntityPlayerMP player(MinecraftServer server, ICommandSender sender, String word) throws CommandException {
         if (EntitySelector.isSelector(word)) {
             List<EntityPlayerMP> found = EntitySelector.matchEntities(sender, word, EntityPlayerMP.class);

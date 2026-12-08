@@ -7,6 +7,22 @@ import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
+/**
+ * Configuration: one category per stream, each with an {@code enabled} switch.
+ *
+ * <h2>Rules for streams</h2>
+ * <ul>
+ *   <li>A stream edits only inside its own category class.</li>
+ *   <li>Category classes extend {@code Object} directly. Forge 1.12 crashes at startup ("Unknown type")
+ *       on a category class that extends another one.</li>
+ *   <li>{@code enabled} is read once, during registration, and needs a restart: switching a stream off
+ *       means its blocks and items are never registered, so a world that has them loses them.</li>
+ *   <li>A changed default never reaches an installed game (Forge keeps the value in the file), so a
+ *       default that must change gets a new key.</li>
+ *   <li>Every field has an explicit {@code @Config.LangKey}, with a name line and a {@code .tooltip} line
+ *       in {@code en_us.lang}.</li>
+ * </ul>
+ */
 @Config(modid = RetroFutureLushCave.MOD_ID, name = RetroFutureLushCave.MOD_ID)
 public final class ModConfig {
     @Setting.Feature(icon = "retrofuturelushcave:deepslate")
@@ -143,6 +159,12 @@ public final class ModConfig {
         public String[] moddedOresInclude = {};
 
         @Config.RequiresMcRestart
+        @Config.Comment({"When another mod or the pack already has a deepslate ore for a metal (such as deepslate_lead_ore), deepslate gets that one",
+                "in place of the Caves & Cliffs form, so the pack's recipes and quests for it keep working."})
+        @Config.LangKey("config.retrofuturelushcave.deepslate.moddedOresUseExisting")
+        public boolean moddedOresUseExisting = true;
+
+        @Config.RequiresMcRestart
         @Config.Comment({"Other mods' metal ores get raw ores, as 1.17 gave iron, gold and copper: raw tin, raw lead and so on, with raw ore blocks.",
                 "A raw ore smelts into one ingot. Needs moddedOres. The list is in config/retrofuturelushcave-modded-ores.txt."})
         @Config.LangKey("config.retrofuturelushcave.deepslate.moddedRawOres")
@@ -175,6 +197,7 @@ public final class ModConfig {
         public RawOreYield rawOreMachineYield = RawOreYield.REDUCED;
     }
 
+    /** {@link Deepslate#rawOreMachineYield}. */
     public enum RawOreYield {
         REDUCED, FULL
     }
@@ -915,6 +938,7 @@ public final class ModConfig {
 
     // ------------------------------------------------------------------------------------------
 
+    /** Saves edits made in the in-game config screen. */
     @Mod.EventBusSubscriber(modid = RetroFutureLushCave.MOD_ID)
     public static final class EventHandler {
         private EventHandler() {

@@ -52,7 +52,7 @@ public final class BlockChanges {
         // How Did We Get Here? asks for 1.13's three effects (RetroFutureCore 1.5.0's AllEffects edits the advancement);
         // each counts only while its stream registered it.
         for (String name : new String[] {"slow_falling", "conduit_power", "dolphins_grace"}) {
-            final net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation(RetroFutureUpdateAquatic.MOD_ID, name);
+            final net.minecraft.util.ResourceLocation id = com.canoestudio.retrofutureupdateaquatic.common.VanillaIds.id(name);
             com.canoestudio.retrofuturecore.advancement.AllEffects.register(name,
                     () -> net.minecraftforge.fml.common.registry.ForgeRegistries.POTIONS.getValue(id));
         }

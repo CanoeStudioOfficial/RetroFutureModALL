@@ -26,6 +26,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+/**
+ * Roughly Enough IDs and Just Enough IDs (both mod id {@code jeid}; JEID 1.0.3-1.0.4, REID 2.0-2.3 share these parts).
+ *
+ * <p><b>Blocks.</b> Their mixin on {@code BlockStateContainer.getDataForNBT} writes palette indices into
+ * {@code Blocks}/{@code Data} and keeps the palette in the container, and their {@code AnvilChunkLoader} mixin saves it
+ * as the section's {@code Palette} (and reads it back before {@code setDataFromNBT}) for vanilla's {@code Sections}
+ * only. Our list of the sections below 0 and above 255 is written and read by {@code HeightHooks}, so it does the same
+ * here, through their container interface ({@code INewBlockStateContainer}, resolved by name: no compile dependency).
+ * Without this, every section outside 0-255 came back as palette indices read as block ids: air, stone and nulls.
+ *
+ * <p><b>Biomes.</b> They make a chunk's biomes an int array: {@code Chunk.getBiomeArray()} answers a new array of their
+ * error biome each call and {@code setBiomeArray} does nothing, and after {@code IChunkGenerator.generateChunk} they
+ * fill the int array from the biome provider. Our generator's surface biomes are put into the int array
+ * ({@code INewChunk.setIntBiomeArray}) once the chunk is in the world, and our code that reads a chunk's biomes reads
+ * the int array ({@link #biomeBytes(Chunk)}).
+ *
+ * <p>At start-up {@link #check()} resolves both interfaces and round-trips a section through our save code; if either
+ * fails, extended height stays off (a log line says why), as with any patch it cannot apply.
+ */
 public final class IdsCompat {
 
     static final String MOD_ID = "jeid";
@@ -33,17 +52,23 @@ public final class IdsCompat {
     private static final String[] CONTAINER = {"org.dimdev.jeid.ducks.INewBlockStateContainer", "org.dimdev.jeid.INewBlockStateContainer"};
     private static final String CHUNK = "org.dimdev.jeid.INewChunk";
 
+    /** Sections kept aside per world directory this session (logged once each). */
     private static final Map<File, int[]> LOST = Collections.synchronizedMap(new WeakHashMap<File, int[]>());
-    private static final Map<Chunk, byte[]> GENERATED = new WeakHashMap<Chunk, byte[]>();
+    /** Biomes our generator made, for chunks not yet in the world (server thread). */
+    private static final Map<Chunk, int[]> GENERATED = new WeakHashMap<Chunk, int[]>();
 
+    /** REID/JEID's palette handled in our save code (resolved, and the round trip passed). */
     private static boolean present;
+    /** REID/JEID's int biome array reachable (independent of extended height: the generator writes biomes anyway). */
     private static boolean biomes;
+    /** Why REID/JEID's palette cannot be handled, or null. */
     @Nullable
     private static String refusal;
     @Nullable
     private static Method getPalette;
     @Nullable
     private static Method setPalette;
+    /** REID's NEID-format {@code Add2} (not in JEID). */
     @Nullable
     private static Method setAdd2;
     @Nullable
@@ -54,6 +79,7 @@ public final class IdsCompat {
     private IdsCompat() {
     }
 
+    /** Whether REID or JEID is installed and its palette is handled by our save code. */
     public static boolean present() {
         return present;
     }
@@ -63,6 +89,10 @@ public final class IdsCompat {
         return mod == null ? "?" : mod.getName() + " " + mod.getVersion();
     }
 
+    /**
+     * Pre-init, before extended height is decided: resolves REID/JEID's interfaces and round-trips a section through
+     * our save code. Registers the biome hook when their int biome array is reachable.
+     */
     static void init() {
         if (!Loader.isModLoaded(MOD_ID)) {
             return;
@@ -89,6 +119,7 @@ public final class IdsCompat {
         RetroFutureLushCave.LOGGER.info("{}: sections below y 0 and above y 255 save with its block palette.", version());
     }
 
+    /** Why extended height cannot run with the installed REID/JEID, or null (not installed, or handled). */
     @Nullable
     static String refusal() {
         return refusal;
@@ -141,6 +172,7 @@ public final class IdsCompat {
         return null;
     }
 
+    /** Our save code on a section of many states (more than 256, so the palette needs two bytes) and back. */
     @Nullable
     private static String roundTrip() {
         List<IBlockState> states = new ArrayList<IBlockState>();
@@ -188,6 +220,7 @@ public final class IdsCompat {
     // Blocks
     // ---------------------------------------------------------------------------------------------
 
+    /** After {@code getDataForNBT}: the palette it left in the container, as their own save code writes it. */
     static void writePalette(BlockStateContainer data, NBTTagCompound tag) {
         if (!present) {
             return;
@@ -202,6 +235,7 @@ public final class IdsCompat {
         }
     }
 
+    /** Before {@code setDataFromNBT}: the section's palette (and REID's {@code Add2}), as their own read code sets them. */
     static void readPalette(BlockStateContainer data, NBTTagCompound tag) {
         if (!present) {
             return;
@@ -216,6 +250,11 @@ public final class IdsCompat {
         }
     }
 
+    /**
+     * Whether a section of our list was written by Caves &amp; Cliffs 1.1.5 or older under REID/JEID: no palette, in a
+     * chunk whose vanilla sections have one (they wrote it, and their {@code getDataForNBT} always makes one). Its
+     * {@code Blocks} are palette indices whose palette was never saved.
+     */
     static boolean paletteLost(NBTTagCompound level, NBTTagCompound section) {
         if (!present || section.hasKey("Palette", 11)) {
             return false;
@@ -229,6 +268,10 @@ public final class IdsCompat {
         return false;
     }
 
+    /**
+     * Keeps the sections {@link #paletteLost} found, untouched, in {@code <world>/retrofuturelushcave_lost_sections/}
+     * (the first copy of each chunk is never overwritten), so nothing that a later repair could use is destroyed.
+     */
     static void keepLost(Chunk chunk, NBTTagList sections) {
         try {
             File world = chunk.getWorld().getSaveHandler().getWorldDirectory();
@@ -266,6 +309,10 @@ public final class IdsCompat {
     // Biomes
     // ---------------------------------------------------------------------------------------------
 
+    /**
+     * A chunk's biomes as vanilla's byte array ({@code z << 4 | x}; 255 = not set): the chunk's own array, or with
+     * REID/JEID a copy of its int array (ids above 255 wrap: for self-tests only; game code reads {@link #intBiomes}).
+     */
     public static byte[] biomeBytes(Chunk chunk) {
         if (!biomes) {
             return chunk.getBiomeArray();
@@ -278,22 +325,28 @@ public final class IdsCompat {
         return out;
     }
 
+    /**
+     * A saved chunk's {@code Level.Biomes} as ids ({@code z << 4 | x}; -1 = not set): vanilla's bytes, or REID/JEID's
+     * int array as it is (ids above 255 kept); null if absent.
+     */
     @Nullable
-    public static byte[] biomeBytes(NBTTagCompound level) {
-        if (level.hasKey("Biomes", 7)) {
-            return level.getByteArray("Biomes");
-        }
+    public static int[] intBiomes(NBTTagCompound level) {
         if (level.hasKey("Biomes", 11)) {
-            int[] ids = level.getIntArray("Biomes");
-            byte[] out = new byte[ids.length];
-            for (int i = 0; i < ids.length; i++) {
-                out[i] = (byte) (ids[i] < 0 ? 255 : ids[i]);
+            return level.getIntArray("Biomes");
+        }
+        if (level.hasKey("Biomes", 7)) {
+            byte[] bytes = level.getByteArray("Biomes");
+            int[] out = new int[bytes.length];
+            for (int i = 0; i < bytes.length; i++) {
+                int id = bytes[i] & 255;
+                out[i] = id == 255 ? -1 : id;
             }
             return out;
         }
         return null;
     }
 
+    /** REID/JEID's int biome array of a chunk (the live array); with neither installed, the bytes as ints. */
     public static int[] intBiomes(Chunk chunk) {
         if (!biomes) {
             byte[] bytes = chunk.getBiomeArray();
@@ -310,36 +363,38 @@ public final class IdsCompat {
         }
     }
 
-    public static void generated(Chunk chunk, byte[] ids) {
+    /**
+     * Our generator's biomes for a chunk it just made ({@code generateChunk}), full ids ({@code z << 4 | x}). Vanilla
+     * keeps the bytes the generator wrote (ids never pass 255 there); with REID/JEID they go into the int array as
+     * they are, ids above 255 included (never through a byte, which wrapped them onto other biomes), now and again
+     * once the chunk is in the world, after any post-generation fill of theirs has run ({@link #onChunkLoad}).
+     */
+    public static void generated(Chunk chunk, int[] ids) {
         if (!biomes) {
             return;
         }
-        byte[] copy = ids.clone();
+        int[] copy = ids.clone();
         setIntBiomes(chunk, copy);
         synchronized (GENERATED) {
             GENERATED.put(chunk, copy);
         }
     }
 
-    private static void setIntBiomes(Chunk chunk, byte[] biomes) {
-        int[] ids = new int[biomes.length];
-        for (int i = 0; i < biomes.length; i++) {
-            int id = biomes[i] & 255;
-            ids[i] = id == 255 ? -1 : id;
-        }
+    private static void setIntBiomes(Chunk chunk, int[] ids) {
         try {
-            setBiomes.invoke(chunk, (Object) ids);
+            setBiomes.invoke(chunk, (Object) ids.clone());
         } catch (Throwable t) {
             throw new IllegalStateException("Roughly Enough IDs biomes", t);
         }
     }
 
+    /** {@code ChunkProviderServer.provideChunk}'s {@code onLoad}: after their fill, puts our biomes back. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onChunkLoad(ChunkEvent.Load event) {
         if (event.getWorld().isRemote) {
             return;
         }
-        byte[] ids;
+        int[] ids;
         synchronized (GENERATED) {
             if (GENERATED.isEmpty()) {
                 return;

@@ -1,6 +1,8 @@
 package com.canoestudio.retrofuturecore.structure;
 
 import com.canoestudio.retrofuturecore.RetroFutureCore;
+import com.canoestudio.retrofuturecore.tag.BlockTag;
+import com.canoestudio.retrofuturecore.tag.Tags;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -139,6 +141,21 @@ public final class ModernProcessors {
                     break;
                 case "minecraft:lava_submerged_block":
                     specs.add(pivot -> lavaSubmerged());
+                    break;
+                case "minecraft:protected_blocks": {
+                    // What stands in the world there and is in the tag is never replaced (1.18's
+                    // ProtectedBlockProcessor). An unloaded position is left to the block: no chunk is loaded for it.
+                    BlockTag tag = Tags.block(string(p, "value", "minecraft:features_cannot_replace"));
+                    specs.add(pivot -> (world, pos, block, random) ->
+                            world.isBlockLoaded(pos) && tag.contains(world.getBlockState(pos)) ? null : block);
+                    break;
+                }
+                case "minecraft:capped":
+                    // Applies its delegate to a few of a whole piece's blocks: a step over the piece, which Core's
+                    // block-by-block processors cannot take. Trails & Tales applies the trail ruins' own.
+                    if (REPORTED.add(type)) {
+                        RetroFutureCore.LOGGER.debug("Structure processor {} is left to the structure's own code.", type);
+                    }
                     break;
                 case "minecraft:jigsaw_replacement":
                 case "minecraft:nop":

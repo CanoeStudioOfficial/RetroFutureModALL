@@ -90,6 +90,9 @@ public final class Holders {
         if (tagged(TAG, block)) {
             return true;
         }
+        if (isGroundRock(block)) {
+            return true;
+        }
         for (Predicate<Block> rule : EXTRA) {
             if (rule.test(block)) {
                 return true;
@@ -122,6 +125,15 @@ public final class Holders {
     public static boolean acceptsFlowing(IBlockState state) {
         Block block = state.getBlock();
         return block instanceof Waterloggable && ((Waterloggable) block).acceptsFlowingWater(state);
+    }
+
+    public static boolean isGroundRock(Block block) {
+        ResourceLocation name = block == null ? null : block.getRegistryName();
+        return name != null && "notreepunching".equals(name.getNamespace()) && name.getPath().startsWith("loose_rock");
+    }
+
+    public static boolean wetInWorldGen(Block block) {
+        return block instanceof Waterloggable || isGroundRock(block);
     }
 
     public static boolean required(IBlockState state) {

@@ -31,6 +31,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 class ModernHorseArmorLayer implements LayerRenderer<AbstractHorse> {
 
     static final ResourceLocation LEATHER = new ResourceLocation("retrofuturecore", "textures/entity/horse/armor/horse_armor_leather.png");
+    static final ResourceLocation NETHERITE = new ResourceLocation("retrofuturecore", "textures/entity/horse/armor/horse_armor_netherite.png");
     private static final int LEATHER_DEFAULT = 0xA06540;
 
     @Nullable
@@ -113,6 +114,8 @@ class ModernHorseArmorLayer implements LayerRenderer<AbstractHorse> {
                 type = HorseArmorType.DIAMOND;
             } else if (item.getRegistryName() != null && "leather_horse_armor".equals(item.getRegistryName().getPath())) {
                 return LEATHER;
+            } else if (item.getRegistryName() != null && "netherite_horse_armor".equals(item.getRegistryName().getPath())) {
+                return NETHERITE;
             } else {
                 return modded(horse, stack);
             }

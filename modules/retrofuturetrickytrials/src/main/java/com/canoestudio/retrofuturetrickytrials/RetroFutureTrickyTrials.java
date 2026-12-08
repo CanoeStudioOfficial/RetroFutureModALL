@@ -40,6 +40,7 @@ public final class RetroFutureTrickyTrials {
         // placement).
         com.canoestudio.retrofuturecore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         com.canoestudio.retrofuturetrickytrials.common.VanillaAdvancements.preInit();
+        com.canoestudio.retrofuturetrickytrials.common.VanillaIds.registerFixes();
         // The tweaks' sound events, made before the sound registry event (Forge loads event subscribers uninitialized).
         RetroFutureTrickyTrials.LOGGER.debug("Tweak sounds: {}", com.canoestudio.retrofuturetrickytrials.tweaks.Leads.SOUNDS.length);
         NetworkHandler.init();

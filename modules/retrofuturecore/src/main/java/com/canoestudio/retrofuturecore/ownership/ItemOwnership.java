@@ -106,6 +106,10 @@ public final class ItemOwnership {
 
     @Nullable
     public static Potion effect(String name, String fallbackModId) {
+        Potion vanilla = lookup(ForgeRegistries.POTIONS, "minecraft", name);
+        if (vanilla != null) {
+            return vanilla;
+        }
         return lookup(ForgeRegistries.POTIONS, effectProvided(name) ? effectOwner(name) : fallbackModId, name);
     }
 

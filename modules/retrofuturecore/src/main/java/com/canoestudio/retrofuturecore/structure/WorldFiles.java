@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-final class WorldFiles {
+public final class WorldFiles {
 
     private WorldFiles() {
     }
@@ -24,7 +24,7 @@ final class WorldFiles {
     }
 
     @Nullable
-    static File template(ResourceLocation id) {
+    public static File template(ResourceLocation id) {
         File root = root();
         if (root == null) {
             return null;
@@ -59,6 +59,47 @@ final class WorldFiles {
             }
         }
         return null;
+    }
+
+    public static java.util.Map<ResourceLocation, File> list(String folder, String ext) {
+        java.util.Map<ResourceLocation, File> out = new java.util.LinkedHashMap<ResourceLocation, File>();
+        File root = root();
+        if (root == null) {
+            return out;
+        }
+        for (File pack : packs(root)) {
+            File[] namespaces = new File(pack, "data").listFiles(File::isDirectory);
+            if (namespaces == null) {
+                continue;
+            }
+            Arrays.sort(namespaces);
+            for (File ns : namespaces) {
+                walk(new File(ns, folder), "", ns.getName(), ext, out);
+            }
+        }
+        return out;
+    }
+
+    private static void walk(File dir, String path, String ns, String ext, java.util.Map<ResourceLocation, File> out) {
+        File[] children = dir.listFiles();
+        if (children == null) {
+            return;
+        }
+        Arrays.sort(children);
+        for (File c : children) {
+            if (c.isDirectory()) {
+                walk(c, path + c.getName() + "/", ns, ext, out);
+            } else if (c.getName().endsWith(ext)) {
+                String id = path + c.getName().substring(0, c.getName().length() - ext.length());
+                try {
+                    ResourceLocation key = new ResourceLocation(ns, id);
+                    out.remove(key);
+                    out.put(key, c);
+                } catch (RuntimeException ignored) {
+                    // not a valid id: today's game skips such a file too
+                }
+            }
+        }
     }
 
     private static List<File> packs(File root) {

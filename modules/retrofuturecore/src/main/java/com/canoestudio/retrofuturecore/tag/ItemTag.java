@@ -1,5 +1,10 @@
 package com.canoestudio.retrofuturecore.tag;
 
+import com.canoestudio.retrofuturecore.structure.ModernItems;
+import com.canoestudio.retrofuturecore.structure.ModernPalette;
+
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -40,7 +45,8 @@ public final class ItemTag extends Tag<Item> {
     protected boolean add(TagEntry entry, Contents<Item> out) {
         ResourceLocation rl = Tags.location(entry.id);
         if (!ForgeRegistries.ITEMS.containsKey(rl)) {
-            return false;
+            return entry.properties == null && entry.meta == TagEntry.ANY && "minecraft".equals(rl.getNamespace())
+                    && addModern(entry.id, out);
         }
         Item item = ForgeRegistries.ITEMS.getValue(rl);
         if (entry.properties != null) {
@@ -52,5 +58,37 @@ public final class ItemTag extends Tag<Item> {
             out.addMeta(item, entry.meta);
         }
         return true;
+    }
+
+    private static boolean addModern(String id, Contents<Item> out) {
+        ItemStack stack = ModernItems.stack(id);
+        if (!stack.isEmpty()) {
+            add(stack.getItem(), stack.getMetadata(), out);
+            return true;
+        }
+        boolean any = false;
+        for (IBlockState state : ModernPalette.legacyStates(id)) {
+            Item item = Item.getItemFromBlock(state.getBlock());
+            if (item != Items.AIR) {
+                add(item, state.getBlock().damageDropped(state), out);
+                any = true;
+            }
+        }
+        if (!any) {
+            Item own = Tags.family(ForgeRegistries.ITEMS, id);
+            if (own != null) {
+                out.addWhole(own);
+                any = true;
+            }
+        }
+        return any;
+    }
+
+    private static void add(Item item, int meta, Contents<Item> out) {
+        if (item.getHasSubtypes()) {
+            out.addMeta(item, meta);
+        } else {
+            out.addWhole(item);
+        }
     }
 }

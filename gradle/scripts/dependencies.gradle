@@ -84,6 +84,7 @@ def curseDependencies = [
         cubicChunks  : 'curse.maven:cubicchunks-292243:9027901',
         netherApi    : 'curse.maven:nether-api-1306115:9271331',
         dynamicTrees : 'curse.maven:dynamic-trees-252818:3812473',
+        extraGolems  : 'curse.maven:extra-golems-233300:2887694',
         // Testing-only: a deobf copy with non-required mixins lives in run/mods/actinium-dev.jar.
         actinium     : 'curse.maven:actinium-1-12-2-optimization-1650442:9871109'
 ]
@@ -111,6 +112,8 @@ dependencies {
 
     if (currentModId == 'retrofutureupdateaquatic') {
         compileOnly rfg.deobf(curseDependencies.rtgu)
+        // Hwyla 1.8.26 (CurseForge 253449, file 2568751): compile only, for compat/HwylaNames, which Hwyla loads by IMC.
+        compileOnly rfg.deobf('curse.maven:hwyla-253449:2568751')
     }
     if (currentModId == 'retrofuturelushcave') {
         compileOnly rfg.deobf(curseDependencies.cubicChunks)
@@ -118,6 +121,8 @@ dependencies {
     if (currentModId == 'retrofuturenetherupdate') {
         // Nether API ships deobfuscated artifacts.
         compileOnly curseDependencies.netherApi
+        // Extra Golems (CurseForge 233300): compile only, for compat/ExtraGolems*, which registers only when it is installed.
+        compileOnly rfg.deobf(curseDependencies.extraGolems)
     }
 }
 

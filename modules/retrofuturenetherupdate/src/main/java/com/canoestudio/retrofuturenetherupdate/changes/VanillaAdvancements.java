@@ -60,24 +60,26 @@ public final class VanillaAdvancements {
             return;
         }
         try {
-            boolean changed = false;
             Advancement two = server.getAdvancementManager().getAdvancement(TWO_BY_TWO);
             if (two != null && two != this.twoByTwo) {
-                changed |= twoByTwo(two);
+                Map<String, Criterion> before = AdvancementListeners.criteria(two);
+                if (twoByTwo(two)) {
+                    AdvancementListeners.changed(server, two, before);
+                }
                 this.twoByTwo = two;
             }
             Advancement stone = server.getAdvancementManager().getAdvancement(STONE_AGE);
             if (stone != null && stone != this.stoneAge) {
-                changed |= stoneAge(stone);
+                Map<String, Criterion> before = AdvancementListeners.criteria(stone);
+                if (stoneAge(stone)) {
+                    AdvancementListeners.changed(server, stone, before);
+                }
                 this.stoneAge = stone;
             }
             Advancement hoe = server.getAdvancementManager().getAdvancement(DIAMOND_HOE);
             if (hoe != null && server.getAdvancementManager().getAdvancement(Content.id("husbandry/obtain_netherite_hoe")) != null) {
+                AdvancementListeners.removed(server, hoe);
                 remove((AdvancementList) LIST.get(null), hoe);
-                changed = true;
-            }
-            if (changed) {
-                server.getPlayerList().reloadResources();
             }
         } catch (RuntimeException | IllegalAccessException | LinkageError e) {
             this.failed = true;

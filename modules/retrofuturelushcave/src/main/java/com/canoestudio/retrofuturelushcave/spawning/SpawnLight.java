@@ -26,12 +26,30 @@ import java.lang.reflect.Method;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * 1.18's light rule for monster spawning, {@code Monster.isDarkEnoughToSpawn} of 1.18.2:
+ * <ol>
+ *   <li>no spawn if the sky light is above {@code rand(32)} (as 1.12.2);</li>
+ *   <li>no spawn if the block light is above 0 (new);</li>
+ *   <li>no spawn if the raw brightness, with the sky darkened by 10 in a thunderstorm, is above {@code rand(8)}
+ *       (as 1.12.2, without its look at the neighbors of slabs and stairs).</li>
+ * </ol>
+ * 1.18.2 has no per-dimension values yet (those came in 1.19), so the rule is the same in every dimension. It applies
+ * to natural spawns and to spawners alike, as in 1.18.2's {@code BaseSpawner}, which checks the mob's spawn rules.
+ *
+ * <p>It replaces 1.12.2's {@code EntityMob.isValidLightLevel} for every mob that keeps it: an {@link EntityMob}
+ * whose class and superclasses override neither {@code isValidLightLevel} nor {@code getCanSpawnHere} (husks and
+ * strays, which only add a sky check, are taken too). Blazes, silverfish, endermites, guardians, zombie pigmen and
+ * modded mobs with spawn rules of their own keep theirs. With Wild Update Backport's Nether light setting on, the
+ * Nether is Wild Update's (1.19.3's values) and this leaves it alone.
+ */
 @Mod.EventBusSubscriber(modid = RetroFutureLushCave.MOD_ID)
 public final class SpawnLight {
 
     private SpawnLight() {
     }
 
+    /** Per mob class: whether it uses 1.12.2's light test, so this rule replaces it. */
     private static final ConcurrentHashMap<Class<?>, Boolean> USES_VANILLA_LIGHT = new ConcurrentHashMap<Class<?>, Boolean>();
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -47,9 +65,15 @@ public final class SpawnLight {
         if (mob.world.provider.getDimensionType() == DimensionType.NETHER && wildUpdateOwnsNether()) {
             return;
         }
+        // Forge 1.12 asks before world-gen spawning places the mob (it is still at 0, 0, 0 then): put it where the
+        // event says first, as 1.13+ does, so the test reads the right blocks and loads no chunk near the origin.
+        if (mob.posX != event.getX() || mob.posY != event.getY() || mob.posZ != event.getZ()) {
+            mob.setPosition(event.getX(), event.getY(), event.getZ());
+        }
         event.setResult(canSpawnHere(mob) ? Event.Result.ALLOW : Event.Result.DENY);
     }
 
+    /** @return whether this mob uses 1.12.2's {@code EntityMob.isValidLightLevel}, so 1.18's rule replaces it */
     public static boolean applies(EntityMob mob) {
         Class<?> c = mob.getClass();
         Boolean known = USES_VANILLA_LIGHT.get(c);
@@ -87,6 +111,10 @@ public final class SpawnLight {
         return false;
     }
 
+    /**
+     * 1.12.2's {@code EntityMob.getCanSpawnHere} and the {@code isNotColliding} test after it (an allowed spawn skips
+     * vanilla's own), with 1.18.2's light test in place of 1.12.2's.
+     */
     public static boolean canSpawnHere(EntityMob mob) {
         World world = mob.world;
         BlockPos pos = new BlockPos(mob.posX, mob.getEntityBoundingBox().minY, mob.posZ);
@@ -109,6 +137,7 @@ public final class SpawnLight {
         return mob.isNotColliding();
     }
 
+    /** 1.18.2's {@code Monster.isDarkEnoughToSpawn}. */
     public static boolean isDarkEnoughToSpawn(World world, BlockPos pos, Random random, boolean thundering) {
         if (world.getLightFor(EnumSkyBlock.SKY, pos) > random.nextInt(32)) {
             return false;
@@ -119,6 +148,10 @@ public final class SpawnLight {
         return rawBrightness(world, pos, thundering) <= random.nextInt(8);
     }
 
+    /**
+     * 1.18.2's {@code getMaxLocalRawBrightness}: the greater of the darkened sky light and the block light, with the
+     * sky darkened by 10 in a thunderstorm. Like 1.12.2's thunder test, it swaps the world's darkening for the call.
+     */
     static int rawBrightness(World world, BlockPos pos, boolean thundering) {
         if (!thundering) {
             return world.getLight(pos, false);
@@ -140,6 +173,7 @@ public final class SpawnLight {
     private static Field wildNetherLight;
     private static boolean wildLooked;
 
+    /** @return whether Wild Update Backport is installed with its Nether spawn light change on */
     public static boolean wildUpdateOwnsNether() {
         if (!Loader.isModLoaded("retrofuturethewildupdate")) {
             return false;

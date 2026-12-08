@@ -112,6 +112,12 @@ public final class ModernItems {
         return null;
     }
 
+    @Nullable
+    static Object[] legacy(String modernName) {
+        Legacy l = table().get(normalize(modernName));
+        return l == null ? null : new Object[] {l.id.toString(), l.meta};
+    }
+
     public static int tableSize() {
         return table().size();
     }

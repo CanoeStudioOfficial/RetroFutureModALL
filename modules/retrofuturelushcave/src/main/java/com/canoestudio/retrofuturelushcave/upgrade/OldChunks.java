@@ -36,8 +36,15 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * The old chunks of an upgraded world as 1.18's blending and retrogen read them: their blocks from y 0 to 255, biomes
+ * and whether 1.12 populated them. A loaded chunk is read in place; any other from the chunk loader's queue of chunks
+ * waiting to be written or from its region file, without loading it into the world (no events, no capabilities).
+ * Server thread only.
+ */
 public final class OldChunks {
 
+    /** A block state as the sections store it: block id << 4 | meta. */
     public static int stateId(IBlockState state) {
         Block block = state.getBlock();
         return Block.getIdFromBlock(block) << 4 | block.getMetaFromState(state);
@@ -56,14 +63,18 @@ public final class OldChunks {
     private static final int AIR = 0;
     private static final int BEDROCK = Block.getIdFromBlock(Blocks.BEDROCK) << 4;
 
+    /** One old chunk. */
     public static final class OldChunk {
         public final int cx;
         public final int cz;
+        /** State ids, (x * 16 + z) * 256 + y. */
         final char[] ids = new char[65536];
-        final byte[] biomes;
+        /** 1.12 biome ids, z << 4 | x. */
+        final int[] biomes;
+        /** 1.12 populated it (TerrainPopulated). */
         public final boolean populated;
 
-        OldChunk(int cx, int cz, byte[] biomes, boolean populated) {
+        OldChunk(int cx, int cz, int[] biomes, boolean populated) {
             this.cx = cx;
             this.cz = cz;
             this.biomes = biomes;
@@ -74,15 +85,18 @@ public final class OldChunks {
             return ids[(x * 16 + z) * 256 + y];
         }
 
+        /** The state ids from y 0 to 255, (x * 16 + z) * 256 + y. Not to be written. */
         public char[] ids() {
             return ids;
         }
 
         @Nullable
         public Biome biome(int x, int z) {
-            return Biome.getBiome(biomes[(z & 15) << 4 | (x & 15)] & 255);
+            int id = biomes[(z & 15) << 4 | (x & 15)];
+            return id < 0 ? null : Biome.getBiome(id);
         }
 
+        /** BelowZeroRetrogen's missing bedrock: the columns (x * 16 + z) with air at y 0. */
         public boolean[] holes() {
             boolean[] out = new boolean[256];
             for (int c = 0; c < 256; c++) {
@@ -91,6 +105,10 @@ public final class OldChunks {
             return out;
         }
 
+        /**
+         * ChunkHeightAndBiomeFix: an old chunk is upgraded below 0 only if it has bedrock somewhere at y 0 and is not
+         * air all over y 0 (a chunk with no bedrock floor, of a flat or void world, stays as it is).
+         */
         public boolean eligible() {
             boolean bedrock = false;
             boolean allAir = true;
@@ -120,6 +138,7 @@ public final class OldChunks {
 
     private boolean looked;
 
+    /** The chunk loader's queue of chunks waiting to be written (the provider exists only after the generator). */
     private void findQueue() {
         looked = true;
         ChunkProviderServer provider = world.getChunkProvider();
@@ -138,6 +157,7 @@ public final class OldChunks {
         return (long) cx << 32 | (cz & 0xFFFFFFFFL);
     }
 
+    /** The old chunk at cx, cz, or null if the world has no such chunk. */
     @Nullable
     public OldChunk get(int cx, int cz) {
         long k = key(cx, cz);
@@ -157,6 +177,7 @@ public final class OldChunks {
         return c;
     }
 
+    /** A chunk as it loads (its blocks are what the world now holds). */
     public OldChunk refresh(Chunk chunk) {
         OldChunk c = read(chunk);
         cache.put(key(chunk.x, chunk.z), c);
@@ -164,7 +185,7 @@ public final class OldChunks {
     }
 
     private static OldChunk read(Chunk chunk) {
-        OldChunk c = new OldChunk(chunk.x, chunk.z, com.canoestudio.retrofuturelushcave.height.IdsCompat.biomeBytes(chunk).clone(),
+        OldChunk c = new OldChunk(chunk.x, chunk.z, com.canoestudio.retrofuturelushcave.height.IdsCompat.intBiomes(chunk).clone(),
                 chunk.isTerrainPopulated());
         net.minecraft.world.chunk.storage.ExtendedBlockStorage[] sections = chunk.getBlockStorageArray();
         for (int s = 0; s < 16 && s < sections.length; s++) {
@@ -220,10 +241,10 @@ public final class OldChunks {
         }
         NBTTagCompound level = nbt.getCompoundTag("Level");
         // Bytes as vanilla saves them, or Roughly Enough IDs / Just Enough IDs' int array.
-        byte[] biomes = com.canoestudio.retrofuturelushcave.height.IdsCompat.biomeBytes(level);
+        int[] biomes = com.canoestudio.retrofuturelushcave.height.IdsCompat.intBiomes(level);
         if (biomes == null || biomes.length != 256) {
-            biomes = new byte[256];
-            Arrays.fill(biomes, (byte) Biome.getIdForBiome(net.minecraft.init.Biomes.PLAINS));
+            biomes = new int[256];
+            Arrays.fill(biomes, Biome.getIdForBiome(net.minecraft.init.Biomes.PLAINS));
         }
         OldChunk c = new OldChunk(cx, cz, biomes, level.getBoolean("TerrainPopulated"));
         NBTTagList sections = level.getTagList("Sections", 10);
@@ -291,6 +312,7 @@ public final class OldChunks {
         return f;
     }
 
+    /** BlendingData.SURFACE_BLOCKS, as 1.12 has them. */
     private static boolean surface(IBlockState state) {
         Block b = state.getBlock();
         if (b == Blocks.GRAVEL || b == Blocks.GRASS || b == Blocks.MYCELIUM || b == Blocks.SNOW || b == Blocks.HARDENED_CLAY) {
@@ -306,6 +328,7 @@ public final class OldChunks {
         return b == Blocks.SAND && state.getValue(BlockSand.VARIANT) != null;
     }
 
+    /** BlendingData.isGround. */
     private static boolean ground(IBlockState state) {
         Block b = state.getBlock();
         if (state.getMaterial() == Material.AIR || b instanceof BlockLeaves || b instanceof BlockLog || b instanceof BlockHugeMushroom) {
@@ -318,6 +341,7 @@ public final class OldChunks {
         }
     }
 
+    /** An old chunk's blocks for {@code Blending.Data}, biomes as 1.18 ids. */
     public static com.canoestudio.retrofuturelushcave.terrain.core.Blending.OldBlocks blocks(final OldChunk c) {
         return new com.canoestudio.retrofuturelushcave.terrain.core.Blending.OldBlocks() {
             @Override
@@ -343,6 +367,7 @@ public final class OldChunks {
         };
     }
 
+    /** A world of nothing but air, for collision boxes. */
     private static final IBlockAccess EMPTY = new IBlockAccess() {
         @Nullable
         @Override

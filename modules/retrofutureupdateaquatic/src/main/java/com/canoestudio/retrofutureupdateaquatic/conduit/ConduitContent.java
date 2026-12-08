@@ -41,7 +41,7 @@ public final class ConduitContent {
     public static final SoundEvent ATTACK_TARGET = event("block.conduit.attack.target");
     public static final SoundEvent DEACTIVATE = event("block.conduit.deactivate");
 
-    public static final Potion CONDUIT_POWER = new PotionConduitPower().setRegistryName(Content.id("conduit_power"));
+    public static final Potion CONDUIT_POWER = new PotionConduitPower().setRegistryName(com.canoestudio.retrofutureupdateaquatic.common.VanillaIds.id("conduit_power"));
 
     @Nullable
     private static BlockConduit conduit;

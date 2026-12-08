@@ -10,6 +10,23 @@ import net.minecraft.world.biome.Biome;
 
 import javax.annotation.Nullable;
 
+/**
+ * Dynamic Trees grows its own trees in a 1.12 world and cancels 1.12's TREE and BIG_SHROOM decoration (and CACTUS,
+ * unless {@code vanillaCactusWorldGen}) in every biome its biome database says to. The 1.18 terrain places its trees
+ * itself, so each 1.18 tree (huge mushroom, cactus patch) asks Backport Core the same question for the biome its own
+ * biome filter read where it lands ({@link DynamicTrees#replacesTrees}, the 1.18 biome as the 1.12 biome the world
+ * stores for it) and steps aside where Dynamic Trees grows its own; Dynamic Trees' world generator then grows its
+ * trees there, each by the biome at its own spot. Asked per tree, not per chunk: a chunk across a biome border has
+ * both kinds of biome, and a chunk-wide answer put the 1.18 trees beside Dynamic Trees' on one side of the border or
+ * left the other side bare.
+ *
+ * <p>Per chunk ({@link #allows}), only the cactus patches 1.21.5's spring plants place (Tricky Trials) are asked, by
+ * the biome at the middle of the chunk's decoration square, as 1.12.2 decorates.
+ *
+ * <p>Asked directly, not through the decoration event: the 1.18 trees are placed while a chunk is generated, before it
+ * is in the world, and other mods generate in that event (Biomes O' Plenty places its trees in it, which reads the
+ * world, asks for the chunk being generated, and recurses until the stack overflows).
+ */
 final class DynamicTreesGate implements Decorator.TreeGate {
 
     private final World world;
@@ -20,6 +37,7 @@ final class DynamicTreesGate implements Decorator.TreeGate {
         this.map = map;
     }
 
+    /** The gate for a world, or null when Dynamic Trees is not installed. */
     @Nullable
     static Decorator.TreeGate of(World world, BiomeMap map) {
         if (!DynamicTrees.loaded()) {
@@ -39,6 +57,11 @@ final class DynamicTreesGate implements Decorator.TreeGate {
         return !DynamicTrees.replacesCactus(this.world, new BlockPos((cx << 4) + 16, 0, (cz << 4) + 16));
     }
 
+    /**
+     * Dynamic Trees - Backport's trees (cherry, mangrove, pale oak) where the 1.18 terrain places them, by the chunk
+     * whose population grows them: the chunk being generated is not in the world yet, so each is grown once its spot
+     * is populated ({@link #growHanded}), through Backport Core as the backports' own decoration grows them.
+     */
     private final java.util.Map<Long, java.util.List<Object[]>> handed = new java.util.concurrent.ConcurrentHashMap<>();
     private final java.util.Map<String, Boolean> species = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -55,6 +78,11 @@ final class DynamicTreesGate implements Decorator.TreeGate {
         return true;
     }
 
+    /**
+     * Dynamic Trees - Backport's azalea where a root system found its tree's spot over a lush cave: grown once that
+     * spot is populated, as the trees {@link #hand} takes, and only where it grew the root system's rooted dirt and
+     * hanging roots follow ({@link LushCaveGenerator#placeRoots}). Where Dynamic Trees refuses, nothing is placed.
+     */
     @Override
     public boolean handRooted(String name, int x, int y, int z, int rootY) {
         if (!LushCaveGenerator.dynamicAzaleas(this.world)) {
@@ -66,6 +94,7 @@ final class DynamicTreesGate implements Decorator.TreeGate {
         return true;
     }
 
+    /** Whether Dynamic Trees - Backport has this species: made only with the backport that owns the tree. */
     private static boolean installed(String name) {
         int colon = name.indexOf(':');
         // The species' tree family: the tall mangrove is a mangrove, the creaking pale oak a pale oak.
@@ -75,9 +104,15 @@ final class DynamicTreesGate implements Decorator.TreeGate {
         return branch != null && branch != net.minecraft.init.Blocks.AIR;
     }
 
+    /** Trees whose population came while another chunk's trees were growing: grown after those, not inside them. */
     private final java.util.ArrayDeque<Object[]> waiting = new java.util.ArrayDeque<Object[]>();
     private boolean growing;
 
+    /**
+     * From the chunk's population (server thread): grows the trees handed over in its square. A tree that reaches a
+     * chunk not generated yet makes the game generate and populate it from inside this call; that chunk's trees wait
+     * until this chunk's are done, so the populations never nest deeper than one.
+     */
     void growHanded(int cx, int cz, java.util.Random random) {
         java.util.List<Object[]> trees = this.handed.remove(net.minecraft.util.math.ChunkPos.asLong(cx, cz));
         if (trees == null) {
@@ -116,6 +151,22 @@ final class DynamicTreesGate implements Decorator.TreeGate {
             return true;
         }
         Biome legacy = this.map.biome(biome, x, z);
-        return kind == TREES ? !DynamicTrees.replacesTrees(this.world, legacy) : !DynamicTrees.replacesCactus(this.world, legacy);
+        if (kind == TREES) {
+            return !DynamicTrees.replacesTrees(this.world, legacy) && !this.growsOwn(legacy);
+        }
+        return !DynamicTrees.replacesCactus(this.world, legacy);
+    }
+
+    /**
+     * Biomes where Dynamic Trees' world generator grows trees of its own though its biome database keeps the 1.12
+     * trees there ({@code "cancelvanilla": false}, as a pack's {@code worldgen.json} sets for {@code minecraft:.*} to
+     * keep another terrain mod's trees). That rule is about 1.12's TREE decoration; the 1.18 trees are not it, and
+     * placed beside Dynamic Trees' they doubled every forest (a static spruce next to each dynamic one). Asked once
+     * per biome: the database does not change while the world runs.
+     */
+    private final java.util.Map<Biome, Boolean> grows = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private boolean growsOwn(@Nullable Biome legacy) {
+        return legacy != null && this.grows.computeIfAbsent(legacy, b -> DynamicTreesWorldgen.growsTrees(this.world, b));
     }
 }

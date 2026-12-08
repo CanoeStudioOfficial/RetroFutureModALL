@@ -215,6 +215,8 @@ public final class Poses {
             pose = Pose.SWIMMING;
         } else if (anyRule(player, 1)) {
             pose = Pose.SPIN_ATTACK;
+        } else if (crawlKey(player)) {
+            pose = Pose.SWIMMING;
         } else if (player.isSneaking() && !player.capabilities.isFlying) {
             pose = Pose.SNEAKING;
         } else {
@@ -228,6 +230,24 @@ public final class Poses {
             }
         }
         return pose;
+    }
+
+    static void setCrawlKey(EntityPlayer player, boolean down) {
+        PoseState state = STATES.get(player);
+        if (state == null) {
+            if (!down) {
+                return;
+            }
+            state = new PoseState();
+            STATES.put(player, state);
+        }
+        state.crawlKey = down;
+    }
+
+    static boolean crawlKey(EntityPlayer player) {
+        PoseState state = STATES.get(player);
+        return state != null && state.crawlKey && Crawling.on() && Crawling.appliesTo(player) && !player.isInWater()
+                && !player.capabilities.isFlying && !player.isRiding() && !player.isSpectator() && !player.isOnLadder();
     }
 
     private static boolean anyRule(EntityPlayer player, int which) {

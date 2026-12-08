@@ -1,5 +1,6 @@
 package com.canoestudio.retrofuturelushcave.height.asm;
 
+import com.canoestudio.retrofuturelushcave.ExperimentalSwitches;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
@@ -13,6 +14,10 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 import static com.canoestudio.retrofuturelushcave.height.asm.Asm.*;
 
+/**
+ * {@code net.minecraft.world.World}: carries its height ({@code height.HeightWorld}), decides it when constructed,
+ * and answers every build-height and light range check with it instead of 0 and 256.
+ */
 final class WorldPatch extends ClassPatch {
 
     static final String HEIGHT_WORLD = "com/canoestudio/retrofuturelushcave/height/HeightWorld";
@@ -106,8 +111,34 @@ final class WorldPatch extends ClassPatch {
         for (AbstractInsnNode ret : expect("getHeight.return", m, 1, op(Opcodes.IRETURN))) {
             m.instructions.insertBefore(ret, list(hooks("surfaceHeight", "(I)I")));
         }
+
+        // Multi-Core P4, experimental, only with -Dcavesandcliffs.workerCarvers=true: another mod's carver on a terrain
+        // worker gets its biomes from the biome provider (caves.CarveBiomes), never from the chunk provider's map.
+        // biome(this, pos), and its answer returned when not null; one F_SAME1 frame after the jump.
+        if (ExperimentalSwitches.on("retrofuturelushcave.workerCarvers")) {
+            m = method(node, "getBiome", "func_180494_b", POS + "Lnet/minecraft/world/biome/Biome;");
+            if (site("getBiome.workerCarvers", m != null)) {
+                org.objectweb.asm.tree.LabelNode go = new org.objectweb.asm.tree.LabelNode();
+                m.instructions.insert(list(
+                        new VarInsnNode(Opcodes.ALOAD, 0), new VarInsnNode(Opcodes.ALOAD, 1),
+                        new org.objectweb.asm.tree.MethodInsnNode(Opcodes.INVOKESTATIC,
+                                "com/canoestudio/retrofuturelushcave/caves/CarveBiomes", "biome",
+                                "(" + WORLD_DESC + BLOCK_POS + ")Lnet/minecraft/world/biome/Biome;", false),
+                        new InsnNode(Opcodes.DUP),
+                        new org.objectweb.asm.tree.JumpInsnNode(Opcodes.IFNULL, go),
+                        new InsnNode(Opcodes.ARETURN),
+                        go,
+                        new org.objectweb.asm.tree.FrameNode(Opcodes.F_SAME1, 0, null, 1,
+                                new Object[] {"net/minecraft/world/biome/Biome"}),
+                        new InsnNode(Opcodes.POP)));
+                if (m.maxStack < 2) {
+                    m.maxStack = 2;
+                }
+            }
+        }
     }
 
+    /** {@code pos.getY() <cmp> 0} becomes {@code < minY}, {@code pos.getY() <cmp> 256} becomes {@code < maxY}. */
     private void minAndMax(MethodNode m, String id, int mins, int maxes) {
         for (AbstractInsnNode n : expect(id + ".min", m, mins, getY(), zeroJump())) {
             compareWith(m, next(n), minY());
@@ -119,12 +150,14 @@ final class WorldPatch extends ClassPatch {
         }
     }
 
+    /** {@code new BlockPos(x, 255, z)} becomes the world's top. */
     private void top(MethodNode m, String id, int count) {
         for (AbstractInsnNode n : expect(id + ".top", m, count, icst(255))) {
             replace(m, n, worldInt(self(), "topY"));
         }
     }
 
+    /** {@code new BlockPos(pos.getX(), 0, pos.getZ())} becomes the world's bottom. */
     private void clampToMin(MethodNode m, String id) {
         for (AbstractInsnNode n : expect(id + ".clamp", m, 1,
                 invoke(Opcodes.INVOKEVIRTUAL, "getX", "func_177958_n", "()I"), icst(0), aload(-1),
@@ -141,6 +174,7 @@ final class WorldPatch extends ClassPatch {
         return worldInt(self(), "maxY");
     }
 
+    /** Implements HeightWorld with two int fields that start at 0 (a vanilla world). */
     private void addHeight(ClassNode node) {
         if (!node.interfaces.contains(HEIGHT_WORLD)) {
             node.interfaces.add(HEIGHT_WORLD);

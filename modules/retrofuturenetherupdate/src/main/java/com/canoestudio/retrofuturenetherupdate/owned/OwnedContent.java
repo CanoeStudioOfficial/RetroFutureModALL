@@ -66,7 +66,37 @@ public final class OwnedContent {
     }
 
     public static boolean crossbowCopy() {
-        return copies() && !Loader.isModLoaded("futuremc") && !Loader.isModLoaded("crossbows");
+        return copies() && !futureMcHasCrossbow() && !Loader.isModLoaded("crossbows");
+    }
+
+    @Nullable
+    private static Boolean futureMcCrossbow;
+
+    /**
+     * @return true if Future MC is installed and registers its crossbow. Future MC 0.2.x never does: its
+     * {@code villageAndPillage.crossbow} switch is a private final {@code false} with no config key. A Future MC
+     * this cannot read is taken to have one. Same check as Village &amp; Pillage's.
+     */
+    private static boolean futureMcHasCrossbow() {
+        if (futureMcCrossbow == null) {
+            futureMcCrossbow = readFutureMcCrossbow();
+        }
+        return futureMcCrossbow;
+    }
+
+    private static boolean readFutureMcCrossbow() {
+        if (!Loader.isModLoaded("futuremc")) {
+            return false;
+        }
+        try {
+            Class<?> config = Class.forName("thedarkcolour.futuremc.config.FConfig");
+            Object instance = config.getField("INSTANCE").get(null);
+            Object villageAndPillage = config.getMethod("getVillageAndPillage").invoke(instance);
+            Object on = villageAndPillage.getClass().getMethod("getCrossbow").invoke(villageAndPillage);
+            return Boolean.TRUE.equals(on);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            return true;
+        }
     }
 
     public static int level(@Nullable Enchantment enchantment, ItemStack stack) {

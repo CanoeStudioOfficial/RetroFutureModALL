@@ -15,7 +15,7 @@ public final class TrialEffect extends Potion {
     TrialEffect(String name, int color) {
         super(false, color);
         setPotionName("effect." + Content.MOD_ID + "." + name);
-        setRegistryName(Content.id(name));
+        setRegistryName(com.canoestudio.retrofuturetrickytrials.common.VanillaIds.id(name));
         this.icon = Content.id("textures/mob_effect/" + name + ".png");
     }
 

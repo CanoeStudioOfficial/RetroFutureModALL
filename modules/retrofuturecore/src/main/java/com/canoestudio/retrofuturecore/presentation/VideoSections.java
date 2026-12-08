@@ -22,8 +22,7 @@ public final class VideoSections {
             "ATTACK_INDICATOR", "~chunk_fade");
     public static final List<String> LEFT_OUT = Arrays.asList("GRAPHICS", "VIEW_BOBBING");
 
-    public static final List<String> OPTIFINE_HAS = Arrays.asList("~texture_filtering", "~max_anisotropy", "~vignette", "~chunk_fade",
-            "~biome_blend_radius");
+    public static final List<String> OPTIFINE_HAS = Arrays.asList("~texture_filtering", "~max_anisotropy", "~vignette", "~chunk_fade");
 
     private VideoSections() {
     }

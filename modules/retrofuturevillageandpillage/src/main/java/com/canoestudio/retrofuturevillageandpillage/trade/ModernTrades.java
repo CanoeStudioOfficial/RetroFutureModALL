@@ -38,7 +38,14 @@ public final class ModernTrades {
 
     private static final int GEAR_STOCK = 3;
 
-    private static final List<String> FREEZING_POTIONS = Arrays.asList("retrofuturegamedrops:freezing", "retrofuturegamedrops:long_freezing");
+    private static final List<String> FREEZING_POTIONS = Arrays.asList("minecraft:freezing", "minecraft:long_freezing",
+            "retrofuturegamedrops:freezing", "retrofuturegamedrops:long_freezing");
+    /**
+     * Other backports' potions, also under {@code minecraft:} now: not 1.12.2's own, so not offered, as before they moved
+     * there.
+     */
+    private static final List<String> BACKPORT_POTIONS = Arrays.asList("slow_falling", "long_slow_falling", "turtle_master",
+            "long_turtle_master", "strong_turtle_master", "wind_charged", "weaving", "oozing", "infested");
 
     private static final String[] YELLOW_CANDLES = {"deeperdepths:yellow_candle", "retrofuturelushcave:yellow_candle"};
     private static final String[] RED_CANDLES = {"deeperdepths:red_candle", "retrofuturelushcave:red_candle"};
@@ -682,8 +689,9 @@ public final class ModernTrades {
                     // luck, which has an effect but no brewing recipe; another mod's potions are not
                     // 1.14's to offer.
                     // 26.4 adds the freezing potions to #tradeable: Game Drops Backport's.
-                    if (name != null && !type.getEffects().isEmpty() && ("minecraft".equals(name.getNamespace())
-                            ? !"luck".equals(name.getPath()) : freezing && FREEZING_POTIONS.contains(name.toString()))) {
+                    if (name != null && !type.getEffects().isEmpty() && (FREEZING_POTIONS.contains(name.toString()) ? freezing
+                            : "minecraft".equals(name.getNamespace()) && !"luck".equals(name.getPath())
+                                    && !BACKPORT_POTIONS.contains(name.getPath()))) {
                         potions.add(type);
                     }
                 }

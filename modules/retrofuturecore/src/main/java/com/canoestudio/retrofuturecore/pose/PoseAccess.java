@@ -13,6 +13,10 @@ public final class PoseAccess {
         Poses.ownPlayer = own;
     }
 
+    public static void setCrawlKey(EntityPlayer player, boolean down) {
+        Poses.setCrawlKey(player, down);
+    }
+
     public static void received(EntityPlayer player, Pose pose) {
         Poses.received(player, pose);
     }

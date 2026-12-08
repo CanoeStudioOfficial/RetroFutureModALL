@@ -155,7 +155,7 @@ public final class FrostbiteContent {
             return;
         }
         freezing = new PotionFreezing();
-        freezing.setRegistryName(new ResourceLocation(RetroFutureGameDrops.MOD_ID, "freezing"));
+        freezing.setRegistryName(VanillaIds.id("freezing"));
         event.getRegistry().register(freezing);
     }
 
@@ -166,9 +166,9 @@ public final class FrostbiteContent {
         }
         // The base name gives potion.effect.<mod>.freezing and its splash, lingering and tipped arrow names.
         freezingPotion = new PotionType(RetroFutureGameDrops.MOD_ID + ".freezing", new PotionEffect(freezing, 900));
-        freezingPotion.setRegistryName(new ResourceLocation(RetroFutureGameDrops.MOD_ID, "freezing"));
+        freezingPotion.setRegistryName(VanillaIds.id("freezing"));
         longFreezingPotion = new PotionType(RetroFutureGameDrops.MOD_ID + ".freezing", new PotionEffect(freezing, 1800));
-        longFreezingPotion.setRegistryName(new ResourceLocation(RetroFutureGameDrops.MOD_ID, "long_freezing"));
+        longFreezingPotion.setRegistryName(VanillaIds.id("long_freezing"));
         event.getRegistry().registerAll(freezingPotion, longFreezingPotion);
     }
 

@@ -520,7 +520,24 @@ public final class Presentation {
             return installed;
         }
         com.canoestudio.retrofuturecore.CoreConfig.LookAndFeelSettings s = com.canoestudio.retrofuturecore.CoreConfig.lookAndFeel;
-        return resolveLook(installed, s.newerLook && (area == null || area.switchOn()), s.newestLook);
+        GameVersion v = resolveLook(installed, s.newerLook && (area == null || area.switchOn()), s.newestLook);
+        GameVersion pack = packTextures;
+        if (area == LookArea.TEXTURES && pack != null) {
+            // A picked resource pack made for a later version draws that version's textures, whatever the settings:
+            // it has only those (each mob's own spawn egg, not 1.12.2's tinted one), and the default would show.
+            GameVersion lifted = installed.compareTo(pack) < 0 ? installed : pack;
+            if (lifted.compareTo(v) > 0) {
+                return lifted;
+            }
+        }
+        return v;
+    }
+
+    @Nullable
+    private static volatile GameVersion packTextures;
+
+    public static void setPackTextures(@Nullable GameVersion version) {
+        packTextures = version;
     }
 
     public static GameVersion resolveLook(GameVersion installed, boolean on, @Nullable String cap) {

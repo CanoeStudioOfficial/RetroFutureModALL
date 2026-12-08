@@ -157,7 +157,7 @@ public final class VanillaAssetPack implements IResourcePack {
             return;
         }
         if (!Presentation.vanillaTexts().isEmpty()) {
-            mc.getLanguageManager().onResourceManagerReload(mc.getResourceManager());
+            reloadLanguages(mc);
         }
         int textures = 0;
         for (String path : Presentation.assets().keySet()) {
@@ -174,6 +174,63 @@ public final class VanillaAssetPack implements IResourcePack {
         }
         RetroFutureCore.LOGGER.info("Presentation: vanilla text from {} folder(s) and {} asset(s) in place ({} reloaded textures)",
                 Presentation.vanillaTexts().size(), Presentation.assets().size(), textures);
+    }
+
+    private static void reloadLanguages(Minecraft mc) {
+        Map<String, String> localeBefore = copy(localeMap());
+        Map<String, String> languageBefore = copy(languageMap());
+        mc.getLanguageManager().onResourceManagerReload(mc.getResourceManager());
+        int kept = putBack(localeMap(), localeBefore);
+        synchronized (net.minecraft.util.text.translation.LanguageMap.class) {
+            putBack(languageMap(), languageBefore);
+        }
+        if (kept > 0) {
+            RetroFutureCore.LOGGER.info("Presentation: kept {} language key(s) other mods added by hand", kept);
+        }
+    }
+
+    @Nullable
+    private static Map<String, String> copy(@Nullable Map<String, String> map) {
+        return map == null ? null : new java.util.HashMap<>(map);
+    }
+
+    private static int putBack(@Nullable Map<String, String> now, @Nullable Map<String, String> before) {
+        if (now == null || before == null) {
+            return 0;
+        }
+        int kept = 0;
+        for (Map.Entry<String, String> e : before.entrySet()) {
+            if (now.putIfAbsent(e.getKey(), e.getValue()) == null) {
+                kept++;
+            }
+        }
+        return kept;
+    }
+
+    @Nullable
+    @SuppressWarnings("unchecked")
+    private static Map<String, String> localeMap() {
+        try {
+            Object locale = ReflectionHelper.findField(net.minecraft.client.resources.I18n.class, "i18nLocale", "field_135054_a").get(null);
+            return locale == null ? null : (Map<String, String>) ReflectionHelper.findField(net.minecraft.client.resources.Locale.class,
+                    "properties", "field_135032_a").get(locale);
+        } catch (Exception e) {
+            RetroFutureCore.LOGGER.warn("Presentation: could not read the client language map", e);
+            return null;
+        }
+    }
+
+    @Nullable
+    @SuppressWarnings("unchecked")
+    private static Map<String, String> languageMap() {
+        try {
+            Object instance = ReflectionHelper.findField(net.minecraft.util.text.translation.LanguageMap.class, "instance", "field_74817_a").get(null);
+            return (Map<String, String>) ReflectionHelper.findField(net.minecraft.util.text.translation.LanguageMap.class,
+                    "languageList", "field_74816_c").get(instance);
+        } catch (Exception e) {
+            RetroFutureCore.LOGGER.warn("Presentation: could not read the language map", e);
+            return null;
+        }
     }
 
     public static Map<String, ResourceLocation> served() {

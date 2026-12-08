@@ -37,16 +37,49 @@ public final class BellRedstone {
         if (!Tweaks.on() || !ModConfig.tweaks.bellRedstone || world.isRemote) {
             return;
         }
+        Block bell = bell();
+        if (bell == null) {
+            return;
+        }
+        net.minecraft.world.chunk.Chunk chunk = world.getChunk(event.getPos());
         for (EnumFacing side : event.getNotifiedSides()) {
             BlockPos pos = event.getPos().offset(side);
-            if (BELL.equals(world.getBlockState(pos).getBlock().getRegistryName())) {
+            if (near(world, chunk, pos).getBlock() == bell) {
                 check(world, pos);
             }
         }
-        if (BELL.equals(event.getState().getBlock().getRegistryName())) {
+        if (event.getState().getBlock() == bell) {
             check(world, event.getPos());
         }
     }
+
+    /**
+     * The block at a position next to a change: read from the changed block's chunk when it is in it (no second
+     * chunk lookup; the same state {@code World.getBlockState} gives after its height check).
+     */
+    private static net.minecraft.block.state.IBlockState near(World world, net.minecraft.world.chunk.Chunk chunk,
+            BlockPos pos) {
+        if (pos.getX() >> 4 == chunk.x && pos.getZ() >> 4 == chunk.z && !world.isOutsideBuildHeight(pos)) {
+            return chunk.getBlockState(pos);
+        }
+        return world.getBlockState(pos);
+    }
+
+    /**
+     * The bell block, found once the registries are done (every block change asks; comparing registry names each
+     * time cost), or null when no mod registers it.
+     */
+    private static Block bell() {
+        if (!bellLooked) {
+            Block b = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(BELL);
+            bell = b == null || b == net.minecraft.init.Blocks.AIR ? null : b;
+            bellLooked = true;
+        }
+        return bell;
+    }
+
+    private static Block bell;
+    private static boolean bellLooked;
 
     public static int rings() {
         return rings;

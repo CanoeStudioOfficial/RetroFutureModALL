@@ -277,8 +277,7 @@ public final class SpearClient {
         for (ItemSpear spear : SpearContent.spears().values()) {
             String name = spear.getTier().itemName;
             ModelLoader.registerItemVariants(spear, new ResourceLocation(RetroFutureTrickyTrials.MOD_ID, name),
-                    new ResourceLocation(RetroFutureTrickyTrials.MOD_ID, name + "_in_hand"),
-                    new ResourceLocation(RetroFutureTrickyTrials.MOD_ID, name + "_handheld"));
+                    new ResourceLocation(RetroFutureTrickyTrials.MOD_ID, name + "_in_hand"));
         }
     }
 
@@ -293,20 +292,17 @@ public final class SpearClient {
                 RetroFutureTrickyTrials.LOGGER.warn("Spear model {} is incomplete; it is held as its icon.", name);
                 continue;
             }
-            registry.putObject(inventory(name), new ByPerspective(icon, new SeamlessHeldModel(held), registry.getObject(inventory(name + "_handheld"))));
+            registry.putObject(inventory(name), new ByPerspective(icon, new SeamlessHeldModel(held)));
         }
     }
 
     static final class ByPerspective implements IBakedModel {
         final IBakedModel icon;
         final IBakedModel held;
-        @Nullable
-        final IBakedModel handheld;
 
-        ByPerspective(IBakedModel icon, IBakedModel held, @Nullable IBakedModel handheld) {
+        ByPerspective(IBakedModel icon, IBakedModel held) {
             this.icon = icon;
             this.held = held;
-            this.handheld = handheld;
         }
 
         static boolean firstPerson(ItemCameraTransforms.TransformType type) {
@@ -321,8 +317,8 @@ public final class SpearClient {
 
         @Override
         public Pair<? extends IBakedModel, Matrix4f> handlePerspective(ItemCameraTransforms.TransformType type) {
-            if (ITEM_MY_HOLD && !ownRender && this.handheld != null && firstPerson(type)) {
-                return this.handheld.handlePerspective(type);
+            if (ITEM_MY_HOLD && !ownRender && firstPerson(type)) {
+                return Pair.of(this.held, HmiHold.matrix(type == ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND));
             }
             return (flat(type) ? this.icon : this.held).handlePerspective(type);
         }

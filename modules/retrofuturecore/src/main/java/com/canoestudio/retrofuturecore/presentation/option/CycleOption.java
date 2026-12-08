@@ -109,6 +109,14 @@ public final class CycleOption extends PresentationOption {
         return this;
     }
 
+    public String[] names() {
+        return this.names.clone();
+    }
+
+    public String[] valueKeys() {
+        return this.valueKeys.clone();
+    }
+
     private int indexOf(String name) {
         for (int i = 0; i < this.names.length; i++) {
             if (this.names[i].equals(name)) {

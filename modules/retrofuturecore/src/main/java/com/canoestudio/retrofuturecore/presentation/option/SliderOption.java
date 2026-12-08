@@ -83,6 +83,10 @@ public final class SliderOption extends PresentationOption {
         return this.max;
     }
 
+    public double step() {
+        return this.step;
+    }
+
     public double defaultValue() {
         return this.defaultValue;
     }
@@ -141,7 +145,13 @@ public final class SliderOption extends PresentationOption {
     }
 
     public String valueText() {
-        double v = get();
+        return valueText(get());
+    }
+
+    public String valueText(double v) {
+        if (canonical() != null) {
+            return ((SliderOption) canonical()).valueText(v);
+        }
         if (this.text != null) {
             return this.text.apply(v);
         }

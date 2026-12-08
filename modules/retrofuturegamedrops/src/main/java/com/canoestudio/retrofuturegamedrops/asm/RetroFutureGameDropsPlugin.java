@@ -25,7 +25,8 @@ public final class RetroFutureGameDropsPlugin implements IFMLLoadingPlugin {
             return new String[0];
         }
         return new String[]{"com.canoestudio.retrofuturegamedrops.asm.ChangesTransformer",
-                "com.canoestudio.retrofuturegamedrops.asm.LootOriginTransformer", "com.canoestudio.retrofuturegamedrops.asm.DeepFreezeTransformer"};
+                "com.canoestudio.retrofuturegamedrops.asm.LootOriginTransformer", "com.canoestudio.retrofuturegamedrops.asm.DeepFreezeTransformer",
+                "com.canoestudio.retrofuturegamedrops.asm.SoundVariantsTransformer"};
     }
 
     public static String[] serverTargets() {
@@ -33,6 +34,7 @@ public final class RetroFutureGameDropsPlugin implements IFMLLoadingPlugin {
         java.util.Collections.addAll(out, ChangesTransformer.TARGETS);
         java.util.Collections.addAll(out, LootOriginTransformer.TARGETS);
         java.util.Collections.addAll(out, DeepFreezeTransformer.TARGETS);
+        java.util.Collections.addAll(out, SoundVariantsTransformer.TARGETS);
         return out.toArray(new String[0]);
     }
 

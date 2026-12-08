@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/** Hands each target class to its patch. Everything else passes through untouched. */
 public final class HeightTransformer implements IClassTransformer {
 
     private final Map<String, ClassPatch> patches = new LinkedHashMap<String, ClassPatch>();
@@ -22,6 +23,12 @@ public final class HeightTransformer implements IClassTransformer {
         }
     }
 
+    /**
+     * The patches of other mods' own code that assumes y 0-255 (plan {@code docs/streams/moddedores.md}, O3; hooks in
+     * {@code height.compat}). Apart from {@link #all}: those classes exist only with their mod installed (so neither
+     * the start-up load check nor the offline drift check knows them), and a miss leaves that class as its mod wrote
+     * it without turning extended height off. Both sides.
+     */
     public static ClassPatch[] modCompat() {
         return new ClassPatch[] {
                 new ModCompatPatches.QuarryPatch(),
@@ -34,8 +41,15 @@ public final class HeightTransformer implements IClassTransformer {
                 new ModCompatPatches.ParasitesSpawner110Patch(),
                 new ModCompatPatches.StructureGuardPatch(),
                 new ModCompatPatches.OtgMaterialPatch(),
+                new ModCompatPatches.OtgTeleportPatch(),
                 new ModCompatPatches.GalacticraftGeneratePatch(),
                 new ModCompatPatches.MowzieGenHeightPatch(),
+                new ModCompatPatches.RLTweakerRadiusPatch(),
+                new ModCompatPatches.RLTweakerCollisionPatch(),
+                new ModCompatPatches.LycanitesRandomLocationPatch(),
+                new ModCompatPatches.LycanitesBlockLocationPatch(),
+                new ModCompatPatches.LycanitesCreaturePatch(),
+                new ModCompatPatches.BloodmoonSpawnerPatch(),
                 new AiPatches.WalkNodeProcessorPatch(),
                 new AiPatches.FlyingNodeProcessorPatch(),
                 new AiPatches.PathNavigateGroundPatch(),
@@ -44,6 +58,7 @@ public final class HeightTransformer implements IClassTransformer {
         };
     }
 
+    /** Every patch for one side; the self-test and the offline drift check use the same list. */
     public static ClassPatch[] all(boolean client) {
         ClassPatch[] common = {
                 new WorldPatch(client),
@@ -104,6 +119,7 @@ public final class HeightTransformer implements IClassTransformer {
         return out;
     }
 
+    /** The patched classes by name, for the start-up check that loads each one. */
     public static Map<String, Boolean> targets(boolean client) {
         Map<String, Boolean> out = new LinkedHashMap<String, Boolean>();
         for (ClassPatch p : all(client)) {
@@ -126,6 +142,11 @@ public final class HeightTransformer implements IClassTransformer {
         return Collections.unmodifiableMap(out);
     }
 
+    /**
+     * {@code -Dretrofuturelushcave.height.dump=<dir>}: each target class is written there as this transformer
+     * receives it (after every earlier transformer, OptiFine's class replacements included), to read the code a
+     * pack's other mods leave when a site is not found.
+     */
     private static final String DUMP = System.getProperty("retrofuturelushcave.height.dump");
 
     private static void dump(String name, byte[] bytes) {

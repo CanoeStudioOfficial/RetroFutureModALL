@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=Doppelte Blöcke
 config.retrofuturenetherupdate.compat.duplicates.tooltip=Wenn ein anderer installierter Mod dieselben Blöcke und Gegenstände aus 1.16 hinzufügt: OURS blendet die des anderen Mods aus, THEIRS blendet unsere aus, BOTH blendet nichts aus. Nur der sichtbare antike Schrott wird generiert.
 config.retrofuturenetherupdate.compat.convertRemoved=Beim Entfernen umwandeln
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=Wandelt Blöcke und Gegenstände um, die ein anderer Mod hinterlassen hat, der sie hinzugefügt hat, wenn dieser Mod aus einer Welt entfernt wird.
+entity.retrofuturenetherupdate.netherite_golem.name=Netheritgolem
+entitytip.retrofuturenetherupdate.fireproof=Feuerfest
+entity.retrofuturenetherupdate.netherite_golem.name=Netheritgolem
+entitytip.retrofuturenetherupdate.fireproof=Feuerfest

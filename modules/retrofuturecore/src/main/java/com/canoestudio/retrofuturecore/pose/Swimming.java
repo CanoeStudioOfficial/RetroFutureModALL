@@ -75,8 +75,13 @@ public final class Swimming {
     }
 
     public static void postInit() {
-        dolphinsGrace = Potion.REGISTRY.getObject(new ResourceLocation("retrofutureupdateaquatic", "dolphins_grace"));
-        slowFalling = Potion.REGISTRY.getObject(new ResourceLocation("retrofutureupdateaquatic", "slow_falling"));
+        dolphinsGrace = uaEffect("dolphins_grace");
+        slowFalling = uaEffect("slow_falling");
+    }
+
+    private static Potion uaEffect(String name) {
+        Potion p = Potion.REGISTRY.getObject(new ResourceLocation("minecraft", name));
+        return p != null ? p : Potion.REGISTRY.getObject(new ResourceLocation("retrofutureupdateaquatic", name));
     }
 
     static synchronized void enable(String owner, BooleanSupplier on) {

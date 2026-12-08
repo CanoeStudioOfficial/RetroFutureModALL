@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=Dubbele blokken
 config.retrofuturenetherupdate.compat.duplicates.tooltip=Als een andere geïnstalleerde mod dezelfde blokken en voorwerpen uit 1.16 toevoegt: OURS verbergt die van de andere mod, THEIRS verbergt die van ons, BOTH verbergt niets. Alleen het zichtbare oude puin genereert.
 config.retrofuturenetherupdate.compat.convertRemoved=Omzetten bij verwijderen
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=Zet blokken en voorwerpen om die zijn achtergelaten door een andere mod die ze toevoegde, wanneer die mod uit een wereld wordt verwijderd.
+entity.retrofuturenetherupdate.netherite_golem.name=Netherietgolem
+entitytip.retrofuturenetherupdate.fireproof=Vuurbestendig
+entity.retrofuturenetherupdate.netherite_golem.name=Netherietgolem
+entitytip.retrofuturenetherupdate.fireproof=Vuurbestendig

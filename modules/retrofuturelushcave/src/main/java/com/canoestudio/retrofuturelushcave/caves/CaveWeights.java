@@ -12,6 +12,11 @@ import net.minecraftforge.event.terraingen.InitMapGenEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
+/**
+ * The {@code caves} category's carver and noise cave settings (docs/CAVE_WEIGHTS.md). For the 1.18 terrain it is the
+ * {@link CaveSettings.Source}: a snapshot, rebuilt only when a setting changed. In 1.12 world types it wraps vanilla's
+ * {@link MapGenCaves} and {@link MapGenRavine}; with the defaults both call vanilla's code unchanged.
+ */
 public final class CaveWeights implements CaveSettings.Source {
 
     private static final CaveWeights INSTANCE = new CaveWeights();
@@ -29,8 +34,24 @@ public final class CaveWeights implements CaveSettings.Source {
         com.canoestudio.retrofuturelushcave.upgrade.LoadChanges.register(CaveOverride::loadChange);
     }
 
+    private volatile CaveSettings clipped;
+    private volatile CaveSettings clippedFrom;
+
     @Override
     public CaveSettings get() {
+        CaveSettings raw = configured();
+        if (!YungCaves.caves()) {
+            return raw;
+        }
+        // Better Caves carves from y 0 up (YungCaves): ours below y 0 only.
+        if (clippedFrom != raw) {
+            clipped = YungCaves.clip(raw);
+            clippedFrom = raw;
+        }
+        return clipped;
+    }
+
+    private CaveSettings configured() {
         CaveSettings s = last;
         ModConfig.Caves c = ModConfig.caves;
         if (s.chance(CaveSettings.CAVE) == c.caveChance && s.minY(CaveSettings.CAVE) == lo(c.caveMinY, c.caveMaxY)
@@ -88,6 +109,7 @@ public final class CaveWeights implements CaveSettings.Source {
         }
     }
 
+    /** True when 1.12's caves are vanilla's: chance 1 and start y 0..126. */
     static boolean oldCavesVanilla() {
         ModConfig.Caves c = ModConfig.caves;
         return c.oldCaveChance == 1.0D && lo(c.oldCaveMinY, c.oldCaveMaxY) == 0 && hi(c.oldCaveMinY, c.oldCaveMaxY) == 126;
@@ -99,16 +121,22 @@ public final class CaveWeights implements CaveSettings.Source {
             && hi(c.oldRavineMinY, c.oldRavineMaxY) == 66;
     }
 
+    /**
+     * Maps vanilla's start y (from..to) linearly onto the configured range, keeping vanilla's skew toward the
+     * bottom of its range.
+     */
     public static double mapY(double y, int from, int to, int min, int max) {
         int lo = lo(min, max);
         int hi = hi(min, max);
         return lo + (y - from) * (hi - lo) / (double) (to - from);
     }
 
+    /** True with the chance multiplier times vanilla's 1 in n, drawn with one call like vanilla's nextInt(n). */
     static boolean roll(java.util.Random rand, double multiplier, int n) {
         return multiplier > 0.0D && rand.nextFloat() < multiplier / n;
     }
 
+    /** 1.12.2's MapGenCaves, with the caves settings' chance and start y. */
     public static final class OldCaves extends MapGenCaves {
         @Override
         public void generate(World worldIn, int x, int z, ChunkPrimer primer) {
@@ -156,6 +184,7 @@ public final class CaveWeights implements CaveSettings.Source {
         }
     }
 
+    /** 1.12.2's MapGenRavine, with the caves settings' chance and start y. */
     public static final class OldRavines extends MapGenRavine {
         @Override
         public void generate(World worldIn, int x, int z, ChunkPrimer primer) {

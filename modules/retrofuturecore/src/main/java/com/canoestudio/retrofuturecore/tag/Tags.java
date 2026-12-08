@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 public final class Tags {
@@ -158,18 +159,32 @@ public final class Tags {
         long start = System.nanoTime();
         filesChanged();
         StringBuilder counts = new StringBuilder();
+        Map<String, Integer> partial = new TreeMap<String, Integer>();
+        Set<String> missing = new TreeSet<String>();
         int failed = 0;
         for (TagRegistry registry : TagRegistry.values()) {
             Set<String> ids = ids(registry);
             for (String id : ids) {
-                if (get(registry, id).failed()) {
+                Tag<?> tag = get(registry, id);
+                if (tag.failed()) {
                     failed++;
+                    String ns = tag.id().getNamespace();
+                    partial.put(ns, partial.containsKey(ns) ? partial.get(ns) + 1 : 1);
+                    for (String m : tag.missing()) {
+                        int paren = m.indexOf(" (");
+                        missing.add(paren < 0 ? m : m.substring(0, paren));
+                    }
                 }
             }
             counts.append(counts.length() == 0 ? "" : ", ").append(ids.size()).append(' ').append(registry);
         }
-        RetroFutureCore.LOGGER.info("Tags: {}{} ({} ms).", counts, failed == 0 ? "" : "; " + failed + " left empty for missing entries",
-                (System.nanoTime() - start) / 1000000L);
+        RetroFutureCore.LOGGER.info("Tags: {} ({} ms).", counts, (System.nanoTime() - start) / 1000000L);
+        if (failed > 0) {
+            // Mostly tags written for a newer game (a port's data folder): one line, not one error per tag. debug.log
+            // names each tag and file.
+            RetroFutureCore.LOGGER.warn("Tags: {} keep only the entries this game has ({}); missing: {}.", failed, partial,
+                    missing);
+        }
     }
 
     static List<TagEntry> base(TagRegistry registry, String id) {
@@ -200,6 +215,21 @@ public final class Tags {
     static ResourceLocation location(String id) {
         int colon = id.indexOf(':');
         return colon < 0 ? new ResourceLocation("minecraft", id) : new ResourceLocation(id.substring(0, colon), id.substring(colon + 1));
+    }
+
+    @javax.annotation.Nullable
+    static <V extends net.minecraftforge.registries.IForgeRegistryEntry<V>> V family(
+            net.minecraftforge.registries.IForgeRegistry<V> registry, String id) {
+        String path = location(id).getPath();
+        List<com.canoestudio.retrofuturecore.settings.Family.Member> members = com.canoestudio.retrofuturecore.settings.Family.MEMBERS;
+        for (int i = members.size() - 1; i >= 0; i--) {
+            ResourceLocation rl = new ResourceLocation(members.get(i).modid, path);
+            if (registry.containsKey(rl)) {
+                return registry.getValue(rl);
+            }
+        }
+        ResourceLocation core = new ResourceLocation("retrofuturecore", path);
+        return registry.containsKey(core) ? registry.getValue(core) : null;
     }
 
     static String normalize(String id) {

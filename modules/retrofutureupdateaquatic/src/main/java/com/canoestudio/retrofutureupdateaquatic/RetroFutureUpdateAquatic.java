@@ -50,6 +50,7 @@ public final class RetroFutureUpdateAquatic {
     public void preInit(FMLPreInitializationEvent event) {
         // 1.13's structure placement numbers, for RetroFutureCore's table (seed parity with 1.13).
         com.canoestudio.retrofutureupdateaquatic.structure.Placement113.register();
+        com.canoestudio.retrofutureupdateaquatic.common.VanillaIds.registerFixes();
         // This mod's spawn eggs in Miscellaneous where vanilla lists each mob's (RetroFutureCore's creative placement).
         com.canoestudio.retrofuturecore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         NetworkHandler.init();
@@ -74,6 +75,10 @@ public final class RetroFutureUpdateAquatic {
         com.canoestudio.retrofutureupdateaquatic.trident.TridentContent.init();
         com.canoestudio.retrofutureupdateaquatic.structure.StructureContent.init();
         com.canoestudio.retrofutureupdateaquatic.mechanics.BlockChanges.init();
+        // Only with Hwyla: HwylaNames implements its API, so loading it without Hwyla fails.
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("waila")) {
+            com.canoestudio.retrofutureupdateaquatic.compat.HwylaNames.init();
+        }
     }
 
     @Mod.EventHandler

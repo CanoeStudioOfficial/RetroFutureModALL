@@ -1,5 +1,6 @@
 package com.canoestudio.retrofuturelushcave.terrain;
 
+import com.canoestudio.retrofuturelushcave.ExperimentalSwitches;
 import com.canoestudio.retrofuturecore.structure.FreezeTopLayer;
 import com.canoestudio.retrofuturecore.structure.ScatteredPlacement;
 import com.canoestudio.retrofuturecore.structure.StartRule;
@@ -46,9 +47,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+/**
+ * The chunk generator of a Caves &amp; Cliffs world: 1.18.2's overworld from y -64 to 319, from the terrain core.
+ *
+ * <ul>
+ *   <li>{@link #generateChunk}: the {@link Pipeline} finishes the chunk (noise fill, biomes, surface and carvers on
+ *       worker threads ahead of need; then the placed features of every chunk around it, in 1.18's step order), and
+ *       its blocks go straight into the chunk's 24 sections ({@code height.HeightLayout} slots). The column biomes
+ *       are 1.18's at each column's top block, as 1.12 biomes ({@link BiomeMap}). 1.12's structures get their
+ *       starts from 1.18's structure sets ({@link ModernStructures}).</li>
+ *   <li>{@link #populate}: what 1.12 still does after the terrain: the structures' pieces, and the animals of
+ *       world generation. No 1.12 lakes, dungeons, ores, trees or snow: the 1.18 features did all that. Other
+ *       mods' world generators run after it as in any world; this mod's own 1.17 ones step aside
+ *       ({@link ModernTerrain#owns}).</li>
+ * </ul>
+ */
 public final class ModernGenerator implements IChunkGenerator, TerrainSource, StructureSource, FeatureSource, ModernGeneration, DecorationSource,
         FreezeTopLayer.Climate {
 
+    /** How far around each asked-for chunk the workers fill ahead, in chunks. */
     static final int PREFETCH = 4;
 
     private final World world;
@@ -60,38 +77,68 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
     private final boolean sky;
     private final Random rand = new Random();
     private final ModernStructures structures;
+    /** 1.12's villages where 1.18 starts villages, or null where a backport builds them instead ({@link #villages}). */
     @Nullable
     private final ModernStructures.Village village;
+    /**
+     * The village generator in use: {@link #village}, or the one a backport put in its place through Backport Core's
+     * {@code StructureGenerators} (Village &amp; Pillage's 1.14 villages, which ask {@link #startRule} where they start).
+     */
     private final MapGenStructure villages;
     private final ModernStructures.Temple temple;
     private final ModernStructures.Monument monument;
-    private final ModernStructures.Mineshaft mineshaft;
+    private final net.minecraft.world.gen.structure.MapGenMineshaft mineshaft;
+    /** Better Caves' carvers from y 0 up, or null (caves.YungCaves). */
+    private final com.canoestudio.retrofuturelushcave.caves.YungCaves.Carvers yungCaves;
     private final ModernStructures.Stronghold stronghold;
     private final ModernStructures.Mansion mansion;
+    /** Heights before any chunk exists (structures, villages, the spawn), on the server thread. */
     private final ChunkFiller heights;
     private final char[] column = new char[OverworldNoise.HEIGHT];
+    /** Waterlogged positions of generated chunks, placed once the chunk is in the world ({@link #placeWater}). */
     private final Map<Long, long[]> water = new HashMap<>();
+    /** The aquifer's fluid-update flag, for the openings 1.12's population makes ({@link FluidUpdates}). */
     public com.canoestudio.retrofuturelushcave.terrain.core.FluidMarks fluidMarks() {
         return pipeline.fluidMarks();
     }
 
+    /** The structure pieces' terrain adaptation for the fills (null without structures). */
     private final StructureBeards beards;
+    /** Held chunks across restarts (null for a world without a save directory). */
     private final HeldStore store;
+    /** An upgraded world's old chunks ({@code upgrade.WorldUpgrade}), or null. */
     @Nullable
     private final UpgradeTerrain upgrade;
+    /** 1.18's biomes in three dimensions for loaded chunks: mob spawning, the axolotls' lush caves. */
     final ChunkBiomes biomes3d;
+    /** Other backports' newer placed features (Tricky Trials' spring plants), or null for none. */
     @Nullable
     private final ModernFeatures modern;
+    /**
+     * Other mods' metals' large ore veins ({@code height.moddedOreVeins}), placed over each finished chunk's plain
+     * stone and deepslate, or null for none.
+     */
     @Nullable
     private final com.canoestudio.retrofuturelushcave.ores.OreVeins oreVeins;
-    @Nullable
-    private final DappledForest dappled;
+    /**
+     * Whether Tricky Trials' own spring patches run here (a VEGETATION request per chunk): only where the world's
+     * feature lists are older than 1.21.11's. With 1.21.11's or 26.3's lists the core places them in-step.
+     */
+    private final boolean modernVegetation;
 
+    /** Time spent writing finished chunks into 1.12 chunks, for the benchmark. */
     public long writeNanos;
     public long chunks;
+    /** Whose code 1.18.2's own features run (terrain.core.Rules). */
     private final int rules;
+    /**
+     * Not the world's chunk generator: another mod's (RTG, OTG) makes the chunks from y 0 up, and this one gives each
+     * its part below y 0 as it is made or first loads ({@link #hybridChunkMade}, {@link #upgradeChunk}). It touches
+     * none of the world's structure generators.
+     */
     final boolean hybrid;
 
+    /** The terrain this generator makes ({@link ModernLocate}). */
     ModernTerrain terrain() {
         return terrain;
     }
@@ -123,15 +170,16 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         com.canoestudio.retrofuturelushcave.terrain.core.Decorator.TreeGate trees = DynamicTreesGate.of(world, terrain.map);
         this.dynamicTrees = trees instanceof DynamicTreesGate ? (DynamicTreesGate) trees : null;
         com.canoestudio.retrofuturelushcave.terrain.core.Decorator.TreeGate gate = ModDecoration.gate(trees, ModDecoration.quarkStones());
-        // Tricky Trials' 1.21.5 spring plants: its tree selectors, its cactus patches (see ModernFeatures).
+        // Tricky Trials' 1.21.5 spring plants. The core places the newer tree selectors (fallen trees, leaf litter),
+        // the flowered cactus and, with 1.21.11's or 26.3's lists, the new patches; Tricky Trials' own patches run
+        // only for older lists (see ModernFeatures). Game Drops' dappled forest is the core's too.
         this.modern = ModernFeatures.of(trees);
-        this.dappled = DappledForest.of(terrain.editions);
+        this.modernVegetation = this.modern != null
+                && (terrain.editions & (com.canoestudio.retrofuturelushcave.terrain.core.Editions.SPRING
+                        | com.canoestudio.retrofuturelushcave.terrain.core.Editions.GAME_DROPS)) == 0;
         if (this.modern != null) {
-            gate = ModDecoration.gate(gate, this.modern.cactusGate());
-            List<String> skipped = this.pipeline.modernTrees(this.modern.selectors);
-            RetroFutureLushCave.LOGGER.info("Tricky Trials is installed: 1.21.5's spring plants grow in the 1.18 terrain "
-                    + "({} tree selectors{}).", this.modern.selectors.size() - skipped.size(),
-                    skipped.isEmpty() ? "" : ", not matched: " + skipped);
+            RetroFutureLushCave.LOGGER.info("Tricky Trials is installed: 1.21.5's spring plants grow in the 1.18 terrain"
+                    + "{}.", this.modernVegetation ? " (its own patches, for this world's older lists)" : "");
         }
         // Other mods' biomes: the 1.18 trees and plants step aside where one decorates the chunk instead.
         ModdedBiomes moddedBiomes = terrain.map.modded();
@@ -149,7 +197,21 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         this.village = this.villages == own && !hybrid ? own : null;
         this.temple = structures.new Temple(this);
         this.monument = structures.new Monument();
-        this.mineshaft = structures.new Mineshaft();
+        this.mineshaft = hybrid ? structures.new Mineshaft()
+                : com.canoestudio.retrofuturelushcave.caves.YungCaves.mineshafts(structures.new Mineshaft());
+        this.yungCaves = hybrid ? null : com.canoestudio.retrofuturelushcave.caves.YungCaves.carvers(world);
+        if (this.yungCaves != null) {
+            // Before any feature, so nothing grows over a hole cut later (and before the store replays held chunks).
+            final com.canoestudio.retrofuturelushcave.caves.YungCaves.Carvers yung = this.yungCaves;
+            final StateMap codes = this.states;
+            this.pipeline.setLateCarver((cx, cz, blocks) -> yung.carve(world, cx, cz, blocks, codes));
+            Pipeline.WorkerCarvers workers = com.canoestudio.retrofuturelushcave.caves.YungCaves.workerCarvers(world,
+                    this.pipeline.workerThreads(), codes);
+            if (workers != null) {
+                Pipeline.carveReport = RetroFutureLushCave.LOGGER::info;
+                this.pipeline.setWorkerCarvers(workers, ExperimentalSwitches.on("retrofuturelushcave.verifyWorkerCarvers"));
+            }
+        }
         this.stronghold = structures.new Stronghold();
         this.mansion = structures.new Mansion(this);
         this.biomes3d = new ChunkBiomes(world, terrain);
@@ -197,48 +259,56 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return pipeline;
     }
 
+    /** Other mods' metals' ore veins in this world, or null for none. */
     @Nullable
     public com.canoestudio.retrofuturelushcave.ores.OreVeins oreVeins() {
         return oreVeins;
     }
 
+    /** Other backports' newer placed features, or null for none. */
     @Nullable
     ModernFeatures modern() {
         return modern;
     }
 
+    /** Whether other backports' newer placed features (Tricky Trials' spring plants) grow in this world. */
     public boolean hasModernFeatures() {
         return modern != null;
     }
 
+    /**
+     * Gives a second pipeline (the self-test's) this world's decoration in the core: the feature rules.
+     */
     public void sameDecoration(Pipeline other) {
         other.rules(rules);
-        if (modern != null) {
-            other.modernTrees(modern.selectors);
-            other.treeGate(modern.cactusGate());
-        }
     }
 
+    /** Whose code 1.18.2's features run ({@code terrain.core.Rules}): the newest installed backport's. */
     public int rules() {
         return rules;
     }
 
+    /** The newer versions' biomes this world has ({@code terrain.core.Editions} flags). */
     public int editions() {
         return terrain.editions;
     }
 
+    /** The world's vanilla preset ({@code terrain.core.Presets}), from its generator options. */
     public int preset() {
         return terrain.noise.preset;
     }
 
+    /** The structure pieces' terrain adaptation, for the self-test's second pipeline (null without structures). */
     public Pipeline.BeardSource beards() {
         return beards;
     }
 
+    /** Once per world tick, on the server thread: packs the held chunks once generation goes quiet. */
     public void tick() {
         pipeline.tick();
     }
 
+    /** Saves the held chunks decoration wrote into and the decoration state, for a restart (when the world saves). */
     public void saveHeld() {
         if (store != null) {
             store.recover(pipeline);
@@ -251,12 +321,14 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /** The game is about to write a chunk of this world (ChunkDataEvent.Save): the decoration journal goes first. */
     void beforeChunkSave() {
         if (store != null) {
             store.beforeChunkSave();
         }
     }
 
+    /** Waits for every held chunk handed to the store to be written (the self-test). */
     public void flushHeld() {
         if (store != null) {
             store.flush();
@@ -274,6 +346,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
     // ---------------------------------------------------------------------------------------------
     // Generation
 
+    /** Dynamic Trees' gate, which grows the add-on's trees the 1.18 terrain hands it ({@link DynamicTreesGate#growHanded}). */
     @javax.annotation.Nullable
     private DynamicTreesGate dynamicTrees;
 
@@ -320,12 +393,21 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return chunk;
     }
 
+    /**
+     * Where a finished chunk's blocks that need more than their state go: a tile entity (a chest's loot, a spawner's
+     * mob, a nest's bees) and water kept in a block. A Cubic Chunks world hands them to the cube that holds them.
+     */
     public interface Specials {
         void tile(BlockPos pos, net.minecraft.tileentity.TileEntity te);
 
         void water(long pos);
     }
 
+    /**
+     * A column of a Cubic Chunks world ({@code cubic.CubicGenerator}): everything {@link #generateChunk} does but
+     * writing the blocks, which the cubes take from the returned chunk's codes ({@link Pipeline.Proto#blocks}, final
+     * once finished).
+     */
     public Pipeline.Proto generateColumn(Chunk column, Specials specials) {
         int x = column.x;
         int z = column.z;
@@ -338,6 +420,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return p;
     }
 
+    /** The 1.12 state of every block code ({@link StateMap}), for the cubes. */
     public net.minecraft.block.state.IBlockState[] states() {
         net.minecraft.block.state.IBlockState[] out = new net.minecraft.block.state.IBlockState[BlockCodes.count()];
         for (int c = 0; c < out.length; c++) {
@@ -346,6 +429,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return out;
     }
 
+    /** The steps of a finished chunk after its blocks: the 3D biomes, its specials, updates, column biomes, starts. */
     private void column(Chunk chunk, Pipeline.Proto p, Specials specials) {
         int x = chunk.x;
         int z = chunk.z;
@@ -357,15 +441,19 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         this.rand.setSeed((long) x * 341873128712L + (long) z * 132897987541L);
         specials(x, z, p.blocks, specials);
         // 1.18's fluid ticks and post-processing, run once the chunk's neighbors are in the world.
-        FluidUpdates.put(chunk, this.modern == null ? p.updates : ModernFeatures.withVegetation(p.updates));
+        FluidUpdates.put(chunk, !this.modernVegetation ? p.updates : ModernFeatures.withVegetation(p.updates));
         byte[] biomes = chunk.getBiomeArray();
+        int[] ids = new int[256];
         BiomeMap map = terrain.map;
         for (int c = 0; c < 256; c++) {
             // Pipeline columns are x * 16 + z; 1.12's biome array is z << 4 | x.
-            biomes[(c & 15) << 4 | c >> 4] = map.id(p.surfaceBiomes[c], (x << 4) + (c >> 4), (z << 4) + (c & 15));
+            int i = (c & 15) << 4 | c >> 4;
+            ids[i] = map.id(p.surfaceBiomes[c], (x << 4) + (c >> 4), (z << 4) + (c & 15));
+            biomes[i] = (byte) ids[i];
         }
-        // Roughly Enough IDs / Just Enough IDs: getBiomeArray() was a throwaway copy; the ids go to their int array.
-        com.canoestudio.retrofuturelushcave.height.IdsCompat.generated(chunk, biomes);
+        // Roughly Enough IDs / Just Enough IDs: getBiomeArray() was a throwaway copy; the full ids (above 255 too) go
+        // to their int array.
+        com.canoestudio.retrofuturelushcave.height.IdsCompat.generated(chunk, ids);
         if (this.features) {
             this.mineshaft.generate(this.world, x, z, null);
             this.villages.generate(this.world, x, z, null);
@@ -376,6 +464,13 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /**
+     * Other mods' biomes ({@link ModdedBiomes}): in a column whose 1.18 biome a modded one replaces, the soil the 1.18
+     * surface rule laid (grass, dirt, sand, snow and what lies under them, down to the stone) becomes the modded
+     * biome's top and filler blocks, as its 1.12 surface would be; under water only a sea floor the biome names
+     * (Biomes O' Plenty's) replaces it. Rock, ice and terracotta stay 1.18's. Not in a Cubic Chunks world (its cubes
+     * take the block codes).
+     */
     private void moddedSurface(Chunk chunk, Pipeline.Proto p) {
         ModdedBiomes modded = terrain.map.modded();
         if (modded == null) {
@@ -477,6 +572,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /** The finished blocks into the chunk's sections. */
     private void writeSections(Chunk chunk, Pipeline.Proto p) {
         ExtendedBlockStorage[] sections = chunk.getBlockStorageArray();
         char[] blocks = p.blocks;
@@ -492,16 +588,23 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
     // ---------------------------------------------------------------------------------------------
     // Upgraded worlds (upgrade.WorldUpgrade)
 
+    /** The 3D biomes of an upgraded world's chunk that are not the noise's, in its save. */
     private static final String BIOMES_3D = RetroFutureLushCave.MOD_ID + ":Biomes3D";
 
+    /** Whether this pipeline gives another mod's chunks (RTG, OTG) their part below y 0 ({@link #hybrid}). */
     public boolean isHybrid() {
         return this.hybrid;
     }
 
+    /** Whether this world is an old one upgraded to y -64..319. */
     public boolean upgraded() {
         return this.upgrade != null;
     }
 
+    /**
+     * ChunkDataEvent.Load in an upgraded world: a chunk the 0-255 world saved (no section list of the extended world
+     * in its save) gets its part below y 0 now, before it joins the world; a chunk saved since gets its 3D biomes back.
+     */
     void chunkLoaded(Chunk chunk, net.minecraft.nbt.NBTTagCompound nbt) {
         if (this.upgrade == null) {
             return;
@@ -523,6 +626,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /** ChunkDataEvent.Save in an upgraded world: the 3D biomes of a chunk near old ones (blended or retrogen). */
     void chunkSaving(Chunk chunk, net.minecraft.nbt.NBTTagCompound nbt) {
         if (this.upgrade == null || !this.upgrade.upgrade.oldWithin(chunk.x, chunk.z,
                 com.canoestudio.retrofuturelushcave.terrain.core.Blending.HEIGHT_RANGE_CHUNKS)) {
@@ -534,6 +638,11 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /**
+     * ChunkEvent.Load in a hybrid world (another mod's generator, {@link #hybrid}): a chunk that generator just made,
+     * before it populates, gets its part below y 0 as an old chunk would. A chunk from disk had its turn at
+     * ChunkDataEvent.Load. Server thread.
+     */
     void hybridChunkMade(Chunk chunk) {
         if (this.hybrid && this.upgrade.upgrade.pending(chunk.x, chunk.z) && upgradeChunk(chunk)) {
             // Its generator lit it before it had sections below 0 (a column open at y 0 lights down to -64).
@@ -541,8 +650,15 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /** Old chunks upgraded below y 0 this session (for the self-test). */
     public volatile int upgradedChunks;
 
+    /**
+     * 1.18's below-zero retrogen of an old chunk, as it loads: the 1.18 pipeline makes the chunk with its blocks from
+     * y 0 up as they are (BelowZeroRetrogen: noise, surface, carvers and features below 0 only), and its four sections
+     * below 0 go in; its bedrock at y 0..4 becomes deepslate. A chunk 1.12 never populated also gets 1.18's features
+     * above 0 (its status was before features). A chunk with no bedrock at y 0 is left as it is. Server thread.
+     */
     public boolean upgradeChunk(final Chunk chunk) {
         final UpgradeTerrain u = this.upgrade;
         if (u == null) {
@@ -643,7 +759,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
                 this.water.put(ChunkPos.asLong(x, z), java.util.Arrays.copyOf(wet[0], wetCount[0]));
             }
         }
-        int[] updates = this.modern == null || !all ? p.updates : ModernFeatures.withVegetation(p.updates);
+        int[] updates = !this.modernVegetation || !all ? p.updates : ModernFeatures.withVegetation(p.updates);
         int n = 0;
         int[] kept = new int[updates.length];
         for (int e : updates) {
@@ -672,6 +788,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return true;
     }
 
+    /** Blocks that need more than their state: water kept in them, a chest's loot, a spawner's mob, a nest's bees. */
     private void specials(int cx, int cz, char[] blocks, Specials out) {
         StateMap map = this.states;
         int last = -1;
@@ -725,6 +842,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /** The tile entity the block itself makes for this state (another mod's class when it replaced vanilla's), or null. */
     @javax.annotation.Nullable
     private net.minecraft.tileentity.TileEntity blockTile(net.minecraft.block.state.IBlockState state) {
         try {
@@ -734,6 +852,10 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         }
     }
 
+    /**
+     * 1.20.1's DesertWellFeature.placeSusSand: the tile of Trails &amp; Tales' suspicious sand (by name) with the desert
+     * well table, and the position's 1.20 BlockPos.asLong as its seed.
+     */
     @javax.annotation.Nullable
     private net.minecraft.tileentity.TileEntity suspicious(net.minecraft.block.state.IBlockState state, BlockPos pos) {
         net.minecraft.tileentity.TileEntity tile = state.getBlock().createTileEntity(this.world, state);
@@ -748,6 +870,10 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return tile;
     }
 
+    /**
+     * A creaking heart a pale oak grew: its tile (Tricky Trials Backport's TileCreakingHeart, by name) marked
+     * natural, as 1.21.4's CreakingHeartDecorator places it, so breaking it gives experience.
+     */
     @javax.annotation.Nullable
     private net.minecraft.tileentity.TileEntity naturalHeart(net.minecraft.block.state.IBlockState state) {
         net.minecraft.tileentity.TileEntity tile = state.getBlock().createTileEntity(this.world, state);
@@ -762,6 +888,10 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return tile;
     }
 
+    /**
+     * Gives the waterlogged blocks of a chunk just generated their water (Backport Core's waterlogging; without
+     * Fluidlogged API, nothing). Called when the chunk is loaded into the world, right after {@link #generateChunk}.
+     */
     void placeWater(Chunk chunk) {
         long[] wet;
         synchronized (this.water) {
@@ -821,10 +951,6 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
                 FreezeTopLayer.afterBuilding(this.world, this.mansion, x, z);
             }
         }
-        // Game Drops' dappled forest's vegetal step (its poplars, mushrooms, shrubs and grass).
-        if (this.dappled != null) {
-            this.dappled.populate(this.world, x, z);
-        }
         // Other mods' generation in 1.12's dungeon and ore events (Quark's stones and underground biomes).
         ModDecoration.populate(this, this.world, x, z, village, this.modern, terrain.map.modded());
         if (TerrainGen.populate(this, this.world, this.rand, x, z, village, PopulateChunkEvent.Populate.EventType.ANIMALS)) {
@@ -843,6 +969,10 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return flag;
     }
 
+    /**
+     * The spawn list at a position: 1.18's biome there in three dimensions ({@link ChunkBiomes}), so lush caves and
+     * dripstone caves under other biomes spawn what 1.18's do; swamp huts and monuments as 1.12's.
+     */
     @Override
     public List<Biome.SpawnListEntry> getPossibleCreatures(EnumCreatureType creatureType, BlockPos pos) {
         if (this.features && creatureType == EnumCreatureType.MONSTER) {
@@ -856,18 +986,25 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return biomes3d.spawns(creatureType, pos.getX(), pos.getY(), pos.getZ());
     }
 
+    /** A loaded chunk's stored 1.18 biomes (4 x 4 quart columns of 96, not to be written), or null. Server thread. */
     byte[] quarts(int cx, int cz) {
         return biomes3d.quarts(cx, cz);
     }
 
+    /** The world's zoom seed: the seed's SHA-256, which a client may know (never the seed). */
     long zoomSeed() {
         return com.canoestudio.retrofuturelushcave.terrain.core.BiomeZoom.zoomSeed(terrain.noise.seed);
     }
 
+    /** 1.18's biome id at a block (three dimensions: the cave biomes under the surface ones). Server thread. */
     public int biome3d(int x, int y, int z) {
         return biomes3d.biome(x, y, z);
     }
 
+    /**
+     * Backport Core's {@link FreezeTopLayer.Climate}: snow over the family's structures, built after the pipeline's
+     * freeze_top_layer, by 1.18's temperatures (Biome.coldEnoughToSnow at the zoomed 3D biome), as that feature.
+     */
     @Override
     public boolean coldEnoughToSnow(World world, BlockPos pos) {
         int x = pos.getX();
@@ -887,12 +1024,28 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
 
     @Override
     public String biomeId(int x, int y, int z) {
-        return "minecraft:" + com.canoestudio.retrofuturelushcave.terrain.core.Biomes.name(biome3d(x, y, z));
+        return BIOME_IDS[biome3d(x, y, z)];
+    }
+
+    /** "minecraft:" + each biome's name, built once (callers ask per block; one string each, its hash kept). */
+    private static final String[] BIOME_IDS = biomeIds();
+
+    private static String[] biomeIds() {
+        String[] ids = new String[com.canoestudio.retrofuturelushcave.terrain.core.Biomes.count()];
+        for (int i = 0; i < ids.length; i++) {
+            ids[i] = "minecraft:" + com.canoestudio.retrofuturelushcave.terrain.core.Biomes.name(i);
+        }
+        return ids;
     }
 
     // ---------------------------------------------------------------------------------------------
     // Where the family's structures start (Backport Core's StructureSource)
 
+    /**
+     * 1.18.2's structure sets for the structures other backports build (Update Aquatic's shipwrecks, ocean ruins and
+     * buried treasure, the Nether backport's ruined portals, Village &amp; Pillage's outposts): the terrain core's
+     * placement, biome checks at the start's height and weighted choice, as for this generator's own structures.
+     */
     @Nullable
     @Override
     public StartRule startRule(World world, String kind) {
@@ -940,6 +1093,10 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         };
     }
 
+    /**
+     * Every 1.18.2 placed feature is the terrain core's ({@code Decorator}), with the family's blocks where their
+     * backports are installed ({@link StateMap}): a backport's own generators for features 1.18 has step aside.
+     */
     @Nullable
     @Override
     public String featureVersion(World world) {
@@ -1008,18 +1165,24 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
     // ---------------------------------------------------------------------------------------------
     // Heights before generation
 
+    /**
+     * 1.18's WORLD_SURFACE_WG of the bare noise terrain at block x, z (one above the top block, water included), as
+     * 1.18's structures read it. Server thread.
+     */
     public int surface(int x, int z) {
         synchronized (this.heights) {
             return this.heights.baseHeight(x, z, false);
         }
     }
 
+    /** OCEAN_FLOOR_WG: one above the top block that is not water or air. */
     public int floor(int x, int z) {
         synchronized (this.heights) {
             return this.heights.baseHeight(x, z, true);
         }
     }
 
+    /** Whether the top of the bare terrain at x, z is water. */
     public boolean wet(int x, int z) {
         synchronized (this.heights) {
             int h = this.heights.baseHeight(x, z, false);
@@ -1036,6 +1199,11 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
 
     private java.util.Set<String> placed;
 
+    /**
+     * Every placed feature the world's biomes list (1.18.2's, and the newer ones it has), and every block the core's
+     * features put down: 1.12 hooks the
+     * family's backports use to add them (bee nests on trees, say) step aside in these worlds.
+     */
     @Override
     public boolean placesFeature(World world, String feature) {
         if (world != this.world) {
@@ -1073,6 +1241,12 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         };
     }
 
+    /**
+     * 1.18.2's world spawn ({@code MinecraftServer.setInitialSpawn}): the chunk holding the climate's spawn position
+     * ({@link SpawnSearch}), at y 64 in its middle, then the first spawnable block of that chunk or of the chunks
+     * spiralling out from it, 11 by 11 ({@code PlayerRespawnLogic.getSpawnPosInChunk}). Generates the chunks it
+     * looks at, as vanilla does.
+     */
     BlockPos findSpawn() {
         int[] climate = climateSpawn();
         int ccx = climate[0] >> 4;
@@ -1100,10 +1274,12 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return spawn;
     }
 
+    /** The climate's spawn position, {x, z} ({@link SpawnSearch}); the self-test checks the spawn against it. */
     public int[] climateSpawn() {
         return new SpawnSearch(terrain.noise, new ColumnCache(terrain.noise)).find();
     }
 
+    /** getSpawnPosInChunk: the first column, x outer and z inner, with a spawnable block. */
     @Nullable
     private BlockPos spawnInChunk(int cx, int cz) {
         Chunk chunk = this.world.getChunk(cx, cz);
@@ -1118,6 +1294,10 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return null;
     }
 
+    /**
+     * getOverworldRespawnPos: none where the top block is a fluid; else the block above the highest one with a full
+     * top face, searching down from two above the MOTION_BLOCKING height and stopping at a fluid.
+     */
     @Nullable
     private BlockPos spawnInColumn(Chunk chunk, int x, int z) {
         int min = com.canoestudio.retrofuturelushcave.height.Heights.minY(this.world);
@@ -1166,6 +1346,7 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return state.getMaterial().isLiquid() || Waterlogging.hasWater(this.world, pos);
     }
 
+    /** Counters for the benchmark: where the server thread's time per chunk went. */
     public String stats() {
         Pipeline p = this.pipeline;
         long n = Math.max(1, this.chunks);
@@ -1179,14 +1360,20 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
                 ModernTerrain.threads());
     }
 
+    /** For the self-test: whether the villages are 1.12's (false: a backport builds them in their place). */
     public boolean ownVillages() {
         return village != null;
     }
 
+    /** For the self-test: the village generator in use (1.12's, or a backport's in its place). */
     public MapGenStructure villageGenerator() {
         return villages;
     }
 
+    /**
+     * For the self-test: the laid-out villages (or strongholds) whose 1.18 adapt_noise box reaches the chunk; no
+     * villages where a backport builds them.
+     */
     public List<net.minecraft.world.gen.structure.StructureStart> adaptingStartsNear(int cx, int cz, boolean strongholds) {
         List<net.minecraft.world.gen.structure.StructureStart> out = new java.util.ArrayList<>();
         if (strongholds) {
@@ -1197,12 +1384,15 @@ public final class ModernGenerator implements IChunkGenerator, TerrainSource, St
         return out;
     }
 
+    /** For the restart self-test: told each chunk's finished 1.18 blocks as the generator makes it. */
     public static volatile java.util.function.BiConsumer<Long, char[]> onFinished;
 
+    /** For the self-test: how many chunks' 3D biomes are kept. */
     public int biomeChunks() {
         return biomes3d.size();
     }
 
+    /** For the self-test: the pipeline's held chunk count. */
     public int held() {
         return pipeline.held();
     }

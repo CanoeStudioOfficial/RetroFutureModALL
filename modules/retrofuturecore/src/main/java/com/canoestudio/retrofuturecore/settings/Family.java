@@ -37,7 +37,7 @@ public final class Family {
     }
 
     public static final List<Member> MEMBERS = Collections.unmodifiableList(Arrays.asList(
-            new Member("retrofuturecore", "", "retrofuturecore", 0x6FE3E1, 1788299, "1.7.0"),
+            new Member("retrofuturecore", "", "retrofuturecore", 0x6FE3E1, 1788299, "1.8.0"),
             new Member("retrofutureupdateaquatic", "1.13", "update-aquatic-backport", 0x4FC9B8, 1788248, "1.5.0"),
             new Member("retrofuturevillageandpillage", "1.14", "village-and-pillage-backport", 0xE8B04A, 1671232, "2.9.0"),
             new Member("retrofuturebuzzybees", "1.15", "buzzy-bees-backport", 0xF2C94C, 1788311, "1.4.0"),

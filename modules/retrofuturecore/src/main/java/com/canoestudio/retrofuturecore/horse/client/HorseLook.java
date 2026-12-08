@@ -29,6 +29,7 @@ import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.IResourcePack;
 import net.minecraft.client.resources.ResourcePackRepository;
 import net.minecraft.entity.Entity;
@@ -136,7 +137,26 @@ public final class HorseLook {
     }
 
     public static boolean active() {
-        return ModernTextures.isActive();
+        return ModernTextures.isActive() || modernPack;
+    }
+
+    private static volatile boolean modernPack;
+
+    private static void claim(Map<Kind, String> foreign) {
+        IResourceManager manager = Minecraft.getMinecraft().getResourceManager();
+        boolean any = false;
+        for (Kind k : Kind.values()) {
+            for (String file : k.files()) {
+                String name = file.substring("assets/minecraft/textures/".length(), file.length() - ".png".length());
+                if (foreign.containsKey(k)) {
+                    com.canoestudio.retrofuturecore.client.modernpacks.ModernModels.release(name);
+                } else {
+                    com.canoestudio.retrofuturecore.client.modernpacks.ModernModels.claim(name);
+                    any |= com.canoestudio.retrofuturecore.client.modernpacks.ModernModels.servedLater(manager, name);
+                }
+            }
+        }
+        modernPack = any;
     }
 
     private static void build() {
@@ -175,6 +195,7 @@ public final class HorseLook {
     }
 
     private static synchronized void apply(Map<Kind, String> foreign, String when) {
+        claim(foreign);
         if (applied && foreign.equals(FOREIGN)) {
             return;
         }
@@ -354,17 +375,20 @@ public final class HorseLook {
         ResourcePackRepository repository = Minecraft.getMinecraft().getResourcePackRepository();
         List<IResourcePack> packs = new ArrayList<IResourcePack>();
         for (ResourcePackRepository.Entry entry : repository.getRepositoryEntries()) {
-            packs.add(entry.getResourcePack());
+            // What the game reads: a modern pack's view never serves horses (client.modernpacks.ModernPack).
+            packs.add(com.canoestudio.retrofuturecore.client.modernpacks.ModernPacks.view(entry.getResourcePack()));
         }
         if (repository.getServerResourcePack() != null) {
-            packs.add(repository.getServerResourcePack());
+            packs.add(com.canoestudio.retrofuturecore.client.modernpacks.ModernPacks.view(repository.getServerResourcePack()));
         }
         String prefix = "assets/minecraft/";
         for (IResourcePack pack : packs) {
             for (String file : kind.files()) {
                 ResourceLocation location = new ResourceLocation("minecraft", file.substring(prefix.length()));
+                String name = location.getPath().substring("textures/".length(), location.getPath().length() - ".png".length());
                 try {
-                    if (pack.resourceExists(location)) {
+                    // A modern pack's 1.14 file, which the newer model draws, is no override.
+                    if (pack.resourceExists(location) && !com.canoestudio.retrofuturecore.client.modernpacks.ModernModels.servesLater(pack, name)) {
                         return pack.getPackName() + " (" + location.getPath() + ")";
                     }
                 } catch (RuntimeException e) {

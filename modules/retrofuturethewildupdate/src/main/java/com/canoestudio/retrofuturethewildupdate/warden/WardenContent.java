@@ -32,7 +32,7 @@ import javax.annotation.Nullable;
 public final class WardenContent {
 
     public static final ResourceLocation WARDEN = Content.id("warden");
-    public static final ResourceLocation DARKNESS_ID = Content.id("darkness");
+    public static final ResourceLocation DARKNESS_ID = new ResourceLocation("minecraft", "darkness");
     public static final String SUMMONED = "retrofuturethewildupdate:summoned_by_shrieker";
     private static final ResourceLocation LISTENING_ANGRY_ID = Content.id("entity.warden.listening_angry");
     private static final ResourceLocation CATALYST_ID = Content.id("sculk_catalyst");
@@ -82,6 +82,19 @@ public final class WardenContent {
         }
         darkness = new PotionDarkness();
         event.getRegistry().register(darkness);
+    }
+
+    /** Darkness went from {@code retrofuturethewildupdate:darkness} to {@code minecraft:darkness}: a world saved before keeps it. */
+    @SubscribeEvent
+    public static void remapPotions(RegistryEvent.MissingMappings<Potion> event) {
+        for (RegistryEvent.MissingMappings.Mapping<Potion> m : event.getAllMappings()) {
+            if (m.key.getNamespace().equals(RetroFutureWildUpdate.MOD_ID) && m.key.getPath().equals(DARKNESS_ID.getPath())) {
+                Potion p = ForgeRegistries.POTIONS.getValue(DARKNESS_ID);
+                if (p != null && DARKNESS_ID.equals(p.getRegistryName())) {
+                    m.remap(p);
+                }
+            }
+        }
     }
 
     @SubscribeEvent

@@ -1,6 +1,7 @@
 package com.canoestudio.retrofuturetrailsandtales.armadillo;
 
 import com.canoestudio.retrofuturetrailsandtales.RetroFutureTrailsAndTales;
+import com.canoestudio.retrofuturetrailsandtales.common.AdvancementListeners;
 import com.canoestudio.retrofuturetrailsandtales.common.Content;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonObject;
@@ -65,6 +66,7 @@ public final class ArmadilloAdvancements {
         if (two == null || two == twoByTwo) {
             return;
         }
+        Map<String, Criterion> before = AdvancementListeners.criteria(two);
         boolean changed;
         try {
             Map<String, Criterion> criteria = (Map<String, Criterion>) CRITERIA.get(two);
@@ -90,7 +92,7 @@ public final class ArmadilloAdvancements {
         }
         twoByTwo = two;
         if (changed) {
-            server.getPlayerList().reloadResources();
+            AdvancementListeners.changed(server, two, before);
         }
     }
 }

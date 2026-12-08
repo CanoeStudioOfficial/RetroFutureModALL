@@ -29,6 +29,30 @@ import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
 
+/**
+ * Other backports' placed features in the 1.18 terrain: Tricky Trials' 1.21.5 spring plants (its stream 15,
+ * {@code docs/CORE_REQUESTS.md} #11 there), so that with Tricky Trials installed the newest version's plants grow
+ * here too. Without it nothing here runs and decoration is exactly 1.18.2's.
+ *
+ * <p>Tricky Trials' features take a {@link World}, and the terrain core decorates held chunks before they are in the
+ * world, so the core leaves requests ({@link Marks} kinds from {@link Marks#REQUEST}) where they belong and this
+ * runs them once the chunk and its eight neighbors are in the world ({@link FluidUpdates}, which keeps them with the
+ * chunk across saves):
+ * <ul>
+ *   <li>The tree selectors (fallen trees, leaf litter) and the flowered cactus are the core's own, in-step with
+ *       1.21.11 and 26.3 (terrain.core.Trees, Vegetation); the {@link Marks#FALLEN} and {@link Marks#LITTER} requests
+ *       below are kept only for chunks saved with them.</li>
+ *   <li>For worlds whose feature lists are older than 1.21.11's (ModernGenerator), the vegetal step's new patches
+ *       (bush, firefly bush, dry grass, wildflowers, leaf litter), after the
+ *       chunk's trees: one {@link Marks#VEGETATION} request per chunk. Vanilla decorates the union of the biomes'
+ *       features, each filtered by the biome at its position, so every patch of every 1.18 biome the chunk's surface
+ *       has is placed once, in 1.21.5's order (Tricky Trials' per-biome lists merged); for a chunk of one biome that
+ *       is {@code FloraFeatures.vegetation} itself.</li>
+ * </ul>
+ * Positions are drawn as 1.21.5 draws them from the chunk corner, with a random of the world seed and the chunk.
+ * Tricky Trials' own 1.12.2 path ({@code FloraGen}, on {@code DecorateBiomeEvent.Post}, which {@link ModDecoration}
+ * fires for other mods) is skipped in these chunks, so nothing grows twice.
+ */
 final class ModernFeatures {
 
     private static final String FLORA = "com.canoestudio.retrofuturetrickytrials.flora.";
@@ -39,8 +63,10 @@ final class ModernFeatures {
     private final Object[] fallen;
     private final List<String> order;
     private final Map<String, List<String>> features;
+    /** Tricky Trials' FloraGen listeners on the event bus, left out of the decoration event here. */
     private final Set<IEventListener> skipped;
     private final int busID;
+    /** Dynamic Trees' gate, asked again before the cactus patches (null: none). */
     @Nullable
     private final Decorator.TreeGate gate;
     final Map<String, Decorator.ModernTrees> selectors;
@@ -60,6 +86,7 @@ final class ModernFeatures {
         this.gate = gate;
     }
 
+    /** Tricky Trials' spring plants, or null when it is not installed (or its plants are turned off). */
     @Nullable
     static ModernFeatures of(@Nullable Decorator.TreeGate gate) {
         if (!Loader.isModLoaded("retrofuturetrickytrials")) {
@@ -129,6 +156,10 @@ final class ModernFeatures {
         }
     }
 
+    /**
+     * One order for every biome's patches that keeps each biome's own order (they are all cut from 1.21.5's one
+     * vegetal step order): each list's neighbors are edges, ties go by name.
+     */
     private static List<String> order(Map<String, List<String>> features) {
         Map<String, Set<String>> after = new HashMap<>();
         Map<String, Integer> before = new HashMap<>();
@@ -170,10 +201,7 @@ final class ModernFeatures {
         return out;
     }
 
-    Decorator.TreeGate cactusGate() {
-        return (cx, cz, kind) -> kind != Decorator.TreeGate.CACTUS;
-    }
-
+    /** The chunk's vegetation request, added to the updates the chunk waits with. */
     static int[] withVegetation(int[] updates) {
         int[] out = Arrays.copyOf(updates, updates.length + 1);
         out[updates.length] = Marks.pack(0, com.canoestudio.retrofuturelushcave.terrain.core.OverworldNoise.MIN_Y, 0,
@@ -181,6 +209,7 @@ final class ModernFeatures {
         return out;
     }
 
+    /** Posts the event to every listener but Tricky Trials' own 1.12.2 decoration (EventBus.post, without it). */
     void postDecorated(Event event) {
         if (skipped.isEmpty()) {
             MinecraftForge.EVENT_BUS.post(event);
@@ -193,6 +222,10 @@ final class ModernFeatures {
         }
     }
 
+    /**
+     * Runs a chunk's requests, in the order the core made them (its trees' fallen trees and leaf litter), then its
+     * patches; the chunk and its eight neighbors are in the world.
+     */
     void run(World world, Chunk chunk, int[] requests) {
         Random rand = new Random(world.getSeed() ^ ((long) chunk.x * 341873128712L + (long) chunk.z * 132897987541L) ^ 0x2A1F5C3BL);
         int bx = chunk.x << 4;
@@ -216,12 +249,13 @@ final class ModernFeatures {
         }
     }
 
+    /** Every patch of the biomes on the chunk's surface, once, in 1.21.5's order (see the class comment). */
     private void vegetation(World world, Random rand, Chunk chunk) throws ReflectiveOperationException {
         Set<String> names = new LinkedHashSet<>();
-        byte[] ids = com.canoestudio.retrofuturelushcave.height.IdsCompat.biomeBytes(chunk);
+        int[] ids = com.canoestudio.retrofuturelushcave.height.IdsCompat.intBiomes(chunk);
         Set<String> here = new HashSet<>();
-        for (byte id : ids) {
-            net.minecraft.world.biome.Biome b = net.minecraft.world.biome.Biome.getBiome(id & 255);
+        for (int id : ids) {
+            net.minecraft.world.biome.Biome b = id < 0 ? null : net.minecraft.world.biome.Biome.getBiome(id);
             here.add(modernName(world, b));
         }
         for (String biome : here) {
@@ -234,9 +268,9 @@ final class ModernFeatures {
             return;
         }
         BlockPos corner = new BlockPos(chunk.x << 4, 0, chunk.z << 4);
-        boolean cactus = gate == null || gate.allows(chunk.x, chunk.z, Decorator.TreeGate.CACTUS);
         for (String f : order) {
-            if (!names.contains(f) || f.startsWith("[") || f.startsWith("patch_cactus") && !cactus) {
+            // The cactus patches are the core's (flowered, as 1.21.5's).
+            if (!names.contains(f) || f.startsWith("[") || f.startsWith("patch_cactus")) {
                 continue;
             }
             place.invoke(null, world, rand, corner, f);
@@ -245,6 +279,7 @@ final class ModernFeatures {
 
     private Method modernName;
 
+    /** Tricky Trials' 1.21.5 name for a biome of the world. */
     @Nullable
     private String modernName(World world, @Nullable net.minecraft.world.biome.Biome biome) throws ReflectiveOperationException {
         if (modernName == null) {

@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=重复方块
 config.retrofuturenetherupdate.compat.duplicates.tooltip=当另一个已安装的模组添加了相同的1.16方块和物品时：OURS隐藏那个模组的，THEIRS隐藏我们的，BOTH不隐藏任何内容。只有可见的远古残骸会生成。
 config.retrofuturenetherupdate.compat.convertRemoved=移除时转换
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=当另一个添加了这些方块和物品的模组从世界中移除后，转换它遗留下来的方块和物品。
+entity.retrofuturenetherupdate.netherite_golem.name=�½�Ͻ����
+entitytip.retrofuturenetherupdate.fireproof=����
+entity.retrofuturenetherupdate.netherite_golem.name=下界合金傀儡
+entitytip.retrofuturenetherupdate.fireproof=防火

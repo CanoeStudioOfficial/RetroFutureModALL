@@ -7,6 +7,7 @@ import com.canoestudio.retrofuturecore.pose.PoseAccess;
 import com.canoestudio.retrofuturecore.pose.Poses;
 
 import com.canoestudio.retrofuturecore.RetroFutureCore;
+import com.canoestudio.retrofuturecore.CoreConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
@@ -45,6 +46,7 @@ public final class PoseClient {
     private static Entity cameraEntity;
     private static float cameraHeight;
     private static float prevCameraHeight;
+    private static Boolean smoothCameraByOthers;
 
     static final class Frame {
         final EntityPlayer player;
@@ -69,6 +71,7 @@ public final class PoseClient {
     public static void init() {
         PoseAccess.setOwnPlayer(p -> p == Minecraft.getMinecraft().player);
         MinecraftForge.EVENT_BUS.register(new PoseClient());
+        CrawlKey.init();
     }
 
     public static void addModelHook(PlayerModelHook hook) {
@@ -237,10 +240,17 @@ public final class PoseClient {
     }
 
     static float cameraEyeHeight(Entity entity, float partialTicks) {
-        if (entity != cameraEntity || !Poses.active()) {
+        if (entity != cameraEntity || !smoothCamera()) {
             return entity.getEyeHeight();
         }
         return prevCameraHeight + (cameraHeight - prevCameraHeight) * partialTicks;
+    }
+
+    static boolean smoothCamera() {
+        if (smoothCameraByOthers == null) {
+            smoothCameraByOthers = Poses.standsDown() || Loader.isModLoaded("randompatches");
+        }
+        return CoreConfig.movement.smoothCameraHeight && !smoothCameraByOthers;
     }
 
     static BlockPos terrainStart(BlockPos eyes) {

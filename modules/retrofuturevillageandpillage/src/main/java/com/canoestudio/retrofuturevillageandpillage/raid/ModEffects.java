@@ -92,7 +92,7 @@ public final class ModEffects {
             // Neutral, as 1.14 has all three: none of them is a harm to be cured.
             super(false, colour);
             setPotionName("effect." + RetroFutureVillageAndPillage.MOD_ID + "." + name);
-            setRegistryName(new ResourceLocation(RetroFutureVillageAndPillage.MOD_ID, name));
+            setRegistryName(VanillaIds.id(name));
             this.icon = new ResourceLocation(RetroFutureVillageAndPillage.MOD_ID, "textures/mob_effect/" + name + ".png");
         }
 

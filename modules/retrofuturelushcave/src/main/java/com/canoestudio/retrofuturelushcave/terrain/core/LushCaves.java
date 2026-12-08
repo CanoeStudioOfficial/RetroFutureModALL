@@ -8,6 +8,11 @@ import java.util.List;
 import static com.canoestudio.retrofuturelushcave.terrain.core.BlockCodes.*;
 import static com.canoestudio.retrofuturelushcave.terrain.core.Decorator.*;
 
+/**
+ * Lush caves' vegetation (CavePlacements / CaveFeatures: lush_caves_ceiling_vegetation, cave_vines, lush_caves_clay,
+ * lush_caves_vegetation, spore_blossom, classic_vines_cave_feature) and glow lichen (every overworld biome) as 1.18.2
+ * places them. rooted_azalea_tree waits for the tree features.
+ */
 final class LushCaves {
     private LushCaves() {
     }
@@ -20,13 +25,20 @@ final class LushCaves {
     static final int TALL_GRASS_LOWER = register("tall_grass[half=lower]");
     static final int TALL_GRASS_UPPER = register("tall_grass[half=upper]");
     static final int SPORE_BLOSSOM = register("spore_blossom");
+    /** cave_vines[age][berries], age 23..25. */
     static final int[][] CAVE_VINES = new int[26][2];
+    /** cave_vines_plant[berries]. */
     static final int[] CAVE_VINES_PLANT = {register("cave_vines_plant[berries=false]"), register("cave_vines_plant[berries=true]")};
+    /** Horizontal facings in Direction 2D data order: south, west, north, east. */
     private static final String[] FACING = {"south", "west", "north", "east"};
+    /** small_dripleaf[facing][upper][waterlogged]. */
     static final int[][][] SMALL_DRIPLEAF = new int[4][2][2];
+    /** big_dripleaf[facing][waterlogged] (tilt none), big_dripleaf_stem[facing][waterlogged]. */
     static final int[][] BIG_DRIPLEAF = new int[4][2];
     static final int[][] BIG_DRIPLEAF_STEM = new int[4][2];
+    /** glow_lichen by face mask (bit = Direction ordinal: down, up, north, south, west, east) and waterlogged. */
     static final int[][] LICHEN = new int[64][2];
+    /** vine by face mask over up, north, south, west, east (bit = Direction ordinal). */
     static final int[] VINE = new int[64];
     private static final int[] LICHEN_MASK;
     private static final int[] LICHEN_WET;
@@ -110,9 +122,10 @@ final class LushCaves {
 
     // ---- placement: EnvironmentScanPlacement(dir, target, ONLY_IN_AIR, 12), RandomOffsetPlacement.vertical(offset) ----
 
+    /** dy 1 scans up, -1 down; target solid, or hasSturdyFace(DOWN) when sturdyDown. */
     static Modifier scan(int dy, boolean sturdyDown, int offset) {
         return (level, random, next, x, y, z) -> {
-            if (level.get(x, y, z) != AIR) {
+            if (!Vegetation.onlyAir(level, level.get(x, y, z))) {
                 return;
             }
             for (int i = 0; i < 12; ) {
@@ -124,7 +137,7 @@ final class LushCaves {
                 if (Region.outsideBuildHeight(y)) {
                     return;
                 }
-                if (level.get(x, y, z) == AIR) {
+                if (Vegetation.onlyAir(level, level.get(x, y, z))) {
                     ++i;
                     continue;
                 }
@@ -182,12 +195,14 @@ final class LushCaves {
         boolean test(int code);
     }
 
+    /** An inline PlacedFeature without modifiers: ConfiguredFeature.place's ensureCanWrite, then the feature. */
     static boolean placeInline(Feature f, Region level, XoroRandom random, int x, int y, int z) {
         return level.canWrite(x, z) && f.place(level, random, x, y, z);
     }
 
     // ---- VegetationPatchFeature / WaterloggedVegetationPatchFeature ----
 
+    /** BlockPos as a HashSet key: Vec3i's hashCode, so the set iterates in vanilla's order. */
     static final class Pos {
         final int x;
         final int y;
@@ -231,6 +246,7 @@ final class LushCaves {
         final Test replaceable;
         final Feature vegetation;
 
+        /** depthConstant > 0: ConstantInt; else UniformInt(depthMin, depthMax). xzRadius is UniformInt(4, 7). */
         Patch(int ground, boolean ceiling, boolean waterlogged, int depthConstant, int depthMin, int depthMax,
               float extraBottomBlockChance, int verticalRange, float vegetationChance, float extraEdgeColumnChance,
               Test replaceable, Feature vegetation) {
@@ -340,6 +356,7 @@ final class LushCaves {
         }
     }
 
+    /** The same state with waterlogged=true, if it has the property and it is false; else -1. */
     static int waterloggedVariant(int code) {
         String s = state(code);
         if (!s.contains("waterlogged=false")) {
@@ -366,6 +383,7 @@ final class LushCaves {
         }
     }
 
+    /** DRIPLEAF: small dripleaf, then big dripleaf columns facing east, west, south, north. */
     static final class DripleafSelector implements Feature {
         // Direction 2D data values: south 0, west 1, north 2, east 3.
         private final Feature[] options = {new SmallDripleaf(), new BigDripleaf(3), new BigDripleaf(1), new BigDripleaf(0),
@@ -379,6 +397,10 @@ final class LushCaves {
 
     // ---- BlockColumnFeature ----
 
+    /**
+     * Cave vines: a body layer (WeightedListInt over UniformInts: weight, min, max triples) of cave_vines_plant
+     * (4:1 without and with berries), then one cave_vines head (4:1, age 23..25).
+     */
     static final class Column implements Feature {
         final boolean prioritizeTip;
         final int direction;
@@ -407,6 +429,7 @@ final class LushCaves {
         }
     }
 
+    /** WeightedListInt over UniformInts (weight, min, max triples): the entry by nextInt(total), then its draw. */
     static int weightedUniform(XoroRandom random, int total, int[] entries) {
         int i = random.nextInt(total);
         for (int e = 0; e < entries.length; e += 3) {
@@ -422,6 +445,7 @@ final class LushCaves {
         int state(XoroRandom random, int layer);
     }
 
+    /** BlockColumnFeature.place after the layer heights were drawn. */
     static boolean placeColumn(Region level, XoroRandom random, int x, int y, int z, int[] aint, int dy,
                                boolean prioritizeTip, Test allowed, LayerState states) {
         int j = 0;
@@ -462,6 +486,7 @@ final class LushCaves {
         }
     }
 
+    /** makeDripleaf(facing): stem WeightedListInt(UniformInt(0, 4) weight 2, 0 weight 1), one leaf, up through air or water. */
     static final class BigDripleaf implements Feature {
         final int facing;
 
@@ -480,6 +505,7 @@ final class LushCaves {
 
     // ---- SimpleBlockFeature ----
 
+    /** makeSmallDripleaf: facing east, west, north, south (weight 1 each), placed as a double plant. */
     static final class SmallDripleaf implements Feature {
         private static final int[] FACINGS = {3, 1, 2, 0};
 
@@ -505,6 +531,7 @@ final class LushCaves {
         return isWater(code);
     }
 
+    /** DoublePlantBlock.placeAt: lower, then upper, each waterlogged from the water there. */
     static void placeDouble(Region level, int x, int y, int z, int lower, int upper) {
         level.set(x, y, z, copyWaterlogged(level, x, y, z, lower));
         level.set(x, y + 1, z, copyWaterlogged(level, x, y + 1, z, upper));
@@ -519,6 +546,7 @@ final class LushCaves {
         return byState(water ? s.replace("waterlogged=false", "waterlogged=true") : s.replace("waterlogged=true", "waterlogged=false"));
     }
 
+    /** MOSS_VEGETATION: flowering azalea 4, azalea 7, moss carpet 25, grass 50, tall grass 10. */
     static final class MossVegetation implements Feature {
         @Override
         public boolean place(Region level, XoroRandom random, int x, int y, int z) {
@@ -565,6 +593,7 @@ final class LushCaves {
         }
     }
 
+    /** VinesFeature: the first of up, north, south, west, east with a full face toward it. */
     static final class Vines implements Feature {
         @Override
         public boolean place(Region level, XoroRandom random, int x, int y, int z) {
@@ -583,8 +612,14 @@ final class LushCaves {
 
     // ---- GlowLichenFeature, MultifaceBlock ----
 
+    /**
+     * MultifaceBlock.DIRECTIONS: a static array that spreadFromFaceTowardRandomDirection shuffles in place
+     * (Collections.shuffle over Arrays.asList), so every spread starts from the order the previous one left, for
+     * the life of the JVM. Kept the same way here: process-global, mutated by every lichen spread.
+     */
     static final int[] DIRECTIONS = {0, 1, 2, 3, 4, 5};
 
+    /** GLOW_LICHEN's valid directions: ceiling (up), then the walls (north, east, south, west). */
     private static final int[] VALID = {1, 2, 5, 3, 4};
 
     static void shuffle(int[] list, int size, XoroRandom random) {
@@ -605,6 +640,7 @@ final class LushCaves {
         return code < LICHEN_MASK.length ? LICHEN_MASK[code] : -1;
     }
 
+    /** MultifaceBlock.getStateForPlacement for glow lichen; -1 for null. */
     static int stateForPlacement(Region level, int state, int x, int y, int z, int dir) {
         int mask;
         int wet;

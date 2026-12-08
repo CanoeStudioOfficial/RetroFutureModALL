@@ -1,5 +1,6 @@
 package com.canoestudio.retrofuturetrickytrials.creaking.client;
 
+import com.canoestudio.retrofuturetrickytrials.client.LayerGlState;
 import com.canoestudio.retrofuturetrickytrials.common.Content;
 import com.canoestudio.retrofuturetrickytrials.creaking.EntityCreaking;
 
@@ -10,6 +11,7 @@ import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
 
 public final class RenderCreaking extends RenderLiving<EntityCreaking> {
 
@@ -50,22 +52,20 @@ public final class RenderCreaking extends RenderLiving<EntityCreaking> {
             if (!glowing) {
                 return;
             }
+            // Each state forced and put back as found (LayerGlState): in a HUD mod's portrait (Damage Indicators)
+            // GlStateManager's cache can disagree with GL, and a skipped enableBlend draws the head black.
+            LayerGlState before = LayerGlState.capture();
             bindTexture(EYES);
-            GlStateManager.enableBlend();
-            GlStateManager.disableAlpha();
-            GlStateManager.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE);
-            GlStateManager.depthMask(!entity.isInvisible());
+            LayerGlState.blend(true);
+            LayerGlState.alpha(false);
+            LayerGlState.blendFunc(GL11.GL_ONE, GL11.GL_ONE, GL11.GL_ONE, GL11.GL_ONE);
+            LayerGlState.depthMask(!entity.isInvisible());
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            LayerGlState.color(1.0F, 1.0F, 1.0F, 1.0F);
             Minecraft.getMinecraft().entityRenderer.setupFogColor(true);
             ((ModelCreaking) getMainModel()).renderHeadOnly(scale);
             Minecraft.getMinecraft().entityRenderer.setupFogColor(false);
-            int light = entity.getBrightnessForRender();
-            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light % 65536, light / 65536);
-            setLightmap(entity);
-            GlStateManager.depthMask(true);
-            GlStateManager.disableBlend();
-            GlStateManager.enableAlpha();
+            before.restore();
         }
 
         @Override

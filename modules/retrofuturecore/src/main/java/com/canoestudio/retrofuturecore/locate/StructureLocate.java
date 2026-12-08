@@ -489,6 +489,14 @@ public final class StructureLocate {
         return out;
     }
 
+    public static synchronized Map<String, PlacementFactory> placements() {
+        Map<String, PlacementFactory> out = new LinkedHashMap<String, PlacementFactory>();
+        for (SetEntry set : SETS.values()) {
+            out.put(set.name, set.factory);
+        }
+        return out;
+    }
+
     public static synchronized List<String> sets() {
         return new ArrayList<String>(SETS.keySet());
     }

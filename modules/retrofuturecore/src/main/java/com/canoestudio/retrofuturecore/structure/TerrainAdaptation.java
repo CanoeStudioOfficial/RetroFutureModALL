@@ -10,7 +10,8 @@ import java.util.function.Consumer;
 public final class TerrainAdaptation {
 
     public enum Kind {
-        NONE, BURY, BEARD_THIN, BEARD_BOX, ENCAPSULATE
+        NONE, BURY, BEARD_THIN, BEARD_BOX, ENCAPSULATE,
+        PLATEAU
     }
 
     @FunctionalInterface
@@ -24,6 +25,14 @@ public final class TerrainAdaptation {
         int groundLevelDelta();
 
         int[] junctions();
+    }
+
+    public interface PlateauPiece {
+        int groundY();
+
+        int margin();
+
+        int depth();
     }
 
     public static final class Entry {

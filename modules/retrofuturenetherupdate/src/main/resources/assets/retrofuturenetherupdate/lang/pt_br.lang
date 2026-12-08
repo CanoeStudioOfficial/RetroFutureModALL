@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=Blocos duplicados
 config.retrofuturenetherupdate.compat.duplicates.tooltip=Quando outro mod instalado adiciona os mesmos blocos e itens da 1.16: OURS oculta os do outro mod, THEIRS oculta os nossos e BOTH não oculta nada. Somente os detritos ancestrais visíveis são gerados.
 config.retrofuturenetherupdate.compat.convertRemoved=Converter ao remover
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=Converte blocos e itens deixados para trás por outro mod que os adicionava, quando esse mod é removido de um mundo.
+entity.retrofuturenetherupdate.netherite_golem.name=Golem de Netherita
+entitytip.retrofuturenetherupdate.fireproof=�� prova de fogo
+entity.retrofuturenetherupdate.netherite_golem.name=Golem de Netherita
+entitytip.retrofuturenetherupdate.fireproof=À prova de fogo

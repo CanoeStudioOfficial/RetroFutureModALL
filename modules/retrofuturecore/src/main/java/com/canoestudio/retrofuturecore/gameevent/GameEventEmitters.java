@@ -699,9 +699,10 @@ public final class GameEventEmitters {
             }
             return;
         }
+        net.minecraft.world.chunk.Chunk chunk = com.canoestudio.retrofuturecore.util.NearStates.chunk(world, pos);
         for (EnumFacing f : EnumFacing.values()) {
             BlockPos base = pos.offset(f);
-            IBlockState s = world.getBlockState(base);
+            IBlockState s = com.canoestudio.retrofuturecore.util.NearStates.state(world, chunk, base);
             if (s.getBlock() instanceof BlockPistonBase && s.getValue(BlockDirectional.FACING) == f.getOpposite()
                     && !s.getValue(BlockPistonBase.EXTENDED) && PISTONS.add(base.toImmutable())) {
                 GameEvents.emit(world, GameEvent.PISTON_CONTRACT, base, GameEventContext.NONE);

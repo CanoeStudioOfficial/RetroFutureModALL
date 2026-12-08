@@ -34,6 +34,14 @@ import java.util.Map;
 import java.util.Random;
 import java.util.function.Consumer;
 
+/**
+ * 1.12's own structures where 1.18.2 puts them: each generator's start check asks the terrain core's
+ * {@link Structures} (1.18.2's structure sets: placement, the structure chosen and its own start checks, so a start
+ * is where Chunkbase shows one), and its pieces stay 1.12's. {@code /locate} and explorer maps search the same starts.
+ *
+ * <p>What 1.12 has no pieces for (pillager outposts, buried treasure, ruined portals, shipwrecks, ocean ruins) is not
+ * generated here; the family's backports place their own.
+ */
 public final class ModernStructures {
 
     private final Structures structures;
@@ -42,6 +50,7 @@ public final class ModernStructures {
         this.structures = structures;
     }
 
+    /** The structure of set starting at the chunk (its index in Structures.STRUCTURE_NAMES[set]), or -1. */
     int startAt(int set, int cx, int cz) {
         synchronized (structures) {
             if (!structures.isFeatureChunk(set, cx, cz)) {
@@ -62,6 +71,10 @@ public final class ModernStructures {
         }
     }
 
+    /**
+     * Per set, candidates' start checks, the most recently used 8192 kept (a pure function of seed and chunk): enough
+     * for a whole 1024-chunk search of the densest set (villages, every 34 chunks: about 3,600 candidates).
+     */
     @SuppressWarnings("unchecked")
     private final Map<Long, Integer>[] chosen = new Map[Structures.SETS];
 
@@ -70,12 +83,49 @@ public final class ModernStructures {
             chosen[i] = new java.util.LinkedHashMap<Long, Integer>(256, 0.75F, true) {
                 @Override
                 protected boolean removeEldestEntry(Map.Entry<Long, Integer> eldest) {
-                    return size() > 1024;
+                    return size() > 8192;
                 }
             };
         }
     }
 
+    /**
+     * Structures.starts through the start checks kept above: a search (/locate, explorer maps, and mods that ask for
+     * the nearest structure every chunk, like Roguelike Dungeons) asks again for the same candidates each time, and a
+     * rare structure's search runs to its whole radius, each candidate reading the terrain's heights. Same starts, same
+     * order. Strongholds (their rings, whatever the area) as before.
+     */
+    private List<int[]> starts(int set, int minCx, int minCz, int maxCx, int maxCz) {
+        if (set == Structures.STRONGHOLDS) {
+            synchronized (structures) {
+                return structures.starts(set, minCx, minCz, maxCx, maxCz);
+            }
+        }
+        List<int[]> out = new java.util.ArrayList<>();
+        int s = Structures.spacing(set);
+        for (int gx = Math.floorDiv(minCx, s); gx <= Math.floorDiv(maxCx - 1, s); gx++) {
+            for (int gz = Math.floorDiv(minCz, s); gz <= Math.floorDiv(maxCz - 1, s); gz++) {
+                long p;
+                synchronized (structures) {
+                    p = structures.potentialChunk(set, gx * s, gz * s);
+                }
+                int x = (int) (p >> 32);
+                int z = (int) p;
+                if (x >= minCx && x < maxCx && z >= minCz && z < maxCz) {
+                    int chosen = startAt(set, x, z);
+                    if (chosen >= 0) {
+                        out.add(new int[]{x, z, chosen});
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    /**
+     * The block position of the nearest start of any of the sets, searched in growing squares up to maxRadius
+     * chunks; skips chunks already generated when unexplored is set (explorer maps).
+     */
     BlockPos nearest(World world, BlockPos from, boolean unexplored, int maxRadius, int... sets) {
         int cx = from.getX() >> 4;
         int cz = from.getZ() >> 4;
@@ -83,10 +133,7 @@ public final class ModernStructures {
             int[] best = null;
             long bestD = Long.MAX_VALUE;
             for (int set : sets) {
-                List<int[]> starts;
-                synchronized (structures) {
-                    starts = structures.starts(set, cx - r, cz - r, cx + r + 1, cz + r + 1);
-                }
+                List<int[]> starts = starts(set, cx - r, cz - r, cx + r + 1, cz + r + 1);
                 for (int[] s : starts) {
                     if (unexplored && world.isChunkGeneratedAt(s[0], s[1])) {
                         continue;
@@ -110,6 +157,10 @@ public final class ModernStructures {
         }
     }
 
+    /**
+     * The laid-out start of a 1.12 generator at chunk x, z, laying it out first if the generator has not (as its
+     * {@code generate} would), or null if none starts there. Server thread.
+     */
     static StructureStart laidOut(MapGenStructure generator, Map<Long, StructureStart> map, World world, int x, int z) {
         long k = ChunkPos.asLong(x, z);
         StructureStart s = map.get(k);
@@ -121,6 +172,7 @@ public final class ModernStructures {
         return s;
     }
 
+    /** Whether a start's box grown by 12 blocks (1.18's adapt_noise box) reaches chunk cx, cz. */
     static boolean reaches(StructureStart s, int cx, int cz) {
         StructureBoundingBox b = s.getBoundingBox();
         int x = cx << 4;
@@ -130,6 +182,14 @@ public final class ModernStructures {
 
     // ---------------------------------------------------------------------------------------------
 
+    /**
+     * 1.12's villages, where 1.18 starts villages. Each house is set on the ground when the village is laid out
+     * rather than when its chunk is populated: 1.12's average ground level over the house's footprint (the first
+     * free block, at least the world's average ground level less one, as {@code getAverageGroundLevel}), but read
+     * from the terrain's noise before any chunk exists, so the terrain can adapt to the houses (1.18's beardifier)
+     * and the heights do not depend on which chunks were generated first. Pieces of other mods keep measuring as
+     * they build.
+     */
     final class Village extends MapGenVillage {
         private final ModernGenerator generator;
 
@@ -149,6 +209,10 @@ public final class ModernStructures {
             return start;
         }
 
+        /**
+         * Every laid-out village whose adapt_noise box reaches chunk cx, cz, in the order 1.18 lists a chunk's
+         * references ({@link #referenceOrder}). Server thread.
+         */
         void startsNear(World world, int cx, int cz, Consumer<StructureStart> out) {
             this.world = world;
             int s = Structures.spacing(Structures.VILLAGES);
@@ -185,6 +249,7 @@ public final class ModernStructures {
         }
     }
 
+    /** Desert pyramids, jungle temples, swamp huts and igloos, on their four 1.18 grids. */
     final class Temple extends MapGenScatteredFeature {
         private final int[] sets = {Structures.DESERT_PYRAMIDS, Structures.JUNGLE_TEMPLES, Structures.SWAMP_HUTS,
             Structures.IGLOOS};
@@ -278,6 +343,7 @@ public final class ModernStructures {
             }
         }
 
+        /** Every laid-out stronghold whose adapt_noise box reaches chunk cx, cz, in 1.18's reference order. */
         void startsNear(World world, int cx, int cz, Consumer<StructureStart> out) {
             this.world = world;
             int[] rings;
@@ -323,6 +389,7 @@ public final class ModernStructures {
         }
     }
 
+    /** Woodland mansions: 1.12's pieces, on the height of our terrain (1.12's start reads vanilla 1.12's noise). */
     final class Mansion extends MapGenStructure {
         private final ModernGenerator generator;
 
@@ -352,6 +419,14 @@ public final class ModernStructures {
         }
     }
 
+    /**
+     * StructureOceanMonument.StartMonument at 1.18.2's corner: OceanMonumentFeature.createTopPiece puts the building's
+     * corner 29 blocks west and north of the start chunk's corner, 1.12's 8 blocks further east and south (its
+     * population offset). The seed, the facing and the rooms are 1.12's and 1.18's alike. Saved under its own name:
+     * 1.12's start lays its rooms out again after every load at its own corner (its building saves no rooms), so a
+     * monument saved before this keeps that start and its place. After loading, the rooms are laid out again here
+     * from the same seed, as 1.12's and 1.18's starts do (OceanMonumentFeature.regeneratePiecesAfterLoad).
+     */
     public static final class MonumentStart extends StructureStart {
         private final java.util.Set<ChunkPos> processed = new java.util.HashSet<>();
         private boolean created;
@@ -419,6 +494,10 @@ public final class ModernStructures {
         }
     }
 
+    /**
+     * WoodlandMansion.Start with the corner heights from our terrain. Saved under its own name; its pieces are
+     * 1.12's ({@code WMP}), and after loading it behaves as 1.12's start (the cobblestone under the floor included).
+     */
     public static final class MansionStart extends StructureStart {
         public MansionStart() {
         }
@@ -487,6 +566,11 @@ public final class ModernStructures {
     // ---------------------------------------------------------------------------------------------
     // Village houses on the ground at layout
 
+    /**
+     * Per 1.12 village piece class, the K of its {@code boundingBox.offset(0, averageGroundLvl - maxY + K, 0)} in
+     * addComponentParts (the box's top above the ground). Roads (Path) follow the ground block by block and are not
+     * here; nor are other mods' pieces.
+     */
     private static final Map<Class<?>, Integer> TOP_ABOVE_GROUND = new HashMap<>();
     private static final Field AVERAGE_GROUND;
 
@@ -506,6 +590,7 @@ public final class ModernStructures {
         AVERAGE_GROUND = ObfuscationReflectionHelper.findField(StructureVillagePieces.Village.class, "field_143015_k");
     }
 
+    /** A village piece's ground level (averageGroundLvl), or -1 where it is not set yet. */
     public static int groundOf(StructureComponent piece) {
         try {
             return AVERAGE_GROUND.getInt(piece);
@@ -514,10 +599,12 @@ public final class ModernStructures {
         }
     }
 
+    /** Whether a piece is one {@link #ground} sets on the ground (a 1.12 village house, lamp or well). */
     public static boolean grounded(StructureComponent piece) {
         return TOP_ABOVE_GROUND.containsKey(piece.getClass()) && groundOf(piece) >= 0;
     }
 
+    /** Sets each 1.12 village house of a start on the ground of the terrain's noise, and the start's box around them. */
     static void ground(StructureStart start, World world, ModernGenerator generator) {
         if (start.getComponents().isEmpty()) {
             return;
@@ -562,6 +649,11 @@ public final class ModernStructures {
     // ---------------------------------------------------------------------------------------------
     // 1.18's order of a chunk's structure references
 
+    /**
+     * The order 1.18 iterates one structure's references from a chunk: a fastutil LongOpenHashSet (default
+     * capacity, 32 slots below 24 entries) filled in createReferences' scan order (x outer, z inner), iterated as
+     * its iterator does: the zero key first, then the slots from the top down.
+     */
     public static long[] referenceOrder(long[] keys, int n) {
         if (n <= 1) {
             return java.util.Arrays.copyOf(keys, n);
@@ -609,6 +701,7 @@ public final class ModernStructures {
         return out;
     }
 
+    /** Registers the starts this class saves under its own names. Once, in init. */
     public static void register() {
         MapGenStructureIO.registerStructure(MansionStart.class, "CavesAndCliffsMansion");
         MapGenStructureIO.registerStructure(MonumentStart.class, "CavesAndCliffsMonument");

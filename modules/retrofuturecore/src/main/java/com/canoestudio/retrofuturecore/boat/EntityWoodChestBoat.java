@@ -1,5 +1,6 @@
 package com.canoestudio.retrofuturecore.boat;
 
+import com.canoestudio.retrofuturecore.mechanics.ContainerVehicleDrops;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
@@ -68,7 +69,7 @@ public class EntityWoodChestBoat extends EntityWoodBoat implements IInventory {
 
     @Override
     public void setDead() {
-        if (!this.world.isRemote && this.dropContentsWhenDead) {
+        if (!this.world.isRemote && this.dropContentsWhenDead && ContainerVehicleDrops.drops(this.world)) {
             InventoryHelper.dropInventoryItems(this.world, this, this);
         }
         super.setDead();

@@ -24,8 +24,20 @@ public final class TickHooks {
 
     // ---- P38: MinecraftServer.run --------------------------------------------------------------------------------
 
+    public static long overloadMs() {
+        return 1000L + 20L * slotMs;
+    }
+
+    public static long overloaded(long lagMs) {
+        return lagMs % slotMs;
+    }
+
     public static long msPerTick() {
         return slotMs;
+    }
+
+    public static long msPerTick(long llibraryMs) {
+        return llibraryMs == 50L ? slotMs : Math.max(1L, llibraryMs * slotMs / 50L);
     }
 
     public static void runTick(MinecraftServer server) {

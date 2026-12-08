@@ -70,7 +70,9 @@ public final class SimulationDistance {
     public static void serverAboutToStart(MinecraftServer server) {
         dedicated = server.isDedicatedServer();
         if (dedicated) {
-            int d = Presentation.newest().isAtLeast("1.18") ? Math.max(2, DedicatedProperties.simulationDistance(server)) : 0;
+            // Core's simulation.forceOnServers: the distance without a 1.18+ backport (off by default).
+            boolean on = Presentation.newest().isAtLeast("1.18") || com.canoestudio.retrofuturecore.CoreConfig.simulation.forceOnServers;
+            int d = on ? Math.max(2, DedicatedProperties.simulationDistance(server)) : 0;
             String test = selfTest();
             if (d > 0 && test != null) {
                 // A backport's headless self-test server has no players, so only spawn chunks would tick.
@@ -79,7 +81,8 @@ public final class SimulationDistance {
             }
             distance = d;
             if (d > 0) {
-                RetroFutureCore.LOGGER.info("Simulation distance {} ({} in server.properties)", d, PROPERTY);
+                RetroFutureCore.LOGGER.info("Simulation distance {} ({} in server.properties{})", d, PROPERTY,
+                        Presentation.newest().isAtLeast("1.18") ? "" : ", simulation.forceOnServers");
             }
         } else {
             distance = fromClient <= 0 ? 0 : Math.max(2, fromClient);

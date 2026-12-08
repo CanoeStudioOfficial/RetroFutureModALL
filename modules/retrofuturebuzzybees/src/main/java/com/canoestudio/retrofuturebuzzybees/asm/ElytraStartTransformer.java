@@ -6,8 +6,10 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.VarInsnNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,8 +45,19 @@ public final class ElytraStartTransformer implements IClassTransformer {
             RetroFutureBuzzyBeesPlugin.LOG.warn("P3 elytra while rising: unexpected shape ({} motionY reads); patch skipped.", reads.size());
             return basicClass;
         }
-        action.instructions.set(reads.get(0), new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "fallSpeed",
-                "(Lnet/minecraft/entity/player/EntityPlayerMP;)D", false));
+        AbstractInsnNode self = AsmUtil.previous(owner);
+        if (!(self instanceof VarInsnNode) || self.getOpcode() != Opcodes.ALOAD) {
+            RetroFutureBuzzyBeesPlugin.LOG.warn("P3 elytra while rising: unexpected shape (no player load); patch skipped.");
+            return basicClass;
+        }
+        // Keep the motionY read itself, so a mixin redirecting it (Aqua Acrobatics' NetHandlerPlayServerMixin)
+        // still finds its target; the hook takes the value read and the player again.
+        InsnList after = new InsnList();
+        after.add(self.clone(null));
+        after.add(owner.clone(null));
+        after.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "fallSpeed",
+                "(DLnet/minecraft/entity/player/EntityPlayerMP;)D", false));
+        action.instructions.insert(reads.get(0), after);
         applied = true;
         RetroFutureBuzzyBeesPlugin.LOG.info("P3 elytra while rising: patched {}.", TARGET);
         return AsmUtil.write(node);

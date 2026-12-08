@@ -22,6 +22,10 @@ public final class RecipeTweaks {
     public static final String SMITHING = "Smithing";
     public static final String VILLAGER_TRADES = "VillagerTrades";
     public static final String WANDERING_TRADER = "WanderingTrader";
+    public static final String ARMOR_TRIMS = "ArmorTrims";
+    public static final String LOOM = "Loom";
+    public static final String COPPER_WAX = "CopperWax";
+    public static final String RAW_ORE_MACHINES = "RawOreMachines";
 
     public static final TweakList<TweakRecipe> STONECUTTER_RECIPES = new TweakList<TweakRecipe>();
     public static final TweakList<TweakRecipe> FLETCHING_RECIPES = new TweakList<TweakRecipe>();
@@ -31,6 +35,9 @@ public final class RecipeTweaks {
     public static final TweakList<TweakRecipe> CAMPFIRE_RECIPES = new TweakList<TweakRecipe>();
     public static final TweakList<TweakRecipe> COMPOSTABLES = new TweakList<TweakRecipe>();
     public static final TweakList<TweakRecipe> SMITHING_UPGRADES = new TweakList<TweakRecipe>();
+    public static final TweakList<TweakLoomPattern> LOOM_PATTERNS = new TweakList<TweakLoomPattern>();
+    public static final TweakList<TweakRecipe> COPPER_WAX_ITEMS = new TweakList<TweakRecipe>();
+    public static final TweakList<TweakRawOreRecipe> RAW_ORE_MACHINE_RECIPES = new TweakList<TweakRawOreRecipe>();
 
     public interface Probe {
 

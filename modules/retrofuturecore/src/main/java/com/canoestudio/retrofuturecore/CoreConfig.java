@@ -75,7 +75,84 @@ public final class CoreConfig {
     @Config.Comment("How often the backports' biomes generate. Also on the Biome Weights page.")
     public static final BiomeSettings biomes = new BiomeSettings();
 
+    @Setting.Feature(icon = "minecraft:torch")
+    @Config.LangKey("config.retrofuturecore.lighting")
+    @Config.Comment("How the game works out light: Core's light engine, with the light bugs later versions fixed.")
+    public static final Lighting lighting = new Lighting();
+
+    @Setting.Feature(icon = "minecraft:clock")
+    @Config.LangKey("config.retrofuturecore.simulation")
+    @Config.Comment("1.18's Simulation Distance: how far from players the world keeps ticking.")
+    public static final Simulation simulation = new Simulation();
+
     private CoreConfig() {
+    }
+
+    public static final class Simulation {
+
+        @Config.Comment({
+                "Dedicated servers: use simulation-distance from server.properties (default 10) even when no",
+                "1.18 or newer backport is installed. Entities, block entities, block ticks and random ticks then",
+                "run only that far from a player; entities farther out only check whether they despawn. Forced",
+                "and spawn chunks still tick. Off: the distance applies only with a 1.18+ backport installed, and",
+                "without one the server ticks as 1.12.2 does. The game's own world always follows the Simulation",
+                "Distance video setting.",
+                "",
+                "Takes effect the next time the server starts."
+        })
+        @Setting.Server
+        @Config.RequiresWorldRestart
+        public boolean forceOnServers = false;
+    }
+
+    public static final class Lighting {
+
+        @Config.Comment({
+                "Core's light engine, in place of 1.12.2's: light checks queue and are worked when the light is",
+                "needed, with no range limit and none lost while chunks around are missing. Fixes light left",
+                "behind under large platforms, worldgen light sources that light nothing, and light seams. With",
+                "Alfheim, Phosphor or Hesperus installed it takes over from them (their lighting changes are",
+                "switched off). Steps aside for Cubic Chunks. Off: 1.12.2's light.",
+                "",
+                "Takes effect the next time the game starts."
+        })
+        @Setting.Server
+        @Config.RequiresMcRestart
+        public boolean engine = true;
+
+        @Config.Comment({
+                "With the light engine on: when a chunk generates, sky light that comes in sideways (under",
+                "overhangs and cliffs, inside the chunk and across its borders) is worked out at once. 1.12.2",
+                "lights a new chunk's columns straight down and leaves the rest until a player is near, so",
+                "generated land has dark seams and patches until then.",
+                "",
+                "Takes effect the next time the game starts."
+        })
+        @Setting.Server
+        @Config.RequiresMcRestart
+        public boolean worldgenSky = true;
+
+        @Config.Comment({
+                "With the light engine on: the client lights its own world with it too (light the client works",
+                "out for block changes before the server's arrives), a few milliseconds of each frame at most,",
+                "so large changes don't freeze a frame.",
+                "",
+                "Takes effect the next time the game starts."
+        })
+        @Setting.Client
+        @Config.RequiresMcRestart
+        public boolean client = true;
+
+        @Config.Comment({
+                "With the light engine on: when a chunk generates, the light sources its terrain was made with",
+                "(lava at the bottom of the world, the Nether's lava and glowstone) are lit. 1.12.2 leaves them dark",
+                "until the chunk ticks near a player.",
+                "",
+                "Takes effect the next time the game starts."
+        })
+        @Setting.Server
+        @Config.RequiresMcRestart
+        public boolean worldgenSources = true;
     }
 
     public static final class StructureSettings {
@@ -112,6 +189,29 @@ public final class CoreConfig {
         })
         @Setting.Server
         public boolean exportModern = true;
+
+        @Config.Comment({
+                "Structure spacing: other mods' structures placed as today's game places structures, each set on its",
+                "own grid (spacing, separation, salt) and kept away from other structures. Sets are files in",
+                "config/structurespacing/sets/<namespace>/<name>.json. Off: other mods place their structures as",
+                "they always have.",
+                "",
+                "Only changes chunks generated after it is changed. Takes effect the next time the game starts."
+        })
+        @Setting.Server
+        @Setting.NewChunks
+        @Config.RequiresMcRestart
+        public boolean spacing = true;
+
+        @Config.Comment({
+                "Structure spacing in worlds made before it was installed. Off: those worlds keep every mod's own",
+                "placement, so no seam runs along the edge of the land already generated.",
+                "",
+                "Decided once per world, the first time the world loads with structure spacing."
+        })
+        @Setting.Server
+        @Setting.NewChunks
+        public boolean spacingExistingWorlds = false;
     }
 
     public static final class Commands {
@@ -123,6 +223,14 @@ public final class CoreConfig {
         })
         @Setting.Server
         public boolean tick = true;
+
+        @Config.Comment({
+                "Modern 26.3 command syntax accepted alongside 1.12.2's: /effect (with infinite durations),",
+                "/experience, /tp facing, /enchant, /clear, /weather, /setworldspawn, /spawnpoint, /defaultgamemode,",
+                "/difficulty, /tag and /team. The old forms still work. Off: vanilla's commands."
+        })
+        @Setting.Server
+        public boolean modernSyntax = true;
 
         @Config.Comment("1.20.2's /random: random value, random roll and random reset, with saved sequences.")
         @Setting.Server
@@ -151,6 +259,13 @@ public final class CoreConfig {
         @Config.Comment("26.3's /swing: make entities swing an arm, with an animation and a duration (permission level 2).")
         @Setting.Server
         public boolean swing = true;
+
+        @Config.Comment({
+                "1.21.5's /test (permission level 2): run, create, locate, reset, clear and stop tests built",
+                "from test instance blocks and data pack test instances. Off: no /test; the test blocks stay."
+        })
+        @Setting.Server
+        public boolean test = true;
 
         @Config.Comment({
                 "1.21.11's game rule names: /gamerule suggests, lists and answers with advance_time,",
@@ -288,6 +403,27 @@ public final class CoreConfig {
         })
         @Setting.Server
         public boolean shortCrouch = true;
+
+        @Config.Comment({
+                "How the Crawl key works (Options > Controls > RetroFutureCore; unbound by default): on, a press starts",
+                "crawling and the next press stops it; off, you crawl while you hold it. It works where crawling is",
+                "on, on land, and on a server only if the server has RetroFutureCore 1.8.0 or later.",
+                "",
+                "Client only; a server ignores it. Not shown with Aqua Acrobatics installed, which has its own."
+        })
+        @Setting.Client
+        public boolean crawlKeyToggle = true;
+
+        @Config.Comment({
+                "1.14's smooth camera height (MC-48401): when your eye height changes, as when you crouch, swim, crawl",
+                "or glide, the camera glides to it over a few ticks instead of jumping. Works with swimming, crawling",
+                "and the shorter crouch off.",
+                "",
+                "Client only; a server ignores it. Off by itself with Aqua Acrobatics or RandomPatches installed,",
+                "which have their own."
+        })
+        @Setting.Client
+        public boolean smoothCameraHeight = true;
     }
 
     public static final class Recipes {
@@ -328,6 +464,20 @@ public final class CoreConfig {
         })
         @Setting.Client
         public BlockUpdates blockUpdates = BlockUpdates.PLAYER_AFFECTED;
+
+        @Config.Comment({
+                "With OptiFine (HD U G5): while you move fast, the land near you is drawn first. 1.12.2's search for chunks to draw stops at a",
+                "chunk not built yet, so land that has arrived below you fills in one chunk section per build and",
+                "shows holes for up to a second; with OptiFine (HD U G5), its build queue is also put nearest the",
+                "camera first. Measured flying at 19 blocks a second with OptiFine: no holes within 2 chunks (81% of",
+                "frames had one before), at about 15-20% fewer frames per second while flying. Off: 1.12.2's and",
+                "OptiFine's order. Only with OptiFine HD U G5; without OptiFine it does nothing (measured: it did not",
+                "help there).",
+                "",
+                "Client only; a server ignores it. Takes effect at once."
+        })
+        @Setting.Client
+        public boolean fillNearbyFirst = true;
     }
 
     public static final class PresentationSettings {
@@ -441,6 +591,14 @@ public final class CoreConfig {
         @Setting.Client
         public boolean inventory = true;
 
+        @Config.Comment({
+                "Draw your player in the survival inventory and the creative Inventory tab. Off: no player there.",
+                "For mods that crash while the inventory draws the player (Core already stops drawing it for the",
+                "rest of the session when that happens). Client only; a server ignores it."
+        })
+        @Setting.Client
+        public boolean inventoryPlayer = true;
+
         @Config.Comment("The newer menu music, in-game music and music options. Off: 1.12.2's.")
         @Setting.Client
         public boolean music = true;
@@ -489,6 +647,12 @@ public final class CoreConfig {
         @Config.Comment({"1.18's autosave indicator: \"Saving world\" at the bottom right while a save runs.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
         @Setting.Look("features")
         public FeatureSetting autosaveIndicator = FeatureSetting.DEFAULT;
+
+        @Config.Comment({"1.19.3's default skins: Steve, Alex, Ari, Efe, Kai, Makena, Noor, Sunny and Zuri, slim and wide,",
+                "for players with no skin (offline). Picked from the UUID as modern vanilla does, so a player gets the same",
+                "default as in modern versions. DEFAULT follows the look (Textures); ON and OFF ignore it. Client only."})
+        @Setting.Look("features")
+        public FeatureSetting defaultSkins = FeatureSetting.DEFAULT;
 
         @Config.Comment({"1.19.4's Notification Time: how long toasts, subtitles and the held item's name stay.", "DEFAULT follows the look; ON and OFF ignore it. Client only."})
         @Setting.Look("features")
@@ -564,6 +728,19 @@ public final class CoreConfig {
         })
         @Setting.Client
         public boolean modernTextures = true;
+
+        @Config.Comment({
+                "Read resource packs made for 1.13 to 26.x: their textures under today's names stand in for",
+                "1.12.2's (and for the backports' own blocks and items of the same name), their lang .json",
+                "files and renamed sounds are read, overlays apply, and the pack list stops marking them as",
+                "made for a newer version. Block states, models, shaders and textures a later version laid",
+                "out for a new model are left out. Off reads them as plain 1.12.2 does.",
+                "",
+                "Client only; a server ignores it. Takes effect the next time the game starts."
+        })
+        @Setting.Client
+        @Config.RequiresMcRestart
+        public boolean modernResourcePacks = true;
     }
 
     public static final class EventHandler {

@@ -49,7 +49,7 @@ public final class VanillaAdvancements {
 
     public static void preInit() {
         for (final String name : ALL_EFFECTS) {
-            AllEffects.register(name, () -> ForgeRegistries.POTIONS.getValue(Content.id(name)));
+            AllEffects.register(name, () -> ForgeRegistries.POTIONS.getValue(VanillaIds.id(name)));
         }
     }
 
@@ -76,7 +76,7 @@ public final class VanillaAdvancements {
     public static List<ResourceLocation> potionEffects() {
         List<ResourceLocation> out = new ArrayList<ResourceLocation>();
         for (String name : ALL_POTION_EFFECTS) {
-            ResourceLocation id = Content.id(name);
+            ResourceLocation id = VanillaIds.id(name);
             if (ForgeRegistries.POTIONS.containsKey(id)) {
                 out.add(id);
             }
@@ -100,6 +100,7 @@ public final class VanillaAdvancements {
         if (now == null || now == done) {
             return;
         }
+        Map<String, Criterion> before = AdvancementListeners.criteria(now);
         boolean changed;
         try {
             changed = addEffects(now, potionEffects());
@@ -110,8 +111,7 @@ public final class VanillaAdvancements {
         }
         done = now;
         if (changed) {
-            // Listeners and progress were built from the old criteria: read them again (from the files).
-            server.getPlayerList().reloadResources();
+            AdvancementListeners.changed(server, now, before);
         }
     }
 

@@ -34,6 +34,7 @@ public final class ClientSetup {
         com.canoestudio.retrofuturenetherupdate.owned.client.CrossbowClient.init();
         com.canoestudio.retrofuturenetherupdate.piglin.client.PiglinClient.init();
         com.canoestudio.retrofuturenetherupdate.music.client.MusicClient.init();
+        com.canoestudio.retrofuturenetherupdate.compat.ExtraGolemsCompat.initClient();
         // `runClient -Pselftest=client`: stream Lf's title-screen check, reached by name (a release jar has no test classes).
         String selftest = System.getProperty(RetroFutureNetherUpdate.MOD_ID + ".selftest");
         if (selftest != null && selftest.contains("client")) {

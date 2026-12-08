@@ -144,7 +144,34 @@ public final class Look116Client {
         } else {
             mc.displayGuiScreen(new GuiGameModeSwitcher());
         }
+        hideFutureMc();
         return true;
+    }
+
+    private static java.lang.reflect.Field futureMc;
+    private static boolean futureMcLooked;
+
+    static void hideFutureMc() {
+        if (!futureMcLooked) {
+            futureMcLooked = true;
+            if (net.minecraftforge.fml.common.Loader.isModLoaded("futuremc")) {
+                try {
+                    java.lang.reflect.Field f = Class.forName("thedarkcolour.futuremc.client.ClientEvents")
+                            .getDeclaredField("showGameModeSwitcher");
+                    f.setAccessible(true);
+                    futureMc = f;
+                } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+                    futureMc = null;
+                }
+            }
+        }
+        if (futureMc != null) {
+            try {
+                futureMc.setBoolean(null, false);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                futureMc = null;
+            }
+        }
     }
 
     static boolean spectatorToggle() {

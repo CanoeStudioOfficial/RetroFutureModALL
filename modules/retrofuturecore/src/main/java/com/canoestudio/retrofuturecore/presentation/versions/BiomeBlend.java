@@ -4,6 +4,8 @@ public final class BiomeBlend {
 
     public static volatile int radius = 1;
 
+    public static volatile boolean smooth;
+
     private BiomeBlend() {
     }
 

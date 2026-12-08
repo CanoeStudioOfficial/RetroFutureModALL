@@ -433,3 +433,7 @@ config.retrofuturenetherupdate.compat.duplicates=Yinelenen Bloklar
 config.retrofuturenetherupdate.compat.duplicates.tooltip=Yüklü başka bir mod 1.16'nın aynı bloklarını ve eşyalarını eklediğinde: OURS diğer modunkileri gizler, THEIRS bizimkileri gizler, BOTH hiçbir şeyi gizlemez. Yalnızca görünen antik kalıntı oluşur.
 config.retrofuturenetherupdate.compat.convertRemoved=Kaldırılınca dönüştür
 config.retrofuturenetherupdate.compat.convertRemoved.tooltip=Bunları ekleyen başka bir mod bir dünyadan kaldırıldığında, o modun geride bıraktığı blokları ve eşyaları dönüştürür.
+entity.retrofuturenetherupdate.netherite_golem.name=Netherit Golem
+entitytip.retrofuturenetherupdate.fireproof=Ate?e dayan?kl?
+entity.retrofuturenetherupdate.netherite_golem.name=Netherit Golem
+entitytip.retrofuturenetherupdate.fireproof=Ateşe dayanıklı
