@@ -418,6 +418,13 @@ final class ClientPatches {
         }
 
         @Override
+        protected boolean modCompat() {
+            // Another Actinium version: answer with its own 0-255 values there rather than switching extended
+            // height off for the whole session.
+            return true;
+        }
+
+        @Override
         protected void apply(ClassNode node) {
             // Actinium only asks Depth Update for a world's height range. Its own terrain renderer already
             // maps those values to storage slots; answering from our height layout is all it needs.
@@ -441,6 +448,127 @@ final class ClientPatches {
                 head.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
                 m.instructions.insert(head);
             }
+        }
+    }
+
+    /**
+     * Actinium asks {@code DepthsUpdateCompat} (written for the Depths Update mod) for a world's height range and
+     * for each section's slot in the storage array. That class can be loaded before this coremod's transformers
+     * are registered, in which case {@link ActiniumDepthPatch} never sees it and Actinium keeps 0-255 (nothing
+     * below y=0 is rendered). The call sites are patched as well, so they answer from this mod's layout.
+     */
+    private static final String ACTINIUM_HEIGHTS = "com/dhj/actinium/compat/depthsupdate/DepthsUpdateCompat";
+
+    private static void actiniumHeights(ClassPatch patch, ClassNode node) {
+        int found = 0;
+        for (MethodNode m : node.methods) {
+            for (AbstractInsnNode n = m.instructions.getFirst(); n != null; n = n.getNext()) {
+                if (!(n instanceof MethodInsnNode)) {
+                    continue;
+                }
+                MethodInsnNode call = (MethodInsnNode) n;
+                if (call.getOpcode() != Opcodes.INVOKESTATIC || !ACTINIUM_HEIGHTS.equals(call.owner)) {
+                    continue;
+                }
+                String hook;
+                if ("getMinSection".equals(call.name) && "(Lnet/minecraft/world/World;)I".equals(call.desc)) {
+                    hook = "minSection";
+                } else if ("getMaxSection".equals(call.name) && "(Lnet/minecraft/world/World;)I".equals(call.desc)) {
+                    hook = "maxSection";
+                } else if ("getSectionCount".equals(call.name) && "(Lnet/minecraft/world/World;)I".equals(call.desc)) {
+                    hook = "sections";
+                } else if ("getMinBuildHeight".equals(call.name) && "(Lnet/minecraft/world/World;)I".equals(call.desc)) {
+                    hook = "minY";
+                } else if ("toStorageIndex".equals(call.name) && "(Lnet/minecraft/world/World;I)I".equals(call.desc)) {
+                    hook = "storageIndex";
+                } else {
+                    continue;
+                }
+                call.owner = HEIGHTS;
+                call.name = hook;
+                found++;
+            }
+        }
+        patch.site("height calls", found > 0);
+    }
+
+    static final class ActiniumRenderSectionsPatch extends ClassPatch {
+        ActiniumRenderSectionsPatch() {
+            super("com.dhj.actinium.render.terrain.VintageRenderSectionManager");
+        }
+
+        @Override
+        protected boolean modCompat() {
+            return true;
+        }
+
+        @Override
+        protected void apply(ClassNode node) {
+            actiniumHeights(this, node);
+        }
+    }
+
+    static final class ActiniumWorldSlicePatch extends ClassPatch {
+        ActiniumWorldSlicePatch() {
+            super("com.dhj.actinium.world.WorldSlice");
+        }
+
+        @Override
+        protected boolean modCompat() {
+            return true;
+        }
+
+        @Override
+        protected void apply(ClassNode node) {
+            actiniumHeights(this, node);
+        }
+    }
+
+    static final class ActiniumClonedSectionPatch extends ClassPatch {
+        ActiniumClonedSectionPatch() {
+            super("com.dhj.actinium.world.cloned.ClonedChunkSection");
+        }
+
+        @Override
+        protected boolean modCompat() {
+            return true;
+        }
+
+        @Override
+        protected void apply(ClassNode node) {
+            actiniumHeights(this, node);
+        }
+    }
+
+    static final class ActiniumWorldRendererPatch extends ClassPatch {
+        ActiniumWorldRendererPatch() {
+            super("com.dhj.actinium.render.terrain.ActiniumWorldRenderer");
+        }
+
+        @Override
+        protected boolean modCompat() {
+            return true;
+        }
+
+        @Override
+        protected void apply(ClassNode node) {
+            actiniumHeights(this, node);
+        }
+    }
+
+    static final class ActiniumRandomSpritePatch extends ClassPatch {
+        ActiniumRandomSpritePatch() {
+            super("com.dhj.actinium.resourcepack.ctm.client.processor.simple.RandomSpriteProvider");
+        }
+
+        @Override
+        protected boolean modCompat() {
+            return true;
+        }
+
+        @Override
+        protected void apply(ClassNode node) {
+            actiniumHeights(this, node);
         }
     }
 
