@@ -1,6 +1,7 @@
 package com.canoestudio.retrofutureupdateaquatic.water.client;
 
 import com.canoestudio.retrofuturecore.presentation.client.FogPipeline;
+import com.canoestudio.retrofuturecore.terrain.WorldHeights;
 import com.canoestudio.retrofutureupdateaquatic.ModConfig;
 import com.canoestudio.retrofutureupdateaquatic.RetroFutureUpdateAquatic;
 import com.canoestudio.retrofutureupdateaquatic.water.FloatingItems;
@@ -366,7 +367,9 @@ public final class WaterClient {
         b /= 255.0F;
 
         // Darker deeper down: below y=32 in the overworld, as all of vanilla's fog.
-        double dark = eye.y * world.provider.getVoidFogYFactor();
+        // Darker deeper down, relative to the bottom of this world: an extended world reaches down to y -64, so
+        // using the bare eye height would fade the fog to black as soon as the head is below y 0.
+        double dark = (eye.y - WorldHeights.minY(world)) * world.provider.getVoidFogYFactor();
         if (blind(entity)) {
             int duration = ((EntityLivingBase) entity).getActivePotionEffect(MobEffects.BLINDNESS).getDuration();
             dark = duration < 20 ? dark * (1.0F - duration / 20.0F) : 0.0D;
