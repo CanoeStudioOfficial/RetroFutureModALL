@@ -20,6 +20,12 @@ public final class TitlePanoramaTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
+        if (ScreenPatchesTransformer.actinium()) {
+            // Actinium redirects the panorama call inside drawScreen; replacing it here makes its
+            // injection fail (Scanned 0 target(s)) and the game dies at launch.
+            Asm.skipped(PATCH, WHAT, "Actinium present, leaving drawScreen untouched");
+            return basicClass;
+        }
         ClassNode node = Asm.read(basicClass);
         MethodNode draw = Asm.method(node, "drawScreen", "func_73863_a", "(IIF)V");
         if (draw == null) {

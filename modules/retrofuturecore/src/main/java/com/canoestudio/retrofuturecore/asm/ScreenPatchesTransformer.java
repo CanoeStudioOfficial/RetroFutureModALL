@@ -15,7 +15,7 @@ public final class ScreenPatchesTransformer implements IClassTransformer {
 
     private static Boolean actinium;
 
-    private static boolean actinium() {
+    static boolean actinium() {
         if (actinium == null) {
             String path = "com/dhj/actinium/mixins/IrisMixinConfigPlugin.class";
             boolean found = ScreenPatchesTransformer.class.getClassLoader().getResource(path) != null;
