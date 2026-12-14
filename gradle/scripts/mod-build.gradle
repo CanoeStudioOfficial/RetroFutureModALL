@@ -10,6 +10,19 @@ apply plugin: 'com.gtnewhorizons.retrofuturagradle'
 apply plugin: 'org.jetbrains.changelog'
 apply plugin: 'com.gradleup.shadow'
 
+// Reobf inheritance resolution for multi-module builds.
+// When this module inherits from classes of a sibling module, the remapper needs those classes
+// on its reference classpath. Otherwise inherited Minecraft members are left with their MCP
+// names (setHardness, updateContainingBlockInfo, ...) and crash at runtime with
+// NoSuchMethodError / NoSuchFieldError.
+tasks.named('reobfJar').configure {
+    def siblingModules = rootProject.subprojects.findAll { it != project && it.tasks.findByName('jar') }
+    dependsOn siblingModules.collect { "${it.path}:jar" }
+    referenceClasspath.from(provider {
+        siblingModules.collect { it.tasks.named('jar').flatMap { jar -> jar.archiveFile } }
+    })
+}
+
 def modulePropertiesFile = file('gradle.properties')
 if (modulePropertiesFile.exists()) {
     Properties moduleProperties = new Properties()
