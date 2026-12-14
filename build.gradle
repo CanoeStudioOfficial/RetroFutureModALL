@@ -48,3 +48,47 @@ tasks.register('listMods') {
         }
     }
 }
+
+// Tolerant clean for every project.
+// The stock Delete-based `clean` fails hard when Windows keeps RFG artefacts
+// (build/rfg/*.jar) open, which breaks IDE "clean" runs. Replace its action with
+// a retrying delete that only warns when a file is still locked.
+allprojects { p ->
+    p.tasks.matching { it.name == 'clean' }.configureEach { t ->
+        t.actions.clear()
+        t.doLast {
+            deleteBuildDir(p)
+        }
+    }
+}
+
+tasks.register('cleanAll') {
+    group = 'build'
+    description = 'Deletes the build directory of every project, tolerating locked files.'
+    doLast {
+        allprojects.each { p -> deleteBuildDir(p) }
+    }
+}
+
+ext.deleteBuildDir = { p ->
+    def dir = new File(p.projectDir, 'build')
+    if (!dir.exists()) {
+        return
+    }
+    boolean removed = false
+    for (int i = 0; i < 5 && !removed; i++) {
+        try {
+            p.delete(dir)
+        } catch (Exception ignored) {
+            // locked file, retry below
+        }
+        removed = !dir.exists()
+        if (!removed) {
+            System.gc()
+            Thread.sleep(200L)
+        }
+    }
+    if (!removed) {
+        p.logger.warn("clean: could not delete ${dir} - close the game and any other Gradle daemon, then retry (or use cleanAll)")
+    }
+}
